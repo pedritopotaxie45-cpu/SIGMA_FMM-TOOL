@@ -444,19 +444,6 @@ body[data-theme="sonic"] #sonic-world:before{z-index:3;left:-6%;right:-6%;bottom
 @media(prefers-reduced-motion:reduce){.sonic-flowers .flower,.sonic-cloud,.sonic-waterfall{animation:none!important}}
 
 
-/* Reproductor opcional del tema Sonic */
-#sonic-music-widget{display:none;position:fixed;right:16px;bottom:16px;z-index:24}
-body[data-theme="sonic"] #sonic-music-widget{display:block}
-#sonic-music-toggle{border:2px solid #fff5a6;border-radius:999px;padding:12px 16px;background:linear-gradient(135deg,#ffcf32,#ff8b24);color:#18334a;font-weight:900;box-shadow:0 7px 24px #003d7777;cursor:pointer}
-#sonic-music-panel{display:none;width:min(330px,calc(100vw - 32px));margin-top:9px;padding:12px;border:2px solid #ffe27a;border-radius:16px;background:linear-gradient(145deg,#075da9f5,#073b79f5);box-shadow:0 14px 38px #00315f99}
-#sonic-music-panel.open{display:block}
-#sonic-music-panel .music-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;color:#fff;font-size:13px;font-weight:900}
-#sonic-music-close{border:0;border-radius:8px;background:#ffffff22;color:white;padding:5px 9px;font-weight:800}
-#sonic-music-audio{display:block;width:100%;height:42px;border-radius:10px}
-#sonic-music-note{margin:8px 2px 0;color:#d9f1ff;font-size:10px;line-height:1.4}
-@media(max-width:480px){#sonic-music-widget{right:10px;bottom:10px}#sonic-music-toggle{padding:10px 13px;font-size:12px}}
-
-
 /* SONIC PERFORMANCE PASS: menos repintados, misma estética */
 body[data-theme="sonic"] #sonic-world{isolation:isolate}
 .sonic-mountain{filter:none!important}
@@ -473,16 +460,6 @@ body[data-theme="sonic"] #sonic-world{isolation:isolate}
 </style>
 </head>
 <body class="beta-locked">
-
-<div id="sonic-music-widget">
- <button id="sonic-music-toggle" type="button" aria-expanded="false">🎵 Música de Sonic</button>
- <section id="sonic-music-panel" aria-label="Reproductor de música de Sonic">
-  <div class="music-head"><span>🎶 Sonic 1 &amp; 2 soundtrack</span><button id="sonic-music-close" type="button" aria-label="Cerrar reproductor">✕</button></div>
-  <audio id="sonic-music-audio" controls preload="none" src="https://drive.google.com/uc?export=download&amp;id=1-j4Lpd0dgfgn0HUylsYsFLyr6g--N7Sa"></audio>
-  <p id="sonic-music-note">Audio desde Google Drive. Si no comienza automáticamente, pulsa reproducir. El reproductor aparece solo con el tema Sonic activo.</p>
- </section>
-</div>
-
 <div id="nebula-atmosphere" aria-hidden="true"><span class="nebula-orb orb-a"></span><span class="nebula-orb orb-b"></span><span class="nebula-orb orb-c"></span><span class="nebula-orbit orbit-a"></span><span class="nebula-orbit orbit-b"></span></div>
 <div id="matrix-rain" aria-hidden="true"><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span></div><div id="sonic-world" aria-hidden="true"><span class="sonic-cloud c1"></span><span class="sonic-cloud c2"></span><div class="sonic-mountains"><span class="sonic-mountain peak-a"></span><span class="sonic-mountain peak-b"></span><span class="sonic-mountain peak-c"></span><span class="sonic-waterfall fall-a"></span><span class="sonic-waterfall fall-b"></span><span class="sonic-waterfall fall-c"></span></div><div class="sonic-flowers" aria-hidden="true"><i class="flower f1"></i><i class="flower f2"></i><i class="flower f3"></i><i class="flower f4"></i><i class="flower f5"></i><i class="flower f6"></i><i class="flower f7"></i><i class="flower f8"></i><i class="flower f9"></i><i class="flower f10"></i><i class="flower f11"></i><i class="flower f12"></i></div><img class="sonic-character sonic-main" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-sonic.webp" alt=""><img class="sonic-character sonic-tails" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-tails.webp" alt=""></div><div id="gta6-atmosphere" aria-hidden="true"></div><div id="sunset-clouds" aria-hidden="true"><span class="sunset-cloud cloud-a"></span><span class="sunset-cloud cloud-b"></span><span class="sunset-cloud cloud-c"></span></div><div id="gta6-sun" aria-hidden="true"></div>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
@@ -811,45 +788,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 })();
 
 
-(function(){
- const toggle=document.getElementById('sonic-music-toggle'),panel=document.getElementById('sonic-music-panel'),audio=document.getElementById('sonic-music-audio'),close=document.getElementById('sonic-music-close');
- if(!toggle||!panel||!audio||!close)return;
- let started=false;
- function setButton(isPlaying){
-  toggle.textContent=isPlaying?'⏸ Pausar música':'▶ Reproducir música';
-  toggle.setAttribute('aria-label',isPlaying?'Pausar música de Sonic':'Reproducir música de Sonic');
- }
- function startMusic(){
-  panel.classList.add('open');
-  toggle.setAttribute('aria-expanded','true');
-  started=true;
-  const result=audio.play();
-  if(result&&typeof result.catch==='function')result.catch(()=>setButton(false));
- }
- function stopMusic(){audio.pause();setButton(false)}
- toggle.addEventListener('click',()=>{
-  if(!started){startMusic();return;}
-  if(!audio.paused)stopMusic();
-  else startMusic();
- });
- audio.addEventListener('play',()=>setButton(true));
- audio.addEventListener('pause',()=>setButton(false));
- audio.addEventListener('ended',()=>setButton(false));
- audio.addEventListener('error',()=>{setButton(false);const note=document.getElementById('sonic-music-note');if(note)note.textContent='No se pudo cargar el audio. Comprueba que el archivo de Drive permita el acceso a cualquier persona con el enlace.'});
- close.addEventListener('click',()=>{
-  stopMusic();
-  panel.classList.remove('open');
-  toggle.setAttribute('aria-expanded','false');
- });
- if(document.body.dataset.theme==='sonic')startMusic();
- const themeObserver=new MutationObserver(()=>{
-  if(document.body.dataset.theme==='sonic'&&!started)startMusic();
-  else if(document.body.dataset.theme!=='sonic'&&started){
-   stopMusic();panel.classList.remove('open');toggle.setAttribute('aria-expanded','false');started=false;
-  }
- });
- themeObserver.observe(document.body,{attributes:true,attributeFilter:['data-theme']});
-})();
+;
 </script>
 
 
