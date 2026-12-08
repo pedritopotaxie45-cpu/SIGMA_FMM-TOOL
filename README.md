@@ -12,3 +12,9 @@ Herramientas web locales para trabajar con archivos de Funky Maker y utilidades 
 Subí y reemplazá los archivos de esta carpeta en la raíz del repositorio. No subas solamente el ZIP: extraé su contenido y subí los archivos manteniendo todos juntos.
 
 Los recursos se procesan en el navegador. Conservá copias de seguridad de tus niveles y probá las exportaciones en Funky Maker.
+
+
+## Beta 0.8
+- Se agregó una tarjeta en el menú principal para abrir Funkin to Funky en una pestaña nueva.
+- Descripción: “Crea tus spritesheets aquí”.
+- Mención honorífica: Abelitogamer.
