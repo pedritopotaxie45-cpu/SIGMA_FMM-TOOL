@@ -1,0 +1,28 @@
+SIGMA FMM TOOL — BETA 1.0 EDITOR EDITION
+
+Este paquete es un complemento para el repositorio existente. No reemplaza index.html ni los recursos actuales.
+
+INSTALACIÓN DESDE EL TELÉFONO:
+1. Extraé este ZIP.
+2. En GitHub, abrí el repositorio SIGMA_FMM-TOOL.
+3. Tocá Add file > Upload files.
+4. Subí beta1-editor.html a la raíz del repositorio.
+5. Tocá Commit changes.
+6. Abrí: https://pedritopotaxie45-cpu.github.io/SIGMA_FMM-TOOL/beta1-editor.html
+
+FUNCIONES INCLUIDAS:
+- Stage Preview de sprites estáticos extraídos del .fmp.
+- Lista y selección de objetos.
+- Modo sin animaciones activado por defecto.
+- Perfiles de calidad de vista previa.
+- Camera Editor de vista previa: desplazamiento, zoom, centrar selección y timeline de eventos.
+- Chart Simulator: lee notas de data.strumLines, reproduce music.ogg si está presente y resalta objetos cuyo campo strumLine coincide con la línea de la nota.
+- Permite cargar audio alternativo si el .fmp no contiene music.ogg.
+
+LIMITACIONES IMPORTANTES:
+- Esta primera entrega es de PREVISUALIZACIÓN. Los ajustes de cámara no se escriben en scene.json.
+- No exporta modificaciones del .fmp todavía.
+- El simulador sincroniza pulsos por strumLine; no ejecuta el motor de Funky Maker ni reproduce todavía las animaciones originales de personajes.
+- La compatibilidad de rutas de sprites y coordenadas depende de la estructura concreta de cada .fmp.
+- Requiere conexión para cargar JSZip desde CDN la primera vez.
+- Conservá siempre el .fmp original.
