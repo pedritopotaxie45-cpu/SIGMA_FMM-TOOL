@@ -18,3 +18,10 @@ Los recursos se procesan en el navegador. Conservá copias de seguridad de tus n
 - Se agregó una tarjeta en el menú principal para abrir Funkin to Funky en una pestaña nueva.
 - Descripción: “Crea tus spritesheets aquí”.
 - Mención honorífica: Abelitogamer.
+
+## Beta 0.9
+- Se agregó dentro de “Optimizar nivel” una sección separada de compresión con pérdida.
+- Modos: Suave, Equilibrado, Fuerte y Extremo, con recomendación dinámica según el peso total del `.fmp`.
+- Reescala imágenes PNG conservando transparencia; recomprime JPG/WebP según el modo; compacta JSON.
+- Audio y GIF animados se conservan sin cambios. Guardá siempre el nivel original y probá el resultado en Funky Maker.
+- La recomendación por peso es orientativa: el ahorro real depende del contenido y de cuánto ocupen las imágenes.
