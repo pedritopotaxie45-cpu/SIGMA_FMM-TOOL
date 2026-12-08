@@ -694,6 +694,25 @@ body[data-theme="volcanic"] header{background:#1b0c13ed;border-bottom:1px solid 
 body[data-theme="volcanic"] .hero h2{text-shadow:0 0 22px #ff633d66}
 body[data-theme="volcanic"] .card{box-shadow:0 14px 34px #09030788,inset 0 1px #ffb26a1c}
 body[data-theme="volcanic"] .btn{background:linear-gradient(110deg,#a82f27,#f15a32 52%,#ffad4d);color:#250d0a;box-shadow:0 0 18px #ff633d33}
+/* VOLCÁNICO REWORK — cono volcánico, humo, cráter y río de lava */
+#volcanic-atmosphere{isolation:isolate}
+#volcanic-atmosphere .volcanic-sky{position:absolute;inset:0;background:linear-gradient(180deg,#100b19 0%,#281321 42%,#5b211d 76%,#1b0d12 100%);opacity:.92}
+#volcanic-atmosphere .volcanic-ridge{position:absolute;left:-8%;width:116%;pointer-events:none}
+#volcanic-atmosphere .volcanic-ridge-back{bottom:12%;height:47%;background:linear-gradient(145deg,#261b25,#100e19 70%);clip-path:polygon(0 78%,12% 53%,22% 70%,34% 28%,45% 61%,56% 18%,68% 60%,79% 34%,91% 65%,100% 48%,100% 100%,0 100%);opacity:.9}
+#volcanic-atmosphere .volcanic-mountain{position:absolute;left:30%;bottom:13%;width:43%;height:62%;background:linear-gradient(105deg,#1c1118 0%,#4b2525 38%,#17101a 76%);clip-path:polygon(0 100%,17% 62%,31% 38%,43% 15%,50% 8%,58% 20%,72% 53%,100% 100%);filter:drop-shadow(0 0 24px #f04b2b55)}
+#volcanic-atmosphere .volcanic-crater{position:absolute;left:47%;bottom:69%;width:9%;height:3%;border-radius:50%;background:radial-gradient(ellipse,#fff0a2 0%,#ff6b2d 38%,#4b1721 75%,transparent 100%);box-shadow:0 0 24px 10px #ff5a2e66,0 0 70px 20px #ff4b2855;animation:volcanicPulse 3.8s ease-in-out infinite alternate}
+#volcanic-atmosphere .volcanic-smoke{position:absolute;left:43%;bottom:69%;width:20%;height:48%;background:radial-gradient(ellipse at 50% 90%,#e56a3c88 0%,#5b344a99 34%,#241d32aa 68%,transparent 100%);filter:blur(18px);transform-origin:50% 100%;animation:volcanicSmoke 10s ease-in-out infinite alternate;opacity:.7}
+#volcanic-atmosphere .volcanic-lava-flow{position:absolute;left:48%;bottom:12%;width:8%;height:55%;background:linear-gradient(180deg,#fff0a2 0%,#ff9a36 14%,#f04420 48%,#8f201d 100%);clip-path:polygon(34% 0,69% 0,60% 24%,88% 46%,56% 68%,72% 100%,20% 100%,38% 68%,9% 46%,42% 24%);filter:drop-shadow(0 0 18px #ff542e);opacity:.9;animation:lavaFlow 4.5s ease-in-out infinite alternate}
+#volcanic-atmosphere .volcanic-ground{position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(180deg,#32151b,#100b12 78%);border-top:1px solid #ff713744}
+#volcanic-atmosphere .volcanic-ridge-front{bottom:7%;height:22%;background:linear-gradient(180deg,#2a151b,#0b0a11);clip-path:polygon(0 40%,14% 20%,27% 47%,42% 13%,58% 44%,73% 18%,88% 42%,100% 22%,100% 100%,0 100%);opacity:.94}
+@keyframes volcanicPulse{from{opacity:.7;transform:scale(.9)}to{opacity:1;transform:scale(1.14)}}
+@keyframes volcanicSmoke{from{transform:translate3d(-5px,4px,0) scale(.94)}to{transform:translate3d(9px,-12px,0) scale(1.1)}}
+@keyframes lavaFlow{from{filter:drop-shadow(0 0 10px #ff542e);opacity:.75}to{filter:drop-shadow(0 0 24px #ff9b36);opacity:1}}
+body[data-theme="volcanic"] .card{border-color:#a94a35aa;box-shadow:0 16px 40px #08030799,inset 0 1px #ffc27a22,0 0 0 1px #ff6a3210}
+body[data-theme="volcanic"] .hero{border-color:#ff784844;background:linear-gradient(135deg,#29121bdc,#4a1d20a8 58%,#21101bde)}
+body[data-theme="volcanic"] .btn:hover{filter:brightness(1.18) saturate(1.12);box-shadow:0 0 24px #ff633d66;transform:translateY(-2px)}
+@media(max-width:700px){#volcanic-atmosphere .volcanic-mountain{left:24%;width:55%;height:54%}#volcanic-atmosphere .volcanic-lava-flow{left:46%;width:13%;height:44%}#volcanic-atmosphere .volcanic-smoke{left:37%;width:30%}}
+@media(prefers-reduced-motion:reduce){#volcanic-atmosphere .volcanic-smoke,#volcanic-atmosphere .volcanic-crater,#volcanic-atmosphere .volcanic-lava-flow{animation:none!important}}
 @media(prefers-reduced-motion:reduce){#aurora-atmosphere:before,#aurora-atmosphere:after,#volcanic-atmosphere:before,#volcanic-atmosphere:after,.tool.section-ripple,.tool.section-flip,.tool.section-burst{animation:none!important}}
 
 
@@ -821,10 +840,15 @@ body[data-theme="matrix"] .theme-category-heading h3{color:#baffc9}
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
 
 <div id="nebula-atmosphere" aria-hidden="true"><span class="nebula-orb orb-a"></span><span class="nebula-orb orb-b"></span><span class="nebula-orb orb-c"></span><span class="nebula-orbit orbit-a"></span><span class="nebula-orbit orbit-b"></span></div>
-<div id="matrix-rain" aria-hidden="true"><span class="matrix-code">0101011010010110</span><span class="matrix-code">1011010011100101</span><span class="matrix-code">0010111010101101</span><span class="matrix-code">1100101011010011</span><span class="matrix-code">0110100111011010</span><span class="matrix-code">1001011010011101</span><span class="matrix-code">1010010110100110</span><span class="matrix-code">0101101001110101</span><span class="matrix-code">1101010010111010</span><span class="matrix-code">0011010110101101</span><span class="matrix-code">1011100101010011</span><span class="matrix-code">0110011010110101</span><span class="matrix-code">1001101011010010</span><span class="matrix-code">0100111010011011</span><span class="matrix-code">1110010101101001</span><span class="matrix-code">0011011010010110</span><span class="matrix-code">1010110011101001</span><span class="matrix-code">0111001011010010</span><span class="matrix-code">1100101101001011</span><span class="matrix-code">0010110101110010</span><span class="matrix-code">1011001010110101</span><span class="matrix-code">0101011100101101</span></div><div id="sonic-world" aria-hidden="true"><span class="sonic-cloud c1"></span><span class="sonic-cloud c2"></span><div class="sonic-mountains"><span class="sonic-mountain peak-a"></span><span class="sonic-mountain peak-b"></span><span class="sonic-mountain peak-c"></span><span class="sonic-waterfall fall-a"></span><span class="sonic-waterfall fall-b"></span><span class="sonic-waterfall fall-c"></span></div><div class="sonic-flowers" aria-hidden="true"><i class="flower f1"></i><i class="flower f2"></i><i class="flower f3"></i><i class="flower f4"></i><i class="flower f5"></i><i class="flower f6"></i><i class="flower f7"></i><i class="flower f8"></i><i class="flower f9"></i><i class="flower f10"></i><i class="flower f11"></i><i class="flower f12"></i></div><img class="sonic-character sonic-main" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-sonic.webp" alt=""><img class="sonic-character sonic-tails" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-tails.webp" alt=""></div><div id="gta6-atmosphere" aria-hidden="true"><div class="gta-city-haze"></div><div class="gta-skyline gta-skyline-back"></div><div class="gta-skyline gta-skyline-front"></div><div class="gta-road"><i></i><i></i><i></i></div><div class="gta-palm gta-palm-left"></div><div class="gta-palm gta-palm-right"></div></div><div id="sunset-clouds" aria-hidden="true"><span class="sunset-cloud cloud-a"></span><span class="sunset-cloud cloud-b"></span><span class="sunset-cloud cloud-c"></span></div><div id="gta6-sun" aria-hidden="true"></div><div id="aurora-atmosphere" aria-hidden="true"></div><div id="volcanic-atmosphere" aria-hidden="true"></div>
+<div id="matrix-rain" aria-hidden="true"><span class="matrix-code">0101011010010110</span><span class="matrix-code">1011010011100101</span><span class="matrix-code">0010111010101101</span><span class="matrix-code">1100101011010011</span><span class="matrix-code">0110100111011010</span><span class="matrix-code">1001011010011101</span><span class="matrix-code">1010010110100110</span><span class="matrix-code">0101101001110101</span><span class="matrix-code">1101010010111010</span><span class="matrix-code">0011010110101101</span><span class="matrix-code">1011100101010011</span><span class="matrix-code">0110011010110101</span><span class="matrix-code">1001101011010010</span><span class="matrix-code">0100111010011011</span><span class="matrix-code">1110010101101001</span><span class="matrix-code">0011011010010110</span><span class="matrix-code">1010110011101001</span><span class="matrix-code">0111001011010010</span><span class="matrix-code">1100101101001011</span><span class="matrix-code">0010110101110010</span><span class="matrix-code">1011001010110101</span><span class="matrix-code">0101011100101101</span></div><div id="sonic-world" aria-hidden="true"><span class="sonic-cloud c1"></span><span class="sonic-cloud c2"></span><div class="sonic-mountains"><span class="sonic-mountain peak-a"></span><span class="sonic-mountain peak-b"></span><span class="sonic-mountain peak-c"></span><span class="sonic-waterfall fall-a"></span><span class="sonic-waterfall fall-b"></span><span class="sonic-waterfall fall-c"></span></div><div class="sonic-flowers" aria-hidden="true"><i class="flower f1"></i><i class="flower f2"></i><i class="flower f3"></i><i class="flower f4"></i><i class="flower f5"></i><i class="flower f6"></i><i class="flower f7"></i><i class="flower f8"></i><i class="flower f9"></i><i class="flower f10"></i><i class="flower f11"></i><i class="flower f12"></i></div><img class="sonic-character sonic-main" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-sonic.webp" alt=""><img class="sonic-character sonic-tails" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-tails.webp" alt=""></div><div id="gta6-atmosphere" aria-hidden="true"><div class="gta-city-haze"></div><div class="gta-skyline gta-skyline-back"></div><div class="gta-skyline gta-skyline-front"></div><div class="gta-road"><i></i><i></i><i></i></div><div class="gta-palm gta-palm-left"></div><div class="gta-palm gta-palm-right"></div></div><div id="sunset-clouds" aria-hidden="true"><span class="sunset-cloud cloud-a"></span><span class="sunset-cloud cloud-b"></span><span class="sunset-cloud cloud-c"></span></div><div id="gta6-sun" aria-hidden="true"></div><div id="aurora-atmosphere" aria-hidden="true"></div><div id="volcanic-atmosphere" aria-hidden="true">
+ <div class="volcanic-sky"></div><div class="volcanic-smoke"></div>
+ <div class="volcanic-ridge volcanic-ridge-back"></div><div class="volcanic-mountain"></div>
+ <div class="volcanic-crater"></div><div class="volcanic-lava-flow"></div>
+ <div class="volcanic-ridge volcanic-ridge-front"></div><div class="volcanic-ground"></div>
+</div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 2.3"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 2.3 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 2.4"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 2.4 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -849,7 +873,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 2.3 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 2.3 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 2.4 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 2.4 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -934,6 +958,20 @@ window.sigmaContinueBeta=function(){
   <h3>Apariencia</h3>
   <p class="hint">Personalizá el aspecto de SIGMA. Tus elecciones se guardan en este navegador.</p>
   <button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Abrir temas y animaciones">🎨 Temas y animaciones</button>
+ </div>
+ <div class="panel" id="sonic-music-settings">
+  <h3>🎵 Música de Sonic 1 &amp; 2</h3>
+  <p class="hint">La música se reproduce solo cuando elegís el tema Sonic. Los archivos se guardan en este navegador y no se suben a la web.</p>
+  <div class="row">
+   <div class="field"><label for="sonic-track-main-file">Pista principal (MP3, OGG o WAV)</label><input id="sonic-track-main-file" type="file" accept="audio/*"></div>
+   <div class="field"><label for="sonic-track-alt-file">Pista alternativa</label><input id="sonic-track-alt-file" type="file" accept="audio/*"></div>
+  </div>
+  <div class="field"><label for="sonic-track-choice">Tema musical</label><select id="sonic-track-choice"><option value="main">🎮 Principal</option><option value="alt">💿 Alternativo</option></select></div>
+  <div class="row" style="align-items:center;gap:12px">
+   <button class="btn secondary" type="button" id="sonic-music-toggle" aria-pressed="true">🔊 Música: ON</button>
+   <div class="field" style="flex:1;min-width:180px"><label for="sonic-music-volume">Volumen <span id="sonic-music-volume-label">35%</span></label><input id="sonic-music-volume" type="range" min="0" max="100" value="35" step="1" style="width:100%;accent-color:#168de0"></div>
+  </div>
+  <p class="hint" id="sonic-music-status" role="status" aria-live="polite">Cargá tus dos pistas desde este dispositivo. Se guardan localmente para la próxima visita.</p>
  </div>
  <div class="panel">
   <h3>Partículas interactivas</h3>
@@ -1059,7 +1097,7 @@ window.sigmaContinueBeta=function(){
  <div class="panel"><h3>2. Sello OptiJuegos</h3><p class="hint">Se intenta descargar una imagen pública del perfil de OptiJuegos e incorporarla al paquete como recurso y objeto de escena. La estructura de objetos puede variar entre versiones de Funky Maker; probá siempre la copia exportada.</p><p class="small">La imagen se incorpora desde una URL pública. Si el servidor impide la descarga desde el navegador, la optimización seguirá y te avisará.</p></div>
 </section>
 </main>
-<footer>SIGMA FMM TOOL · Beta 2.3 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
+<footer>SIGMA FMM TOOL · Beta 2.4 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
@@ -1152,6 +1190,7 @@ let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
  function applyTheme(theme){
   chosenTheme=theme;
   document.body.dataset.theme=theme;
+  if(window.sigmaMusicOnThemeChange)window.sigmaMusicOnThemeChange(theme);
   try{localStorage.setItem('sigma-theme',theme)}catch(e){}
   choices.querySelectorAll('[data-theme-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeValue===theme)));
   const entryChoices=$('theme-choices');
@@ -1565,6 +1604,89 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 
 
 ;
+
+/* Música local de Sonic: las pistas quedan guardadas en IndexedDB, nunca se suben al servidor. */
+(function(){
+ const audio=document.getElementById('sonic-theme-audio');
+ const toggle=document.getElementById('sonic-music-toggle');
+ const volume=document.getElementById('sonic-music-volume');
+ const volumeLabel=document.getElementById('sonic-music-volume-label');
+ const choice=document.getElementById('sonic-track-choice');
+ const mainInput=document.getElementById('sonic-track-main-file');
+ const altInput=document.getElementById('sonic-track-alt-file');
+ const status=document.getElementById('sonic-music-status');
+ if(!audio||!toggle||!volume||!choice||!mainInput||!altInput)return;
+ let enabled=true,currentUrl='',currentSlot='',dbPromise=null;
+ try{enabled=localStorage.getItem('sigma-sonic-music-enabled')!=='false'}catch(e){}
+ let savedVolume=35;try{savedVolume=Number(localStorage.getItem('sigma-sonic-music-volume')||35)}catch(e){}
+ if(!Number.isFinite(savedVolume))savedVolume=35;
+ savedVolume=Math.max(0,Math.min(100,savedVolume));
+ let savedChoice='main';try{savedChoice=localStorage.getItem('sigma-sonic-track')||'main'}catch(e){}
+ if(savedChoice!=='alt')savedChoice='main';
+ volume.value=String(savedVolume);choice.value=savedChoice;
+ function paint(){
+  toggle.textContent=enabled?'🔊 Música: ON':'🔇 Música: OFF';
+  toggle.setAttribute('aria-pressed',String(enabled));
+  volumeLabel.textContent=volume.value+'%';
+  audio.volume=Number(volume.value)/100;
+ }
+ function db(){
+  if(dbPromise)return dbPromise;
+  dbPromise=new Promise((resolve,reject)=>{
+   if(!window.indexedDB){reject(new Error('Este navegador no permite guardar pistas localmente.'));return;}
+   const req=indexedDB.open('sigma-sonic-audio',1);
+   req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('tracks'))req.result.createObjectStore('tracks')};
+   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('No se pudo abrir el almacenamiento local.'));
+  });
+  return dbPromise;
+ }
+ async function store(slot,file){
+  const database=await db();
+  await new Promise((resolve,reject)=>{const tx=database.transaction('tracks','readwrite');tx.objectStore('tracks').put(file,slot);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});
+ }
+ async function read(slot){
+  const database=await db();
+  return await new Promise((resolve,reject)=>{const tx=database.transaction('tracks','readonly');const req=tx.objectStore('tracks').get(slot);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});
+ }
+ async function load(slot,autoplay){
+  try{
+   const file=await read(slot);
+   if(!file){audio.pause();audio.removeAttribute('src');audio.load();currentSlot='';if(status)status.textContent='Todavía falta cargar la pista '+(slot==='main'?'principal':'alternativa')+'. Elegí un archivo de audio arriba.';return false}
+   if(currentUrl)URL.revokeObjectURL(currentUrl);
+   currentUrl=URL.createObjectURL(file);currentSlot=slot;audio.src=currentUrl;audio.load();
+   if(status)status.textContent='Pista '+(slot==='main'?'principal':'alternativa')+' lista: '+file.name;
+   if(autoplay&&enabled&&document.body.dataset.theme==='sonic'){try{await audio.play()}catch(e){if(status)status.textContent='Pista lista. Tocá la página o activá Música para iniciar la reproducción.'}}
+   return true;
+  }catch(e){if(status)status.textContent='No se pudo recuperar la pista guardada. Probá cargarla otra vez.';return false}
+ }
+ async function play(){
+  if(!enabled||document.body.dataset.theme!=='sonic')return;
+  if(!audio.src||currentSlot!==choice.value){const ok=await load(choice.value,false);if(!ok)return}
+  audio.volume=Number(volume.value)/100;
+  try{await audio.play();if(status)status.textContent='Reproduciendo música de Sonic · '+(choice.value==='main'?'Principal':'Alternativo')}
+  catch(e){if(status)status.textContent='El navegador espera un toque para permitir la música. Tocá la página para iniciar.'}
+ }
+ toggle.addEventListener('click',()=>{
+  enabled=!enabled;try{localStorage.setItem('sigma-sonic-music-enabled',String(enabled))}catch(e){}
+  paint();if(enabled)play();else audio.pause();
+ });
+ volume.addEventListener('input',()=>{audio.volume=Number(volume.value)/100;volumeLabel.textContent=volume.value+'%';try{localStorage.setItem('sigma-sonic-music-volume',volume.value)}catch(e){}});
+ choice.addEventListener('change',()=>{try{localStorage.setItem('sigma-sonic-track',choice.value)}catch(e){};load(choice.value,true)});
+ async function handleFile(slot,file){
+  if(!file)return;
+  if(!file.type.startsWith('audio/')){if(status)status.textContent='Ese archivo no parece ser un audio compatible.';return}
+  try{await store(slot,file);if(status)status.textContent='Guardado localmente: '+file.name;if(choice.value===slot)await load(slot,true)}
+  catch(e){if(status)status.textContent='No se pudo guardar. Revisá el espacio disponible del navegador.'}
+ }
+ mainInput.addEventListener('change',()=>handleFile('main',mainInput.files&&mainInput.files[0]));
+ altInput.addEventListener('change',()=>handleFile('alt',altInput.files&&altInput.files[0]));
+ window.sigmaMusicOnThemeChange=function(theme){if(theme==='sonic'){if(enabled)play()}else audio.pause()};
+ document.addEventListener('pointerdown',()=>{if(enabled&&document.body.dataset.theme==='sonic'&&audio.paused)play()},{passive:true});
+ document.addEventListener('keydown',()=>{if(enabled&&document.body.dataset.theme==='sonic'&&audio.paused)play()});
+ paint();
+ load(choice.value,false);
+ if(document.body.dataset.theme==='sonic'&&enabled)play();
+})();
 </script>
 
 
