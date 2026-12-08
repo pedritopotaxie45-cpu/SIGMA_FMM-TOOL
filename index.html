@@ -834,6 +834,27 @@ body[data-theme="matrix"] .theme-category{border-color:#287044;background:linear
 body[data-theme="matrix"] .theme-category-heading h3{color:#baffc9}
 @media(max-width:560px){.theme-category{padding:11px}.theme-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* VOLCÁNICO 2.6 — paisaje de magma abstracto, sin volcanes ni montañas */
+body[data-theme="volcanic"]{--bg:#100b12;--panel:#1c1721;--panel2:#29202a;--line:#754536;--text:#fff4e9;--muted:#cbb9b0;--accent:#ff7545;--cyan:#ffc477;background:radial-gradient(ellipse at 50% 100%,#9f321d35 0%,transparent 42%),radial-gradient(ellipse at 12% 18%,#73304a28 0%,transparent 38%),linear-gradient(145deg,#0b0b14 0%,#1a111b 48%,#100b12 100%)!important}
+body[data-theme="volcanic"] #volcanic-atmosphere{background:radial-gradient(ellipse at 50% 92%,#ff6a282e 0%,transparent 35%),radial-gradient(ellipse at 15% 70%,#b93d2920 0%,transparent 32%),radial-gradient(ellipse at 85% 76%,#ed57251b 0%,transparent 34%),linear-gradient(180deg,#0d0c16 0%,#1b111c 55%,#211018 100%)}
+#volcanic-atmosphere .volcanic-sky{background:radial-gradient(ellipse at 50% 84%,#ff74301c,transparent 42%),repeating-linear-gradient(112deg,transparent 0 90px,#ffffff04 91px 92px,transparent 93px 180px),linear-gradient(180deg,#0b0d17 0%,#17121c 65%,#241218 100%);opacity:1}
+#volcanic-atmosphere .volcanic-ridge,#volcanic-atmosphere .volcanic-mountain,#volcanic-atmosphere .volcanic-crater,#volcanic-atmosphere .volcanic-smoke,#volcanic-atmosphere .volcanic-lava-flow{display:none!important}
+#volcanic-atmosphere .volcanic-ground{height:28%;border:0;background:linear-gradient(176deg,transparent 0 35%,#ff6b2b22 36%,transparent 39%),linear-gradient(164deg,transparent 0 57%,#ff4d2728 58%,transparent 61%),linear-gradient(180deg,#21151c 0%,#100d15 34%,#090a11 100%)}
+#volcanic-atmosphere .volcanic-ground:before{content:"";position:absolute;inset:0;background:linear-gradient(165deg,transparent 0 22%,#ff9a4933 22.2%,#ff542e 22.7%,#38131b 23.5%,transparent 24%),linear-gradient(12deg,transparent 0 42%,#ffb05a22 42.2%,#ff6330 42.7%,#32131a 43.5%,transparent 44%),linear-gradient(178deg,transparent 0 68%,#ff7b3530 68.2%,#ff542e 68.7%,#32131a 69.5%,transparent 70%);opacity:.9;filter:drop-shadow(0 0 8px #ff542e66);animation:magmaCracks 7s ease-in-out infinite alternate}
+#volcanic-atmosphere .volcanic-ground:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 42px,#ff9b3b0a 43px 45px,transparent 46px 86px);opacity:.7;mix-blend-mode:screen}
+@keyframes magmaCracks{from{opacity:.48;filter:drop-shadow(0 0 4px #ff542e44)}to{opacity:1;filter:drop-shadow(0 0 13px #ff713c99)}}
+body[data-theme="volcanic"] header{background:#100d17ef;border-bottom-color:#a84d3866}
+body[data-theme="volcanic"] .hero{background:linear-gradient(120deg,#21151fdc,#2d171bd9 60%,#17131ddd);border:1px solid #a84d384d;border-radius:18px;padding:22px}
+body[data-theme="volcanic"] .hero h2{background:linear-gradient(90deg,#fff0df,#ffb16b 55%,#ff6849);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none}
+body[data-theme="volcanic"] .card{background:linear-gradient(145deg,#28202aee,#15131dee 72%,#21151bef);border-color:#87503f88;box-shadow:0 18px 38px #05040a99,inset 0 1px #ffca8a18}
+body[data-theme="volcanic"] .card .icon{background:linear-gradient(145deg,#713a32,#34202a);box-shadow:inset 0 1px #ffd39a33,0 6px 18px #0005}
+body[data-theme="volcanic"] .panel{background:linear-gradient(145deg,#251b27f2,#15131dee);border-color:#78473799}
+body[data-theme="volcanic"] .btn{background:linear-gradient(105deg,#a83b2d,#ed6338 55%,#ffb45e);color:#210d0b;box-shadow:0 7px 20px #ff633d28,inset 0 1px #ffe1aa55}
+body[data-theme="volcanic"] .btn.secondary{background:linear-gradient(120deg,#30212a,#4a2928);color:#ffe9dc;border:1px solid #96523e;box-shadow:none}
+body[data-theme="volcanic"] .btn:hover{filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 10px 25px #ff633d3b}
+@media(prefers-reduced-motion:reduce){#volcanic-atmosphere .volcanic-ground:before{animation:none!important}}
+
 </style>
 </head>
 <body class="beta-locked">
@@ -848,7 +869,7 @@ body[data-theme="matrix"] .theme-category-heading h3{color:#baffc9}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 2.5"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 2.5 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 2.6"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 2.6 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -873,7 +894,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 2.5 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 2.5 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 2.6 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 2.6 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -1093,7 +1114,7 @@ window.sigmaContinueBeta=function(){
  <div class="panel"><h3>2. Sello OptiJuegos</h3><p class="hint">Se intenta descargar una imagen pública del perfil de OptiJuegos e incorporarla al paquete como recurso y objeto de escena. La estructura de objetos puede variar entre versiones de Funky Maker; probá siempre la copia exportada.</p><p class="small">La imagen se incorpora desde una URL pública. Si el servidor impide la descarga desde el navegador, la optimización seguirá y te avisará.</p></div>
 </section>
 </main>
-<footer>SIGMA FMM TOOL · Beta 2.5 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
+<footer>SIGMA FMM TOOL · Beta 2.6 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
