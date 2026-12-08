@@ -230,6 +230,20 @@ body[data-theme="sunset"]::before{background:radial-gradient(circle at 82% 18%,#
 body[data-theme="sunset"] .card{background:linear-gradient(155deg,#49283fee,#25182fee);border-color:#8d4b68}
 body[data-theme="sunset"] .card .icon{background:linear-gradient(145deg,#87445f,#63394e)}
 body[data-theme="sunset"] .btn{background:linear-gradient(105deg,#e85b67,#ff9b52,#eac16d);color:#241323}
+/* Nubes animadas exclusivas del tema Sunset */
+#sunset-clouds{display:none;position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+body[data-theme="sunset"] #sunset-clouds{display:block}
+.sunset-cloud{position:absolute;display:block;width:clamp(150px,25vw,310px);height:clamp(42px,7vw,78px);border-radius:999px;background:radial-gradient(ellipse at 28% 65%,#ffd8c477 0 22%,transparent 54%),radial-gradient(ellipse at 48% 42%,#ffe8d388 0 28%,transparent 58%),radial-gradient(ellipse at 72% 65%,#ffbca477 0 24%,transparent 56%);filter:blur(2px);opacity:.48}
+.sunset-cloud:before,.sunset-cloud:after{content:"";position:absolute;border-radius:50%;background:#ffddca55;filter:blur(3px)}
+.sunset-cloud:before{width:42%;height:105%;left:22%;top:-42%}
+.sunset-cloud:after{width:34%;height:85%;left:48%;top:-25%}
+.cloud-a{top:17%;left:-35%;animation:sunsetCloudDriftA 62s linear infinite}
+.cloud-b{top:34%;left:-42%;opacity:.32;transform:scale(.72);animation:sunsetCloudDriftB 88s linear -24s infinite}
+.cloud-c{top:10%;left:-30%;opacity:.25;transform:scale(.52);animation:sunsetCloudDriftC 105s linear -53s infinite}
+@keyframes sunsetCloudDriftA{from{translate:0 0}to{translate:150vw 12px}}
+@keyframes sunsetCloudDriftB{from{translate:0 0}to{translate:165vw -8px}}
+@keyframes sunsetCloudDriftC{from{translate:0 0}to{translate:155vw 16px}}
+@media(prefers-reduced-motion:reduce){.sunset-cloud{animation:none!important}}
 /* MATRIX: lluvia digital en columnas */
 body[data-theme="matrix"]{background:linear-gradient(145deg,#041009,#071b10 55%,#06130c)}
 body[data-theme="matrix"]::before{opacity:.55;background:repeating-linear-gradient(90deg,transparent 0 28px,#39e66b12 29px,#39e66b12 30px,transparent 31px 58px),linear-gradient(180deg,transparent,#39e66b12,transparent);background-size:auto,100% 200%;animation:matrixRain 13s linear infinite}
@@ -260,7 +274,7 @@ body[data-theme="gta"] .btn{filter:saturate(1.12)}
 </style>
 </head>
 <body class="beta-locked">
-<div id="gta6-atmosphere" aria-hidden="true"></div><div id="gta6-sun" aria-hidden="true"></div>
+<div id="gta6-atmosphere" aria-hidden="true"></div><div id="sunset-clouds" aria-hidden="true"><span class="sunset-cloud cloud-a"></span><span class="sunset-cloud cloud-b"></span><span class="sunset-cloud cloud-c"></span></div><div id="gta6-sun" aria-hidden="true"></div>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
 <div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 0.9"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 0.9 · BUILD ACTUAL</span></div></div>
