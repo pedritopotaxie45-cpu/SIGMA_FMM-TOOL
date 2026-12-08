@@ -28,3 +28,8 @@ Subí `index.html`, `README.md` y `.nojekyll` a la raíz del repositorio y activ
 
 ## Privacidad y límites
 Los archivos se procesan en el navegador y no se envían a un servidor. JSZip se carga desde CDN. Esta versión es experimental: hacé copias de seguridad y probá los archivos exportados en el juego/motor que corresponda. No se realiza conversión entre distintos formatos de chart; solo se combinan archivos del mismo formato compatible. En paquetes `.fnfc`, se conserva el audio/metadata del paquete A y solo se actualiza su archivo de chart. En paquetes `.fnfc`, se conserva el audio/metadata del paquete A y solo se actualiza su archivo de chart.
+
+
+## Identidad visual
+- `sigma_boy_logo.jpg` se utiliza como logo del sitio.
+- Créditos visibles: **Hecho por GPT y Sigma_boy**.
