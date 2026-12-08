@@ -569,6 +569,60 @@ body.ldm-mode .particle,body.ldm-mode .particles,body.ldm-mode [data-particle]{
  display:none!important;
 }
 body.ldm-mode img,body.ldm-mode video,body.ldm-mode canvas{image-rendering:auto!important}
+
+/* OPTIJUEGOS FIX DEFINITIVO: superficies claras en TODAS las herramientas y tarjetas */
+:root:has(body[data-theme="optijuegos"]),
+html:has(body[data-theme="optijuegos"]),
+body[data-theme="optijuegos"]{
+ color-scheme:only light!important;
+ background:#f3f5f4!important;
+}
+body[data-theme="optijuegos"] .panel,
+body[data-theme="optijuegos"] .obj,
+body[data-theme="optijuegos"] .track,
+body[data-theme="optijuegos"] .note,
+body[data-theme="optijuegos"] .plush-trigger,
+body[data-theme="optijuegos"] .picker-card,
+body[data-theme="optijuegos"] #beta-notice .beta-card,
+body[data-theme="optijuegos"] .card .icon,
+body[data-theme="optijuegos"] .field input[type="file"],
+body[data-theme="optijuegos"] .field input[type="number"],
+body[data-theme="optijuegos"] .field select,
+body[data-theme="optijuegos"] .field textarea,
+body[data-theme="optijuegos"] .field input:not([type="checkbox"]):not([type="radio"]){
+ background:#fff!important;
+ background-image:none!important;
+ color:#202823!important;
+ -webkit-text-fill-color:#202823!important;
+ border-color:#c8d1cc!important;
+ box-shadow:none!important;
+ text-shadow:none!important;
+}
+body[data-theme="optijuegos"] .note,
+body[data-theme="optijuegos"] .note *,
+body[data-theme="optijuegos"] .panel,
+body[data-theme="optijuegos"] .panel *,
+body[data-theme="optijuegos"] .obj,
+body[data-theme="optijuegos"] .track,
+body[data-theme="optijuegos"] .plush-trigger,
+body[data-theme="optijuegos"] .picker-card,
+body[data-theme="optijuegos"] #beta-notice .beta-card{
+ color:#202823!important;
+}
+body[data-theme="optijuegos"] .divider{background:#d9e0dc!important}
+body[data-theme="optijuegos"] .back{background:#fff!important;color:#202823!important;border-color:#c8d1cc!important}
+body[data-theme="optijuegos"] progress,
+body[data-theme="optijuegos"] progress::-webkit-progress-bar{background:#e8eeea!important}
+body[data-theme="optijuegos"] progress::-webkit-progress-value,
+body[data-theme="optijuegos"] progress::-moz-progress-bar{background:#217346!important}
+body[data-theme="optijuegos"] select,
+body[data-theme="optijuegos"] select option,
+body[data-theme="optijuegos"] select optgroup{
+ color-scheme:only light!important;background:#fff!important;color:#202823!important;
+ -webkit-text-fill-color:#202823!important;
+}
+body[data-theme="optijuegos"] select option:checked{background:#dcefe3!important;color:#173d28!important}
+
 </style>
 </head>
 <body class="beta-locked">
