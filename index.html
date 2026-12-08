@@ -359,9 +359,58 @@ body[data-theme="matrix"] .wrap{position:relative;z-index:1}
 @media(max-width:560px){.matrix-column{font-size:10px;opacity:.55}#matrix-rain{opacity:.42}body[data-theme="matrix"] .card{background:#0b1c11f5}}
 @media(prefers-reduced-motion:reduce){.sonic-character,.matrix-column,#matrix-rain:after,body[data-theme="matrix"] .logo,body[data-theme="matrix"] .card:before{animation:none!important}}
 
+
+/* NEBULA X — atmósfera cinematográfica, animaciones GPU-friendly */
+body[data-theme="nebula"]{
+ --bg:#08091b;--panel:#14152e;--panel2:#202044;--line:#6252a8;
+ --accent:#9b73ff;--cyan:#55e5f2;--text:#f5f2ff;--muted:#b9b5df;
+ background:radial-gradient(ellipse at 50% -18%,#38236f 0%,#151638 34%,#08091b 76%);
+}
+#nebula-atmosphere{display:none;position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+body[data-theme="nebula"] #nebula-atmosphere{display:block}
+#nebula-atmosphere:before,#nebula-atmosphere:after{content:"";position:absolute;inset:-10%;pointer-events:none}
+#nebula-atmosphere:before{
+ background-image:radial-gradient(1.5px 1.5px at 8% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 22% 72%,#b8dfff 98%,transparent),radial-gradient(2px 2px at 38% 32%,#fff 98%,transparent),radial-gradient(1px 1px at 56% 83%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 73% 21%,#d8caff 98%,transparent),radial-gradient(1px 1px at 89% 64%,#fff 98%,transparent),radial-gradient(1px 1px at 95% 12%,#fff 98%,transparent);
+ background-size:310px 260px;opacity:.62;animation:nebulaTwinkle 7s ease-in-out infinite alternate
+}
+#nebula-atmosphere:after{
+ background:radial-gradient(ellipse at 15% 25%,#6335c733,transparent 42%),radial-gradient(ellipse at 82% 38%,#08b9d533,transparent 38%),radial-gradient(ellipse at 52% 95%,#d04baf22,transparent 42%);
+ opacity:.9;animation:nebulaBreath 18s ease-in-out infinite alternate
+}
+.nebula-orb{position:absolute;display:block;border-radius:50%;will-change:transform,opacity;opacity:.5}
+.nebula-orb.orb-a{width:min(46vw,430px);aspect-ratio:1;left:-13%;top:16%;background:radial-gradient(circle at 40% 40%,#9c65ff66,transparent 68%);animation:nebulaDriftA 23s ease-in-out infinite alternate}
+.nebula-orb.orb-b{width:min(42vw,390px);aspect-ratio:1;right:-12%;top:30%;background:radial-gradient(circle at 50% 50%,#28dbea55,transparent 70%);animation:nebulaDriftB 27s ease-in-out infinite alternate}
+.nebula-orb.orb-c{width:min(34vw,310px);aspect-ratio:1;left:38%;bottom:-19%;background:radial-gradient(circle at 50% 50%,#e46acb44,transparent 70%);animation:nebulaDriftC 21s ease-in-out infinite alternate}
+.nebula-orbit{position:absolute;left:50%;top:43%;width:min(74vw,760px);height:min(28vw,260px);border:1px solid #a88cff22;border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);box-shadow:0 0 35px #8c6bff12,inset 0 0 30px #25d9e911}
+.nebula-orbit.orbit-b{width:min(58vw,590px);height:min(21vw,190px);transform:translate(-50%,-50%) rotate(24deg);border-color:#55e5f222}
+body[data-theme="nebula"] header{background:linear-gradient(100deg,#11102beF,#19163beF);border-bottom:1px solid #8069d966;box-shadow:0 5px 30px #6544c522}
+body[data-theme="nebula"] .logo{border-color:#a78bff;box-shadow:0 0 0 3px #a78bff22,0 0 28px #8d5cff88}
+body[data-theme="nebula"] .headTag{border-color:#7c6acb;color:#dcd3ff;background:#30265b66}
+body[data-theme="nebula"] .hero h2{text-shadow:0 0 24px #9b73ff66,0 0 48px #22d5e933}
+body[data-theme="nebula"] .card,body[data-theme="nebula"] .panel{
+ background:linear-gradient(145deg,#1a1b3beF,#101329ed);border-color:#6d60a866;
+ box-shadow:0 12px 34px #02030d88,0 0 0 1px #9b73ff0b,inset 0 1px #ffffff0b;
+}
+body[data-theme="nebula"] .card{position:relative;overflow:hidden;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+body[data-theme="nebula"] .card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#9b73ff,#55e5f2,transparent);opacity:.8}
+body[data-theme="nebula"] .card:hover{transform:translateY(-5px);border-color:#9c83ef;box-shadow:0 18px 42px #03040f99,0 0 24px #8d5cff22}
+body[data-theme="nebula"] .card .icon{background:linear-gradient(135deg,#49347d,#176078);box-shadow:0 0 22px #8d5cff33}
+body[data-theme="nebula"] .btn{background:linear-gradient(105deg,#8057e9,#397dd9 55%,#14aebc);background-size:180% 100%;box-shadow:0 7px 22px #704de955,0 0 18px #20c8d322;transition:transform .2s ease,box-shadow .2s ease,background-position .35s ease}
+body[data-theme="nebula"] .btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 10px 28px #704de977,0 0 25px #20c8d344}
+body[data-theme="nebula"] .btn.secondary{background:linear-gradient(120deg,#29264e,#173c50);border:1px solid #7063b0;box-shadow:none}
+body[data-theme="nebula"] .back{border-color:#655a9c;color:#e9e4ff;background:#1b1b38}
+@keyframes nebulaTwinkle{from{opacity:.38}to{opacity:.78}}
+@keyframes nebulaBreath{from{opacity:.55}to{opacity:1}}
+@keyframes nebulaDriftA{from{transform:translate3d(0,0,0) scale(.94)}to{transform:translate3d(8vw,5vh,0) scale(1.08)}}
+@keyframes nebulaDriftB{from{transform:translate3d(0,0,0) scale(1.04)}to{transform:translate3d(-7vw,-4vh,0) scale(.92)}}
+@keyframes nebulaDriftC{from{transform:translate3d(-3vw,0,0)}to{transform:translate3d(4vw,-5vh,0)}}
+@media(max-width:560px){.nebula-orbit{top:35%;width:92vw;height:34vw}.nebula-orbit.orbit-b{width:72vw;height:26vw}body[data-theme="nebula"] .card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){#nebula-atmosphere:before,#nebula-atmosphere:after,.nebula-orb{animation:none!important}body[data-theme="nebula"] .card,body[data-theme="nebula"] .btn{transition:none!important}}
+
 </style>
 </head>
 <body class="beta-locked">
+<div id="nebula-atmosphere" aria-hidden="true"><span class="nebula-orb orb-a"></span><span class="nebula-orb orb-b"></span><span class="nebula-orb orb-c"></span><span class="nebula-orbit orbit-a"></span><span class="nebula-orbit orbit-b"></span></div>
 <div id="matrix-rain" aria-hidden="true"><span class="matrix-column">01 10 11 01 00 10 01 11 10 00 01 10 11 01</span><span class="matrix-column">1 0 1 1 0 0 1 0 1 1 0 1 0 0 1</span><span class="matrix-column">アイウエオカキクケコサシスセソ</span><span class="matrix-column">10 01 00 11 10 01 10 00 11 01 10</span><span class="matrix-column">0 1 1 0 1 0 0 1 1 0 1 0 1</span><span class="matrix-column">01 11 00 10 01 10 11 00 01 10</span><span class="matrix-column">ゼロイチゼロイチゼロイチ</span><span class="matrix-column">1 0 0 1 1 0 1 0 0 1 1 0 1</span><span class="matrix-column">11 00 10 01 11 00 10 01 10 11</span><span class="matrix-column">0 1 0 1 1 0 0 1 0 1 1 0</span><span class="matrix-column">01 10 01 00 11 10 01 11 00</span></div><div id="sonic-world" aria-hidden="true"><span class="sonic-cloud c1"></span><span class="sonic-cloud c2"></span><img class="sonic-floating-ring r1" src="https://w7.pngwing.com/pngs/16/760/png-transparent-sonic-the-hedgehog-sonic-and-the-secret-rings-sonic-dash-gold-cartoon-gold-coins-ring-computer-wallpaper-video-game.png" alt="" loading="lazy" decoding="async"><img class="sonic-floating-ring r2" src="https://w7.pngwing.com/pngs/16/760/png-transparent-sonic-the-hedgehog-sonic-and-the-secret-rings-sonic-dash-gold-cartoon-gold-coins-ring-computer-wallpaper-video-game.png" alt="" loading="lazy" decoding="async"><img class="sonic-floating-ring r3" src="https://w7.pngwing.com/pngs/16/760/png-transparent-sonic-the-hedgehog-sonic-and-the-secret-rings-sonic-dash-gold-cartoon-gold-coins-ring-computer-wallpaper-video-game.png" alt="" loading="lazy" decoding="async"><img class="sonic-floating-ring r4" src="https://w7.pngwing.com/pngs/16/760/png-transparent-sonic-the-hedgehog-sonic-and-the-secret-rings-sonic-dash-gold-cartoon-gold-coins-ring-computer-wallpaper-video-game.png" alt="" loading="lazy" decoding="async"><img class="sonic-floating-ring r5" src="https://w7.pngwing.com/pngs/16/760/png-transparent-sonic-the-hedgehog-sonic-and-the-secret-rings-sonic-dash-gold-cartoon-gold-coins-ring-computer-wallpaper-video-game.png" alt="" loading="lazy" decoding="async"><a class="sonic-ring-credit" href="https://www.pngwing.com/en/free-png-nhndm" target="_blank" rel="noopener noreferrer">Anillos dorados · PNGWing</a><img class="sonic-character sonic-main" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-sonic.webp" alt=""><img class="sonic-character sonic-tails" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-tails.webp" alt=""></div><div id="gta6-atmosphere" aria-hidden="true"></div><div id="sunset-clouds" aria-hidden="true"><span class="sunset-cloud cloud-a"></span><span class="sunset-cloud cloud-b"></span><span class="sunset-cloud cloud-c"></span></div><div id="gta6-sun" aria-hidden="true"></div>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
@@ -391,6 +440,7 @@ body[data-theme="matrix"] .wrap{position:relative;z-index:1}
    <button class="choice" data-theme-value="sunset" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff7b54,#ffc36b)"></span>Sunset</button>
    <button class="choice" data-theme-value="matrix" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#39e66b,#102417)"></span>Matrix</button>
    <button class="choice" data-theme-value="ice" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#69bfff,#a8f0ff)"></span>Ice</button>
+   <button class="choice" data-theme-value="nebula" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#8d5cff,#19d7e8 58%,#ffb86b)"></span>Nebula X</button>
    <button class="choice" data-theme-value="gta" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff4fa3,#42e8e5)"></span>GTA 6</button>
    <button class="choice" data-theme-value="sonic" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#078de0 0 55%,#62d83b 56%,#ffd52e)"></span>Sonic 1 &amp; 2</button>
   </div>
@@ -522,7 +572,7 @@ let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
  }
  let saved='sigma';
  try{saved=localStorage.getItem('sigma-theme')||'sigma'}catch(e){}
- if(!['sigma','cyber','sunset','matrix','ice','gta','sonic'].includes(saved))saved='sigma';
+ if(!['sigma','cyber','sunset','matrix','ice','nebula','gta','sonic'].includes(saved))saved='sigma';
  applyTheme(saved);
  toggle.addEventListener('click',()=>modal.classList.add('open'));
  close.addEventListener('click',()=>modal.classList.remove('open'));
