@@ -20,8 +20,6 @@ body[data-theme="matrix"]{--bg:#07140b;--panel:#102417;--panel2:#193522;--line:#
 body[data-theme="ice"]{--bg:#091725;--panel:#13283b;--panel2:#1c3a52;--line:#37627b;--accent:#69bfff;--cyan:#a8f0ff}
 body[data-theme="rose"]{--bg:#1b101b;--panel:#2b192d;--panel2:#40213f;--line:#70456d;--accent:#ff79c6;--cyan:#ffc1e5}
 #theme-bar-picker{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:#050713d9;backdrop-filter:blur(12px)}#theme-bar-picker.open{display:flex}.theme-bar-card{width:min(560px,100%)}
- #animation-bar-picker{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:#050713d9;backdrop-filter:blur(12px)}
-#animation-bar-picker.open{display:flex}
 .picker-card{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 25px 80px #0009}
 .picker-card h2{margin:0 0 6px}.picker-card .hint{margin-bottom:14px}
 .choice-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
@@ -39,7 +37,7 @@ body[data-theme="rose"]{--bg:#1b101b;--panel:#2b192d;--panel2:#40213f;--line:#70
 </style>
 </head>
 <body>
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Elegir tema">🎨 Tema</button><button class="btn secondary" id="animation-bar-toggle" type="button" aria-label="Elegir animación">✨ Animación</button><button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button><div class="headTag">BETA 0.9 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Diseño y animaciones">🎨 Diseño</button><button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button><div class="headTag">BETA 0.9 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -52,14 +50,8 @@ body[data-theme="rose"]{--bg:#1b101b;--panel:#2b192d;--panel2:#40213f;--line:#70
    <button class="choice" data-theme-value="matrix" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#39e66b,#102417)"></span>Matrix</button>
    <button class="choice" data-theme-value="ice" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#69bfff,#a8f0ff)"></span>Ice</button>
   </div>
-  <div class="picker-actions"><button class="btn secondary" id="theme-bar-close" type="button">Cerrar</button></div>
- </div>
-</div>
-
-<div id="animation-bar-picker" role="dialog" aria-modal="true" aria-labelledby="animation-bar-title">
- <div class="picker-card theme-bar-card">
-  <div class="eyebrow">SIGMA MOTION</div><h2 id="animation-bar-title">Elegí tu animación</h2>
-  <p class="hint">La animación elegida se usará al abrir cualquier herramienta y queda guardada en este navegador.</p>
+  <h3 style="margin-top:20px">✨ Animación de entrada</h3>
+  <p class="hint">Se ejecuta al abrir cualquier herramienta.</p>
   <div class="choice-grid" id="animation-bar-choices">
    <button class="choice" data-animation-value="fade" aria-pressed="true">🌫️<br>Fade</button>
    <button class="choice" data-animation-value="slide" aria-pressed="false">➡️<br>Slide</button>
@@ -67,9 +59,11 @@ body[data-theme="rose"]{--bg:#1b101b;--panel:#2b192d;--panel2:#40213f;--line:#70
    <button class="choice" data-animation-value="bounce" aria-pressed="false">🪀<br>Bounce</button>
    <button class="choice" data-animation-value="glitch" aria-pressed="false">⚡<br>Glitch</button>
   </div>
-  <div class="picker-actions"><button class="btn secondary" id="animation-bar-close" type="button">Cerrar</button></div>
+  <div class="picker-actions"><button class="btn secondary" id="theme-bar-close" type="button">Cerrar</button></div>
  </div>
 </div>
+
+
 \n<main class="wrap">
 <section id="home">
  <div class="hero"><div class="eyebrow">Centro de herramientas</div><div class="panel" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div><strong>👁️ Visitas a SIGMA</strong><p class="hint" style="margin:4px 0 0">Contador público de visitas</p></div><div class="counterapi" style="min-height:44px;display:flex;align-items:center;font-size:20px;font-weight:800;color:#50d9ed">Cargando…</div></div><h2>¿Qué querés hacer hoy?</h2><p>Elegí una herramienta antes de cargar tus archivos. Todo se procesa en tu navegador: tus niveles y audios no se suben a un servidor.</p></div>
@@ -167,8 +161,8 @@ const $=id=>document.getElementById(id);
 let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
 // Selector permanente de tema desde la barra superior.
 (function(){
- const modal=$('theme-bar-picker'),toggle=$('theme-bar-toggle'),close=$('theme-bar-close'),choices=$('theme-bar-choices');
- if(!modal||!toggle||!close||!choices)return;
+ const modal=$('theme-bar-picker'),toggle=$('theme-bar-toggle'),close=$('theme-bar-close'),choices=$('theme-bar-choices'),animationChoices=$('animation-bar-choices');
+ if(!modal||!toggle||!close||!choices||!animationChoices)return;
  function applyTheme(theme){
   chosenTheme=theme;
   document.body.dataset.theme=theme;
@@ -186,6 +180,12 @@ let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
  choices.querySelectorAll('[data-theme-value]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeValue)));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+ function chooseAnimation(value){chosenAnimation=value;try{localStorage.setItem('sigma-animation',value)}catch(e){}
+  animationChoices.querySelectorAll('[data-animation-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.animationValue===value)));
+ }
+ let savedAnimation='fade';try{savedAnimation=localStorage.getItem('sigma-animation')||'fade'}catch(e){}
+ if(!['fade','slide','zoom','bounce','glitch'].includes(savedAnimation))savedAnimation='fade';chooseAnimation(savedAnimation);
+ animationChoices.querySelectorAll('[data-animation-value]').forEach(b=>b.addEventListener('click',()=>chooseAnimation(b.dataset.animationValue)));
 })();
 
 function openTool(name){
@@ -198,20 +198,7 @@ function openTool(name){
  target.addEventListener('animationend',e=>{if(e.target===target)target.classList.remove(animationClass)},{once:true});
  window.scrollTo(0,0);
 }
-(function(){
- const modal=$('animation-bar-picker'),toggle=$('animation-bar-toggle'),close=$('animation-bar-close'),choices=$('animation-bar-choices');
- if(!modal||!toggle||!close||!choices)return;
- function choose(value){chosenAnimation=value;try{localStorage.setItem('sigma-animation',value)}catch(e){}
-  choices.querySelectorAll('[data-animation-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.animationValue===value)));
- }
- let saved='fade';try{saved=localStorage.getItem('sigma-animation')||'fade'}catch(e){}
- if(!['fade','slide','zoom','bounce','glitch'].includes(saved))saved='fade';choose(saved);
- toggle.addEventListener('click',()=>modal.classList.add('open'));
- close.addEventListener('click',()=>modal.classList.remove('open'));
- modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
- choices.querySelectorAll('[data-animation-value]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.animationValue)));
- document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
-})();
+
 
 function goHome(){document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));$('home').classList.remove('hidden');window.scrollTo(0,0)}
 function status(id,msg,kind=''){const el=$(id);el.className='status '+kind;el.textContent=msg}
