@@ -207,11 +207,11 @@ body.sigma-screen-shake{animation:sigmaScreenShake .95s cubic-bezier(.36,.07,.19
  <div class="hero"><div class="eyebrow">Centro de herramientas</div><h2>¿Qué querés hacer hoy?</h2><p>Elegí una herramienta antes de cargar tus archivos. Todo se procesa en tu navegador: tus niveles y audios no se suben a un servidor.</p></div>
  <div class="grid" id="home-menu-grid">
 
-  <article class="card"><div class="icon">🎞️</div><h3>MP4 a GIF</h3><p>Convertí clips cortos con ajustes de FPS y ancho.</p><button class="btn" onclick="openTool('gif')">Convertir video</button></article>
-  <article class="card"><div class="icon">🧰</div><h3>Optimizar nivel</h3><p>Reempaquetá y comprimí el archivo .fmp sin eliminar recursos.</p><button class="btn" onclick="openTool('opt')">Optimizar .fmp</button></article>
-  <article class="card"><div class="icon">🎮</div><h3>Editor de niveles FMM</h3><p>Abrí un nivel .fmp, revisá sus objetos y agregá eventos de opacidad antes de exportarlo.</p><button class="btn" onclick="openTool('fmp')">Abrir editor</button></article>
-  <article class="card"><div class="icon">🎼</div><h3>Fusionar charts de FNF</h3><p>Uní dos charts compatibles en uno. Conservá las notas y eventos y ajustá el desfase del segundo chart.</p><button class="btn" onclick="openTool('chart')">Fusionar charts</button></article>
-  <article class="card"><div class="icon">🎧</div><h3>Juntar canciones</h3><p>Mezclá Inst, Voice Player y Voice Enemy para que suenen al mismo tiempo. Ajustá volumen e inicio de cada pista.</p><button class="btn" onclick="openTool('audio')">Mezclar audio</button></article>
+  <article class="card"><div class="icon">🎞️</div><h3>MP4 a GIF</h3><p>Convertí clips cortos con ajustes de FPS y ancho.</p><button class="btn" onclick="openTool('gif',this)">Convertir video</button></article>
+  <article class="card"><div class="icon">🧰</div><h3>Optimizar nivel</h3><p>Reempaquetá y comprimí el archivo .fmp sin eliminar recursos.</p><button class="btn" onclick="openTool('opt',this)">Optimizar .fmp</button></article>
+  <article class="card"><div class="icon">🎮</div><h3>Editor de niveles FMM</h3><p>Abrí un nivel .fmp, revisá sus objetos y agregá eventos de opacidad antes de exportarlo.</p><button class="btn" onclick="openTool('fmp',this)">Abrir editor</button></article>
+  <article class="card"><div class="icon">🎼</div><h3>Fusionar charts de FNF</h3><p>Uní dos charts compatibles en uno. Conservá las notas y eventos y ajustá el desfase del segundo chart.</p><button class="btn" onclick="openTool('chart',this)">Fusionar charts</button></article>
+  <article class="card"><div class="icon">🎧</div><h3>Juntar canciones</h3><p>Mezclá Inst, Voice Player y Voice Enemy para que suenen al mismo tiempo. Ajustá volumen e inicio de cada pista.</p><button class="btn" onclick="openTool('audio',this)">Mezclar audio</button></article>
   <article class="card"><div class="icon">🧩</div><h3>Funkin to Funky</h3><p>Crea tus spritesheets aquí. Herramienta externa para preparar spritesheets para tus proyectos.</p><a class="btn" href="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:auto">Entra a Funkin to Funky ↗</a><span class="small" style="margin-top:10px;text-align:center">Mención honorífica: Abelitogamer</span></article>
  </div>
  <div class="panel hidden" id="among-easter"><h3>Easter egg secreto</h3><p class="hint">¡Tocá el peluche para activar los dos sonidos y la animación de aplastamiento!</p><div class="plush-easter"><button class="plush-trigger" id="among-btn" onclick="amongReport()" aria-label="Activar easter egg"><img src="easter-plush.png" alt="Peluche rojo de Among Us con gorra y uniforme"></button><div class="plush-copy"><strong>PELUCHE REPORTADOR</strong><p class="hint">Incluye el sonido del peluche y el efecto de revelación de rol. Cada toque reproduce ambos efectos.</p><span id="among-status" class="small" aria-live="polite">Esperando que lo toques…</span></div></div></div>
@@ -329,15 +329,26 @@ let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
  animationChoices.querySelectorAll('[data-animation-value]').forEach(b=>b.addEventListener('click',()=>chooseAnimation(b.dataset.animationValue)));
 })();
 
-function openTool(name){
+async function openTool(name,trigger){
  const target=$('tool-'+name);if(!target)return;
+ // Primero se ejecuta la animación elegida sobre el botón; la sección aún no cambia.
+ if(trigger&&trigger.animate){
+  const effects={
+   fade:[{opacity:1,filter:'brightness(1)'},{opacity:0,filter:'brightness(1.5)'}],
+   slide:[{opacity:1,transform:'translateX(0) scale(1)'},{opacity:0,transform:'translateX(42px) scale(.96)'}],
+   zoom:[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.55)'}],
+   bounce:[{opacity:1,transform:'translateY(0) scale(1)'},{opacity:1,transform:'translateY(-12px) scale(1.12)',offset:.55},{opacity:0,transform:'translateY(18px) scale(.85)'}],
+   glitch:[{opacity:1,transform:'translateX(0)',filter:'none'},{opacity:1,transform:'translateX(-6px)',filter:'hue-rotate(90deg)'},{opacity:1,transform:'translateX(6px)',filter:'hue-rotate(-90deg)'},{opacity:0,transform:'translateX(0)',filter:'blur(3px)'}]
+  };
+  try{await trigger.animate(effects[chosenAnimation]||effects.fade,{duration:480,easing:'cubic-bezier(.2,.8,.2,1)',fill:'none'}).finished}catch(e){}
+ }
  $('home').classList.add('hidden');document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));
  target.classList.add('active');
  const animationClass='section-'+chosenAnimation;
  target.classList.remove('section-fade','section-slide','section-zoom','section-bounce','section-glitch');
  void target.offsetWidth;target.classList.add(animationClass);
  target.addEventListener('animationend',e=>{if(e.target===target)target.classList.remove(animationClass)},{once:true});
- window.scrollTo(0,0);
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
 
