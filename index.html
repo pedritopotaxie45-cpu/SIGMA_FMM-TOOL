@@ -19,7 +19,8 @@ body[data-theme="sunset"]{--bg:#1b1020;--panel:#2c1930;--panel2:#45223d;--line:#
 body[data-theme="matrix"]{--bg:#07140b;--panel:#102417;--panel2:#193522;--line:#2d6540;--accent:#39e66b;--cyan:#a5ffb5}
 body[data-theme="ice"]{--bg:#091725;--panel:#13283b;--panel2:#1c3a52;--line:#37627b;--accent:#69bfff;--cyan:#a8f0ff}
 body[data-theme="rose"]{--bg:#1b101b;--panel:#2b192d;--panel2:#40213f;--line:#70456d;--accent:#ff79c6;--cyan:#ffc1e5}
-#section-picker{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:#050713d9;backdrop-filter:blur(12px)}
+#theme-bar-picker{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:#050713d9;backdrop-filter:blur(12px)}#theme-bar-picker.open{display:flex}.theme-bar-card{width:min(560px,100%)}
+ #section-picker{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:#050713d9;backdrop-filter:blur(12px)}
 #section-picker.open{display:flex}
 .picker-card{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 25px 80px #0009}
 .picker-card h2{margin:0 0 6px}.picker-card .hint{margin-bottom:14px}
@@ -38,7 +39,22 @@ body[data-theme="rose"]{--bg:#1b101b;--panel:#2b192d;--panel2:#40213f;--line:#70
 </style>
 </head>
 <body>
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button><div class="headTag">BETA 0.9 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Elegir tema">🎨 Tema</button><button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button><div class="headTag">BETA 0.9 · PROCESAMIENTO LOCAL</div></div></div></header>
+
+<div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
+ <div class="picker-card theme-bar-card">
+  <div class="eyebrow">SIGMA APPEARANCE</div><h2 id="theme-bar-title">Elegí tu tema</h2>
+  <p class="hint">El cambio se aplica inmediatamente y queda guardado en este navegador.</p>
+  <div class="choice-grid" id="theme-bar-choices">
+   <button class="choice" data-theme-value="sigma" aria-pressed="true"><span class="swatch" style="background:linear-gradient(135deg,#8e7bff,#50d9ed)"></span>Sigma</button>
+   <button class="choice" data-theme-value="cyber" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#00e5ff,#174457)"></span>Cyber</button>
+   <button class="choice" data-theme-value="sunset" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff7b54,#ffc36b)"></span>Sunset</button>
+   <button class="choice" data-theme-value="matrix" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#39e66b,#102417)"></span>Matrix</button>
+   <button class="choice" data-theme-value="ice" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#69bfff,#a8f0ff)"></span>Ice</button>
+  </div>
+  <div class="picker-actions"><button class="btn secondary" id="theme-bar-close" type="button">Cerrar</button></div>
+ </div>
+</div>
 
 <div id="section-picker" role="dialog" aria-modal="true" aria-labelledby="picker-title">
  <div class="picker-card">
@@ -158,6 +174,29 @@ const $=id=>document.getElementById(id);
  btn.addEventListener('click',()=>apply(document.body.classList.contains('layout-pc')?'mobile':'pc'));
 })();
 let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
+// Selector permanente de tema desde la barra superior.
+(function(){
+ const modal=$('theme-bar-picker'),toggle=$('theme-bar-toggle'),close=$('theme-bar-close'),choices=$('theme-bar-choices');
+ if(!modal||!toggle||!close||!choices)return;
+ function applyTheme(theme){
+  chosenTheme=theme;
+  document.body.dataset.theme=theme;
+  try{localStorage.setItem('sigma-theme',theme)}catch(e){}
+  choices.querySelectorAll('[data-theme-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeValue===theme)));
+  const entryChoices=$('theme-choices');
+  if(entryChoices)entryChoices.querySelectorAll('[data-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===theme)));
+ }
+ let saved='sigma';
+ try{saved=localStorage.getItem('sigma-theme')||'sigma'}catch(e){}
+ if(!['sigma','cyber','sunset','matrix','ice'].includes(saved))saved='sigma';
+ applyTheme(saved);
+ toggle.addEventListener('click',()=>modal.classList.add('open'));
+ close.addEventListener('click',()=>modal.classList.remove('open'));
+ modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+ choices.querySelectorAll('[data-theme-value]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeValue)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+})();
+
 function openTool(name){if(!$('tool-'+name))return;pendingTool=name;$('section-picker').classList.add('open');}
 function enterPendingTool(){
  if(!pendingTool)return;
