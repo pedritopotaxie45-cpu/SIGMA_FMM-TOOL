@@ -457,9 +457,35 @@ body[data-theme="sonic"] #sonic-world{isolation:isolate}
 .sonic-flowers .flower{will-change:transform}
 @media(prefers-reduced-motion:reduce){.sonic-waterfall:before{animation:none!important}}
 
+
+/* OPTIJUEGOS — estética gaming/optimización, efectos ligeros */
+body[data-theme="optijuegos"]{
+ --bg:#071513;--panel:#102522;--panel2:#173631;--line:#23766d;
+ --accent:#08b6a8;--cyan:#b8ff4b;--text:#effff9;--muted:#a8c9bd;
+ background:radial-gradient(ellipse at 82% 12%,#0a6c6244,transparent 36%),radial-gradient(ellipse at 12% 85%,#9ce43b1c,transparent 34%),linear-gradient(145deg,#06110f,#0b211e 55%,#071512);
+}
+#optijuegos-atmosphere{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+body[data-theme="optijuegos"] #optijuegos-atmosphere{display:block}
+#optijuegos-atmosphere .opti-glow{position:absolute;width:min(58vw,620px);aspect-ratio:1;right:-16%;top:-24%;border-radius:50%;background:radial-gradient(circle,#0bb8a52b 0, #0bb8a512 38%,transparent 70%);animation:optiGlowDrift 22s ease-in-out infinite alternate;will-change:transform}
+#optijuegos-atmosphere .opti-grid{position:absolute;inset:0;background:linear-gradient(#61e9b90a 1px,transparent 1px),linear-gradient(90deg,#61e9b90a 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#0009,transparent 88%);opacity:.45}
+#optijuegos-atmosphere .opti-mark{position:absolute;width:clamp(100px,18vw,210px);height:auto;right:clamp(18px,5vw,70px);top:clamp(105px,17vh,180px);border-radius:28%;opacity:.13;mix-blend-mode:screen;transform:rotate(-9deg);box-shadow:0 0 55px #08b6a822;animation:optiMarkFloat 9s ease-in-out infinite alternate}
+@keyframes optiGlowDrift{to{transform:translate3d(-24px,22px,0) scale(1.08)}}
+@keyframes optiMarkFloat{to{transform:translate3d(0,-12px,0) rotate(-5deg)}}
+body[data-theme="optijuegos"] header{background:#071b18eF;border-bottom:1px solid #1c7265;box-shadow:0 8px 30px #00110f66}
+body[data-theme="optijuegos"] .brand h1{color:#caff85;text-shadow:0 0 18px #08b6a855}
+body[data-theme="optijuegos"] .hero h2{color:#caff85;text-shadow:0 0 22px #08b6a833}
+body[data-theme="optijuegos"] .card{border-color:#24695f;box-shadow:0 12px 30px #00110f66, inset 0 1px #b8ff4b0b;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+body[data-theme="optijuegos"] .card:hover{transform:translateY(-4px);border-color:#08b6a8;box-shadow:0 16px 34px #00110f88,0 0 0 1px #08b6a822}
+body[data-theme="optijuegos"] .btn{border-color:#278b7c}
+body[data-theme="optijuegos"] .btn.primary{background:linear-gradient(115deg,#087e70,#a0d936);color:#071713;box-shadow:0 5px 18px #08b6a833}
+body[data-theme="optijuegos"] .btn.secondary{background:linear-gradient(135deg,#153c35,#102923);color:#eafff5}
+@media(max-width:600px){#optijuegos-atmosphere .opti-mark{width:104px;right:12px;top:110px;opacity:.09}#optijuegos-atmosphere .opti-grid{background-size:38px 38px}}
+@media(prefers-reduced-motion:reduce){#optijuegos-atmosphere .opti-glow,#optijuegos-atmosphere .opti-mark{animation:none!important}body[data-theme="optijuegos"] .card{transition:none!important}}
+
 </style>
 </head>
 <body class="beta-locked">
+<div id="optijuegos-atmosphere" aria-hidden="true"><div class="opti-glow"></div><div class="opti-grid"></div><img class="opti-mark" src="https://files.kick.com/images/channel-links/1982103/image/conversion/e11501d5-6ce1-41b0-9792-dcf1bee7be53-image.webp" alt="" loading="lazy" decoding="async"></div>
 <div id="nebula-atmosphere" aria-hidden="true"><span class="nebula-orb orb-a"></span><span class="nebula-orb orb-b"></span><span class="nebula-orb orb-c"></span><span class="nebula-orbit orbit-a"></span><span class="nebula-orbit orbit-b"></span></div>
 <div id="matrix-rain" aria-hidden="true"><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span></div><div id="sonic-world" aria-hidden="true"><span class="sonic-cloud c1"></span><span class="sonic-cloud c2"></span><div class="sonic-mountains"><span class="sonic-mountain peak-a"></span><span class="sonic-mountain peak-b"></span><span class="sonic-mountain peak-c"></span><span class="sonic-waterfall fall-a"></span><span class="sonic-waterfall fall-b"></span><span class="sonic-waterfall fall-c"></span></div><div class="sonic-flowers" aria-hidden="true"><i class="flower f1"></i><i class="flower f2"></i><i class="flower f3"></i><i class="flower f4"></i><i class="flower f5"></i><i class="flower f6"></i><i class="flower f7"></i><i class="flower f8"></i><i class="flower f9"></i><i class="flower f10"></i><i class="flower f11"></i><i class="flower f12"></i></div><img class="sonic-character sonic-main" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-sonic.webp" alt=""><img class="sonic-character sonic-tails" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-tails.webp" alt=""></div><div id="gta6-atmosphere" aria-hidden="true"></div><div id="sunset-clouds" aria-hidden="true"><span class="sunset-cloud cloud-a"></span><span class="sunset-cloud cloud-b"></span><span class="sunset-cloud cloud-c"></span></div><div id="gta6-sun" aria-hidden="true"></div>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
@@ -493,6 +519,7 @@ body[data-theme="sonic"] #sonic-world{isolation:isolate}
    <button class="choice" data-theme-value="nebula" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#8d5cff,#19d7e8 58%,#ffb86b)"></span>Nebula X</button>
    <button class="choice" data-theme-value="gta" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff4fa3,#42e8e5)"></span>GTA 6</button>
    <button class="choice" data-theme-value="sonic" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#078de0 0 55%,#62d83b 56%,#ffd52e)"></span>Sonic 1 &amp; 2</button>
+   <button class="choice" data-theme-value="optijuegos" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#08b6a8,#b8ff4b 55%,#142e2d)"></span>OptiJuegos</button>
   </div>
   <h3 style="margin-top:20px">✨ Animación de entrada</h3>
   <p class="hint">Se ejecuta al abrir cualquier herramienta.</p>
@@ -622,7 +649,7 @@ let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
  }
  let saved='sigma';
  try{saved=localStorage.getItem('sigma-theme')||'sigma'}catch(e){}
- if(!['sigma','cyber','sunset','matrix','ice','nebula','gta','sonic'].includes(saved))saved='sigma';
+ if(!['sigma','cyber','sunset','matrix','ice','nebula','gta','sonic','optijuegos'].includes(saved))saved='sigma';
  applyTheme(saved);
  toggle.addEventListener('click',()=>modal.classList.add('open'));
  close.addEventListener('click',()=>modal.classList.remove('open'));
