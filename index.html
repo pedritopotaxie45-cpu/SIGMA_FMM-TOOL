@@ -113,7 +113,7 @@ body.beta-locked{overflow:hidden}
  </div>
 </div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Diseño y animaciones">🎨 Diseño</button><button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button><div class="headTag">BETA 0.9 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 0.9 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Diseño y animaciones">🎨 Diseño</button><button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button><div class="headTag">BETA 0.9 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -321,7 +321,34 @@ const plushSound=new Audio('plush-button.mp3');const roleSound=new Audio('among-
   timer=setTimeout(()=>{taps=0},2200);
  });
 })();
-function amongReport(){const b=$('among-btn');b.classList.remove('reporting');void b.offsetWidth;b.classList.add('reporting');$('among-status').textContent='¡EASTER EGG ACTIVADO!';[plushSound,roleSound].forEach(a=>{try{a.pause();a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{$('among-status').textContent='El navegador bloqueó el audio. Tocá otra vez para reproducirlo.'})}catch(e){$('among-status').textContent='No se pudo reproducir uno de los sonidos.'}});setTimeout(()=>$('among-status').textContent='¡Peluche activado! Tocá de nuevo para repetir.',4300)}
+function explodeHomeMenu(){
+ const menu=$('home-menu-grid');
+ if(!menu)return;
+ menu.classList.remove('sigma-menu-boom');
+ void menu.offsetWidth;
+ menu.classList.add('sigma-menu-boom');
+ const lastCard=menu.querySelector('.card:last-child');
+ let finished=false;
+ const reset=()=>{if(finished)return;finished=true;menu.classList.remove('sigma-menu-boom')};
+ if(lastCard)lastCard.addEventListener('animationend',reset,{once:true});
+ setTimeout(reset,1600);
+}
+function amongReport(){
+ const b=$('among-btn');
+ b.classList.remove('reporting');
+ void b.offsetWidth;
+ b.classList.add('reporting');
+ $('among-status').textContent='¡EASTER EGG ACTIVADO! 💥';
+ explodeHomeMenu();
+ [plushSound,roleSound].forEach(a=>{
+  try{
+   a.pause();a.currentTime=0;
+   const p=a.play();
+   if(p&&p.catch)p.catch(()=>{$('among-status').textContent='¡El menú explotó! El navegador bloqueó el audio.'});
+  }catch(e){$('among-status').textContent='¡El menú explotó! No se pudo reproducir un sonido.'}
+ });
+ setTimeout(()=>$('among-status').textContent='¡Peluche activado! Tocá de nuevo para repetir.',4300);
+}
 
 // FMM level editor
 let fmpZip=null,fmpScene=null,fmpEvents=null,fmpFilename='nivel_SIGMA.fmp';
@@ -363,17 +390,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
   document.body.style.overflow='';
   // Una sola tirada por visita: 25% de probabilidad de activar el easter egg.
   if(Math.random()<0.25){
-   const menu=document.getElementById('home-menu-grid');
-   if(menu){
-    setTimeout(function(){
-     menu.classList.remove('sigma-menu-boom');
-     void menu.offsetWidth;
-     menu.classList.add('sigma-menu-boom');
-     const lastCard=menu.querySelector('.card:last-child');
-     if(lastCard)lastCard.addEventListener('animationend',function(){menu.classList.remove('sigma-menu-boom')},{once:true});
-     setTimeout(function(){menu.classList.remove('sigma-menu-boom')},1500);
-    },450);
-   }
+   setTimeout(function(){if(typeof explodeHomeMenu==='function')explodeHomeMenu()},450);
   }
  });
 })();
