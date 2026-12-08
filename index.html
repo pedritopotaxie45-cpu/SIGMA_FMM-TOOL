@@ -452,7 +452,7 @@ body[data-theme="sonic"] #sonic-music-widget{display:block}
 #sonic-music-panel.open{display:block}
 #sonic-music-panel .music-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;color:#fff;font-size:13px;font-weight:900}
 #sonic-music-close{border:0;border-radius:8px;background:#ffffff22;color:white;padding:5px 9px;font-weight:800}
-#sonic-music-frame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#061a31}
+#sonic-music-audio{display:block;width:100%;height:42px;border-radius:10px}
 #sonic-music-note{margin:8px 2px 0;color:#d9f1ff;font-size:10px;line-height:1.4}
 @media(max-width:480px){#sonic-music-widget{right:10px;bottom:10px}#sonic-music-toggle{padding:10px 13px;font-size:12px}}
 
@@ -478,8 +478,8 @@ body[data-theme="sonic"] #sonic-world{isolation:isolate}
  <button id="sonic-music-toggle" type="button" aria-expanded="false">🎵 Música de Sonic</button>
  <section id="sonic-music-panel" aria-label="Reproductor de música de Sonic">
   <div class="music-head"><span>🎶 Sonic 1 &amp; 2 soundtrack</span><button id="sonic-music-close" type="button" aria-label="Cerrar reproductor">✕</button></div>
-  <iframe id="sonic-music-frame" title="Reproductor de YouTube" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  <p id="sonic-music-note">Pulsa Play para comenzar. El reproductor aparece solo con el tema Sonic activo.</p>
+  <audio id="sonic-music-audio" controls preload="none" src="https://drive.google.com/uc?export=download&amp;id=1-j4Lpd0dgfgn0HUylsYsFLyr6g--N7Sa"></audio>
+  <p id="sonic-music-note">Audio desde Google Drive. Si no comienza automáticamente, pulsa reproducir. El reproductor aparece solo con el tema Sonic activo.</p>
  </section>
 </div>
 
@@ -812,58 +812,44 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 
 
 (function(){
- const toggle=document.getElementById('sonic-music-toggle'),panel=document.getElementById('sonic-music-panel'),frame=document.getElementById('sonic-music-frame'),close=document.getElementById('sonic-music-close');
- if(!toggle||!panel||!frame||!close)return;
- const video='AhUDy4acRYo';
- let playing=true,started=false;
- function playerCommand(command){
-  if(!frame.contentWindow)return;
-  frame.contentWindow.postMessage(JSON.stringify({event:'command',func:command,args:[]}),'*');
- }
+ const toggle=document.getElementById('sonic-music-toggle'),panel=document.getElementById('sonic-music-panel'),audio=document.getElementById('sonic-music-audio'),close=document.getElementById('sonic-music-close');
+ if(!toggle||!panel||!audio||!close)return;
+ let started=false;
  function setButton(isPlaying){
-  playing=isPlaying;
   toggle.textContent=isPlaying?'⏸ Pausar música':'▶ Reproducir música';
   toggle.setAttribute('aria-label',isPlaying?'Pausar música de Sonic':'Reproducir música de Sonic');
  }
  function startMusic(){
-  if(started){playerCommand('playVideo');setButton(true);return;}
-  started=true;
   panel.classList.add('open');
   toggle.setAttribute('aria-expanded','true');
-  frame.src='https://www.youtube-nocookie.com/embed/'+video+'?autoplay=1&mute=0&controls=1&rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
-  setButton(true);
+  started=true;
+  const result=audio.play();
+  if(result&&typeof result.catch==='function')result.catch(()=>setButton(false));
  }
- function stopMusic(){
-  if(started)playerCommand('pauseVideo');
-  setButton(false);
- }
+ function stopMusic(){audio.pause();setButton(false)}
  toggle.addEventListener('click',()=>{
   if(!started){startMusic();return;}
-  if(playing)stopMusic();
-  else{playerCommand('playVideo');setButton(true);}
+  if(!audio.paused)stopMusic();
+  else startMusic();
  });
+ audio.addEventListener('play',()=>setButton(true));
+ audio.addEventListener('pause',()=>setButton(false));
+ audio.addEventListener('ended',()=>setButton(false));
+ audio.addEventListener('error',()=>{setButton(false);const note=document.getElementById('sonic-music-note');if(note)note.textContent='No se pudo cargar el audio. Comprueba que el archivo de Drive permita el acceso a cualquier persona con el enlace.'});
  close.addEventListener('click',()=>{
-  if(started)playerCommand('pauseVideo');
+  stopMusic();
   panel.classList.remove('open');
   toggle.setAttribute('aria-expanded','false');
-  setButton(false);
  });
- // Intenta iniciar al cargar si el usuario ya tiene seleccionado Sonic.
- if(document.body.dataset.theme==='sonic'){
-  startMusic();
- }
- // Si se cambia a Sonic después de entrar, inicia el reproductor en ese momento.
+ if(document.body.dataset.theme==='sonic')startMusic();
  const themeObserver=new MutationObserver(()=>{
   if(document.body.dataset.theme==='sonic'&&!started)startMusic();
   else if(document.body.dataset.theme!=='sonic'&&started){
-   playerCommand('pauseVideo');
-   panel.classList.remove('open');
-   toggle.setAttribute('aria-expanded','false');
-   setButton(false);
+   stopMusic();panel.classList.remove('open');toggle.setAttribute('aria-expanded','false');
   }
  });
  themeObserver.observe(document.body,{attributes:true,attributeFilter:['data-theme']});
-})();
+})();;
 </script>
 
 
