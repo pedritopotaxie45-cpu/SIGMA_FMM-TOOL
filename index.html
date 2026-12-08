@@ -278,10 +278,38 @@ body[data-theme="gta"] .btn{filter:saturate(1.12)}
 @keyframes sectionElastic{0%{opacity:0;transform:scale(.82) translateY(22px)}55%{opacity:1;transform:scale(1.035) translateY(-5px)}75%{transform:scale(.985) translateY(2px)}100%{transform:scale(1) translateY(0)}}
 @media(prefers-reduced-motion:reduce){body[data-theme]::before,body[data-theme]::after,body[data-theme] .hero h2,body[data-theme] .card .icon,body[data-theme] .logo,body[data-theme] .btn,body[data-theme] .card{animation:none!important;transition:none!important}.tool.section-orbit,.tool.section-elastic{animation:none!important}}
 
+
+/* SONIC 1 & 2 MOBILE: homenaje retro de zonas clásicas */
+body[data-theme="sonic"]{--bg:#087acb;--panel:#075da9;--panel2:#0b76bd;--line:#ffd34f;--text:#fffef0;--muted:#d9f1ff;--accent:#ffcf32;--cyan:#8df4ff;--good:#a8ff76;--warn:#ffe58a;background:linear-gradient(180deg,#078de0 0%,#28b8f4 55%,#80dafa 100%);font-family:"Trebuchet MS",Arial,sans-serif}
+#sonic-world{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+body[data-theme="sonic"] #sonic-world{display:block}
+#sonic-world:before{content:"";position:absolute;left:-8%;right:-8%;bottom:-3%;height:34%;background:linear-gradient(180deg,#62d83b 0 12%,#168d35 12% 22%,transparent 22%),repeating-conic-gradient(#9a5b2a 0 25%,#b87936 0 50%) 0 0/46px 46px;clip-path:polygon(0 24%,12% 8%,27% 20%,43% 0,58% 19%,72% 5%,88% 18%,100% 4%,100% 100%,0 100%);border-top:8px solid #b7ff54;box-shadow:0 -10px 0 #eaff7b}
+#sonic-world:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 16%,#fff8a8 0 5%,#fff8a855 5.5%,transparent 15%),linear-gradient(180deg,transparent 62%,#005eaa22 100%);opacity:.8}
+.sonic-cloud{position:absolute;width:125px;height:34px;border-radius:30px;background:#fff9;filter:drop-shadow(0 4px 0 #ffffff30);animation:sonicCloudDrift 27s linear infinite}
+.sonic-cloud:before,.sonic-cloud:after{content:"";position:absolute;bottom:8px;border-radius:50%;background:inherit}
+.sonic-cloud:before{width:48px;height:48px;left:20px}.sonic-cloud:after{width:62px;height:62px;left:53px}
+.sonic-cloud.c1{top:18%;left:-150px}.sonic-cloud.c2{top:35%;left:-190px;transform:scale(.7);animation-duration:36s;animation-delay:-15s}
+@keyframes sonicCloudDrift{to{translate:calc(100vw + 360px) 0}}
+.sonic-ring{position:absolute;width:34px;height:34px;border:7px solid #ffd52e;border-radius:50%;box-shadow:inset 0 0 0 2px #fff59b,0 0 12px #ffdf4d88;animation:sonicRingBob 3s ease-in-out infinite}
+.sonic-ring.r1{top:25%;right:13%}.sonic-ring.r2{top:47%;left:9%;transform:scale(.75);animation-delay:-1s}.sonic-ring.r3{top:13%;left:42%;transform:scale(.55);animation-delay:-2s}
+@keyframes sonicRingBob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -13px;rotate:12deg}}
+body[data-theme="sonic"] header{background:linear-gradient(100deg,#0757a9ee,#087fc9ee);border-bottom:3px solid #ffd34f;box-shadow:0 5px 0 #064c91}
+body[data-theme="sonic"] .brand h1,body[data-theme="sonic"] .hero h2{text-shadow:2px 3px 0 #07549a,0 0 14px #fff7}
+body[data-theme="sonic"] .headTag{border-color:#ffe06a;color:#fff4b7}
+body[data-theme="sonic"] .card{background:linear-gradient(155deg,#087fc9f5,#07559ff5);border:2px solid #ffe05a;border-radius:22px;box-shadow:0 7px 0 #064b8d,0 14px 25px #00447755}
+body[data-theme="sonic"] .card .icon{background:linear-gradient(145deg,#ffd83e,#ff9f22);border:2px solid #fff1a3;color:#07549a}
+body[data-theme="sonic"] .btn{background:linear-gradient(180deg,#ffe66b,#ffb51e);color:#07549a;border:2px solid #fff4a8;border-radius:999px;box-shadow:0 4px 0 #a65c12,0 7px 16px #003c7866;text-shadow:0 1px #fff8}
+body[data-theme="sonic"] .btn.secondary{background:linear-gradient(180deg,#28c7f4,#0875c9);color:white;border:2px solid #a7f3ff;box-shadow:0 4px 0 #034d8a}
+body[data-theme="sonic"] .panel{background:#075da9ed;border:2px solid #ffdc55;box-shadow:0 5px 0 #064b8d}
+body[data-theme="sonic"] .logo{border-color:#ffdf45;box-shadow:0 0 0 3px #07549a,0 0 18px #fff8}
+body[data-theme="sonic"] .wrap,body[data-theme="sonic"] footer{position:relative;z-index:2}
+@media(max-width:560px){.sonic-cloud{scale:.75}.sonic-ring{scale:.75}body[data-theme="sonic"] .hero{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){body[data-theme="sonic"] .sonic-cloud,body[data-theme="sonic"] .sonic-ring{animation:none!important}}
+
 </style>
 </head>
 <body class="beta-locked">
-<div id="gta6-atmosphere" aria-hidden="true"></div><div id="sunset-clouds" aria-hidden="true"><span class="sunset-cloud cloud-a"></span><span class="sunset-cloud cloud-b"></span><span class="sunset-cloud cloud-c"></span></div><div id="gta6-sun" aria-hidden="true"></div>
+<div id="sonic-world" aria-hidden="true"><span class="sonic-cloud c1"></span><span class="sonic-cloud c2"></span><span class="sonic-ring r1"></span><span class="sonic-ring r2"></span><span class="sonic-ring r3"></span></div><div id="gta6-atmosphere" aria-hidden="true"></div><div id="sunset-clouds" aria-hidden="true"><span class="sunset-cloud cloud-a"></span><span class="sunset-cloud cloud-b"></span><span class="sunset-cloud cloud-c"></span></div><div id="gta6-sun" aria-hidden="true"></div>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
 <div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 0.9"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 0.9 · BUILD ACTUAL</span></div></div>
@@ -311,6 +339,7 @@ body[data-theme="gta"] .btn{filter:saturate(1.12)}
    <button class="choice" data-theme-value="matrix" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#39e66b,#102417)"></span>Matrix</button>
    <button class="choice" data-theme-value="ice" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#69bfff,#a8f0ff)"></span>Ice</button>
    <button class="choice" data-theme-value="gta" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff4fa3,#42e8e5)"></span>GTA 6</button>
+   <button class="choice" data-theme-value="sonic" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#078de0 0 55%,#62d83b 56%,#ffd52e)"></span>Sonic 1 &amp; 2</button>
   </div>
   <h3 style="margin-top:20px">✨ Animación de entrada</h3>
   <p class="hint">Se ejecuta al abrir cualquier herramienta.</p>
@@ -440,7 +469,7 @@ let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
  }
  let saved='sigma';
  try{saved=localStorage.getItem('sigma-theme')||'sigma'}catch(e){}
- if(!['sigma','cyber','sunset','matrix','ice','gta'].includes(saved))saved='sigma';
+ if(!['sigma','cyber','sunset','matrix','ice','gta','sonic'].includes(saved))saved='sigma';
  applyTheme(saved);
  toggle.addEventListener('click',()=>modal.classList.add('open'));
  close.addEventListener('click',()=>modal.classList.remove('open'));
