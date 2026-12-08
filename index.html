@@ -132,8 +132,76 @@ function mergePsych(a,b,offset,dedupe){const A=a.data.song,B=b.data.song;if(Math
  if(Array.isArray(B.events)){base.events=base.events||[];const eventSeen=new Set(base.events.map(noteKey));B.events.forEach(raw=>{const ev=deepClone(raw);if(Array.isArray(ev)&&Number.isFinite(Number(ev[0])))ev[0]=Number(ev[0])+offset;if(!dedupe||!eventSeen.has(noteKey(ev)))base.events.push(ev)});base.events.sort((x,y)=>Number(x[0])-Number(y[0]))}
  return out;}
 function mergeOfficial(a,b,offset,dedupe){const out=deepClone(a.data),src=b.data;const target=out.notes||{},source=src.notes||{};Object.keys(source).forEach(diff=>{const from=source[diff]||[],to=target[diff]||(target[diff]=[]);const seen=new Set(dedupe?to.map(noteKey):[]);from.forEach(raw=>{const n=deepClone(raw);n.t=Number(n.t)+offset;const k=noteKey(n);if(!dedupe||!seen.has(k)){to.push(n);seen.add(k)}});to.sort((x,y)=>Number(x.t)-Number(y.t))});out.notes=target;const evSeen=new Set(dedupe?(out.events||[]).map(noteKey):[]);out.events=out.events||[];(src.events||[]).forEach(raw=>{const ev=deepClone(raw);ev.t=Number(ev.t)+offset;const k=noteKey(ev);if(!dedupe||!evSeen.has(k)){out.events.push(ev);evSeen.add(k)}});out.events.sort((x,y)=>Number(x.t)-Number(y.t));return out;}
-function mergeFmp(a,b,offsetSeconds,dedupe){const A=a.data,B=b.data;if(Math.abs(Number(A.bpm)-Number(B.bpm))>0.001)throw new Error('Los niveles .fmp deben tener el mismo BPM.');if(A.strumLines.length!==B.strumLines.length)throw new Error('Los .fmp deben tener la misma cantidad de strumLines.');const out=deepClone(A);out.strumLines.forEach((line,i)=>{const other=B.strumLines[i];if(!Array.isArray(line)||!Array.isArray(other)||line.length!==other.length)throw new Error('Las líneas/carriles de los .fmp no coinciden.');line.forEach((lane,j)=>{if(!Array.isArray(lane)||!Array.isArray(other[j]))throw new Error('Estructura de carriles no reconocida.');const seen=new Set(dedupe?lane.map(noteKey):[]);other[j].forEach(raw=>{const n=deepClone(raw);n.start=Number(n.start)+offsetSeconds;const k=noteKey(n);if(!dedupe||!seen.has(k)){lane.push(n);seen.add(k)}});lane.sort((x,y)=>Number(x.start)-Number(y.start))})});return out;}
-$('chart-merge').onclick=async()=>{const fa=$('chart-a').files[0],fb=$('chart-b').files[0];if(!fa||!fb){status('chart-status','Elegí los dos archivos antes de fusionar.','warn');return}const offset=Number($('chart-offset').value),dedupe=$('chart-dedupe').checked;if(!Number.isFinite(offset)){status('chart-status','El desfase debe ser un número.','warn');return}status('chart-status','Leyendo y fusionando los dos charts…');$('chart-merge').disabled=true;setProgress('chart-progress','chart-progress-label',5,'Leyendo archivos');try{const [a,b]=await Promise.all([readChart(fa),readChart(fb)]);setProgress('chart-progress','chart-progress-label',45,'Validando y fusionando notas');if(a.format!==b.format)throw new Error('Los formatos no coinciden: '+a.format+' y '+b.format+'.');if(a.format==='psych'){const merged=mergePsych(a,b,offset,dedupe);downloadBlob(new Blob([JSON.stringify(merged,null,2)],{type:'application/json'}),fa.name.replace(/\.json$/i,'')+'_FUSION.json')}else if(a.format==='official'){const merged=mergeOfficial(a,b,offset,dedupe);downloadBlob(new Blob([JSON.stringify(merged,null,2)],{type:'application/json'}),fa.name.replace(/\.json$/i,'')+'_FUSION-chart.json')}else if(a.format==='official-package'){const merged=mergeOfficial(a,b,offset,dedupe);a.zip.file(a.chartPath,JSON.stringify(merged));const blob=await a.zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},m=>setProgress('chart-progress','chart-progress-label',45+m.percent*.55,'Empaquetando chart')) ;downloadBlob(blob,fa.name.replace(/\.fnfc$/i,'')+'_FUSION.fnfc')}else{const merged=mergeFmp(a,b,offset/1000,dedupe);a.zip.file('data.json',JSON.stringify(merged));const blob=await a.zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},m=>setProgress('chart-progress','chart-progress-label',45+m.percent*.55,'Empaquetando nivel')) ;downloadBlob(blob,fa.name.replace(/\.fmp$/i,'')+'_FUSION.fmp')}setProgress('chart-progress','chart-progress-label',100,'¡Terminado!');status('chart-status','¡Fusión terminada! Se descargó el archivo combinado. Probalo en el motor correspondiente y guardá los originales.','good')}catch(err){setProgress('chart-progress','chart-progress-label',0,'Error');status('chart-status','No pude fusionar los charts: '+err.message,'warn')}finally{$('chart-merge').disabled=false}};
+async function mergeFmp(a,b,offsetSeconds,dedupe){
+ const A=a.data,B=b.data;
+ if(Math.abs(Number(A.bpm)-Number(B.bpm))>0.001)throw new Error('Los niveles .fmp deben tener el mismo BPM.');
+ if(A.strumLines.length!==B.strumLines.length)throw new Error('Los .fmp deben tener la misma cantidad de strumLines.');
+ const [rawEA,rawEB,rawSA,rawSB]=await Promise.all([
+  a.zip.file('events.json')?.async('string'),b.zip.file('events.json')?.async('string'),
+  a.zip.file('scene.json')?.async('string'),b.zip.file('scene.json')?.async('string')
+ ]);
+ const eA=rawEA?JSON.parse(rawEA):{action_packs:[{actions:[]}],events:[]};
+ const eB=rawEB?JSON.parse(rawEB):{action_packs:[{actions:[]}],events:[]};
+ const sA=rawSA?JSON.parse(rawSA):{cameras:[],objects:[]};
+ const sB=rawSB?JSON.parse(rawSB):{cameras:[],objects:[]};
+ eA.action_packs=Array.isArray(eA.action_packs)?eA.action_packs:[{actions:[]}];
+ eA.events=Array.isArray(eA.events)?eA.events:[];
+ eB.action_packs=Array.isArray(eB.action_packs)?eB.action_packs:[{actions:[]}];
+ eB.events=Array.isArray(eB.events)?eB.events:[];
+ sA.cameras=Array.isArray(sA.cameras)?sA.cameras:[];
+ sB.cameras=Array.isArray(sB.cameras)?sB.cameras:[];
+ const cameraMap=[];
+ sB.cameras.forEach(camera=>{
+  let index=sA.cameras.findIndex(x=>JSON.stringify(x)===JSON.stringify(camera));
+  if(index<0){sA.cameras.push(deepClone(camera));index=sA.cameras.length-1}
+  cameraMap.push(index);
+ });
+ const remapAction=action=>{
+  const out=deepClone(action);
+  if(out.type==='CameraSet'&&out.props){
+   const old=Math.round(Number(out.props.target))-1;
+   if(old>=0&&cameraMap[old]!==undefined)out.props.target=cameraMap[old]+1;
+  }
+  return out;
+ };
+ const packMap=[];
+ eB.action_packs.forEach((pack,index)=>{
+  if(index===0&&(!pack.actions||!pack.actions.length)){packMap[index]=0;return}
+  const next={actions:(pack.actions||[]).map(remapAction)};
+  let found=eA.action_packs.findIndex(existing=>JSON.stringify(existing)===JSON.stringify(next));
+  if(found<0){eA.action_packs.push(next);found=eA.action_packs.length-1}
+  packMap[index]=found;
+ });
+ const out=deepClone(A);
+ out.strumLines.forEach((line,i)=>{
+  const other=B.strumLines[i];
+  if(!Array.isArray(line)||!Array.isArray(other)||line.length!==other.length)throw new Error('Las líneas/carriles de los .fmp no coinciden.');
+  line.forEach((lane,j)=>{
+   if(!Array.isArray(lane)||!Array.isArray(other[j]))throw new Error('Estructura de carriles no reconocida.');
+   const seen=new Set(dedupe?lane.map(noteKey):[]);
+   other[j].forEach(raw=>{
+    const n=deepClone(raw);n.start=Number(n.start)+offsetSeconds;
+    if(n.props){
+     ['onPressEvent','onMissEvent'].forEach(key=>{
+      const ref=Math.round(Number(n.props[key]));
+      if(ref>=0&&packMap[ref]!==undefined)n.props[key]=packMap[ref];
+     });
+    }
+    const k=noteKey(n);if(!dedupe||!seen.has(k)){lane.push(n);seen.add(k)}
+   });
+   lane.sort((x,y)=>Number(x.start)-Number(y.start));
+  });
+ });
+ const existingEvents=new Set(dedupe?eA.events.map(noteKey):[]);
+ eB.events.forEach(raw=>{
+  const ev=deepClone(raw);ev.time=Number(ev.time||0)+offsetSeconds;
+  ev.actions=(ev.actions||[]).map(remapAction);
+  const k=noteKey(ev);if(!dedupe||!existingEvents.has(k)){eA.events.push(ev);existingEvents.add(k)}
+ });
+ eA.events.sort((x,y)=>Number(x.time||0)-Number(y.time||0));
+ return {data:out,events:eA,scene:sA};
+}
+$('chart-merge').onclick=async()=>{const fa=$('chart-a').files[0],fb=$('chart-b').files[0];if(!fa||!fb){status('chart-status','Elegí los dos archivos antes de fusionar.','warn');return}const offset=Number($('chart-offset').value),dedupe=$('chart-dedupe').checked;if(!Number.isFinite(offset)){status('chart-status','El desfase debe ser un número.','warn');return}status('chart-status','Leyendo y fusionando los dos charts…');$('chart-merge').disabled=true;setProgress('chart-progress','chart-progress-label',5,'Leyendo archivos');try{const [a,b]=await Promise.all([readChart(fa),readChart(fb)]);setProgress('chart-progress','chart-progress-label',45,'Validando y fusionando notas');if(a.format!==b.format)throw new Error('Los formatos no coinciden: '+a.format+' y '+b.format+'.');if(a.format==='psych'){const merged=mergePsych(a,b,offset,dedupe);downloadBlob(new Blob([JSON.stringify(merged,null,2)],{type:'application/json'}),fa.name.replace(/\.json$/i,'')+'_FUSION.json')}else if(a.format==='official'){const merged=mergeOfficial(a,b,offset,dedupe);downloadBlob(new Blob([JSON.stringify(merged,null,2)],{type:'application/json'}),fa.name.replace(/\.json$/i,'')+'_FUSION-chart.json')}else if(a.format==='official-package'){const merged=mergeOfficial(a,b,offset,dedupe);a.zip.file(a.chartPath,JSON.stringify(merged));const blob=await a.zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},m=>setProgress('chart-progress','chart-progress-label',45+m.percent*.55,'Empaquetando chart')) ;downloadBlob(blob,fa.name.replace(/\.fnfc$/i,'')+'_FUSION.fnfc')}else{const merged=await mergeFmp(a,b,offset/1000,dedupe);a.zip.file('data.json',JSON.stringify(merged.data));a.zip.file('events.json',JSON.stringify(merged.events));a.zip.file('scene.json',JSON.stringify(merged.scene));const blob=await a.zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},m=>setProgress('chart-progress','chart-progress-label',45+m.percent*.55,'Empaquetando nivel')) ;downloadBlob(blob,fa.name.replace(/\.fmp$/i,'')+'_FUSION.fmp')}setProgress('chart-progress','chart-progress-label',100,'¡Terminado!');status('chart-status','¡Fusión terminada! Se descargó el archivo combinado. Probalo en el motor correspondiente y guardá los originales.','good')}catch(err){setProgress('chart-progress','chart-progress-label',0,'Error');status('chart-status','No pude fusionar los charts: '+err.message,'warn')}finally{$('chart-merge').disabled=false}};
 
 // Simultaneous audio mixer (Inst + player vocals + opponent vocals) -> WAV
 function audioContextCtor(){return window.AudioContext||window.webkitAudioContext}
