@@ -82,6 +82,23 @@ button:focus-visible,a.btn:focus-visible{
 #beta-notice .beta-tag{display:inline-block;color:var(--warn);border:1px solid var(--warn);border-radius:99px;padding:5px 11px;font-size:11px;font-weight:800;letter-spacing:.08em;margin-bottom:12px}
 body.beta-locked{overflow:hidden}
 
+
+/* Evento sorpresa: explosión visual del menú (25% por visita) */
+@keyframes sigmaMenuExplosion{
+  0%,100%{opacity:1;transform:translate(0,0) rotate(0) scale(1);filter:blur(0)}
+  38%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+  58%{opacity:0;transform:translate(var(--boom-x,0),var(--boom-y,0)) rotate(var(--boom-r,0deg)) scale(.18);filter:blur(5px)}
+  78%{opacity:0;transform:translate(var(--boom-x,0),var(--boom-y,0)) rotate(var(--boom-r,0deg)) scale(.18);filter:blur(5px)}
+}
+#home-menu-grid.sigma-menu-boom .card{animation:sigmaMenuExplosion 1.15s cubic-bezier(.2,.75,.25,1) both}
+#home-menu-grid.sigma-menu-boom .card:nth-child(6n+1){--boom-x:-115px;--boom-y:-95px;--boom-r:-28deg}
+#home-menu-grid.sigma-menu-boom .card:nth-child(6n+2){--boom-x:0px;--boom-y:-140px;--boom-r:24deg}
+#home-menu-grid.sigma-menu-boom .card:nth-child(6n+3){--boom-x:125px;--boom-y:-85px;--boom-r:32deg}
+#home-menu-grid.sigma-menu-boom .card:nth-child(6n+4){--boom-x:-125px;--boom-y:100px;--boom-r:25deg}
+#home-menu-grid.sigma-menu-boom .card:nth-child(6n+5){--boom-x:0px;--boom-y:140px;--boom-r:-24deg}
+#home-menu-grid.sigma-menu-boom .card:nth-child(6n){--boom-x:120px;--boom-y:105px;--boom-r:-30deg}
+@media(prefers-reduced-motion:reduce){#home-menu-grid.sigma-menu-boom .card{animation:none!important}}
+
 </style>
 </head>
 <body class="beta-locked">
@@ -127,7 +144,7 @@ body.beta-locked{overflow:hidden}
 \n<main class="wrap">
 <section id="home">
  <div class="hero"><div class="eyebrow">Centro de herramientas</div><h2>¿Qué querés hacer hoy?</h2><p>Elegí una herramienta antes de cargar tus archivos. Todo se procesa en tu navegador: tus niveles y audios no se suben a un servidor.</p></div>
- <div class="grid">
+ <div class="grid" id="home-menu-grid">
 
   <article class="card"><div class="icon">🎞️</div><h3>MP4 a GIF</h3><p>Convertí clips cortos con ajustes de FPS y ancho.</p><button class="btn" onclick="openTool('gif')">Convertir video</button></article>
   <article class="card"><div class="icon">🧰</div><h3>Optimizar nivel</h3><p>Reempaquetá y comprimí el archivo .fmp sin eliminar recursos.</p><button class="btn" onclick="openTool('opt')">Optimizar .fmp</button></article>
@@ -344,6 +361,20 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
   notice.style.display='none';
   document.body.classList.remove('beta-locked');
   document.body.style.overflow='';
+  // Una sola tirada por visita: 25% de probabilidad de activar el easter egg.
+  if(Math.random()<0.25){
+   const menu=document.getElementById('home-menu-grid');
+   if(menu){
+    setTimeout(function(){
+     menu.classList.remove('sigma-menu-boom');
+     void menu.offsetWidth;
+     menu.classList.add('sigma-menu-boom');
+     const lastCard=menu.querySelector('.card:last-child');
+     if(lastCard)lastCard.addEventListener('animationend',function(){menu.classList.remove('sigma-menu-boom')},{once:true});
+     setTimeout(function(){menu.classList.remove('sigma-menu-boom')},1500);
+    },450);
+   }
+  }
  });
 })();
 </script>
