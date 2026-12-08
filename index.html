@@ -456,6 +456,20 @@ body[data-theme="sonic"] #sonic-music-widget{display:block}
 #sonic-music-note{margin:8px 2px 0;color:#d9f1ff;font-size:10px;line-height:1.4}
 @media(max-width:480px){#sonic-music-widget{right:10px;bottom:10px}#sonic-music-toggle{padding:10px 13px;font-size:12px}}
 
+
+/* SONIC PERFORMANCE PASS: menos repintados, misma estética */
+body[data-theme="sonic"] #sonic-world{isolation:isolate}
+.sonic-mountain{filter:none!important}
+.sonic-mountain:after{background:linear-gradient(135deg,#ffffff66,transparent 42%)}
+.sonic-cloud{filter:none!important;box-shadow:0 4px 0 #ffffff24;will-change:transform}
+.sonic-character{filter:drop-shadow(0 5px 7px #03477a44);will-change:transform}
+.sonic-waterfall{background:linear-gradient(90deg,#59c9ee,#eaffff 38%,#79eaff 68%,#299edc);filter:none!important;overflow:hidden;animation:none!important;contain:paint}
+.sonic-waterfall:before{content:"";position:absolute;inset:-70% 0;background:repeating-linear-gradient(180deg,transparent 0 13px,#ffffffa8 13px 16px,transparent 16px 28px);transform:translateY(-22%);animation:sonicWaterNativeFlow 1.15s linear infinite;will-change:transform}
+@keyframes sonicWaterNativeFlow{to{transform:translateY(22%)}}
+.sonic-waterfall:after{filter:none}
+.sonic-flowers .flower{will-change:transform}
+@media(prefers-reduced-motion:reduce){.sonic-waterfall:before{animation:none!important}}
+
 </style>
 </head>
 <body class="beta-locked">
