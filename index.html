@@ -35,6 +35,23 @@ body[data-theme="rose"]{--bg:#1b101b;--panel:#2b192d;--panel2:#40213f;--line:#70
 @keyframes sectionGlitch{0%{opacity:0;transform:translateX(-5px);filter:hue-rotate(80deg)}30%{transform:translateX(5px)}60%{transform:translateX(-2px);filter:hue-rotate(-50deg)}100%{opacity:1;transform:none;filter:none}}
 @media(max-width:560px){.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-card{padding:17px}}
 
+
+/* Tema GTA 5-6: neón urbano + Vice City */
+body[data-theme="gta"]{--bg:#100d1d;--panel:#1b1830;--panel2:#29213d;--line:#69445f;--text:#fff8f0;--muted:#d0bfd0;--accent:#ff4fa3;--cyan:#42e8e5;--good:#8df59a;--warn:#ffd166}
+body[data-theme="gta"]{background:radial-gradient(ellipse at 15% -10%,#7d285d 0,transparent 42%),radial-gradient(ellipse at 90% 0%,#164d63 0,transparent 38%),var(--bg)}
+body[data-theme="gta"] .btn{background:linear-gradient(100deg,#ff4fa3,#ff9b45);box-shadow:0 7px 22px #ff4fa344}
+body[data-theme="gta"] .btn.secondary{background:linear-gradient(110deg,#253c59,#542c54);border-color:#a04f88}
+body[data-theme="gta"] .card{background:linear-gradient(145deg,#30203d,#17172d);border-color:#704766}
+body[data-theme="gta"] .card .icon{background:#57304f}
+body[data-theme="gta"] .logo{border-color:#ff4fa3;box-shadow:0 5px 24px #ff4fa355}
+/* Cada botón tiene un movimiento y ritmo ligeramente distinto */
+@keyframes sigmaFloatLeft{0%,100%{transform:translate(0,0)}50%{transform:translate(-2px,-4px)}}
+@keyframes sigmaFloatRight{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,-2px)}}
+@keyframes sigmaFloatWave{0%,100%{transform:translateY(0)}35%{transform:translateY(-5px)}70%{transform:translateY(1px)}}
+button:not(:disabled):nth-child(3n+1),a.btn:nth-child(3n+1){animation-name:sigmaFloatLeft;animation-duration:3.1s}
+button:not(:disabled):nth-child(3n+2),a.btn:nth-child(3n+2){animation-name:sigmaFloatRight;animation-duration:3.7s;animation-delay:-.8s}
+button:not(:disabled):nth-child(3n),a.btn:nth-child(3n){animation-name:sigmaFloatWave;animation-duration:2.8s;animation-delay:-1.3s}
+
 /* Flotación sutil para los botones */
 @keyframes sigmaButtonFloat{
   0%,100%{transform:translateY(0)}
@@ -70,6 +87,7 @@ button:focus-visible,a.btn:focus-visible{
    <button class="choice" data-theme-value="sunset" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff7b54,#ffc36b)"></span>Sunset</button>
    <button class="choice" data-theme-value="matrix" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#39e66b,#102417)"></span>Matrix</button>
    <button class="choice" data-theme-value="ice" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#69bfff,#a8f0ff)"></span>Ice</button>
+   <button class="choice" data-theme-value="gta" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff4fa3,#42e8e5)"></span>GTA 5-6</button>
   </div>
   <h3 style="margin-top:20px">✨ Animación de entrada</h3>
   <p class="hint">Se ejecuta al abrir cualquier herramienta.</p>
@@ -194,7 +212,7 @@ let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
  }
  let saved='sigma';
  try{saved=localStorage.getItem('sigma-theme')||'sigma'}catch(e){}
- if(!['sigma','cyber','sunset','matrix','ice'].includes(saved))saved='sigma';
+ if(!['sigma','cyber','sunset','matrix','ice','gta'].includes(saved))saved='sigma';
  applyTheme(saved);
  toggle.addEventListener('click',()=>modal.classList.add('open'));
  close.addEventListener('click',()=>modal.classList.remove('open'));
