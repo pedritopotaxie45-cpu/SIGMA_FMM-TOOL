@@ -458,29 +458,60 @@ body[data-theme="sonic"] #sonic-world{isolation:isolate}
 @media(prefers-reduced-motion:reduce){.sonic-waterfall:before{animation:none!important}}
 
 
-/* OPTIJUEGOS — estética gaming/optimización, efectos ligeros */
+/* OPTIJUEGOS — interfaz plana estilo hoja de cálculo, sin efectos */
 body[data-theme="optijuegos"]{
- --bg:#071513;--panel:#102522;--panel2:#173631;--line:#23766d;
- --accent:#08b6a8;--cyan:#b8ff4b;--text:#effff9;--muted:#a8c9bd;
- background:radial-gradient(ellipse at 82% 12%,#0a6c6244,transparent 36%),radial-gradient(ellipse at 12% 85%,#9ce43b1c,transparent 34%),linear-gradient(145deg,#06110f,#0b211e 55%,#071512);
+ --bg:#f3f5f4;--panel:#ffffff;--panel2:#f5f7f6;--line:#c8d1cc;
+ --accent:#217346;--cyan:#70ad47;--text:#202823;--muted:#5d6b63;
+ background:#f3f5f4!important;color:#202823!important;font-family:Arial,Helvetica,sans-serif;
 }
-#optijuegos-atmosphere{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
-body[data-theme="optijuegos"] #optijuegos-atmosphere{display:block}
-#optijuegos-atmosphere .opti-glow{position:absolute;width:min(58vw,620px);aspect-ratio:1;right:-16%;top:-24%;border-radius:50%;background:radial-gradient(circle,#0bb8a52b 0, #0bb8a512 38%,transparent 70%);animation:optiGlowDrift 22s ease-in-out infinite alternate;will-change:transform}
-#optijuegos-atmosphere .opti-grid{position:absolute;inset:0;background:linear-gradient(#61e9b90a 1px,transparent 1px),linear-gradient(90deg,#61e9b90a 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#0009,transparent 88%);opacity:.45}
-#optijuegos-atmosphere .opti-mark{position:absolute;width:clamp(100px,18vw,210px);height:auto;right:clamp(18px,5vw,70px);top:clamp(105px,17vh,180px);border-radius:28%;opacity:.13;mix-blend-mode:screen;transform:rotate(-9deg);box-shadow:0 0 55px #08b6a822;animation:optiMarkFloat 9s ease-in-out infinite alternate}
-@keyframes optiGlowDrift{to{transform:translate3d(-24px,22px,0) scale(1.08)}}
-@keyframes optiMarkFloat{to{transform:translate3d(0,-12px,0) rotate(-5deg)}}
-body[data-theme="optijuegos"] header{background:#071b18eF;border-bottom:1px solid #1c7265;box-shadow:0 8px 30px #00110f66}
-body[data-theme="optijuegos"] .brand h1{color:#caff85;text-shadow:0 0 18px #08b6a855}
-body[data-theme="optijuegos"] .hero h2{color:#caff85;text-shadow:0 0 22px #08b6a833}
-body[data-theme="optijuegos"] .card{border-color:#24695f;box-shadow:0 12px 30px #00110f66, inset 0 1px #b8ff4b0b;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-body[data-theme="optijuegos"] .card:hover{transform:translateY(-4px);border-color:#08b6a8;box-shadow:0 16px 34px #00110f88,0 0 0 1px #08b6a822}
-body[data-theme="optijuegos"] .btn{border-color:#278b7c}
-body[data-theme="optijuegos"] .btn.primary{background:linear-gradient(115deg,#087e70,#a0d936);color:#071713;box-shadow:0 5px 18px #08b6a833}
-body[data-theme="optijuegos"] .btn.secondary{background:linear-gradient(135deg,#153c35,#102923);color:#eafff5}
-@media(max-width:600px){#optijuegos-atmosphere .opti-mark{width:104px;right:12px;top:110px;opacity:.09}#optijuegos-atmosphere .opti-grid{background-size:38px 38px}}
-@media(prefers-reduced-motion:reduce){#optijuegos-atmosphere .opti-glow,#optijuegos-atmosphere .opti-mark{animation:none!important}body[data-theme="optijuegos"] .card{transition:none!important}}
+body[data-theme="optijuegos"] *,body[data-theme="optijuegos"] *:before,body[data-theme="optijuegos"] *:after{
+ animation:none!important;transition:none!important;scroll-behavior:auto!important;
+ text-shadow:none!important;filter:none!important;backdrop-filter:none!important;
+}
+body[data-theme="optijuegos"] #optijuegos-atmosphere{display:none!important}
+body[data-theme="optijuegos"] header{
+ background:#217346!important;color:#fff!important;border:0!important;border-bottom:1px solid #185c37!important;
+ box-shadow:none!important;backdrop-filter:none!important;
+}
+body[data-theme="optijuegos"] .brand h1,
+body[data-theme="optijuegos"] .brand small,
+body[data-theme="optijuegos"] .headTag{color:#fff!important;text-shadow:none!important}
+body[data-theme="optijuegos"] .headTag{border:1px solid #ffffff66!important;background:#185c37!important}
+body[data-theme="optijuegos"] .logo{box-shadow:none!important;border:1px solid #ffffff88!important;border-radius:3px!important}
+body[data-theme="optijuegos"] .wrap{background:transparent!important}
+body[data-theme="optijuegos"] .hero h2{color:#217346!important;text-shadow:none!important}
+body[data-theme="optijuegos"] .hero,
+body[data-theme="optijuegos"] .card,
+body[data-theme="optijuegos"] .tool,
+body[data-theme="optijuegos"] .picker-card{
+ background:#fff!important;color:#202823!important;border:1px solid #c8d1cc!important;
+ border-radius:2px!important;box-shadow:none!important;
+}
+body[data-theme="optijuegos"] .card{border-left:3px solid #70ad47!important}
+body[data-theme="optijuegos"] .card:hover{transform:none!important;box-shadow:none!important;border-color:#c8d1cc!important}
+body[data-theme="optijuegos"] .btn,
+body[data-theme="optijuegos"] button.choice{
+ border:1px solid #aebbb3!important;border-radius:2px!important;box-shadow:none!important;
+ background:#f4f6f5!important;color:#26352c!important;
+}
+body[data-theme="optijuegos"] .btn.primary{
+ background:#217346!important;border-color:#185c37!important;color:#fff!important;
+}
+body[data-theme="optijuegos"] .btn.secondary{background:#e8efea!important;color:#24563a!important}
+body[data-theme="optijuegos"] input,
+body[data-theme="optijuegos"] select,
+body[data-theme="optijuegos"] textarea{
+ background:#fff!important;color:#202823!important;border:1px solid #aebbb3!important;border-radius:2px!important;
+ box-shadow:none!important;
+}
+body[data-theme="optijuegos"] .choice[aria-pressed="true"]{
+ outline:2px solid #217346!important;border-color:#217346!important;box-shadow:none!important;
+}
+body[data-theme="optijuegos"] .hint,
+body[data-theme="optijuegos"] .muted{color:#5d6b63!important}
+@media(prefers-reduced-motion:no-preference){
+ body[data-theme="optijuegos"] *{animation:none!important;transition:none!important}
+}
 
 </style>
 </head>
