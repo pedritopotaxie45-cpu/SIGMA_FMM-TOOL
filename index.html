@@ -72,9 +72,30 @@ button:focus-visible,a.btn:focus-visible{
   button:not(:disabled),a.btn{animation:none;will-change:auto}
 }
 
+
+/* Aviso inicial de versión beta */
+#beta-notice{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;background:#050713e8;backdrop-filter:blur(10px)}
+#beta-notice .beta-card{width:min(460px,100%);background:var(--panel);border:1px solid var(--warn);border-radius:20px;padding:24px;box-shadow:0 24px 80px #000b;text-align:center}
+#beta-notice .beta-icon{font-size:38px;margin-bottom:8px}
+#beta-notice h2{margin:0 0 10px}
+#beta-notice p{color:var(--muted);line-height:1.6;font-size:14px;margin:0 0 18px}
+#beta-notice .beta-tag{display:inline-block;color:var(--warn);border:1px solid var(--warn);border-radius:99px;padding:5px 11px;font-size:11px;font-weight:800;letter-spacing:.08em;margin-bottom:12px}
+body.beta-locked{overflow:hidden}
+
 </style>
 </head>
-<body>
+<body class="beta-locked">
+
+<div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
+ <div class="beta-card">
+  <div class="beta-icon">⚠️</div>
+  <span class="beta-tag">ESTO ES UNA BETA</span>
+  <h2 id="beta-notice-title">Aviso importante</h2>
+  <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
+  <button class="btn" id="beta-notice-accept" type="button">Entendido, continuar</button>
+ </div>
+</div>
+
 <header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Diseño y animaciones">🎨 Diseño</button><button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button><div class="headTag">BETA 0.9 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
@@ -175,7 +196,19 @@ button:focus-visible,a.btn:focus-visible{
 <div class="progress-wrap"><progress id="loss-progress" max="100" value="0"></progress><div id="loss-progress-label" class="small">Esperando archivo · 0%</div></div><div id="loss-status" class="status"></div></div></section>
 </main>
 <footer>SIGMA FMM TOOL · Beta 0.9 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
+/* Mostrar el aviso beta al entrar */
+(function(){
+ const notice=document.getElementById('beta-notice');
+ const accept=document.getElementById('beta-notice-accept');
+ if(!notice||!accept)return;
+ accept.addEventListener('click',()=>{
+  notice.remove();
+  document.body.classList.remove('beta-locked');
+ });
+})();
+
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
 <script>
 const $=id=>document.getElementById(id);
