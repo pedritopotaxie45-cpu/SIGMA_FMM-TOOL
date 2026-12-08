@@ -1108,24 +1108,41 @@ function voiceChartBuildSections(playerPeaks,enemyPeaks,bpm,offset,difficulty,so
  playerPeaks.forEach((p,i)=>all.push({time:p.time*1000+offset,side:'player',strength:p.strength,index:i}));
  enemyPeaks.forEach((p,i)=>all.push({time:p.time*1000+offset,side:'enemy',strength:p.strength,index:i}));
  const valid=all.filter(n=>n.time>=0).sort((a,b)=>a.time-b.time);
- const totalMs=Math.max(sectionMs,valid.length?valid[valid.length-1].time+sectionMs:sectionMs);
  const count=Math.max(1,Math.floor((valid.length?valid[valid.length-1].time:0)/sectionMs)+1),sections=[];
  const patterns={easy:[0,2,1,3],normal:[0,2,1,3],hard:[0,2,1,3],erect:[0,1,2,3],nightmare:[0,1,2,3]};
  const pattern=patterns[difficulty]||patterns.normal;
+ const minGap={easy:180,normal:145,hard:110,erect:85,nightmare:70}[difficulty]||145;
+ const candidates=[];
  for(let i=0;i<count;i++){
   const start=i*sectionMs,end=start+sectionMs;
   const chunk=valid.filter(n=>n.time>=start&&n.time<end);
   const playerCount=chunk.filter(n=>n.side==='player').length,enemyCount=chunk.length-playerCount;
   const mustHit=playerCount>=enemyCount;
-  const sectionNotes=chunk.map((n,j)=>{
+  chunk.forEach((n,j)=>{
    const beatPos=(n.time-start)/step;
-   const snapped=start+Math.min(15,Math.round(beatPos))*step;
+   const snapped=Math.max(0,Math.round(start+Math.min(15,Math.round(beatPos))*step));
    const lane=pattern[(n.index+j)%pattern.length];
-   const noteData=n.side=== (mustHit?'player':'enemy')?lane:lane+4;
-   return [Math.max(0,Math.round(snapped)),noteData,0,""];
-  }).sort((a,b)=>a[0]-b[0]);
-  sections.push({sectionNotes:sectionNotes,sectionBeats:4, mustHitSection:mustHit, gfSection:false, bpm:bpm, changeBPM:false, altAnim:false, lengthInSteps:16});
+   const noteData=n.side===(mustHit?'player':'enemy')?lane:lane+4;
+   candidates.push({time:snapped,data:noteData,sustain:0,section:i,strength:n.strength});
+  });
+  sections.push({sectionNotes:[],sectionBeats:4,mustHitSection:mustHit,gfSection:false,bpm:bpm,changeBPM:false,altAnim:false,lengthInSteps:16});
  }
+ // Evita notas amontonadas y cualquier nota que caiga dentro del tramo de una sustain/Long Note.
+ // Actualmente el generador crea notas normales (sustain=0); la comprobación también protege si se añaden sustains más adelante.
+ const accepted=[];
+ candidates.sort((a,b)=>b.strength-a.strength||a.time-b.time);
+ for(const n of candidates){
+  const end=n.time+Math.max(0,Number(n.sustain)||0);
+  const conflict=accepted.some(a=>{
+   const aEnd=a.time+Math.max(0,Number(a.sustain)||0);
+   const insideLong=(n.time>a.time&&n.time<aEnd)||(a.time>n.time&&a.time<end);
+   const tooClose=Math.abs(n.time-a.time)<minGap;
+   return insideLong||tooClose;
+  });
+  if(!conflict)accepted.push(n);
+ }
+ accepted.sort((a,b)=>a.time-b.time);
+ accepted.forEach(n=>sections[n.section].sectionNotes.push([n.time,n.data,n.sustain,""]));
  return {song:{
   song:songName||'generated-song',
   notes:sections,
