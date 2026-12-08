@@ -555,6 +555,20 @@ pre,code,.status,.hint,.note,.card p,.panel p{overflow-wrap:anywhere;word-break:
  body.layout-pc .trackfields .field:first-child{grid-column:auto}
 }
 body:not([data-theme="optijuegos"]) #optijuegos-optimal-card{display:none!important}
+
+/* LDM — reduce el coste de renderizado sin reducir la calidad de imágenes o recursos */
+html body.ldm-mode *,html body.ldm-mode *::before,html body.ldm-mode *::after{
+ animation:none!important;transition:none!important;filter:none!important;
+ backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;
+ scroll-behavior:auto!important;
+}
+body.ldm-mode #matrix-rain,body.ldm-mode #nebula-atmosphere,
+body.ldm-mode #sonic-world,body.ldm-mode #sunset-clouds,
+body.ldm-mode #gta6-atmosphere,body.ldm-mode #gta6-sun,
+body.ldm-mode .particle,body.ldm-mode .particles,body.ldm-mode [data-particle]{
+ display:none!important;
+}
+body.ldm-mode img,body.ldm-mode video,body.ldm-mode canvas{image-rendering:auto!important}
 </style>
 </head>
 <body class="beta-locked">
@@ -577,7 +591,7 @@ body:not([data-theme="optijuegos"]) #optijuegos-optimal-card{display:none!import
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 0.9 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Diseño y animaciones">🎨 Diseño</button><button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button><div class="headTag">BETA 0.9 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 0.9 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Diseño y animaciones">🎨 Diseño</button><button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button><button class="btn secondary" id="ldm-toggle" type="button" aria-label="Activar Low Detail Mode" aria-pressed="false" title="Reduce efectos gráficos para mejorar el rendimiento">⚡ LDM: OFF</button><div class="headTag">BETA 0.9 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -718,6 +732,20 @@ const $=id=>document.getElementById(id);
  try{saved=localStorage.getItem(key)||'mobile'}catch(e){}
  apply(saved==='pc'?'pc':'mobile');
  btn.addEventListener('click',()=>apply(document.body.classList.contains('layout-pc')?'mobile':'pc'));
+})();
+// Low Detail Mode: menos efectos de renderizado, imágenes y recursos sin recomprimir.
+(function(){
+ const btn=$('ldm-toggle');if(!btn)return;const key='sigma-ldm-mode';
+ function apply(enabled){
+  document.body.classList.toggle('ldm-mode',enabled);
+  btn.textContent=enabled?'⚡ LDM: ON':'⚡ LDM: OFF';
+  btn.setAttribute('aria-pressed',String(enabled));
+  btn.setAttribute('aria-label',enabled?'Desactivar Low Detail Mode':'Activar Low Detail Mode');
+  btn.title=enabled?'LDM activo: menos efectos, calidad de imágenes intacta':'Reduce efectos gráficos para mejorar el rendimiento';
+  try{localStorage.setItem(key,enabled?'on':'off')}catch(e){}
+ }
+ let enabled=false;try{enabled=localStorage.getItem(key)==='on'}catch(e){}
+ apply(enabled);btn.addEventListener('click',()=>apply(!document.body.classList.contains('ldm-mode')));
 })();
 let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
 // Selector permanente de tema desde la barra superior.
