@@ -12,11 +12,58 @@
 /* Selector manual de interfaz móvil/PC */
 body.layout-mobile .wrap{max-width:560px;padding-left:13px;padding-right:13px}body.layout-mobile .grid{grid-template-columns:1fr}body.layout-mobile .card{min-height:190px}body.layout-mobile .row,body.layout-mobile .row.three,body.layout-mobile .row.four{grid-template-columns:1fr}body.layout-mobile .trackfields{grid-template-columns:1fr}body.layout-mobile .trackfields .field:first-child{grid-column:auto}body.layout-mobile .headTag{display:none}
 body.layout-pc{min-width:900px}body.layout-pc .wrap{max-width:1250px}body.layout-pc .grid{grid-template-columns:repeat(3,minmax(0,1fr))}body.layout-pc .row{grid-template-columns:repeat(2,minmax(0,1fr))}body.layout-pc .row.three{grid-template-columns:repeat(3,minmax(0,1fr))}body.layout-pc .row.four{grid-template-columns:repeat(4,minmax(0,1fr))}body.layout-pc .trackfields{grid-template-columns:minmax(0,1fr) 110px 115px}body.layout-pc .trackfields .field:first-child{grid-column:auto}
-@keyframes squash{0%,100%{transform:scale(1)}35%{transform:scale(1.2,.55)}65%{transform:scale(.9,1.15)}}.reporting{animation:squash .48s ease-in-out}.plush-easter{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.plush-trigger{display:grid;place-items:center;min-width:180px;min-height:190px;padding:10px 18px;background:linear-gradient(145deg,#303653,#171b30);border:1px solid #59658f;border-radius:18px;box-shadow:0 10px 28px #05071366}.plush-trigger img{width:min(180px,42vw);height:180px;object-fit:contain;display:block;filter:drop-shadow(0 8px 12px #0008)}.plush-trigger.reporting img{animation:squash .55s ease-in-out}.plush-copy{flex:1;min-width:180px}</style>
+@keyframes squash{0%,100%{transform:scale(1)}35%{transform:scale(1.2,.55)}65%{transform:scale(.9,1.15)}}.reporting{animation:squash .48s ease-in-out}.plush-easter{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.plush-trigger{display:grid;place-items:center;min-width:180px;min-height:190px;padding:10px 18px;background:linear-gradient(145deg,#303653,#171b30);border:1px solid #59658f;border-radius:18px;box-shadow:0 10px 28px #05071366}.plush-trigger img{width:min(180px,42vw);height:180px;object-fit:contain;display:block;filter:drop-shadow(0 8px 12px #0008)}.plush-trigger.reporting img{animation:squash .55s ease-in-out}.plush-copy{flex:1;min-width:180px}
+/* Personalizador previo a cada herramienta */
+body[data-theme="cyber"]{--bg:#080d1d;--panel:#101d35;--panel2:#162b49;--line:#245b76;--accent:#00e5ff;--cyan:#8efff5}
+body[data-theme="sunset"]{--bg:#1b1020;--panel:#2c1930;--panel2:#45223d;--line:#75405a;--accent:#ff7b54;--cyan:#ffc36b}
+body[data-theme="matrix"]{--bg:#07140b;--panel:#102417;--panel2:#193522;--line:#2d6540;--accent:#39e66b;--cyan:#a5ffb5}
+body[data-theme="ice"]{--bg:#091725;--panel:#13283b;--panel2:#1c3a52;--line:#37627b;--accent:#69bfff;--cyan:#a8f0ff}
+body[data-theme="rose"]{--bg:#1b101b;--panel:#2b192d;--panel2:#40213f;--line:#70456d;--accent:#ff79c6;--cyan:#ffc1e5}
+#section-picker{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:#050713d9;backdrop-filter:blur(12px)}
+#section-picker.open{display:flex}
+.picker-card{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 25px 80px #0009}
+.picker-card h2{margin:0 0 6px}.picker-card .hint{margin-bottom:14px}
+.choice-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.choice{border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);padding:12px 6px;font-weight:750;font-size:12px;min-height:64px}
+.choice[aria-pressed="true"]{outline:2px solid var(--cyan);border-color:var(--cyan);box-shadow:0 0 18px color-mix(in srgb,var(--cyan) 25%,transparent)}
+.choice .swatch{display:block;width:25px;height:25px;border-radius:50%;margin:0 auto 6px;border:2px solid #ffffff55}
+.picker-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}
+.tool.section-fade{animation:sectionFade .45s ease both}.tool.section-slide{animation:sectionSlide .5s cubic-bezier(.2,.8,.2,1) both}.tool.section-zoom{animation:sectionZoom .45s ease both}.tool.section-bounce{animation:sectionBounce .65s ease both}.tool.section-glitch{animation:sectionGlitch .55s steps(2,end) both}
+@keyframes sectionFade{from{opacity:0}to{opacity:1}}
+@keyframes sectionSlide{from{opacity:0;transform:translateX(38px)}to{opacity:1;transform:translateX(0)}}
+@keyframes sectionZoom{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes sectionBounce{0%{opacity:0;transform:translateY(28px) scale(.97)}65%{opacity:1;transform:translateY(-5px)}100%{transform:translateY(0)}}
+@keyframes sectionGlitch{0%{opacity:0;transform:translateX(-5px);filter:hue-rotate(80deg)}30%{transform:translateX(5px)}60%{transform:translateX(-2px);filter:hue-rotate(-50deg)}100%{opacity:1;transform:none;filter:none}}
+@media(max-width:560px){.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-card{padding:17px}}
+</style>
 </head>
 <body>
 <header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button><div class="headTag">BETA 0.9 · PROCESAMIENTO LOCAL</div></div></div></header>
-<main class="wrap">
+
+<div id="section-picker" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+ <div class="picker-card">
+  <div class="eyebrow">SIGMA CUSTOMIZER</div><h2 id="picker-title">Personalizá tu entrada</h2>
+  <p class="hint">Elegí un tema y una animación. Después tocá Continuar para abrir la herramienta.</p>
+  <h3>🎨 5 temas</h3>
+  <div class="choice-grid" id="theme-choices">
+   <button class="choice" data-value="sigma" aria-pressed="true"><span class="swatch" style="background:linear-gradient(135deg,#8e7bff,#50d9ed)"></span>Sigma</button>
+   <button class="choice" data-value="cyber" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#00e5ff,#174457)"></span>Cyber</button>
+   <button class="choice" data-value="sunset" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff7b54,#ffc36b)"></span>Sunset</button>
+   <button class="choice" data-value="matrix" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#39e66b,#102417)"></span>Matrix</button>
+   <button class="choice" data-value="ice" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#69bfff,#a8f0ff)"></span>Ice</button>
+  </div>
+  <h3 style="margin-top:20px">✨ 5 animaciones</h3>
+  <div class="choice-grid" id="animation-choices">
+   <button class="choice" data-value="fade" aria-pressed="true">🌫️<br>Fade</button>
+   <button class="choice" data-value="slide" aria-pressed="false">➡️<br>Slide</button>
+   <button class="choice" data-value="zoom" aria-pressed="false">🔎<br>Zoom</button>
+   <button class="choice" data-value="bounce" aria-pressed="false">🪀<br>Bounce</button>
+   <button class="choice" data-value="glitch" aria-pressed="false">⚡<br>Glitch</button>
+  </div>
+  <div class="picker-actions"><button class="btn secondary" id="picker-cancel" type="button">Cancelar</button><button class="btn" id="picker-continue" type="button">Continuar →</button></div>
+ </div>
+</div>
+\n<main class="wrap">
 <section id="home">
  <div class="hero"><div class="eyebrow">Centro de herramientas</div><div class="panel" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div><strong>👁️ Visitas a SIGMA</strong><p class="hint" style="margin:4px 0 0">Contador público de visitas</p></div><div class="counterapi" style="min-height:44px;display:flex;align-items:center;font-size:20px;font-weight:800;color:#50d9ed">Cargando…</div></div><h2>¿Qué querés hacer hoy?</h2><p>Elegí una herramienta antes de cargar tus archivos. Todo se procesa en tu navegador: tus niveles y audios no se suben a un servidor.</p></div>
  <div class="grid">
@@ -110,7 +157,23 @@ const $=id=>document.getElementById(id);
  apply(saved==='pc'?'pc':'mobile');
  btn.addEventListener('click',()=>apply(document.body.classList.contains('layout-pc')?'mobile':'pc'));
 })();
-function openTool(name){$('home').classList.add('hidden');document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));$('tool-'+name).classList.add('active');window.scrollTo(0,0)}
+let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
+function openTool(name){if(!$('tool-'+name))return;pendingTool=name;$('section-picker').classList.add('open');}
+function enterPendingTool(){
+ if(!pendingTool)return;
+ document.body.dataset.theme=chosenTheme;
+ try{localStorage.setItem('sigma-theme',chosenTheme);localStorage.setItem('sigma-animation',chosenAnimation)}catch(e){}
+ $('home').classList.add('hidden');document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));
+ const target=$('tool-'+pendingTool);target.classList.add('active','section-'+chosenAnimation);
+ target.addEventListener('animationend',()=>target.classList.remove('section-'+chosenAnimation),{once:true});
+ $('section-picker').classList.remove('open');pendingTool=null;window.scrollTo(0,0);
+}
+function setupChoices(id,onPick,initial){const root=$(id);root.querySelectorAll('.choice').forEach(btn=>{btn.addEventListener('click',()=>{root.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed','false'));btn.setAttribute('aria-pressed','true');onPick(btn.dataset.value);});});const saved=(()=>{try{return localStorage.getItem(id==='theme-choices'?'sigma-theme':'sigma-animation')}catch(e){return null}})();const value=[...root.querySelectorAll('.choice')].some(x=>x.dataset.value===saved)?saved:initial;const selected=root.querySelector('[data-value="'+value+'"]');if(selected)selected.click();}
+setupChoices('theme-choices',v=>chosenTheme=v,'sigma');setupChoices('animation-choices',v=>chosenAnimation=v,'fade');
+$('picker-continue').addEventListener('click',enterPendingTool);
+$('picker-cancel').addEventListener('click',()=>{$('section-picker').classList.remove('open');pendingTool=null});
+$('section-picker').addEventListener('click',e=>{if(e.target===$('section-picker')){$('section-picker').classList.remove('open');pendingTool=null}});
+
 function goHome(){document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));$('home').classList.remove('hidden');window.scrollTo(0,0)}
 function status(id,msg,kind=''){const el=$(id);el.className='status '+kind;el.textContent=msg}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)}
