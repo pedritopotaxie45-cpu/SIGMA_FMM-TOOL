@@ -815,13 +815,54 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
  const toggle=document.getElementById('sonic-music-toggle'),panel=document.getElementById('sonic-music-panel'),frame=document.getElementById('sonic-music-frame'),close=document.getElementById('sonic-music-close');
  if(!toggle||!panel||!frame||!close)return;
  const video='AhUDy4acRYo';
- function shut(){panel.classList.remove('open');toggle.setAttribute('aria-expanded','false');frame.src='';}
+ let playing=true,started=false;
+ function playerCommand(command){
+  if(!frame.contentWindow)return;
+  frame.contentWindow.postMessage(JSON.stringify({event:'command',func:command,args:[]}),'*');
+ }
+ function setButton(isPlaying){
+  playing=isPlaying;
+  toggle.textContent=isPlaying?'⏸ Pausar música':'▶ Reproducir música';
+  toggle.setAttribute('aria-label',isPlaying?'Pausar música de Sonic':'Reproducir música de Sonic');
+ }
+ function startMusic(){
+  if(started){playerCommand('playVideo');setButton(true);return;}
+  started=true;
+  panel.classList.add('open');
+  toggle.setAttribute('aria-expanded','true');
+  frame.src='https://www.youtube-nocookie.com/embed/'+video+'?autoplay=1&mute=0&controls=1&rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+  setButton(true);
+ }
+ function stopMusic(){
+  if(started)playerCommand('pauseVideo');
+  setButton(false);
+ }
  toggle.addEventListener('click',()=>{
-  if(panel.classList.contains('open')){shut();return;}
-  panel.classList.add('open');toggle.setAttribute('aria-expanded','true');
-  if(!frame.src)frame.src='https://www.youtube-nocookie.com/embed/'+video+'?rel=0&playsinline=1';
+  if(!started){startMusic();return;}
+  if(playing)stopMusic();
+  else{playerCommand('playVideo');setButton(true);}
  });
- close.addEventListener('click',shut);
+ close.addEventListener('click',()=>{
+  if(started)playerCommand('pauseVideo');
+  panel.classList.remove('open');
+  toggle.setAttribute('aria-expanded','false');
+  setButton(false);
+ });
+ // Intenta iniciar al cargar si el usuario ya tiene seleccionado Sonic.
+ if(document.body.dataset.theme==='sonic'){
+  startMusic();
+ }
+ // Si se cambia a Sonic después de entrar, inicia el reproductor en ese momento.
+ const themeObserver=new MutationObserver(()=>{
+  if(document.body.dataset.theme==='sonic'&&!started)startMusic();
+  else if(document.body.dataset.theme!=='sonic'&&started){
+   playerCommand('pauseVideo');
+   panel.classList.remove('open');
+   toggle.setAttribute('aria-expanded','false');
+   setButton(false);
+  }
+ });
+ themeObserver.observe(document.body,{attributes:true,attributeFilter:['data-theme']});
 })();
 </script>
 
