@@ -20,8 +20,8 @@ body[data-theme="matrix"]{--bg:#07140b;--panel:#102417;--panel2:#193522;--line:#
 body[data-theme="ice"]{--bg:#091725;--panel:#13283b;--panel2:#1c3a52;--line:#37627b;--accent:#69bfff;--cyan:#a8f0ff}
 body[data-theme="rose"]{--bg:#1b101b;--panel:#2b192d;--panel2:#40213f;--line:#70456d;--accent:#ff79c6;--cyan:#ffc1e5}
 #theme-bar-picker{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:#050713d9;backdrop-filter:blur(12px)}#theme-bar-picker.open{display:flex}.theme-bar-card{width:min(560px,100%)}
- #section-picker{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:#050713d9;backdrop-filter:blur(12px)}
-#section-picker.open{display:flex}
+ #animation-bar-picker{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:#050713d9;backdrop-filter:blur(12px)}
+#animation-bar-picker.open{display:flex}
 .picker-card{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 25px 80px #0009}
 .picker-card h2{margin:0 0 6px}.picker-card .hint{margin-bottom:14px}
 .choice-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
@@ -39,7 +39,7 @@ body[data-theme="rose"]{--bg:#1b101b;--panel:#2b192d;--panel2:#40213f;--line:#70
 </style>
 </head>
 <body>
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Elegir tema">🎨 Tema</button><button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button><div class="headTag">BETA 0.9 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Elegir tema">🎨 Tema</button><button class="btn secondary" id="animation-bar-toggle" type="button" aria-label="Elegir animación">✨ Animación</button><button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button><div class="headTag">BETA 0.9 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -56,27 +56,18 @@ body[data-theme="rose"]{--bg:#1b101b;--panel:#2b192d;--panel2:#40213f;--line:#70
  </div>
 </div>
 
-<div id="section-picker" role="dialog" aria-modal="true" aria-labelledby="picker-title">
- <div class="picker-card">
-  <div class="eyebrow">SIGMA CUSTOMIZER</div><h2 id="picker-title">Personalizá tu entrada</h2>
-  <p class="hint">Elegí un tema y una animación. Después tocá Continuar para abrir la herramienta.</p>
-  <h3>🎨 5 temas</h3>
-  <div class="choice-grid" id="theme-choices">
-   <button class="choice" data-value="sigma" aria-pressed="true"><span class="swatch" style="background:linear-gradient(135deg,#8e7bff,#50d9ed)"></span>Sigma</button>
-   <button class="choice" data-value="cyber" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#00e5ff,#174457)"></span>Cyber</button>
-   <button class="choice" data-value="sunset" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff7b54,#ffc36b)"></span>Sunset</button>
-   <button class="choice" data-value="matrix" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#39e66b,#102417)"></span>Matrix</button>
-   <button class="choice" data-value="ice" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#69bfff,#a8f0ff)"></span>Ice</button>
+<div id="animation-bar-picker" role="dialog" aria-modal="true" aria-labelledby="animation-bar-title">
+ <div class="picker-card theme-bar-card">
+  <div class="eyebrow">SIGMA MOTION</div><h2 id="animation-bar-title">Elegí tu animación</h2>
+  <p class="hint">La animación elegida se usará al abrir cualquier herramienta y queda guardada en este navegador.</p>
+  <div class="choice-grid" id="animation-bar-choices">
+   <button class="choice" data-animation-value="fade" aria-pressed="true">🌫️<br>Fade</button>
+   <button class="choice" data-animation-value="slide" aria-pressed="false">➡️<br>Slide</button>
+   <button class="choice" data-animation-value="zoom" aria-pressed="false">🔎<br>Zoom</button>
+   <button class="choice" data-animation-value="bounce" aria-pressed="false">🪀<br>Bounce</button>
+   <button class="choice" data-animation-value="glitch" aria-pressed="false">⚡<br>Glitch</button>
   </div>
-  <h3 style="margin-top:20px">✨ 5 animaciones</h3>
-  <div class="choice-grid" id="animation-choices">
-   <button class="choice" data-value="fade" aria-pressed="true">🌫️<br>Fade</button>
-   <button class="choice" data-value="slide" aria-pressed="false">➡️<br>Slide</button>
-   <button class="choice" data-value="zoom" aria-pressed="false">🔎<br>Zoom</button>
-   <button class="choice" data-value="bounce" aria-pressed="false">🪀<br>Bounce</button>
-   <button class="choice" data-value="glitch" aria-pressed="false">⚡<br>Glitch</button>
-  </div>
-  <div class="picker-actions"><button class="btn secondary" id="picker-cancel" type="button">Cancelar</button><button class="btn" id="picker-continue" type="button">Continuar →</button></div>
+  <div class="picker-actions"><button class="btn secondary" id="animation-bar-close" type="button">Cerrar</button></div>
  </div>
 </div>
 \n<main class="wrap">
@@ -197,21 +188,30 @@ let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
  document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
 })();
 
-function openTool(name){if(!$('tool-'+name))return;pendingTool=name;$('section-picker').classList.add('open');}
-function enterPendingTool(){
- if(!pendingTool)return;
- document.body.dataset.theme=chosenTheme;
- try{localStorage.setItem('sigma-theme',chosenTheme);localStorage.setItem('sigma-animation',chosenAnimation)}catch(e){}
+function openTool(name){
+ const target=$('tool-'+name);if(!target)return;
  $('home').classList.add('hidden');document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));
- const target=$('tool-'+pendingTool);target.classList.add('active','section-'+chosenAnimation);
- target.addEventListener('animationend',()=>target.classList.remove('section-'+chosenAnimation),{once:true});
- $('section-picker').classList.remove('open');pendingTool=null;window.scrollTo(0,0);
+ target.classList.add('active');
+ const animationClass='section-'+chosenAnimation;
+ target.classList.remove('section-fade','section-slide','section-zoom','section-bounce','section-glitch');
+ void target.offsetWidth;target.classList.add(animationClass);
+ target.addEventListener('animationend',e=>{if(e.target===target)target.classList.remove(animationClass)},{once:true});
+ window.scrollTo(0,0);
 }
-function setupChoices(id,onPick,initial){const root=$(id);root.querySelectorAll('.choice').forEach(btn=>{btn.addEventListener('click',()=>{root.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed','false'));btn.setAttribute('aria-pressed','true');onPick(btn.dataset.value);});});const saved=(()=>{try{return localStorage.getItem(id==='theme-choices'?'sigma-theme':'sigma-animation')}catch(e){return null}})();const value=[...root.querySelectorAll('.choice')].some(x=>x.dataset.value===saved)?saved:initial;const selected=root.querySelector('[data-value="'+value+'"]');if(selected)selected.click();}
-setupChoices('theme-choices',v=>chosenTheme=v,'sigma');setupChoices('animation-choices',v=>chosenAnimation=v,'fade');
-$('picker-continue').addEventListener('click',enterPendingTool);
-$('picker-cancel').addEventListener('click',()=>{$('section-picker').classList.remove('open');pendingTool=null});
-$('section-picker').addEventListener('click',e=>{if(e.target===$('section-picker')){$('section-picker').classList.remove('open');pendingTool=null}});
+(function(){
+ const modal=$('animation-bar-picker'),toggle=$('animation-bar-toggle'),close=$('animation-bar-close'),choices=$('animation-bar-choices');
+ if(!modal||!toggle||!close||!choices)return;
+ function choose(value){chosenAnimation=value;try{localStorage.setItem('sigma-animation',value)}catch(e){}
+  choices.querySelectorAll('[data-animation-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.animationValue===value)));
+ }
+ let saved='fade';try{saved=localStorage.getItem('sigma-animation')||'fade'}catch(e){}
+ if(!['fade','slide','zoom','bounce','glitch'].includes(saved))saved='fade';choose(saved);
+ toggle.addEventListener('click',()=>modal.classList.add('open'));
+ close.addEventListener('click',()=>modal.classList.remove('open'));
+ modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+ choices.querySelectorAll('[data-animation-value]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.animationValue)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+})();
 
 function goHome(){document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));$('home').classList.remove('hidden');window.scrollTo(0,0)}
 function status(id,msg,kind=''){const el=$(id);el.className='status '+kind;el.textContent=msg}
