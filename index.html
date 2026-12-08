@@ -845,11 +845,11 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
  const themeObserver=new MutationObserver(()=>{
   if(document.body.dataset.theme==='sonic'&&!started)startMusic();
   else if(document.body.dataset.theme!=='sonic'&&started){
-   stopMusic();panel.classList.remove('open');toggle.setAttribute('aria-expanded','false');
+   stopMusic();panel.classList.remove('open');toggle.setAttribute('aria-expanded','false');started=false;
   }
  });
  themeObserver.observe(document.body,{attributes:true,attributeFilter:['data-theme']});
-})();;
+})();
 </script>
 
 
