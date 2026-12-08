@@ -639,9 +639,20 @@ body[data-theme="optijuegos"] select option:checked{background:#dcefe3!important
   <span class="beta-tag">ESTO ES UNA BETA</span>
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
-  <button class="btn" id="beta-notice-accept" type="button">Entendido, continuar</button>
+  <button class="btn" id="beta-notice-accept" type="button" onclick="window.sigmaContinueBeta()">Entendido, continuar</button>
  </div>
 </div>
+<script>
+/* Inicio robusto: el botón funciona aunque falle otro módulo de la página. */
+window.sigmaContinueBeta=function(){
+ const notice=document.getElementById("beta-notice");
+ const splash=document.getElementById("sigma-version-splash");
+ if(notice){notice.hidden=true;notice.style.display="none";}
+ document.body.classList.remove("beta-locked");
+ document.body.style.overflow="";
+ if(splash){splash.classList.add("sigma-version-exit");window.setTimeout(function(){if(splash.isConnected)splash.remove();},760);}
+};
+</script>
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
@@ -1277,24 +1288,7 @@ function encodeWav(buffer){const channels=buffer.numberOfChannels,rate=buffer.sa
 $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','off-inst'],['Voice Player','audio-player','vol-player','off-player'],['Voice Enemy','audio-enemy','vol-enemy','off-enemy']];const chosen=specs.map(([name,file,vol,off])=>({name,file:$ (file).files[0],volume:Number($(vol).value)/100,offset:Number($(off).value)})).filter(x=>x.file);if(!chosen.length){status('audio-status','Cargá al menos una pista de audio.','warn');return}for(const t of chosen)if(!Number.isFinite(t.volume)||t.volume<0||t.volume>2||!Number.isFinite(t.offset)||t.offset<0){status('audio-status','Revisá los volúmenes (0–200%) y los tiempos de inicio (0 o más).','warn');return}
  const Ctx=audioContextCtor();if(!Ctx){status('audio-status','Este navegador no permite procesar audio. Probá con Chrome actualizado.','warn');return}$('audio-mix').disabled=true;setProgress('audio-progress','audio-progress-label',0,'Preparando pistas');status('audio-status','Decodificando pistas de audio…');let ctx;try{ctx=new Ctx();const decoded=[];for(let i=0;i<chosen.length;i++){const t=chosen[i];const bytes=await t.file.arrayBuffer();const ab=await ctx.decodeAudioData(bytes);decoded.push({...t,buffer:ab});setProgress('audio-progress','audio-progress-label',(i+1)/chosen.length*35,'Decodificando '+t.name)}const rate=44100;let length=0;decoded.forEach(t=>length=Math.max(length,t.offset+t.buffer.duration));const frames=Math.ceil(length*rate);if(frames<=0||frames*2*4>650*1024*1024)throw new Error('La mezcla es demasiado larga para la memoria disponible en este dispositivo.');setProgress('audio-progress','audio-progress-label',45,'Preparando mezcla');status('audio-status','Mezclando '+decoded.length+' pista(s)…');const offline=new OfflineAudioContext(2,frames,rate);decoded.forEach(t=>{const src=offline.createBufferSource();src.buffer=t.buffer;const gain=offline.createGain();gain.gain.value=t.volume;src.connect(gain).connect(offline.destination);src.start(t.offset)});let rendered=await offline.startRendering();setProgress('audio-progress','audio-progress-label',78,'Mezcla terminada · preparando WAV');if($('audio-normalize').checked){let peak=0;for(let c=0;c<rendered.numberOfChannels;c++){const d=rendered.getChannelData(c);for(let i=0;i<d.length;i++)peak=Math.max(peak,Math.abs(d[i]))}if(peak>0.98){const norm=0.98/peak;for(let c=0;c<rendered.numberOfChannels;c++){const d=rendered.getChannelData(c);for(let i=0;i<d.length;i++)d[i]*=norm}}}setProgress('audio-progress','audio-progress-label',88,'Codificando WAV');const blob=encodeWav(rendered);downloadBlob(blob,'SIGMA_AUDIO_MIX.wav');setProgress('audio-progress','audio-progress-label',100,'¡Terminado!');const preview=$('audio-preview');if(preview.dataset.url)URL.revokeObjectURL(preview.dataset.url);const url=URL.createObjectURL(blob);preview.src=url;preview.dataset.url=url;preview.classList.remove('hidden');status('¡Mezcla lista! '+decoded.length+' pista(s) · '+rendered.duration.toFixed(2)+' segundos · WAV estéreo.','good');await ctx.close()}catch(err){status('No pude mezclar el audio: '+err.message,'warn');setProgress('audio-progress','audio-progress-label',0,'Error');if(ctx)try{await ctx.close()}catch(_){}}finally{$('audio-mix').disabled=false}};
 
-// Aviso beta: este código debe estar en el script principal, no dentro de un script externo.
-(function(){
- const notice=document.getElementById('beta-notice');
- const accept=document.getElementById('beta-notice-accept');
- if(!notice||!accept)return;
- accept.addEventListener('click',function(){
-  const splash=document.getElementById('sigma-version-splash');
-  if(splash){splash.classList.add('sigma-version-exit');setTimeout(()=>splash.remove(),760)}
-  notice.hidden=true;
-  notice.style.display='none';
-  document.body.classList.remove('beta-locked');
-  document.body.style.overflow='';
-  // Una sola tirada por visita: 5% de probabilidad de explosión sorpresa.
-  if(Math.random()<0.05){
-   setTimeout(function(){if(typeof explodeHomeMenu==='function')explodeHomeMenu()},450);
-  }
- });
-})();
+// El botón usa window.sigmaContinueBeta, definido antes del script principal.
 
 
 ;
