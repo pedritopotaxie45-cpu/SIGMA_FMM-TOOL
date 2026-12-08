@@ -290,9 +290,10 @@ body[data-theme="sonic"] #sonic-world{display:block}
 .sonic-cloud:before{width:48px;height:48px;left:20px}.sonic-cloud:after{width:62px;height:62px;left:53px}
 .sonic-cloud.c1{top:18%;left:-150px}.sonic-cloud.c2{top:35%;left:-190px;transform:scale(.7);animation-duration:36s;animation-delay:-15s}
 @keyframes sonicCloudDrift{to{translate:calc(100vw + 360px) 0}}
-.sonic-ring{position:absolute;width:34px;height:34px;border:7px solid #ffd52e;border-radius:50%;box-shadow:inset 0 0 0 2px #fff59b,0 0 12px #ffdf4d88;animation:sonicRingBob 3s ease-in-out infinite}
-.sonic-ring.r1{top:25%;right:13%}.sonic-ring.r2{top:47%;left:9%;transform:scale(.75);animation-delay:-1s}.sonic-ring.r3{top:13%;left:42%;transform:scale(.55);animation-delay:-2s}
-@keyframes sonicRingBob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -13px;rotate:12deg}}
+.sonic-ring{position:absolute;width:36px;height:36px;border-radius:0;clip-path:polygon(50% 0,81% 12%,100% 50%,81% 88%,50% 100%,19% 88%,0 50%,19% 12%);background:linear-gradient(90deg,#b96b08 0 13%,#ffd52e 13% 29%,#fff39a 29% 42%,#ffcf20 42% 72%,#c8790b 72% 87%,#ffe65b 87%);-webkit-mask:radial-gradient(ellipse at center,transparent 0 37%,#000 40% 72%,transparent 75%);mask:radial-gradient(ellipse at center,transparent 0 37%,#000 40% 72%,transparent 75%);filter:drop-shadow(2px 2px 0 #8e4c08) drop-shadow(0 0 5px #ffdf4d88);image-rendering:pixelated;transform-origin:center;animation:sonicRingBob 2.8s steps(2,end) infinite,sonicRingSpin .72s steps(6,end) infinite}
+.sonic-ring.r1{top:25%;right:13%}.sonic-ring.r2{top:47%;left:9%;scale:.75;animation-delay:-.9s,-.18s}.sonic-ring.r3{top:13%;left:42%;scale:.55;animation-delay:-1.7s,-.42s}
+@keyframes sonicRingBob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes sonicRingSpin{0%,100%{transform:scaleX(1)}25%{transform:scaleX(.58)}50%{transform:scaleX(.12)}75%{transform:scaleX(.58)}}
 body[data-theme="sonic"] header{background:linear-gradient(100deg,#0757a9ee,#087fc9ee);border-bottom:3px solid #ffd34f;box-shadow:0 5px 0 #064c91}
 body[data-theme="sonic"] .brand h1,body[data-theme="sonic"] .hero h2{text-shadow:2px 3px 0 #07549a,0 0 14px #fff7}
 body[data-theme="sonic"] .headTag{border-color:#ffe06a;color:#fff4b7}
