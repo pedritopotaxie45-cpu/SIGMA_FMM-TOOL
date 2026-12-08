@@ -73,6 +73,15 @@ button:focus-visible,a.btn:focus-visible{
 }
 
 
+/* Notificaciones SIGMA: avisos breves de éxito y error */
+#sigma-toast{position:fixed;top:88px;right:18px;z-index:1300;width:min(350px,calc(100vw - 28px));padding:14px 16px;display:flex;align-items:flex-start;gap:11px;border:1px solid #52618d;border-radius:15px;background:linear-gradient(145deg,#202847f5,#12182bf5);box-shadow:0 16px 45px #0009;opacity:0;transform:translateX(24px) scale(.96);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(14px)}
+#sigma-toast.show{opacity:1;transform:translateX(0) scale(1)}
+#sigma-toast .sigma-toast-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:#263e48;font-size:18px}
+#sigma-toast[data-kind="warn"] .sigma-toast-icon{background:#493b26}
+#sigma-toast strong{display:block;font-size:13px;margin:1px 0 4px;color:#fff}
+#sigma-toast span{display:block;font-size:12px;line-height:1.45;color:#c4cce8;overflow-wrap:anywhere}
+@media(max-width:430px){#sigma-toast{top:76px;right:10px}}
+
 /* Aviso inicial de versión beta */
 #beta-notice{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;background:#050713e8;backdrop-filter:blur(10px)}
 #beta-notice .beta-card{width:min(460px,100%);background:var(--panel);border:1px solid var(--warn);border-radius:20px;padding:24px;box-shadow:0 24px 80px #000b;text-align:center}
@@ -132,6 +141,7 @@ body.sigma-screen-shake{animation:sigmaScreenShake .95s cubic-bezier(.36,.07,.19
 </style>
 </head>
 <body class="beta-locked">
+<div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -313,7 +323,12 @@ function openTool(name){
 
 
 function goHome(){document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));$('home').classList.remove('hidden');window.scrollTo(0,0)}
-function status(id,msg,kind=''){const el=$(id);el.className='status '+kind;el.textContent=msg}
+let sigmaToastTimer=null;
+function showSigmaToast(msg,kind='good'){
+ const box=$('sigma-toast'),title=$('sigma-toast-title'),body=$('sigma-toast-message'),ico=box&&box.querySelector('.sigma-toast-icon');if(!box)return;
+ box.dataset.kind=kind;title.textContent=kind==='warn'?'Atención SIGMA':'¡Listo, SIGMA!';ico.textContent=kind==='warn'?'⚠️':'✓';body.textContent=String(msg).replace(/\\s+/g,' ').slice(0,190);box.classList.add('show');clearTimeout(sigmaToastTimer);sigmaToastTimer=setTimeout(()=>box.classList.remove('show'),3800);
+}
+function status(id,msg,kind=''){const el=$(id);el.className='status '+kind;el.textContent=msg;if(kind==='good'||kind==='warn')showSigmaToast(msg,kind)}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function setProgress(id,labelId,value,label){const p=Math.max(0,Math.min(100,value));$(id).value=p;$(labelId).textContent=label+' · '+Math.round(p)+'%'}
