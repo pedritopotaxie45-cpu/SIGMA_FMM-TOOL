@@ -852,7 +852,7 @@ $('optimal-run').onclick=async()=>{
    if(Array.isArray(scene.objects)&&scene.objects.length){
     const template=scene.objects.find(o=>o&&typeof o==='object'&&typeof o.spr==='string');
     if(template){
-     const obj=JSON.parse(JSON.stringify(template));obj.spr='optijuegos-logo';
+     const obj=JSON.parse(JSON.stringify(template));obj.spr='images/optijuegos-logo';
      if(typeof obj.x==='number')obj.x=40;if(typeof obj.y==='number')obj.y=40;
      if(typeof obj.opacity==='number')obj.opacity=1;obj.visible=true;obj.fixed=true;
      scene.objects.push(obj);z.file('scene.json',JSON.stringify(scene));logoObjectAdded=true;
