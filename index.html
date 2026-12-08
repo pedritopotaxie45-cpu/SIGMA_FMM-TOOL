@@ -122,38 +122,43 @@ body.beta-locked{overflow:hidden}
 @keyframes amongFloat{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -7px;rotate:3deg}}
 @keyframes amongPop{0%{transform:scale(1)}35%{transform:scale(1.3) rotate(-12deg)}70%{transform:scale(.75) rotate(12deg)}100%{transform:scale(1)}}
 @media(max-width:430px){#among-float-btn{width:64px;height:64px;right:11px;bottom:12px;border-radius:18px}#among-float-status{right:84px;bottom:22px}}
-/* Explosión mejorada: rebotes en los bordes + sacudida intensa */
+/* Explosión SIGMA V2: destello, ondas, rebotes y salida escalonada */
+#home-menu-grid{position:relative}
+#home-menu-grid.sigma-menu-boom{pointer-events:none}
+#home-menu-grid.sigma-menu-boom:before{content:"";position:absolute;z-index:4;inset:-24px;border-radius:28px;pointer-events:none;background:radial-gradient(circle at 50% 45%,#fff 0%,#a9f7ffbb 5%,#8e7bff66 18%,transparent 58%);opacity:0;animation:sigmaBlastFlash .72s ease-out both}
+#home-menu-grid.sigma-menu-boom:after{content:"";position:absolute;z-index:3;left:50%;top:42%;width:18px;height:18px;border:3px solid #b9faff;border-radius:50%;box-shadow:0 0 22px #50d9ed,0 0 55px #8e7bff;pointer-events:none;animation:sigmaBlastRing .9s cubic-bezier(.12,.7,.25,1) both}
+@keyframes sigmaBlastFlash{0%{opacity:0}12%{opacity:.95}35%{opacity:.42}100%{opacity:0}}
+@keyframes sigmaBlastRing{0%{opacity:1;transform:translate(-50%,-50%) scale(.2);border-width:8px}100%{opacity:0;transform:translate(-50%,-50%) scale(34);border-width:1px}}
 @keyframes sigmaMenuExplosion{
-  0%{opacity:1;transform:translate(0,0) rotate(0) scale(1);filter:blur(0)}
-  18%{opacity:1;transform:translate(0,0) rotate(0) scale(1.08);filter:blur(0)}
-  34%{opacity:1;transform:translate(var(--boom-x,0),var(--boom-y,0)) rotate(var(--boom-r,0deg)) scale(1.05);filter:blur(0)}
-  46%{opacity:1;transform:translate(calc(var(--boom-x,0px)*-.72),calc(var(--boom-y,0px)*-.72)) rotate(calc(var(--boom-r,0deg)*-.65)) scale(.94);filter:blur(0)}
-  61%{opacity:1;transform:translate(calc(var(--boom-x,0px)*1.28),calc(var(--boom-y,0px)*1.28)) rotate(calc(var(--boom-r,0deg)*1.35)) scale(1.02);filter:blur(1px)}
-  76%{opacity:.65;transform:translate(calc(var(--boom-x,0px)*-.28),calc(var(--boom-y,0px)*-.28)) rotate(calc(var(--boom-r,0deg)*-.4)) scale(.72);filter:blur(2px)}
-  100%{opacity:0;transform:translate(var(--boom-x,0),var(--boom-y,0)) rotate(var(--boom-r,0deg)) scale(.12);filter:blur(6px)}
+  0%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+  12%{opacity:1;transform:translate3d(0,-8px,0) rotate(0) scale(1.08)}
+  34%{opacity:1;transform:translate3d(var(--boom-x),var(--boom-y),0) rotate(var(--boom-r)) scale(1.04)}
+  48%{opacity:1;transform:translate3d(calc(var(--boom-x)*-.62),calc(var(--boom-y)*-.62),0) rotate(calc(var(--boom-r)*-.65)) scale(.91)}
+  63%{opacity:1;transform:translate3d(calc(var(--boom-x)*1.12),calc(var(--boom-y)*1.12),0) rotate(calc(var(--boom-r)*1.2)) scale(1.02)}
+  76%{opacity:.88;transform:translate3d(calc(var(--boom-x)*-.18),calc(var(--boom-y)*-.18),0) rotate(calc(var(--boom-r)*-.2)) scale(.78)}
+  100%{opacity:0;transform:translate3d(var(--boom-x),var(--boom-y),0) rotate(var(--boom-r)) scale(.16)}
 }
 @keyframes sigmaScreenShake{
-  0%,100%{transform:translate(0,0) rotate(0)}
-  8%{transform:translate(-13px,8px) rotate(-.7deg)}
-  16%{transform:translate(14px,-9px) rotate(.8deg)}
-  24%{transform:translate(-16px,-7px) rotate(-.9deg)}
-  32%{transform:translate(15px,10px) rotate(.8deg)}
-  40%{transform:translate(-12px,6px) rotate(-.6deg)}
-  48%{transform:translate(12px,-8px) rotate(.7deg)}
-  56%{transform:translate(-9px,-5px) rotate(-.5deg)}
-  64%{transform:translate(9px,6px) rotate(.5deg)}
-  76%{transform:translate(-5px,3px) rotate(-.25deg)}
-  88%{transform:translate(4px,-2px) rotate(.15deg)}
+  0%,100%{transform:translate3d(0,0,0)}
+  10%{transform:translate3d(-10px,6px,0)}
+  20%{transform:translate3d(11px,-7px,0)}
+  30%{transform:translate3d(-12px,-5px,0)}
+  40%{transform:translate3d(11px,7px,0)}
+  50%{transform:translate3d(-9px,5px,0)}
+  60%{transform:translate3d(8px,-5px,0)}
+  72%{transform:translate3d(-5px,3px,0)}
+  86%{transform:translate3d(3px,-2px,0)}
 }
-body.sigma-screen-shake{animation:sigmaScreenShake .95s cubic-bezier(.36,.07,.19,.97) both;transform-origin:center}
-#home-menu-grid.sigma-menu-boom .card{animation:sigmaMenuExplosion 1.65s cubic-bezier(.2,.75,.25,1) both}
-#home-menu-grid.sigma-menu-boom .card:nth-child(6n+1){--boom-x:-155px;--boom-y:-125px;--boom-r:-38deg}
-#home-menu-grid.sigma-menu-boom .card:nth-child(6n+2){--boom-x:0px;--boom-y:-175px;--boom-r:34deg}
-#home-menu-grid.sigma-menu-boom .card:nth-child(6n+3){--boom-x:165px;--boom-y:-115px;--boom-r:42deg}
-#home-menu-grid.sigma-menu-boom .card:nth-child(6n+4){--boom-x:-165px;--boom-y:130px;--boom-r:35deg}
-#home-menu-grid.sigma-menu-boom .card:nth-child(6n+5){--boom-x:0px;--boom-y:175px;--boom-r:-34deg}
-#home-menu-grid.sigma-menu-boom .card:nth-child(6n){--boom-x:160px;--boom-y:135px;--boom-r:-40deg}
-@media(prefers-reduced-motion:reduce){#home-menu-grid.sigma-menu-boom .card,body.sigma-screen-shake,#among-float-btn.unlocked{animation:none!important}}
+body.sigma-screen-shake{animation:sigmaScreenShake .78s cubic-bezier(.36,.07,.19,.97) both;transform-origin:center}
+#home-menu-grid.sigma-menu-boom .card{animation:sigmaMenuExplosion 1.38s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc((var(--card-index,1) - 1)*45ms);will-change:transform,opacity}
+#home-menu-grid.sigma-menu-boom .card:nth-child(6n+1){--boom-x:-145px;--boom-y:-118px;--boom-r:-34deg;--card-index:1}
+#home-menu-grid.sigma-menu-boom .card:nth-child(6n+2){--boom-x:0px;--boom-y:-158px;--boom-r:31deg;--card-index:2}
+#home-menu-grid.sigma-menu-boom .card:nth-child(6n+3){--boom-x:150px;--boom-y:-112px;--boom-r:37deg;--card-index:3}
+#home-menu-grid.sigma-menu-boom .card:nth-child(6n+4){--boom-x:-150px;--boom-y:118px;--boom-r:32deg;--card-index:4}
+#home-menu-grid.sigma-menu-boom .card:nth-child(6n+5){--boom-x:0px;--boom-y:158px;--boom-r:-31deg;--card-index:5}
+#home-menu-grid.sigma-menu-boom .card:nth-child(6n){--boom-x:145px;--boom-y:122px;--boom-r:-37deg;--card-index:6}
+@media(max-width:560px){#home-menu-grid.sigma-menu-boom .card{animation-duration:1.22s}#home-menu-grid.sigma-menu-boom .card:nth-child(6n+1){--boom-x:-70px;--boom-y:-100px}#home-menu-grid.sigma-menu-boom .card:nth-child(6n+2){--boom-x:0px;--boom-y:-130px}#home-menu-grid.sigma-menu-boom .card:nth-child(6n+3){--boom-x:70px;--boom-y:-100px}#home-menu-grid.sigma-menu-boom .card:nth-child(6n+4){--boom-x:-70px;--boom-y:100px}#home-menu-grid.sigma-menu-boom .card:nth-child(6n+5){--boom-x:0px;--boom-y:130px}#home-menu-grid.sigma-menu-boom .card:nth-child(6n){--boom-x:70px;--boom-y:100px}}
+@media(prefers-reduced-motion:reduce){#home-menu-grid.sigma-menu-boom:before,#home-menu-grid.sigma-menu-boom:after,#home-menu-grid.sigma-menu-boom .card,body.sigma-screen-shake,#among-float-btn.unlocked{animation:none!important}}
 
 </style>
 </head>
@@ -399,24 +404,25 @@ const plushSound=new Audio('plush-button.mp3');const roleSound=new Audio('among-
   timer=setTimeout(()=>{taps=0},2500);
  });
 })();
+let sigmaExplosionBusy=false;
 function explodeHomeMenu(){
  const menu=$('home-menu-grid');
- if(!menu)return;
- // Llevar el menú a la vista antes de iniciar la animación.
+ if(!menu||sigmaExplosionBusy)return;
+ sigmaExplosionBusy=true;
  window.scrollTo({top:0,behavior:'smooth'});
  setTimeout(()=>{
   menu.classList.remove('sigma-menu-boom');
   document.body.classList.remove('sigma-screen-shake');
   void menu.offsetWidth;
-  void document.body.offsetWidth;
   menu.classList.add('sigma-menu-boom');
   document.body.classList.add('sigma-screen-shake');
-  const lastCard=menu.querySelector('.card:last-child');
-  let finished=false;
-  const reset=()=>{if(finished)return;finished=true;menu.classList.remove('sigma-menu-boom');document.body.classList.remove('sigma-screen-shake')};
-  if(lastCard)lastCard.addEventListener('animationend',reset,{once:true});
-  setTimeout(reset,1900);
- },320);
+  // Limpieza única: evita que una segunda activación deje clases pegadas.
+  setTimeout(()=>{
+   menu.classList.remove('sigma-menu-boom');
+   document.body.classList.remove('sigma-screen-shake');
+   sigmaExplosionBusy=false;
+  },1750);
+ },300);
 }
 function amongReport(){
  const b=$('among-float-btn');
