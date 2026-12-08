@@ -696,16 +696,123 @@ body[data-theme="volcanic"] .card{box-shadow:0 14px 34px #09030788,inset 0 1px #
 body[data-theme="volcanic"] .btn{background:linear-gradient(110deg,#a82f27,#f15a32 52%,#ffad4d);color:#250d0a;box-shadow:0 0 18px #ff633d33}
 @media(prefers-reduced-motion:reduce){#aurora-atmosphere:before,#aurora-atmosphere:after,#volcanic-atmosphere:before,#volcanic-atmosphere:after,.tool.section-ripple,.tool.section-flip,.tool.section-burst{animation:none!important}}
 
+
+/* MATRIX X2 — lluvia de código, profundidad digital y acabado HUD */
+body[data-theme="matrix"]{
+ --bg:#020a05;--panel:#091b10;--panel2:#102b19;--line:#287044;
+ --accent:#43ff78;--cyan:#baffc9;
+ background:radial-gradient(ellipse at 50% 0%,#123c20 0%,#06170c 42%,#020805 100%)!important;
+}
+body[data-theme="matrix"]::before{
+ opacity:.38!important;
+ background-image:linear-gradient(90deg,transparent 49.85%,#51ff8520 50%,transparent 50.15%),repeating-linear-gradient(0deg,#50ff7608 0 1px,transparent 1px 5px),radial-gradient(ellipse at 50% 45%,#24ff6720,transparent 68%)!important;
+ background-size:100% 100%,100% 5px,100% 100%!important;
+ animation:matrixAmbient 18s ease-in-out infinite alternate!important;
+}
+@keyframes matrixAmbient{to{background-position:0 0,0 80px,0 0;filter:hue-rotate(12deg)}}
+#matrix-rain{opacity:.78!important}
+#matrix-rain:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,#37ff7510 1px,transparent 1px),linear-gradient(0deg,#37ff7509 1px,transparent 1px);
+ background-size:52px 52px;opacity:.34;
+ mask-image:linear-gradient(180deg,#000,transparent 92%);
+}
+.matrix-code{
+ position:absolute;top:-115%;display:block;width:clamp(9px,1.2vw,15px);
+ color:#70ff91;font:700 clamp(10px,1.15vw,14px)/1.38 ui-monospace,SFMono-Regular,Consolas,monospace;
+ letter-spacing:2px;overflow-wrap:anywhere;word-break:break-all;
+ writing-mode:vertical-rl;text-orientation:upright;white-space:normal;
+ text-shadow:0 0 5px #39ff72,0 0 13px #39ff7277;
+ opacity:.52;animation:matrixCodeFall linear infinite;will-change:transform;
+}
+.matrix-code:nth-child(1){left:2%;animation-duration:16s;animation-delay:-9s}
+.matrix-code:nth-child(2){left:7%;animation-duration:21s;animation-delay:-4s;opacity:.32}
+.matrix-code:nth-child(3){left:12%;animation-duration:13s;animation-delay:-11s}
+.matrix-code:nth-child(4){left:17%;animation-duration:19s;animation-delay:-6s;opacity:.4}
+.matrix-code:nth-child(5){left:22%;animation-duration:15s;animation-delay:-2s}
+.matrix-code:nth-child(6){left:27%;animation-duration:23s;animation-delay:-15s;opacity:.3}
+.matrix-code:nth-child(7){left:32%;animation-duration:14s;animation-delay:-8s}
+.matrix-code:nth-child(8){left:37%;animation-duration:18s;animation-delay:-12s;opacity:.36}
+.matrix-code:nth-child(9){left:42%;animation-duration:12s;animation-delay:-5s}
+.matrix-code:nth-child(10){left:47%;animation-duration:22s;animation-delay:-17s;opacity:.3}
+.matrix-code:nth-child(11){left:52%;animation-duration:16s;animation-delay:-7s}
+.matrix-code:nth-child(12){left:57%;animation-duration:20s;animation-delay:-13s;opacity:.38}
+.matrix-code:nth-child(13){left:62%;animation-duration:13s;animation-delay:-3s}
+.matrix-code:nth-child(14){left:67%;animation-duration:24s;animation-delay:-18s;opacity:.3}
+.matrix-code:nth-child(15){left:72%;animation-duration:15s;animation-delay:-10s}
+.matrix-code:nth-child(16){left:77%;animation-duration:19s;animation-delay:-5s;opacity:.4}
+.matrix-code:nth-child(17){left:82%;animation-duration:14s;animation-delay:-12s}
+.matrix-code:nth-child(18){left:87%;animation-duration:22s;animation-delay:-8s;opacity:.34}
+.matrix-code:nth-child(19){left:92%;animation-duration:17s;animation-delay:-14s}
+.matrix-code:nth-child(20){left:97%;animation-duration:20s;animation-delay:-6s;opacity:.3}
+.matrix-code:nth-child(21){left:25%;animation-duration:26s;animation-delay:-19s;opacity:.22}
+.matrix-code:nth-child(22){left:75%;animation-duration:25s;animation-delay:-16s;opacity:.22}
+@keyframes matrixCodeFall{from{transform:translate3d(0,-5vh,0)}to{transform:translate3d(0,225vh,0)}}
+body[data-theme="matrix"] .hero{position:relative}
+body[data-theme="matrix"] .hero:before{
+ content:"SYSTEM ONLINE  //  DIGITAL REALITY";display:inline-flex;align-items:center;
+ margin:0 0 12px;padding:6px 10px;border:1px solid #39e66b66;border-radius:5px;
+ color:#8dffa9;background:#06170dcc;font:700 9px/1.2 ui-monospace,monospace;
+ letter-spacing:.18em;box-shadow:0 0 16px #39e66b18;
+}
+body[data-theme="matrix"] .hero h2{
+ color:#d4ffdc!important;letter-spacing:.015em;
+ text-shadow:0 0 5px #54ff80,0 0 18px #39e66b99,0 0 38px #39e66b55!important;
+}
+body[data-theme="matrix"] .hero p{color:#b2d9ba}
+body[data-theme="matrix"] .card{
+ background:linear-gradient(145deg,#102a19f5 0%,#07150cf7 72%,#0b2112f5)!important;
+ border:1px solid #286a40!important;border-radius:15px;
+ box-shadow:inset 0 1px #8dff9c16,0 12px 34px #0009,0 0 22px #39e66b13!important;
+}
+body[data-theme="matrix"] .card:after{
+ content:"";position:absolute;inset:7px;border:1px solid #5aff7b12;border-radius:10px;
+ pointer-events:none;mask-image:linear-gradient(135deg,#000,transparent 65%);
+}
+body[data-theme="matrix"] .card .icon{
+ background:linear-gradient(145deg,#1b6937,#0a2815)!important;
+ border:1px solid #61ff8a88;box-shadow:inset 0 0 16px #39e66b22,0 0 17px #39e66b25;
+}
+body[data-theme="matrix"] .btn{
+ background:linear-gradient(110deg,#0b5428,#1ca94c 55%,#58ff82)!important;
+ color:#031008!important;border:1px solid #8dffab88;
+ box-shadow:0 0 15px #39e66b38,inset 0 1px #d7ffe2aa!important;
+}
+body[data-theme="matrix"] .btn.secondary,body[data-theme="matrix"] .back{
+ background:linear-gradient(110deg,#0b2112,#123a20)!important;color:#caffd4!important;
+ border:1px solid #3e9d5b!important;
+}
+body[data-theme="matrix"] header{
+ background:linear-gradient(90deg,#020b06f2,#082111ed,#020b06f2)!important;
+ border-bottom:1px solid #39e66b77;box-shadow:0 5px 28px #0008,0 1px #39e66b22;
+}
+body[data-theme="matrix"] .panel,body[data-theme="matrix"] .picker-card{
+ background:linear-gradient(145deg,#0c2113f5,#06130bf7)!important;
+ border-color:#2c7544!important;box-shadow:0 12px 35px #0008,inset 0 1px #6dff8a18;
+}
+body[data-theme="matrix"] .field input,body[data-theme="matrix"] .field select{
+ border-color:#34764a!important;box-shadow:inset 0 0 12px #39e66b0c;
+}
+body[data-theme="matrix"] footer{color:#78a987;border-color:#245b36}
+@media(max-width:560px){
+ #matrix-rain{opacity:.52!important}
+ .matrix-code{font-size:10px;letter-spacing:1px;opacity:.34}
+ body[data-theme="matrix"] .card{background:linear-gradient(145deg,#0c2414f7,#06120bf9)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .matrix-code,body[data-theme="matrix"]::before{animation:none!important}
+}
+
 </style>
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
 
 <div id="nebula-atmosphere" aria-hidden="true"><span class="nebula-orb orb-a"></span><span class="nebula-orb orb-b"></span><span class="nebula-orb orb-c"></span><span class="nebula-orbit orbit-a"></span><span class="nebula-orbit orbit-b"></span></div>
-<div id="matrix-rain" aria-hidden="true"><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span></div><div id="sonic-world" aria-hidden="true"><span class="sonic-cloud c1"></span><span class="sonic-cloud c2"></span><div class="sonic-mountains"><span class="sonic-mountain peak-a"></span><span class="sonic-mountain peak-b"></span><span class="sonic-mountain peak-c"></span><span class="sonic-waterfall fall-a"></span><span class="sonic-waterfall fall-b"></span><span class="sonic-waterfall fall-c"></span></div><div class="sonic-flowers" aria-hidden="true"><i class="flower f1"></i><i class="flower f2"></i><i class="flower f3"></i><i class="flower f4"></i><i class="flower f5"></i><i class="flower f6"></i><i class="flower f7"></i><i class="flower f8"></i><i class="flower f9"></i><i class="flower f10"></i><i class="flower f11"></i><i class="flower f12"></i></div><img class="sonic-character sonic-main" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-sonic.webp" alt=""><img class="sonic-character sonic-tails" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-tails.webp" alt=""></div><div id="gta6-atmosphere" aria-hidden="true"><div class="gta-city-haze"></div><div class="gta-skyline gta-skyline-back"></div><div class="gta-skyline gta-skyline-front"></div><div class="gta-road"><i></i><i></i><i></i></div><div class="gta-palm gta-palm-left"></div><div class="gta-palm gta-palm-right"></div></div><div id="sunset-clouds" aria-hidden="true"><span class="sunset-cloud cloud-a"></span><span class="sunset-cloud cloud-b"></span><span class="sunset-cloud cloud-c"></span></div><div id="gta6-sun" aria-hidden="true"></div><div id="aurora-atmosphere" aria-hidden="true"></div><div id="volcanic-atmosphere" aria-hidden="true"></div>
+<div id="matrix-rain" aria-hidden="true"><span class="matrix-code">0101011010010110</span><span class="matrix-code">1011010011100101</span><span class="matrix-code">0010111010101101</span><span class="matrix-code">1100101011010011</span><span class="matrix-code">0110100111011010</span><span class="matrix-code">1001011010011101</span><span class="matrix-code">1010010110100110</span><span class="matrix-code">0101101001110101</span><span class="matrix-code">1101010010111010</span><span class="matrix-code">0011010110101101</span><span class="matrix-code">1011100101010011</span><span class="matrix-code">0110011010110101</span><span class="matrix-code">1001101011010010</span><span class="matrix-code">0100111010011011</span><span class="matrix-code">1110010101101001</span><span class="matrix-code">0011011010010110</span><span class="matrix-code">1010110011101001</span><span class="matrix-code">0111001011010010</span><span class="matrix-code">1100101101001011</span><span class="matrix-code">0010110101110010</span><span class="matrix-code">1011001010110101</span><span class="matrix-code">0101011100101101</span></div><div id="sonic-world" aria-hidden="true"><span class="sonic-cloud c1"></span><span class="sonic-cloud c2"></span><div class="sonic-mountains"><span class="sonic-mountain peak-a"></span><span class="sonic-mountain peak-b"></span><span class="sonic-mountain peak-c"></span><span class="sonic-waterfall fall-a"></span><span class="sonic-waterfall fall-b"></span><span class="sonic-waterfall fall-c"></span></div><div class="sonic-flowers" aria-hidden="true"><i class="flower f1"></i><i class="flower f2"></i><i class="flower f3"></i><i class="flower f4"></i><i class="flower f5"></i><i class="flower f6"></i><i class="flower f7"></i><i class="flower f8"></i><i class="flower f9"></i><i class="flower f10"></i><i class="flower f11"></i><i class="flower f12"></i></div><img class="sonic-character sonic-main" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-sonic.webp" alt=""><img class="sonic-character sonic-tails" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-tails.webp" alt=""></div><div id="gta6-atmosphere" aria-hidden="true"><div class="gta-city-haze"></div><div class="gta-skyline gta-skyline-back"></div><div class="gta-skyline gta-skyline-front"></div><div class="gta-road"><i></i><i></i><i></i></div><div class="gta-palm gta-palm-left"></div><div class="gta-palm gta-palm-right"></div></div><div id="sunset-clouds" aria-hidden="true"><span class="sunset-cloud cloud-a"></span><span class="sunset-cloud cloud-b"></span><span class="sunset-cloud cloud-c"></span></div><div id="gta6-sun" aria-hidden="true"></div><div id="aurora-atmosphere" aria-hidden="true"></div><div id="volcanic-atmosphere" aria-hidden="true"></div>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 2.1"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 2.1 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 2.2"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 2.2 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -730,7 +837,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 2.1 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 2.1 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 2.2 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 2.2 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -930,7 +1037,7 @@ window.sigmaContinueBeta=function(){
  <div class="panel"><h3>2. Sello OptiJuegos</h3><p class="hint">Se intenta descargar una imagen pública del perfil de OptiJuegos e incorporarla al paquete como recurso y objeto de escena. La estructura de objetos puede variar entre versiones de Funky Maker; probá siempre la copia exportada.</p><p class="small">La imagen se incorpora desde una URL pública. Si el servidor impide la descarga desde el navegador, la optimización seguirá y te avisará.</p></div>
 </section>
 </main>
-<footer>SIGMA FMM TOOL · Beta 2.1 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
+<footer>SIGMA FMM TOOL · Beta 2.2 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
