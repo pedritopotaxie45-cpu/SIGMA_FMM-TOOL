@@ -512,9 +512,14 @@ body[data-theme="optijuegos"] .btn.primary{
  background:#217346!important;border-color:#185c37!important;color:#fff!important;
 }
 body[data-theme="optijuegos"] .btn.secondary{background:#e8efea!important;color:#24563a!important}
-body[data-theme="optijuegos"]{color-scheme:light}
+:root:has(body[data-theme="optijuegos"]){color-scheme:light!important}
+html:has(body[data-theme="optijuegos"]),body[data-theme="optijuegos"]{color-scheme:light!important;accent-color:#217346!important}
+body[data-theme="optijuegos"] select,
+body[data-theme="optijuegos"] select:focus,
 body[data-theme="optijuegos"] select option,
-body[data-theme="optijuegos"] select optgroup{background:#fff!important;color:#202823!important}
+body[data-theme="optijuegos"] select optgroup{color-scheme:light!important;background-color:#fff!important;color:#202823!important;-webkit-text-fill-color:#202823!important}
+body[data-theme="optijuegos"] select option:checked,
+body[data-theme="optijuegos"] select option:hover{background-color:#dcefe3!important;color:#173d28!important}
 body[data-theme="optijuegos"] input,
 body[data-theme="optijuegos"] select,
 body[data-theme="optijuegos"] textarea{
