@@ -183,6 +183,80 @@ body.sigma-screen-shake{animation:sigmaScreenShake .78s cubic-bezier(.36,.07,.19
 @media(max-width:560px){#home-menu-grid.sigma-menu-boom .card{animation-duration:1.22s}#home-menu-grid.sigma-menu-boom .card:nth-child(6n+1){--boom-x:-70px;--boom-y:-100px}#home-menu-grid.sigma-menu-boom .card:nth-child(6n+2){--boom-x:0px;--boom-y:-130px}#home-menu-grid.sigma-menu-boom .card:nth-child(6n+3){--boom-x:70px;--boom-y:-100px}#home-menu-grid.sigma-menu-boom .card:nth-child(6n+4){--boom-x:-70px;--boom-y:100px}#home-menu-grid.sigma-menu-boom .card:nth-child(6n+5){--boom-x:0px;--boom-y:130px}#home-menu-grid.sigma-menu-boom .card:nth-child(6n){--boom-x:70px;--boom-y:100px}}
 @media(prefers-reduced-motion:reduce){#home-menu-grid.sigma-menu-boom:before,#home-menu-grid.sigma-menu-boom:after,#home-menu-grid.sigma-menu-boom .card,body.sigma-screen-shake,#among-float-btn.unlocked{animation:none!important}}
 
+
+/* ═══════════════ SIGMA VISUAL SYSTEM · THEME WORLDS ═══════════════ */
+body[data-theme]{isolation:isolate;position:relative;transition:background .7s ease,color .35s ease}
+body[data-theme]::before,body[data-theme]::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
+body[data-theme]::before{opacity:.8;mix-blend-mode:screen;animation:sigmaAtmosphere 24s ease-in-out infinite alternate}
+body[data-theme]::after{opacity:.2;background-image:radial-gradient(circle at 12% 22%,var(--cyan) 0 1px,transparent 1.8px),radial-gradient(circle at 76% 68%,var(--accent) 0 1px,transparent 2px),radial-gradient(circle at 44% 86%,var(--cyan) 0 1px,transparent 2px);background-size:190px 170px,230px 210px,270px 240px;animation:sigmaDust 38s linear infinite}
+@keyframes sigmaAtmosphere{0%{transform:translate3d(-1.5%,0,0) scale(1);background-position:0% 20%}100%{transform:translate3d(1.5%,-1%,0) scale(1.05);background-position:100% 80%}}
+@keyframes sigmaDust{to{background-position:190px -170px,-230px 210px,270px -240px}}
+header,.wrap,footer{position:relative;z-index:2}
+body[data-theme] .card{position:relative;overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s,background .35s}
+body[data-theme] .card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--cyan),transparent);transform:translateX(-110%);transition:transform .65s ease;z-index:2}
+body[data-theme] .card:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 20px 48px #0007,0 0 25px color-mix(in srgb,var(--accent) 20%,transparent);border-color:var(--accent)}
+body[data-theme] .card:hover:before{transform:translateX(110%)}
+body[data-theme] .card .icon{transition:transform .45s cubic-bezier(.2,1.4,.4,1),box-shadow .35s;animation:sigmaIconBreathe 4.8s ease-in-out infinite}
+body[data-theme] .card:hover .icon{transform:translateY(-4px) rotate(-7deg) scale(1.12);box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 28%,transparent)}
+@keyframes sigmaIconBreathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.2)}}
+body[data-theme] .hero h2{background:linear-gradient(100deg,var(--text),var(--accent),var(--cyan));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sigmaTitleFlow 9s ease-in-out infinite alternate}
+@keyframes sigmaTitleFlow{to{background-position:100% center}}
+body[data-theme] .btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .25s,filter .25s}
+body[data-theme] .btn:after{content:"";position:absolute;z-index:-1;top:-60%;left:-65%;width:38%;height:220%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff35,transparent);transition:left .55s ease}
+body[data-theme] .btn:hover:after{left:135%}
+body[data-theme] .btn:hover{transform:translateY(-2px);box-shadow:0 11px 28px color-mix(in srgb,var(--accent) 32%,transparent)}
+body[data-theme] .choice{transition:transform .22s ease,border-color .22s,box-shadow .22s}
+body[data-theme] .choice:hover{transform:translateY(-3px) scale(1.025)}
+/* SIGMA: identidad principal, aurora violeta/cian y órbitas */
+body[data-theme="sigma"]{--bg:#090b19;--panel:#151a31;--panel2:#202746;--line:#424b78;--accent:#9b83ff;--cyan:#54e8f4;background:radial-gradient(ellipse at 50% -18%,#493b85 0,transparent 48%),linear-gradient(145deg,#090b19,#11142b 55%,#0b1d2b)}
+body[data-theme="sigma"]::before{background:radial-gradient(ellipse at 16% 35%,#8d70ff38 0,transparent 34%),radial-gradient(ellipse at 82% 64%,#31d9ee26 0,transparent 36%),conic-gradient(from 180deg at 50% 50%,transparent,#8d70ff0d,transparent,#31d9ee12,transparent)}
+body[data-theme="sigma"] .logo{border-color:#a998ff;box-shadow:0 0 0 4px #9b83ff18,0 0 28px #8e7bff88;animation:sigmaLogoPulse 4s ease-in-out infinite}
+@keyframes sigmaLogoPulse{0%,100%{box-shadow:0 0 0 4px #9b83ff18,0 0 20px #8e7bff55}50%{box-shadow:0 0 0 8px #9b83ff0c,0 0 36px #50d9ed99}}
+body[data-theme="sigma"] .card{background:linear-gradient(145deg,#202747ee,#11172cee);border-color:#414b78}
+body[data-theme="sigma"] .card .icon{background:linear-gradient(145deg,#493c83,#1d5268);box-shadow:inset 0 0 18px #a99aff20}
+body[data-theme="sigma"] .btn{background:linear-gradient(105deg,#7863ed,#4d9fe9 58%,#32bfc9);box-shadow:0 8px 24px #6b65ed44}
+body[data-theme="sigma"] .headTag{border-color:#7568b8;color:#dcd5ff;background:#8d70ff12}
+/* CYBER: rejilla tecnológica y pulsos eléctricos */
+body[data-theme="cyber"]{background:linear-gradient(145deg,#050b18,#071b2c 55%,#07111f)}
+body[data-theme="cyber"]::before{background:repeating-linear-gradient(0deg,transparent 0 39px,#00e5ff0b 40px),repeating-linear-gradient(90deg,transparent 0 39px,#00e5ff0b 40px),linear-gradient(120deg,transparent 35%,#00e5ff14 50%,transparent 65%);background-size:auto,auto,220% 220%;animation:cyberScan 12s linear infinite}
+@keyframes cyberScan{to{background-position:0 40px,40px 0,220% 0}}
+body[data-theme="cyber"] .card{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);background:linear-gradient(145deg,#10253c,#091727);border-color:#17617a}
+body[data-theme="cyber"] .card .icon{background:#0c3d50;border:1px solid #00e5ff55}
+body[data-theme="cyber"] .btn{background:linear-gradient(100deg,#007f9c,#00c9d8);box-shadow:0 0 20px #00d9ff35}
+/* SUNSET: horizonte cálido y bruma que se mueve */
+body[data-theme="sunset"]{background:linear-gradient(160deg,#1a1024,#321a35 55%,#21152a)}
+body[data-theme="sunset"]::before{background:radial-gradient(circle at 82% 18%,#ffc36b55 0 5%,#ff7b5433 10%,transparent 26%),radial-gradient(ellipse at 15% 75%,#d83c7540,transparent 38%),linear-gradient(160deg,transparent 45%,#ff9a4a12 70%,transparent);background-size:150% 150%;animation:sunsetGlow 17s ease-in-out infinite alternate}
+@keyframes sunsetGlow{to{background-position:100% 0,0 100%,100% 50%}}
+body[data-theme="sunset"] .card{background:linear-gradient(155deg,#49283fee,#25182fee);border-color:#8d4b68}
+body[data-theme="sunset"] .card .icon{background:linear-gradient(145deg,#87445f,#63394e)}
+body[data-theme="sunset"] .btn{background:linear-gradient(105deg,#e85b67,#ff9b52,#eac16d);color:#241323}
+/* MATRIX: lluvia digital en columnas */
+body[data-theme="matrix"]{background:linear-gradient(145deg,#041009,#071b10 55%,#06130c)}
+body[data-theme="matrix"]::before{opacity:.55;background:repeating-linear-gradient(90deg,transparent 0 28px,#39e66b12 29px,#39e66b12 30px,transparent 31px 58px),linear-gradient(180deg,transparent,#39e66b12,transparent);background-size:auto,100% 200%;animation:matrixRain 13s linear infinite}
+@keyframes matrixRain{to{background-position:0 0,0 200%}}
+body[data-theme="matrix"] .card{background:linear-gradient(145deg,#102719f2,#09190ff2);border-color:#28633b}
+body[data-theme="matrix"] .card .icon{background:#164a2a;border:1px solid #39e66b44}
+body[data-theme="matrix"] .btn{background:linear-gradient(100deg,#147c3b,#39e66b);color:#041009}
+/* ICE: aurora polar y destellos helados */
+body[data-theme="ice"]{background:linear-gradient(145deg,#071725,#0b263a 55%,#102f46)}
+body[data-theme="ice"]::before{background:radial-gradient(ellipse at 20% 25%,#a8f0ff36,transparent 34%),radial-gradient(ellipse at 78% 70%,#69bfff32,transparent 35%),linear-gradient(120deg,transparent 35%,#ffffff0c 50%,transparent 65%);background-size:160% 160%;animation:iceAurora 20s ease-in-out infinite alternate}
+@keyframes iceAurora{to{background-position:100% 0,0 100%,100% 50%}}
+body[data-theme="ice"] .card{background:linear-gradient(145deg,#17374fee,#0d2235ee);border-color:#3c7898}
+body[data-theme="ice"] .card .icon{background:linear-gradient(145deg,#285b7b,#1c7890)}
+body[data-theme="ice"] .btn{background:linear-gradient(100deg,#3b8fca,#70d9ed);color:#061a2b}
+/* GTA 6 conserva su atardecer, con reflejos y acabado cinematográfico */
+body[data-theme="gta"]::before{background:linear-gradient(110deg,transparent 25%,#ff4fa312 48%,transparent 70%),radial-gradient(ellipse at 50% 100%,#ff9b4518,transparent 42%);background-size:220% 100%,100% 100%;animation:gta6Reflections 16s ease-in-out infinite alternate}
+@keyframes gta6Reflections{to{background-position:100% 0,0 0}}
+body[data-theme="gta"] .hero h2{text-shadow:0 0 24px #ff4fa344}
+body[data-theme="gta"] .card .icon{box-shadow:0 0 22px #ff4fa322}
+body[data-theme="gta"] .btn{filter:saturate(1.12)}
+/* Entrada de herramientas: dos movimientos nuevos */
+.tool.section-orbit{animation:sectionOrbit .72s cubic-bezier(.18,.85,.25,1) both}
+.tool.section-elastic{animation:sectionElastic .78s cubic-bezier(.2,1.35,.35,1) both}
+@keyframes sectionOrbit{0%{opacity:0;transform:translate(30px,18px) rotate(3deg) scale(.94);filter:blur(4px)}70%{opacity:1;transform:translate(-4px,-2px) rotate(-.6deg) scale(1.01);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes sectionElastic{0%{opacity:0;transform:scale(.82) translateY(22px)}55%{opacity:1;transform:scale(1.035) translateY(-5px)}75%{transform:scale(.985) translateY(2px)}100%{transform:scale(1) translateY(0)}}
+@media(prefers-reduced-motion:reduce){body[data-theme]::before,body[data-theme]::after,body[data-theme] .hero h2,body[data-theme] .card .icon,body[data-theme] .logo,body[data-theme] .btn,body[data-theme] .card{animation:none!important;transition:none!important}.tool.section-orbit,.tool.section-elastic{animation:none!important}}
+
 </style>
 </head>
 <body class="beta-locked">
@@ -225,6 +299,8 @@ body.sigma-screen-shake{animation:sigmaScreenShake .78s cubic-bezier(.36,.07,.19
    <button class="choice" data-animation-value="zoom" aria-pressed="false">🔎<br>Zoom</button>
    <button class="choice" data-animation-value="bounce" aria-pressed="false">🪀<br>Bounce</button>
    <button class="choice" data-animation-value="glitch" aria-pressed="false">⚡<br>Glitch</button>
+   <button class="choice" data-animation-value="orbit" aria-pressed="false">🪐<br>Orbit</button>
+   <button class="choice" data-animation-value="elastic" aria-pressed="false">🌀<br>Elastic</button>
   </div>
   <div class="picker-actions"><button class="btn secondary" id="theme-bar-close" type="button">Cerrar</button></div>
  </div>
@@ -354,7 +430,7 @@ let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
   animationChoices.querySelectorAll('[data-animation-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.animationValue===value)));
  }
  let savedAnimation='fade';try{savedAnimation=localStorage.getItem('sigma-animation')||'fade'}catch(e){}
- if(!['fade','slide','zoom','bounce','glitch'].includes(savedAnimation))savedAnimation='fade';chooseAnimation(savedAnimation);
+ if(!['fade','slide','zoom','bounce','glitch','orbit','elastic'].includes(savedAnimation))savedAnimation='fade';chooseAnimation(savedAnimation);
  animationChoices.querySelectorAll('[data-animation-value]').forEach(b=>b.addEventListener('click',()=>chooseAnimation(b.dataset.animationValue)));
 })();
 
@@ -367,14 +443,16 @@ async function openTool(name,trigger){
    slide:[{opacity:1,transform:'translateX(0) scale(1)'},{opacity:0,transform:'translateX(42px) scale(.96)'}],
    zoom:[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.55)'}],
    bounce:[{opacity:1,transform:'translateY(0) scale(1)'},{opacity:1,transform:'translateY(-12px) scale(1.12)',offset:.55},{opacity:0,transform:'translateY(18px) scale(.85)'}],
-   glitch:[{opacity:1,transform:'translateX(0)',filter:'none'},{opacity:1,transform:'translateX(-6px)',filter:'hue-rotate(90deg)'},{opacity:1,transform:'translateX(6px)',filter:'hue-rotate(-90deg)'},{opacity:0,transform:'translateX(0)',filter:'blur(3px)'}]
+   glitch:[{opacity:1,transform:'translateX(0)',filter:'none'},{opacity:1,transform:'translateX(-6px)',filter:'hue-rotate(90deg)'},{opacity:1,transform:'translateX(6px)',filter:'hue-rotate(-90deg)'},{opacity:0,transform:'translateX(0)',filter:'blur(3px)'}],
+   orbit:[{opacity:1,transform:'translate(0,0) rotate(0deg) scale(1)'},{opacity:1,transform:'translate(12px,-8px) rotate(8deg) scale(1.08)',offset:.55},{opacity:0,transform:'translate(-28px,16px) rotate(-10deg) scale(.82)'}],
+   elastic:[{opacity:1,transform:'scale(1)'},{opacity:1,transform:'scale(1.18)',offset:.38},{opacity:1,transform:'scale(.88)',offset:.68},{opacity:0,transform:'scale(1.04)'}]
   };
   try{await trigger.animate(effects[chosenAnimation]||effects.fade,{duration:480,easing:'cubic-bezier(.2,.8,.2,1)',fill:'none'}).finished}catch(e){}
  }
  $('home').classList.add('hidden');document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));
  target.classList.add('active');
  const animationClass='section-'+chosenAnimation;
- target.classList.remove('section-fade','section-slide','section-zoom','section-bounce','section-glitch');
+ target.classList.remove('section-fade','section-slide','section-zoom','section-bounce','section-glitch','section-orbit','section-elastic');
  void target.offsetWidth;target.classList.add(animationClass);
  target.addEventListener('animationend',e=>{if(e.target===target)target.classList.remove(animationClass)},{once:true});
  window.scrollTo({top:0,behavior:'smooth'});
