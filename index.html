@@ -935,6 +935,10 @@ body.ldm-mode[data-theme="sonic"] #sonic-world:after{opacity:.72}
 }
 
 </style>
+
+<style>
+.dorado-menu-card{position:relative;overflow:hidden;border:1px solid #d9aa45!important;background:linear-gradient(145deg,rgba(255,218,112,.13),rgba(36,24,7,.22))!important}.dorado-menu-card:before{content:"";position:absolute;inset:-60% 35%;background:linear-gradient(90deg,transparent,#ffe7a455,transparent);transform:rotate(28deg);animation:doradoShine 5s ease-in-out infinite;pointer-events:none}@keyframes doradoShine{0%,65%,100%{translate:-120% 0}35%{translate:120% 0}}.dorado-stage{display:flex;align-items:center;flex-direction:column;gap:12px;text-align:center;padding:24px}.dorado-squash{display:grid;place-items:center;width:min(76vw,420px);aspect-ratio:1;border:2px solid #d6a63c;border-radius:26px;padding:10px;background:radial-gradient(circle,#fff1b8,#6c4815);box-shadow:0 12px 40px #0005;cursor:pointer;touch-action:manipulation}.dorado-squash img{width:100%;height:100%;object-fit:contain;border-radius:16px;user-select:none;pointer-events:none}.dorado-squash.is-squashing img{animation:doradoSquash .42s cubic-bezier(.2,.8,.25,1)}@keyframes doradoSquash{0%{transform:scale(1,1)}22%{transform:scale(1.18,.48) translateY(16px)}42%{transform:scale(.92,1.12)}62%{transform:scale(1.08,.82)}80%{transform:scale(.97,1.04)}100%{transform:scale(1,1)}}.dorado-caption{letter-spacing:.18em;color:#e8bd59;text-shadow:0 2px 14px #b57b20}@media(prefers-reduced-motion:reduce){.dorado-menu-card:before{animation:none}.dorado-squash.is-squashing img{animation-duration:.12s}}
+</style>
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -1035,10 +1039,17 @@ window.sigmaContinueBeta=function(){
   <article class="card"><div class="icon">🎧</div><h3>Juntar canciones</h3><p>Mezclá Inst, Voice Player y Voice Enemy para que suenen al mismo tiempo. Ajustá volumen e inicio de cada pista.</p><button class="btn" onclick="openTool('audio',this)">Mezclar audio</button></article>
   <article class="card"><div class="icon">🧩</div><h3>Funkin to Funky</h3><p>Crea tus spritesheets aquí. Herramienta externa para preparar spritesheets para tus proyectos.</p><a class="btn" href="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:auto">Entra a Funkin to Funky ↗</a><span class="small" style="margin-top:10px;text-align:center">Mención honorífica: Abelitogamer</span></article>
  </div>
+
+  <article class="card dorado-menu-card"><div class="icon" style="background:linear-gradient(135deg,#fff1a8,#c58b20);color:#4a2d00">🌟</div><h3>Dorado Gamer</h3><p>Un rincón secreto para el caos dorado. Entrá y probá el aplastón.</p><button class="btn" type="button" onclick="openTool('dorado-gamer',this)">Entrar</button></article>
  <div class="panel hidden" id="among-easter"><h3>Easter egg secreto</h3><p class="hint">¡Tocá el peluche para activar los dos sonidos y la animación de aplastamiento!</p><div class="plush-easter"><button class="plush-trigger" id="among-btn" onclick="amongReport()" aria-label="Activar easter egg"><img src="easter-plush.png" alt="Peluche rojo de Among Us con gorra y uniforme"></button><div class="plush-copy"><strong>PELUCHE REPORTADOR</strong><p class="hint">Incluye el sonido del peluche y el efecto de revelación de rol. Cada toque reproduce ambos efectos.</p><span id="among-status" class="small" aria-live="polite">Esperando que lo toques…</span></div></div></div>
  <div class="panel"><h3>Antes de empezar</h3><p class="hint">Usá copias de seguridad. La fusión de charts necesita archivos del mismo formato y una sincronización compatible. La mezcla de audio exporta un WAV estéreo.</p></div>
 </section>
 
+
+<section id="tool-dorado-gamer" class="tool dorado-gamer-tool">
+ <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🌟 Dorado Gamer</h2></div>
+ <div class="panel dorado-stage"><p class="hint">Tocá la imagen para activar el aplastón.</p><button type="button" id="dorado-squash" class="dorado-squash" aria-label="Aplastar Dorado Gamer"><img src="dorado-gamer.webp" alt="Personaje rosa sobre una figura dorada" loading="lazy" decoding="async"></button><strong class="dorado-caption">DORADO GAMER</strong><span class="small">Tocá para aplastar · sonido incluido</span></div>
+</section>
 <section id="tool-guide" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>📘 Guía para principiantes</h2></div>
  <div class="panel"><div class="eyebrow">BIENVENIDO A SIGMA</div><h3>Empezá por acá</h3><p class="hint">SIGMA reúne utilidades para preparar recursos de Funky Maker Mobile y Friday Night Funkin'. Abrí una herramienta, cargá tus archivos, ajustá las opciones y esperá a que termine el procesamiento.</p><ol><li>Elegí una tarjeta del menú principal.</li><li>Leé las indicaciones y seleccioná el archivo correcto.</li><li>Ajustá las opciones que necesites.</li><li>Presioná procesar y esperá a que llegue al 100%.</li><li>Descargá el resultado y comprobalo en el programa de destino.</li></ol><p class="hint"><strong>Importante:</strong> conservá siempre una copia original. No cierres la pestaña durante una conversión.</p></div>
@@ -1779,4 +1790,10 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 </script>
 
 
+
+<script>
+(()=>{const b=document.getElementById('dorado-squash');if(!b)return;let ctx;function thump(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();const t=ctx.currentTime;const osc=ctx.createOscillator(),gain=ctx.createGain(),low=ctx.createOscillator(),lg=ctx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(105,t);osc.frequency.exponentialRampToValueAtTime(38,t+.16);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.65,t+.008);gain.gain.exponentialRampToValueAtTime(.0001,t+.22);low.type='sine';low.frequency.setValueAtTime(62,t);low.frequency.exponentialRampToValueAtTime(32,t+.18);lg.gain.setValueAtTime(.0001,t);lg.gain.exponentialRampToValueAtTime(.55,t+.006);lg.gain.exponentialRampToValueAtTime(.0001,t+.2);osc.connect(gain);gain.connect(ctx.destination);low.connect(lg);lg.connect(ctx.destination);osc.start(t);osc.stop(t+.23);low.start(t);low.stop(t+.21);}catch(e){}}
+b.addEventListener('click',()=>{b.classList.remove('is-squashing');void b.offsetWidth;b.classList.add('is-squashing');thump();});b.addEventListener('animationend',()=>b.classList.remove('is-squashing'));
+})();
+</script>
 </body></html>
