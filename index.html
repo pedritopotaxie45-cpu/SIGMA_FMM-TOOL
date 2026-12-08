@@ -62,6 +62,36 @@ body[data-theme="gta"] .btn.secondary{background:linear-gradient(110deg,#253c59,
 body[data-theme="gta"] .card{background:linear-gradient(145deg,#30203df2,#17172df2);border-color:#704766}
 body[data-theme="gta"] .card .icon{background:#57304f}
 body[data-theme="gta"] .logo{border-color:#ff4fa3;box-shadow:0 4px 18px #ff4fa344}
+
+/* GTA 6 VICE CITY EXPANSION */
+body[data-theme="gta"]{background:linear-gradient(180deg,#151326 0%,#30203b 48%,#172b3b 100%)}
+body[data-theme="gta"] #gta6-atmosphere{background:radial-gradient(ellipse at 72% 24%,#ff9c5a38 0,transparent 27%),radial-gradient(ellipse at 16% 34%,#fa4b9b30 0,transparent 34%),linear-gradient(180deg,#17152b 0%,#39213d 48%,#174052 100%)}
+body[data-theme="gta"] #gta6-atmosphere:before{inset:0;background:linear-gradient(180deg,transparent 45%,#f45c8a12 70%,#07152388 100%),radial-gradient(ellipse at 50% 58%,#ffb15a20,transparent 48%);animation:gta6CityGlow 12s ease-in-out infinite alternate}
+body[data-theme="gta"] #gta6-atmosphere:after{inset:0;background:repeating-linear-gradient(105deg,transparent 0 70px,#ffffff06 72px,transparent 75px 145px);opacity:.24;animation:gta6RainSheen 22s linear infinite}
+.gta-city-haze{position:absolute;left:-10%;right:-10%;bottom:13%;height:27%;background:linear-gradient(180deg,transparent,#ff5b9a18 55%,#081523aa);filter:blur(18px)}
+.gta-skyline{position:absolute;left:-3%;right:-3%;bottom:12%;height:34%;pointer-events:none}
+.gta-skyline-back{opacity:.78;background:repeating-linear-gradient(90deg,#171a30 0 28px,transparent 28px 43px,#242039 43px 66px,transparent 66px 82px);clip-path:polygon(0 30%,5% 30%,5% 12%,11% 12%,11% 38%,17% 38%,17% 18%,23% 18%,23% 44%,29% 44%,29% 7%,35% 7%,35% 35%,41% 35%,41% 17%,47% 17%,47% 42%,53% 42%,53% 11%,59% 11%,59% 33%,65% 33%,65% 20%,71% 20%,71% 42%,77% 42%,77% 4%,83% 4%,83% 34%,89% 34%,89% 16%,95% 16%,95% 39%,100% 39%,100% 100%,0 100%)}
+.gta-skyline-front{bottom:10%;height:25%;opacity:.95;background:repeating-linear-gradient(90deg,transparent 0 18px,#ffbd6b99 19px 21px,transparent 22px 38px),repeating-linear-gradient(0deg,transparent 0 15px,#ffbd6b66 16px 18px,transparent 19px 29px),linear-gradient(180deg,#1a1a31,#101728);clip-path:polygon(0 28%,8% 28%,8% 0,18% 0,18% 22%,27% 22%,27% 8%,37% 8%,37% 30%,46% 30%,46% 2%,56% 2%,56% 25%,66% 25%,66% 0,75% 0,75% 26%,84% 26%,84% 7%,93% 7%,93% 32%,100% 32%,100% 100%,0 100%)}
+.gta-road{position:absolute;left:0;right:0;bottom:0;height:14%;background:linear-gradient(180deg,#152333,#080e19);border-top:2px solid #ff7b8b55;box-shadow:0 -12px 35px #f05a8130}
+.gta-road:before{content:"";position:absolute;left:0;right:0;top:48%;height:2px;background:repeating-linear-gradient(90deg,#ffd28a 0 34px,transparent 34px 78px);opacity:.62;animation:gtaRoadLines 2.8s linear infinite}
+.gta-road i{position:absolute;top:25%;width:48px;height:3px;border-radius:9px;background:#ff5d9b;box-shadow:0 0 12px #ff5d9b;animation:gtaTraffic 8s linear infinite}
+.gta-road i:nth-child(2){top:72%;background:#49e5e8;box-shadow:0 0 12px #49e5e8;animation-delay:-3s;animation-duration:10s}
+.gta-road i:nth-child(3){top:50%;width:28px;animation-delay:-5s;animation-duration:12s}
+.gta-palm{position:absolute;bottom:10%;width:100px;height:230px;opacity:.72;filter:drop-shadow(0 0 10px #ff5c8b22)}
+.gta-palm:before{content:"";position:absolute;left:48%;bottom:0;width:8px;height:82%;background:linear-gradient(90deg,#111624,#333044);transform:rotate(7deg);transform-origin:bottom}
+.gta-palm:after{content:"";position:absolute;left:0;top:0;width:100px;height:82px;background:repeating-conic-gradient(from 255deg at 50% 75%,#111827 0 10deg,transparent 11deg 28deg);clip-path:polygon(50% 72%,0 30%,36% 57%,15% 5%,48% 53%,57% 0,61% 55%,100% 16%,70% 67%,94% 75%,55% 78%)}
+.gta-palm-left{left:1%;transform:scale(.72);transform-origin:bottom left}.gta-palm-right{right:2%;transform:scale(.9) scaleX(-1);transform-origin:bottom right}
+@keyframes gtaCityGlow{to{opacity:.72;transform:translateY(-1.5%)}}@keyframes gtaRainSheen{to{background-position:180px 0}}@keyframes gtaRoadLines{to{background-position:78px 0}}@keyframes gtaTraffic{from{transform:translateX(-90px);opacity:0}15%{opacity:.9}85%{opacity:.9}to{transform:translateX(calc(100vw + 100px));opacity:0}}
+body[data-theme="gta"] .hero:after{content:"VICE CITY • NEON NIGHTS";display:block;width:max-content;max-width:100%;margin-top:15px;padding:7px 12px;border:1px solid #ff8ba477;border-radius:99px;color:#ffc4cb;background:#251b34a8;font-size:9px;font-weight:900;letter-spacing:.2em;box-shadow:0 0 20px #ff4fa322}
+body[data-theme="gta"] .card{position:relative;overflow:hidden;background:linear-gradient(145deg,#30213df2,#151a2cf5);border:1px solid #a14d765e;box-shadow:0 18px 42px #07091488,inset 0 1px #ffd4df20}
+body[data-theme="gta"] .card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#ff5fa8,#55e8e6,transparent);opacity:.8}
+body[data-theme="gta"] .card:after{content:"";position:absolute;inset:-80% auto -80% -45%;width:28%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff12,transparent);animation:gtaCardShine 8s ease-in-out infinite}
+@keyframes gtaCardShine{0%,65%,100%{left:-45%}35%{left:125%}}
+body[data-theme="gta"] .panel{background:linear-gradient(145deg,#2a2039ee,#111a2bee);border-color:#98547788;box-shadow:0 15px 35px #05091488,inset 0 1px #ffffff12}
+body[data-theme="gta"] .btn{background:linear-gradient(105deg,#ff4f9a,#ff9b58 58%,#ffd078);color:#251323;box-shadow:0 7px 22px #ff4f9a44,0 0 0 1px #ffc2d455}
+@media(max-width:600px){.gta-skyline{height:24%;bottom:12%}.gta-skyline-front{height:19%;bottom:10%}.gta-palm{opacity:.48;transform:scale(.52);transform-origin:bottom left}.gta-palm-right{transform:scale(.58) scaleX(-1);transform-origin:bottom right}.gta-road{height:11%}body[data-theme="gta"] .hero{padding-right:64px}}
+@media(prefers-reduced-motion:reduce){.gta-road:before,.gta-road i,body[data-theme="gta"] .card:after{animation:none!important}}
+
 /* Animaciones GTA 6 limitadas a botones de herramientas para evitar trabajo innecesario */
 @keyframes gta6BtnDriftA{0%,100%{transform:translate3d(0,0,0) rotate(-.5deg)}50%{transform:translate3d(-2px,-3px,0) rotate(.5deg)}}
 @keyframes gta6BtnDriftB{0%,100%{transform:translate3d(0,0,0) rotate(.5deg)}50%{transform:translate3d(2px,-2px,0) rotate(-.5deg)}}
@@ -671,10 +701,10 @@ body[data-theme="volcanic"] .btn{background:linear-gradient(110deg,#a82f27,#f15a
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
 
 <div id="nebula-atmosphere" aria-hidden="true"><span class="nebula-orb orb-a"></span><span class="nebula-orb orb-b"></span><span class="nebula-orb orb-c"></span><span class="nebula-orbit orbit-a"></span><span class="nebula-orbit orbit-b"></span></div>
-<div id="matrix-rain" aria-hidden="true"><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span></div><div id="sonic-world" aria-hidden="true"><span class="sonic-cloud c1"></span><span class="sonic-cloud c2"></span><div class="sonic-mountains"><span class="sonic-mountain peak-a"></span><span class="sonic-mountain peak-b"></span><span class="sonic-mountain peak-c"></span><span class="sonic-waterfall fall-a"></span><span class="sonic-waterfall fall-b"></span><span class="sonic-waterfall fall-c"></span></div><div class="sonic-flowers" aria-hidden="true"><i class="flower f1"></i><i class="flower f2"></i><i class="flower f3"></i><i class="flower f4"></i><i class="flower f5"></i><i class="flower f6"></i><i class="flower f7"></i><i class="flower f8"></i><i class="flower f9"></i><i class="flower f10"></i><i class="flower f11"></i><i class="flower f12"></i></div><img class="sonic-character sonic-main" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-sonic.webp" alt=""><img class="sonic-character sonic-tails" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-tails.webp" alt=""></div><div id="gta6-atmosphere" aria-hidden="true"></div><div id="sunset-clouds" aria-hidden="true"><span class="sunset-cloud cloud-a"></span><span class="sunset-cloud cloud-b"></span><span class="sunset-cloud cloud-c"></span></div><div id="gta6-sun" aria-hidden="true"></div><div id="aurora-atmosphere" aria-hidden="true"></div><div id="volcanic-atmosphere" aria-hidden="true"></div>
+<div id="matrix-rain" aria-hidden="true"><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span></div><div id="sonic-world" aria-hidden="true"><span class="sonic-cloud c1"></span><span class="sonic-cloud c2"></span><div class="sonic-mountains"><span class="sonic-mountain peak-a"></span><span class="sonic-mountain peak-b"></span><span class="sonic-mountain peak-c"></span><span class="sonic-waterfall fall-a"></span><span class="sonic-waterfall fall-b"></span><span class="sonic-waterfall fall-c"></span></div><div class="sonic-flowers" aria-hidden="true"><i class="flower f1"></i><i class="flower f2"></i><i class="flower f3"></i><i class="flower f4"></i><i class="flower f5"></i><i class="flower f6"></i><i class="flower f7"></i><i class="flower f8"></i><i class="flower f9"></i><i class="flower f10"></i><i class="flower f11"></i><i class="flower f12"></i></div><img class="sonic-character sonic-main" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-sonic.webp" alt=""><img class="sonic-character sonic-tails" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-tails.webp" alt=""></div><div id="gta6-atmosphere" aria-hidden="true"><div class="gta-city-haze"></div><div class="gta-skyline gta-skyline-back"></div><div class="gta-skyline gta-skyline-front"></div><div class="gta-road"><i></i><i></i><i></i></div><div class="gta-palm gta-palm-left"></div><div class="gta-palm gta-palm-right"></div></div><div id="sunset-clouds" aria-hidden="true"><span class="sunset-cloud cloud-a"></span><span class="sunset-cloud cloud-b"></span><span class="sunset-cloud cloud-c"></span></div><div id="gta6-sun" aria-hidden="true"></div><div id="aurora-atmosphere" aria-hidden="true"></div><div id="volcanic-atmosphere" aria-hidden="true"></div>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 1.9"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 1.9 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 2.0"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 2.0 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -699,7 +729,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 1.9 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 1.9 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 2.0 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 2.0 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -899,7 +929,7 @@ window.sigmaContinueBeta=function(){
  <div class="panel"><h3>2. Sello OptiJuegos</h3><p class="hint">Se intenta descargar una imagen pública del perfil de OptiJuegos e incorporarla al paquete como recurso y objeto de escena. La estructura de objetos puede variar entre versiones de Funky Maker; probá siempre la copia exportada.</p><p class="small">La imagen se incorpora desde una URL pública. Si el servidor impide la descarga desde el navegador, la optimización seguirá y te avisará.</p></div>
 </section>
 </main>
-<footer>SIGMA FMM TOOL · Beta 1.9 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
+<footer>SIGMA FMM TOOL · Beta 2.0 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
@@ -913,7 +943,7 @@ window.sigmaContinueBeta=function(){
  if(!canvas||!toggle)return;
  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
  const key='sigma-particles-enabled',reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let enabled=false,raf=0,w=0,h=0,dpr=1,particles=[],pointer={x:-9999,y:-9999,active:false};
+ let enabled=false,raf=0,w=0,h=0,dpr=1,particles=[],bursts=[],pointer={x:-9999,y:-9999,active:false};
  function resize(){
   dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -930,6 +960,7 @@ window.sigmaContinueBeta=function(){
    p.vx*=.994;p.vy*=.994;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=accent;ctx.globalAlpha=p.a;ctx.fill();
    for(let j=i+1;j<particles.length;j++){const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);if(dist<92){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=accent;ctx.globalAlpha=(1-dist/92)*.12;ctx.lineWidth=.7;ctx.stroke()}}
   }
+  bursts=bursts.filter(b=>b.life>0);bursts.forEach(b=>{b.life-=.035;ctx.beginPath();ctx.arc(b.x,b.y,(1-b.life)*105,0,Math.PI*2);ctx.strokeStyle=accent;ctx.lineWidth=2;ctx.globalAlpha=Math.max(0,b.life)*.55;ctx.stroke()});
   ctx.globalAlpha=1;raf=requestAnimationFrame(draw);
  }
  function start(){if(enabled&&!reduced&&!document.body.classList.contains('ldm-mode')&&!document.hidden&&!raf)raf=requestAnimationFrame(draw)}
@@ -943,6 +974,7 @@ window.sigmaContinueBeta=function(){
  resize();apply(saved);toggle.addEventListener('click',()=>apply(!enabled));
  window.addEventListener('resize',resize,{passive:true});
  window.addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true},{passive:true});
+ window.addEventListener('pointerdown',e=>{if(!enabled||reduced||document.body.classList.contains('ldm-mode'))return;const x=e.clientX,y=e.clientY;bursts.push({x,y,life:1});if(bursts.length>5)bursts.shift();particles.forEach(p=>{const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<190&&d>1){const force=(1-d/190)*1.35;p.vx+=dx/d*force;p.vy+=dy/d*force}});start()},{passive:true});
  window.addEventListener('pointerleave',()=>{pointer.active=false},{passive:true});
  window.addEventListener('blur',()=>{pointer.active=false});
  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
