@@ -398,7 +398,9 @@ const plushSound=new Audio('plush-button.mp3');const roleSound=new Audio('among-
   if(taps>=5){
    taps=0;
    button.classList.add('unlocked');
-   if(toast){toast.textContent='🚨 ¡SECRETO DESBLOQUEADO! Tocá Among Us';toast.classList.add('show');clearTimeout(window.sigmaAmongToastTimer);window.sigmaAmongToastTimer=setTimeout(()=>toast.classList.remove('show'),4200)}
+   // Sonido de reporte al revelar el Among Us (gesto del usuario).
+   try{roleSound.pause();roleSound.currentTime=0;const sound=roleSound.play();if(sound&&sound.catch)sound.catch(()=>{})}catch(_){}
+   if(toast){toast.textContent='🚨 ¡SECRETO DESBLOQUEADO!';toast.classList.add('show');clearTimeout(window.sigmaAmongToastTimer);window.sigmaAmongToastTimer=setTimeout(()=>toast.classList.remove('show'),4200)}
    return;
   }
   timer=setTimeout(()=>{taps=0},2500);
@@ -428,13 +430,9 @@ function amongReport(){
  const b=$('among-float-btn');
  const toast=$('among-float-status');
  if(b){b.classList.remove('reporting');void b.offsetWidth;b.classList.add('reporting')}
- if(toast){toast.textContent='💥 ¡MENÚ EXPLOTANDO!';toast.classList.add('show');clearTimeout(window.sigmaAmongToastTimer);window.sigmaAmongToastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
- explodeHomeMenu();
- // Los sonidos se reproducen directamente desde el toque del usuario.
- [plushSound,roleSound].forEach((a,i)=>{
-  try{a.pause();a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{if(toast)toast.textContent='¡Explosión activada! El navegador bloqueó el audio.'})}
-  catch(e){if(toast)toast.textContent='¡Explosión activada! No se pudo reproducir el audio.'}
- });
+ if(toast){toast.textContent='✨ ¡Among Us activado!';toast.classList.add('show');clearTimeout(window.sigmaAmongToastTimer);window.sigmaAmongToastTimer=setTimeout(()=>toast.classList.remove('show'),1800)}
+ // Al tocarlo solo suena el chirp; ya no activa la explosión.
+ try{plushSound.pause();plushSound.currentTime=0;const sound=plushSound.play();if(sound&&sound.catch)sound.catch(()=>{})}catch(_){}
 }
 
 // FMM level editor
@@ -477,8 +475,8 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
   notice.style.display='none';
   document.body.classList.remove('beta-locked');
   document.body.style.overflow='';
-  // Una sola tirada por visita: 25% de probabilidad de activar el easter egg.
-  if(Math.random()<0.25){
+  // Una sola tirada por visita: 5% de probabilidad de explosión sorpresa.
+  if(Math.random()<0.05){
    setTimeout(function(){if(typeof explodeHomeMenu==='function')explodeHomeMenu()},450);
   }
  });
