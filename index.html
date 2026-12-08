@@ -608,6 +608,7 @@ pre,code,.status,.hint,.note,.card p,.panel p{overflow-wrap:anywhere;word-break:
 
   <article class="card"><div class="icon">🎞️</div><h3>MP4 a GIF</h3><p>Convertí clips cortos con ajustes de FPS y ancho.</p><button class="btn" onclick="openTool('gif',this)">Convertir video</button></article>
   <article class="card"><div class="icon">🧰</div><h3>Optimizar nivel</h3><p>Reempaquetá y comprimí el archivo .fmp sin eliminar recursos.</p><button class="btn" onclick="openTool('opt',this)">Optimizar .fmp</button></article>
+<article class="card"><div class="icon">⚡</div><h3>Optimización Óptima</h3><p>Compresión inteligente, limpieza prudente de recursos y sello OptiJuegos dentro del nivel.</p><button class="btn" onclick="openTool('optimal',this)">Optimizar al máximo</button></article>
   <article class="card"><div class="icon">🎮</div><h3>Editor de niveles FMM</h3><p>Abrí un nivel .fmp, revisá sus objetos y agregá eventos de opacidad antes de exportarlo.</p><button class="btn" onclick="openTool('fmp',this)">Abrir editor</button></article>
   <article class="card"><div class="icon">🎼</div><h3>Fusionar charts de FNF</h3><p>Uní dos charts compatibles en uno. Conservá las notas y eventos y ajustá el desfase del segundo chart.</p><button class="btn" onclick="openTool('chart',this)">Fusionar charts</button></article>
   <article class="card"><div class="icon">🎧</div><h3>Juntar canciones</h3><p>Mezclá Inst, Voice Player y Voice Enemy para que suenen al mismo tiempo. Ajustá volumen e inicio de cada pista.</p><button class="btn" onclick="openTool('audio',this)">Mezclar audio</button></article>
@@ -671,6 +672,17 @@ pre,code,.status,.hint,.note,.card p,.panel p{overflow-wrap:anywhere;word-break:
 <label class="check"><input id="loss-confirm" type="checkbox"> Entiendo que puede perderse calidad y conservaré una copia original</label>
 <div class="toolbar"><button class="btn" id="loss-run">Comprimir imágenes y archivos internos</button></div>
 <div class="progress-wrap"><progress id="loss-progress" max="100" value="0"></progress><div id="loss-progress-label" class="small">Esperando archivo · 0%</div></div><div id="loss-status" class="status"></div></div></section>
+
+<section id="tool-optimal" class="tool">
+ <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>⚡ Optimización Óptima</h2></div>
+ <div class="panel"><h3>1. Seleccionar nivel</h3><div class="field"><label>Archivo .fmp</label><input id="optimal-file" type="file" accept=".fmp,.zip"></div>
+ <div class="field" style="margin-top:12px"><label>Perfil</label><select id="optimal-mode"><option value="safe">Óptimo seguro — calidad alta</option><option value="balanced" selected>Equilibrado — recomendado</option><option value="strong">Ahorro máximo — puede reducir imágenes</option></select></div>
+ <label class="check"><input id="optimal-clean" type="checkbox"> Quitar archivos multimedia que no aparezcan referenciados en los JSON (experimental)</label>
+ <p class="hint">Se compactan JSON y se optimizan imágenes cuando el navegador puede hacerlo. El audio se conserva intacto para evitar romper compatibilidad. La limpieza es opcional y solo actúa sobre archivos multimedia sin referencias textuales detectables. Los objetos de escena no se borran automáticamente porque pueden estar colocados sin eventos.</p>
+ <div class="toolbar"><button class="btn" id="optimal-run">Ejecutar Optimización Óptima</button></div>
+ <div class="progress-wrap"><progress id="optimal-progress" max="100" value="0"></progress><div id="optimal-progress-label" class="small">Esperando nivel · 0%</div></div><div id="optimal-status" class="status"></div></div>
+ <div class="panel"><h3>2. Sello OptiJuegos</h3><p class="hint">Se intenta descargar una imagen pública del perfil de OptiJuegos e incorporarla al paquete como recurso y objeto de escena. La estructura de objetos puede variar entre versiones de Funky Maker; probá siempre la copia exportada.</p><p class="small">La imagen se incorpora desde una URL pública. Si el servidor impide la descarga desde el navegador, la optimización seguirá y te avisará.</p></div>
+</section>
 </main>
 <footer>SIGMA FMM TOOL · Beta 0.9 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
@@ -779,6 +791,85 @@ $('loss-mode').addEventListener('change',()=>{const f=$('loss-file').files[0];if
 function canvasBlob(canvas,type,quality){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('El navegador no pudo codificar una imagen.')),type,quality))}
 $('loss-run').onclick=async()=>{const f=$('loss-file').files[0],mode=$('loss-mode').value,btn=$('loss-run');if(!f)return status('loss-status','Elegí un archivo .fmp.','warn');if(!$('loss-confirm').checked)return status('loss-status','Confirmá que entendés la pérdida de calidad y que guardarás el original.','warn');btn.disabled=true;setProgress('loss-progress','loss-progress-label',0,'Preparando');let imageCount=0,jsonCount=0,skipped=0,beforeAssets=0,afterAssets=0;try{const bytes=await readFileWithProgress(f,p=>setProgress('loss-progress','loss-progress-label',p*.18,'Leyendo nivel'));const z=await JSZip.loadAsync(bytes);for(const n of ['data.json','scene.json','events.json'])if(!z.file(n))throw new Error('No parece un .fmp válido: falta '+n);const files=Object.keys(z.files).filter(n=>!z.files[n].dir);let processed=0;for(const name of files){const entry=z.file(name);if(!entry)continue;const ext=(name.split('.').pop()||'').toLowerCase();if(!['png','jpg','jpeg','webp','json'].includes(ext))continue;const raw=await entry.async('uint8array');beforeAssets+=raw.byteLength;try{if(ext==='json'){const txt=new TextDecoder().decode(raw);const compact=JSON.stringify(JSON.parse(txt));if(compact.length<raw.byteLength){z.file(name,compact);afterAssets+=new TextEncoder().encode(compact).length;jsonCount++}else afterAssets+=raw.byteLength}else{const blobIn=new Blob([raw],{type:ext==='jpg'||ext==='jpeg'?'image/jpeg':'image/'+ext});if(!('createImageBitmap'in window)){skipped++;afterAssets+=raw.byteLength}else{const bmp=await createImageBitmap(blobIn);const cfg=lossModes[mode],scale=Math.min(1,cfg.max/Math.max(bmp.width,bmp.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bmp.width*scale));canvas.height=Math.max(1,Math.round(bmp.height*scale));const ctx=canvas.getContext('2d');if(!ctx)throw new Error('No se pudo crear el lienzo');if(ext==='jpg'||ext==='jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height)}ctx.drawImage(bmp,0,0,canvas.width,canvas.height);bmp.close();const mime=ext==='jpg'||ext==='jpeg'?'image/jpeg':ext==='webp'?'image/webp':'image/png';const out=await canvasBlob(canvas,mime,ext==='png'?undefined:cfg.q);if(out.type!==mime){afterAssets+=raw.byteLength;skipped++;continue}if(out.size<raw.byteLength){z.file(name,await out.arrayBuffer());afterAssets+=out.size;imageCount++}else{afterAssets+=raw.byteLength;skipped++}}}}catch(err){afterAssets+=raw.byteLength;skipped++}processed++;setProgress('loss-progress','loss-progress-label',18+processed/Math.max(1,files.length)*62,'Procesando recursos '+processed+'/'+files.length)}const out=await z.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},m=>setProgress('loss-progress','loss-progress-label',80+m.percent*.2,'Empaquetando .fmp'));if(!out.size)throw new Error('El archivo de salida está vacío.');const outName=f.name.replace(/\.fmp$/i,'')+'_SIGMA_LOSSY_'+mode+'.fmp';downloadBlob(out,outName);const saved=(f.size-out.size)/1048576;setProgress('loss-progress','loss-progress-label',100,'¡Terminado!');status('loss-status','Listo: '+(f.size/1048576).toFixed(2)+' MB → '+(out.size/1048576).toFixed(2)+' MB ('+(saved>=0?'ahorro ':'aumento ')+Math.abs(saved).toFixed(2)+' MB). Imágenes optimizadas: '+imageCount+' · JSON compactados: '+jsonCount+' · Recursos sin cambios: '+skipped+'. Audio y GIF animados quedaron intactos. Probá el nivel en FMM antes de reemplazar el original.','good')}catch(e){status('loss-status','No se pudo aplicar la compresión: '+e.message,'warn');setProgress('loss-progress','loss-progress-label',0,'Error')}finally{btn.disabled=false}};
 $('opt-run').onclick=async()=>{const f=$('opt-file').files[0];if(!f)return status('opt-status','Elegí un .fmp.','warn');const btn=$('opt-run'),level=Number($('opt-level').value);btn.disabled=true;setProgress('opt-progress','opt-progress-label',0,'Preparando');try{status('opt-status','Leyendo el archivo…');const bytes=await readFileWithProgress(f,p=>setProgress('opt-progress','opt-progress-label',p*.25,'Leyendo archivo'));setProgress('opt-progress','opt-progress-label',25,'Abriendo paquete');const z=await JSZip.loadAsync(bytes);for(const n of ['data.json','scene.json','events.json'])if(!z.file(n))throw Error('No parece un nivel .fmp válido: falta '+n);setProgress('opt-progress','opt-progress-label',35,'Comprobando estructura');const blob=await z.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level}},meta=>setProgress('opt-progress','opt-progress-label',35+meta.percent*.65,'Comprimiendo nivel'));if(!blob||!blob.size)throw Error('La compresión generó un archivo vacío.');downloadBlob(blob,f.name.replace(/\.fmp$/i,'')+'_SIGMA_COMP_L'+level+'.fmp');const before=f.size/1048576,after=blob.size/1048576,delta=(f.size-blob.size)/f.size*100;setProgress('opt-progress','opt-progress-label',100,'¡Terminado!');status('opt-status','Compresión terminada · Perfil '+level+'/9 · '+before.toFixed(2)+' MB → '+after.toFixed(2)+' MB · '+(delta>=0?'reducción ':'aumento ')+Math.abs(delta).toFixed(1)+'%. '+(delta<=0?'El contenido ya estaba comprimido o no se pudo reducir más.':'Archivo descargado correctamente.'),'good')}catch(e){status('opt-status','No se pudo comprimir: '+e.message,'warn');setProgress('opt-progress','opt-progress-label',0,'Error')}finally{btn.disabled=false}};
+
+// OPTIMIZACIÓN ÓPTIMA: conserva el original, compacta JSON, optimiza imágenes
+// y solo elimina medios sin referencias textuales detectables cuando el usuario lo activa.
+const OPTI_LOGO_URL='https://files.kick.com/images/channel-links/1982103/image/conversion/e11501d5-6ce1-41b0-9792-dcf1bee7be53-image.webp';
+$('optimal-run').onclick=async()=>{
+ const f=$('optimal-file').files[0],btn=$('optimal-run'),mode=$('optimal-mode').value,clean=$('optimal-clean').checked;
+ if(!f)return status('optimal-status','Elegí un archivo .fmp primero.','warn');
+ btn.disabled=true;setProgress('optimal-progress','optimal-progress-label',0,'Leyendo nivel');
+ let jsonCount=0,imageCount=0,removedCount=0,skipped=0,logoAdded=false,logoObjectAdded=false;
+ const cfg={safe:{max:2560,q:.92},balanced:{max:1920,q:.82},strong:{max:1440,q:.68}}[mode];
+ try{
+  const bytes=await readFileWithProgress(f,p=>setProgress('optimal-progress','optimal-progress-label',p*.18,'Leyendo nivel'));
+  const z=await JSZip.loadAsync(bytes);
+  for(const n of ['scene.json','events.json','data.json'])if(!z.file(n))throw new Error('Falta '+n+'; el archivo no parece un .fmp válido.');
+  const jsonNames=Object.keys(z.files).filter(n=>!z.files[n].dir&&/\.json$/i.test(n));
+  const jsonTexts=[];
+  for(const name of jsonNames){try{const raw=await z.file(name).async('string');const compact=JSON.stringify(JSON.parse(raw));jsonTexts.push(compact);if(compact.length<raw.length){z.file(name,compact);jsonCount++}else jsonTexts.push(raw)}catch(e){try{jsonTexts.push(await z.file(name).async('string'))}catch(_){}}}
+  setProgress('optimal-progress','optimal-progress-label',25,'Analizando recursos');
+  const mediaNames=Object.keys(z.files).filter(n=>!z.files[n].dir&&!/\.json$/i.test(n));
+  let processed=0;
+  for(const name of mediaNames){
+   const ext=(name.split('.').pop()||'').toLowerCase();
+   if(!['png','jpg','jpeg','webp'].includes(ext)){processed++;continue}
+   const entry=z.file(name);if(!entry)continue;
+   try{
+    const raw=await entry.async('uint8array');
+    if(!('createImageBitmap'in window)){skipped++;continue}
+    const bmp=await createImageBitmap(new Blob([raw],{type:ext==='jpg'||ext==='jpeg'?'image/jpeg':'image/'+ext}));
+    const scale=Math.min(1,cfg.max/Math.max(bmp.width,bmp.height));
+    if(scale>=1&&ext==='png'){bmp.close();skipped++;continue}
+    const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bmp.width*scale));canvas.height=Math.max(1,Math.round(bmp.height*scale));
+    const ctx=canvas.getContext('2d');if(!ctx)throw new Error('No se pudo crear el lienzo');
+    if(ext==='jpg'||ext==='jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height)}
+    ctx.drawImage(bmp,0,0,canvas.width,canvas.height);bmp.close();
+    const mime=ext==='jpg'||ext==='jpeg'?'image/jpeg':ext==='webp'?'image/webp':'image/png';
+    const out=await canvasBlob(canvas,mime,ext==='png'?undefined:cfg.q);
+    if(out.type===mime&&out.size<raw.byteLength){z.file(name,await out.arrayBuffer());imageCount++}else skipped++;
+   }catch(e){skipped++}
+   processed++;setProgress('optimal-progress','optimal-progress-label',25+processed/Math.max(1,mediaNames.length)*48,'Optimizando imágenes '+processed+'/'+mediaNames.length);
+  }
+  if(clean){
+   const references=jsonTexts.join('\n').toLowerCase();
+   for(const name of mediaNames){
+    const ext=(name.split('.').pop()||'').toLowerCase();
+    if(!['png','jpg','jpeg','webp','gif','mp3','ogg','wav','m4a','mp4'].includes(ext))continue;
+    const base=name.split('/').pop().toLowerCase(),stem=base.replace(/\.[^.]+$/,'');
+    if(!references.includes(base)&&!references.includes(stem)&&!references.includes(name.toLowerCase())){z.remove(name);removedCount++}
+   }
+  }
+  setProgress('optimal-progress','optimal-progress-label',78,'Incorporando sello OptiJuegos');
+  try{
+   const response=await fetch(OPTI_LOGO_URL,{mode:'cors',cache:'force-cache'});
+   if(!response.ok)throw new Error('El servidor no permitió descargar la imagen');
+   const logoBlob=await response.blob();
+   if(!logoBlob.type.startsWith('image/'))throw new Error('La URL no devolvió una imagen');
+   const logoPath='images/optijuegos-logo.'+((logoBlob.type.includes('png'))?'png':(logoBlob.type.includes('jpeg')?'jpg':'webp'));
+   z.file(logoPath,await logoBlob.arrayBuffer());logoAdded=true;
+   const scene=JSON.parse(await z.file('scene.json').async('string'));
+   if(Array.isArray(scene.objects)&&scene.objects.length){
+    const template=scene.objects.find(o=>o&&typeof o==='object'&&typeof o.spr==='string');
+    if(template){
+     const obj=JSON.parse(JSON.stringify(template));obj.spr='optijuegos-logo';
+     if(typeof obj.x==='number')obj.x=40;if(typeof obj.y==='number')obj.y=40;
+     if(typeof obj.opacity==='number')obj.opacity=1;obj.visible=true;obj.fixed=true;
+     scene.objects.push(obj);z.file('scene.json',JSON.stringify(scene));logoObjectAdded=true;
+    }
+   }
+  }catch(logoErr){console.warn('Sello OptiJuegos:',logoErr)}
+  setProgress('optimal-progress','optimal-progress-label',84,'Empaquetando nivel');
+  const out=await z.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:9}},m=>setProgress('optimal-progress','optimal-progress-label',84+m.percent*.16,'Comprimiendo paquete'));
+  if(!out||!out.size)throw new Error('El archivo de salida quedó vacío.');
+  downloadBlob(out,f.name.replace(/\.fmp$/i,'')+'_OPTIMIZACION_OPTIMA.fmp');
+  const delta=(f.size-out.size)/1048576;
+  setProgress('optimal-progress','optimal-progress-label',100,'¡Terminado!');
+  status('optimal-status','Listo: '+(f.size/1048576).toFixed(2)+' MB → '+(out.size/1048576).toFixed(2)+' MB ('+(delta>=0?'ahorro ':'aumento ')+Math.abs(delta).toFixed(2)+' MB). JSON: '+jsonCount+' · imágenes: '+imageCount+' · archivos sin cambios: '+skipped+' · recursos eliminados: '+removedCount+'. Audio conservado. '+(logoObjectAdded?'Sello añadido como objeto (revisá su posición en FMM).':logoAdded?'Imagen del sello incluida en el paquete, pero no se pudo crear un objeto automáticamente.':'No se pudo descargar el sello; el nivel se exportó sin él.'),'good');
+ }catch(err){status('optimal-status','No se pudo optimizar: '+err.message,'warn');setProgress('optimal-progress','optimal-progress-label',0,'Error')}
+ finally{btn.disabled=false}
+};
+
 const plushSound=new Audio('plush-button.mp3');const roleSound=new Audio('among-us-role-reveal-sound-effect.mp3');plushSound.preload='auto';roleSound.preload='auto';// Easter egg oculto: cinco toques en SIGMA desbloquean Among Us.
 (function(){
  const logo=document.querySelector('.logo');
