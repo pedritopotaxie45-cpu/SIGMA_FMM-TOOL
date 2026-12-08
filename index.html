@@ -458,17 +458,32 @@ body[data-theme="sonic"] #sonic-world{isolation:isolate}
 @media(prefers-reduced-motion:reduce){.sonic-waterfall:before{animation:none!important}}
 
 
-/* OPTIJUEGOS — interfaz plana estilo hoja de cálculo, sin efectos */
+/* OPTIJUEGOS — interfaz plana estilo hoja de cálculo, sin partículas ni movimiento */
 body[data-theme="optijuegos"]{
  --bg:#f3f5f4;--panel:#ffffff;--panel2:#f5f7f6;--line:#c8d1cc;
  --accent:#217346;--cyan:#70ad47;--text:#202823;--muted:#5d6b63;
  background:#f3f5f4!important;color:#202823!important;font-family:Arial,Helvetica,sans-serif;
+ scroll-behavior:auto!important;
 }
-body[data-theme="optijuegos"] *,body[data-theme="optijuegos"] *:before,body[data-theme="optijuegos"] *:after{
- animation:none!important;transition:none!important;scroll-behavior:auto!important;
+body[data-theme="optijuegos"] *,
+body[data-theme="optijuegos"] *:before,
+body[data-theme="optijuegos"] *:after{
+ animation:none!important;animation-play-state:paused!important;
+ transition:none!important;scroll-behavior:auto!important;
  text-shadow:none!important;filter:none!important;backdrop-filter:none!important;
 }
-body[data-theme="optijuegos"] #optijuegos-atmosphere{display:none!important}
+body[data-theme="optijuegos"] #optijuegos-atmosphere,
+body[data-theme="optijuegos"] #matrix-rain,
+body[data-theme="optijuegos"] #nebula-atmosphere,
+body[data-theme="optijuegos"] #sonic-world,
+body[data-theme="optijuegos"] #sunset-clouds,
+body[data-theme="optijuegos"] #gta6-atmosphere,
+body[data-theme="optijuegos"] #gta6-sun,
+body[data-theme="optijuegos"] .particle,
+body[data-theme="optijuegos"] .particles,
+body[data-theme="optijuegos"] [data-particle]{
+ display:none!important;
+}
 body[data-theme="optijuegos"] header{
  background:#217346!important;color:#fff!important;border:0!important;border-bottom:1px solid #185c37!important;
  box-shadow:none!important;backdrop-filter:none!important;
