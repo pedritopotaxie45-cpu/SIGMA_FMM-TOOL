@@ -94,6 +94,10 @@ button:focus-visible,a.btn:focus-visible{
 @media(max-height:650px){#sigma-version-splash{top:8px}#sigma-version-splash .version-frame{padding:8px 14px}#sigma-version-splash .version-kicker{font-size:8px}#sigma-version-splash strong{font-size:22px}#sigma-version-splash .version-sub{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){#sigma-version-splash,#sigma-version-splash .version-frame:before{animation:none}}
 
+#sigma-version-splash.sigma-version-exit{animation:sigmaVersionExit .72s cubic-bezier(.65,0,.85,.35) forwards;pointer-events:none}
+@keyframes sigmaVersionExit{0%{opacity:1;transform:translate(-50%,0) scale(1)}35%{opacity:.9;transform:translate(-50%,-18px) scale(.98)}100%{opacity:0;transform:translate(-50%,-120vh) scale(.88)}}
+@media(prefers-reduced-motion:reduce){#sigma-version-splash.sigma-version-exit{animation:none;opacity:0;visibility:hidden}}
+
 /* Aviso inicial de versión beta */
 #beta-notice{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;background:#050713e8;backdrop-filter:blur(10px)}
 #beta-notice .beta-card{width:min(460px,100%);background:var(--panel);border:1px solid var(--warn);border-radius:20px;padding:24px;box-shadow:0 24px 80px #000b;text-align:center}
@@ -449,6 +453,8 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
  const accept=document.getElementById('beta-notice-accept');
  if(!notice||!accept)return;
  accept.addEventListener('click',function(){
+  const splash=document.getElementById('sigma-version-splash');
+  if(splash){splash.classList.add('sigma-version-exit');setTimeout(()=>splash.remove(),760)}
   notice.hidden=true;
   notice.style.display='none';
   document.body.classList.remove('beta-locked');
