@@ -688,6 +688,7 @@ body[data-theme="optijuegos"] select option:checked{background:#dcefe3!important
 <article class="card" id="optijuegos-optimal-card"><div class="icon">⚡</div><h3>Optimización Óptima</h3><p>Compresión inteligente, limpieza prudente de recursos y sello OptiJuegos dentro del nivel.</p><button class="btn" onclick="openTool('optimal',this)">Optimizar al máximo</button></article>
   <article class="card"><div class="icon">🎮</div><h3>Editor de niveles FMM</h3><p>Abrí un nivel .fmp, revisá sus objetos y agregá eventos de opacidad antes de exportarlo.</p><button class="btn" onclick="openTool('fmp',this)">Abrir editor</button></article>
   <article class="card"><div class="icon">🎼</div><h3>Fusionar charts de FNF</h3><p>Uní dos charts compatibles en uno. Conservá las notas y eventos y ajustá el desfase del segundo chart.</p><button class="btn" onclick="openTool('chart',this)">Fusionar charts</button></article>
+  <article class="card"><div class="icon">🎤</div><h3>Generador de charts por Voices</h3><p>Detectá entradas vocales y generá un chart Psych Engine con cinco dificultades.</p><button class="btn" onclick="openTool('generate-chart',this)">Generar chart</button></article>
   <article class="card"><div class="icon">🎧</div><h3>Juntar canciones</h3><p>Mezclá Inst, Voice Player y Voice Enemy para que suenen al mismo tiempo. Ajustá volumen e inicio de cada pista.</p><button class="btn" onclick="openTool('audio',this)">Mezclar audio</button></article>
   <article class="card"><div class="icon">🧩</div><h3>Funkin to Funky</h3><p>Crea tus spritesheets aquí. Herramienta externa para preparar spritesheets para tus proyectos.</p><a class="btn" href="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:auto">Entra a Funkin to Funky ↗</a><span class="small" style="margin-top:10px;text-align:center">Mención honorífica: Abelitogamer</span></article>
  </div>
@@ -718,6 +719,32 @@ body[data-theme="optijuegos"] select option:checked{background:#dcefe3!important
  <div class="panel"><h3>1. Elegí los dos charts</h3><div class="row"><div class="field"><label>Chart principal (A)</label><input id="chart-a" type="file" accept=".json,.fmp,.fnfc,.zip"></div><div class="field"><label>Chart secundario (B)</label><input id="chart-b" type="file" accept=".json,.fmp,.fnfc,.zip"></div></div><p class="hint">Compatible en esta beta: Psych Engine JSON, chart oficial de FNF (.json o paquete .fnfc) y niveles .fmp de Funky Maker. Los dos archivos tienen que ser del mismo formato.</p></div>
  <div class="panel"><h3>2. Opciones de fusión</h3><div class="row"><div class="field"><label>Desfase del chart B</label><input id="chart-offset" type="number" value="0" step="10"><span class="small">Milisegundos para JSON FNF · segundos para .fmp se convierten automáticamente</span></div><div class="field"><label>Tratamiento de notas repetidas</label><label class="check"><input id="chart-dedupe" type="checkbox" checked> Evitar duplicados exactos</label></div></div><div class="toolbar"><button class="btn" id="chart-merge">Fusionar charts y descargar</button></div><div class="progress-wrap"><progress id="chart-progress" max="100" value="0"></progress><div id="chart-progress-label" class="small">Esperando charts · 0%</div></div><div id="chart-status" class="status"></div></div>
  <div class="note">Importante: usá charts de la misma canción/tempo y dificultad compatible. Se conserva el audio, metadata y personajes del chart A; se suman las notas/eventos de B. No convierte entre motores ni mezcla automáticamente assets del paquete B.</div>
+</section>
+
+<section id="tool-generate-chart" class="tool">
+ <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🎤 Generador de charts por Voices</h2></div>
+ <div class="panel"><h3>1. Cargá las voces del mod</h3>
+  <div class="row">
+   <div class="field"><label>Voice Player (BF) · opcional si cargás la otra</label><input id="voice-chart-player" type="file" accept="audio/*,.ogg,.mp3,.wav,.m4a"></div>
+   <div class="field"><label>Voice Enemy (opponent) · opcional si cargás la otra</label><input id="voice-chart-enemy" type="file" accept="audio/*,.ogg,.mp3,.wav,.m4a"></div>
+  </div>
+  <p class="hint">Cargá al menos una pista de Voices. Si tenés ambas, el generador separa las notas del jugador y del enemigo. No usa Inst para detectar notas.</p>
+ </div>
+ <div class="panel"><h3>2. Ajustes del chart</h3>
+  <div class="row three">
+   <div class="field"><label for="voice-chart-bpm">BPM de la canción</label><input id="voice-chart-bpm" type="number" min="40" max="300" step="1" value="120"></div>
+   <div class="field"><label for="voice-chart-difficulty">Dificultad</label><select id="voice-chart-difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="erect">Erect</option><option value="nightmare">Nightmare</option></select></div>
+   <div class="field"><label for="voice-chart-offset">Desfase (ms)</label><input id="voice-chart-offset" type="number" step="1" value="0"></div>
+  </div>
+  <div class="field"><label for="voice-chart-name">Nombre de la canción</label><input id="voice-chart-name" type="text" maxlength="60" value="mi-cancion" placeholder="Nombre de la canción"></div>
+  <p class="hint">El BPM y el desfase deben coincidir con tu canción. El análisis detecta cambios de energía en las voces; no reconoce automáticamente cada sílaba como lo haría un chart hecho a mano.</p>
+ </div>
+ <div class="panel"><h3>3. Generar y exportar</h3>
+  <button class="btn" id="voice-chart-run">⚡ Analizar Voices y descargar Psych Engine JSON</button>
+  <div class="progress-wrap"><progress id="voice-chart-progress" max="100" value="0"></progress><div id="voice-chart-progress-label" class="small">Esperando voces · 0%</div></div>
+  <div id="voice-chart-status" class="status"></div>
+  <div class="note">La herramienta crea un JSON de Psych Engine con secciones, BPM, notas de jugador/enemigo y dificultad seleccionada. FMM puede convertirlo después según su flujo habitual. Revisá el resultado en el editor y ajustá las notas que necesiten corrección.</div>
+ </div>
 </section>
 
 <section id="tool-audio" class="tool">
@@ -1034,6 +1061,116 @@ function mergePsych(a,b,offset,dedupe){const A=a.data.song,B=b.data.song;if(Math
 function mergeOfficial(a,b,offset,dedupe){const out=deepClone(a.data),src=b.data;const target=out.notes||{},source=src.notes||{};Object.keys(source).forEach(diff=>{const from=source[diff]||[],to=target[diff]||(target[diff]=[]);const seen=new Set(dedupe?to.map(noteKey):[]);from.forEach(raw=>{const n=deepClone(raw);n.t=Number(n.t)+offset;const k=noteKey(n);if(!dedupe||!seen.has(k)){to.push(n);seen.add(k)}});to.sort((x,y)=>Number(x.t)-Number(y.t))});out.notes=target;const evSeen=new Set(dedupe?(out.events||[]).map(noteKey):[]);out.events=out.events||[];(src.events||[]).forEach(raw=>{const ev=deepClone(raw);ev.t=Number(ev.t)+offset;const k=noteKey(ev);if(!dedupe||!evSeen.has(k)){out.events.push(ev);evSeen.add(k)}});out.events.sort((x,y)=>Number(x.t)-Number(y.t));return out;}
 function mergeFmp(a,b,offsetSeconds,dedupe){const A=a.data,B=b.data;if(Math.abs(Number(A.bpm)-Number(B.bpm))>0.001)throw new Error('Los niveles .fmp deben tener el mismo BPM.');if(A.strumLines.length!==B.strumLines.length)throw new Error('Los .fmp deben tener la misma cantidad de strumLines.');const out=deepClone(A);out.strumLines.forEach((line,i)=>{const other=B.strumLines[i];if(!Array.isArray(line)||!Array.isArray(other)||line.length!==other.length)throw new Error('Las líneas/carriles de los .fmp no coinciden.');line.forEach((lane,j)=>{if(!Array.isArray(lane)||!Array.isArray(other[j]))throw new Error('Estructura de carriles no reconocida.');const seen=new Set(dedupe?lane.map(noteKey):[]);other[j].forEach(raw=>{const n=deepClone(raw);n.start=Number(n.start)+offsetSeconds;const k=noteKey(n);if(!dedupe||!seen.has(k)){lane.push(n);seen.add(k)}});lane.sort((x,y)=>Number(x.start)-Number(y.start))})});return out;}
 $('chart-merge').onclick=async()=>{const fa=$('chart-a').files[0],fb=$('chart-b').files[0];if(!fa||!fb){status('chart-status','Elegí los dos archivos antes de fusionar.','warn');return}const offset=Number($('chart-offset').value),dedupe=$('chart-dedupe').checked;if(!Number.isFinite(offset)){status('chart-status','El desfase debe ser un número.','warn');return}status('chart-status','Leyendo y fusionando los dos charts…');$('chart-merge').disabled=true;setProgress('chart-progress','chart-progress-label',5,'Leyendo archivos');try{const [a,b]=await Promise.all([readChart(fa),readChart(fb)]);setProgress('chart-progress','chart-progress-label',45,'Validando y fusionando notas');if(a.format!==b.format)throw new Error('Los formatos no coinciden: '+a.format+' y '+b.format+'.');if(a.format==='psych'){const merged=mergePsych(a,b,offset,dedupe);downloadBlob(new Blob([JSON.stringify(merged,null,2)],{type:'application/json'}),fa.name.replace(/\.json$/i,'')+'_FUSION.json')}else if(a.format==='official'){const merged=mergeOfficial(a,b,offset,dedupe);downloadBlob(new Blob([JSON.stringify(merged,null,2)],{type:'application/json'}),fa.name.replace(/\.json$/i,'')+'_FUSION-chart.json')}else if(a.format==='official-package'){const merged=mergeOfficial(a,b,offset,dedupe);a.zip.file(a.chartPath,JSON.stringify(merged));const blob=await a.zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},m=>setProgress('chart-progress','chart-progress-label',45+m.percent*.55,'Empaquetando chart')) ;downloadBlob(blob,fa.name.replace(/\.fnfc$/i,'')+'_FUSION.fnfc')}else{const merged=mergeFmp(a,b,offset/1000,dedupe);a.zip.file('data.json',JSON.stringify(merged));const blob=await a.zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},m=>setProgress('chart-progress','chart-progress-label',45+m.percent*.55,'Empaquetando nivel')) ;downloadBlob(blob,fa.name.replace(/\.fmp$/i,'')+'_FUSION.fmp')}setProgress('chart-progress','chart-progress-label',100,'¡Terminado!');status('chart-status','¡Fusión terminada! Se descargó el archivo combinado. Probalo en el motor correspondiente y guardá los originales.','good')}catch(err){setProgress('chart-progress','chart-progress-label',0,'Error');status('chart-status','No pude fusionar los charts: '+err.message,'warn')}finally{$('chart-merge').disabled=false}};
+
+
+// Voice Chart Generator: analiza únicamente las pistas vocales y exporta Psych Engine JSON.
+function voiceChartEnvelope(buffer){
+ const channels=buffer.numberOfChannels,rate=buffer.sampleRate,data=[];
+ const frame=Math.max(256,Math.round(rate*.02));
+ const total=Math.ceil(buffer.length/frame);
+ const arrays=Array.from({length:channels},(_,c)=>buffer.getChannelData(c));
+ for(let i=0;i<total;i++){
+  const start=i*frame,end=Math.min(buffer.length,start+frame);let sum=0,count=0;
+  for(let c=0;c<channels;c++)for(let j=start;j<end;j+=2){const v=arrays[c][j];sum+=v*v;count++}
+  data.push(Math.sqrt(sum/Math.max(1,count)));
+ }
+ // Suavizado corto para evitar que cada microvariación se convierta en una nota.
+ return data.map((v,i)=>(data[Math.max(0,i-1)]+v+data[Math.min(data.length-1,i+1)])/3);
+}
+function voiceChartDetect(envelope,difficulty){
+ const cfg={
+  easy:{gap:330,threshold:1.9,cap:2.8},
+  normal:{gap:235,threshold:1.65,cap:2.5},
+  hard:{gap:165,threshold:1.48,cap:2.2},
+  erect:{gap:125,threshold:1.34,cap:2.0},
+  nightmare:{gap:92,threshold:1.22,cap:1.85}
+ }[difficulty]||{gap:235,threshold:1.65,cap:2.5};
+ const sorted=envelope.filter(x=>x>0).slice().sort((a,b)=>a-b);
+ if(!sorted.length)return [];
+ const median=sorted[Math.floor(sorted.length*.5)]||0;
+ const high=sorted[Math.floor(sorted.length*.88)]||0;
+ const threshold=Math.max(.0025,median*cfg.threshold,high*.12);
+ const peaks=[];
+ for(let i=2;i<envelope.length-2;i++){
+  const v=envelope[i];
+  if(v<threshold||v<envelope[i-1]||v<envelope[i+1]||v<envelope[i-2]||v<envelope[i+2])continue;
+  const t=i*.02;
+  const strength=Math.min(cfg.cap,v/Math.max(.001,median));
+  if(peaks.length&&t-peaks[peaks.length-1].time<cfg.gap/1000){
+   if(strength>peaks[peaks.length-1].strength)peaks[peaks.length-1]={time:t,strength};
+  }else peaks.push({time:t,strength});
+ }
+ return peaks;
+}
+function voiceChartBuildSections(playerPeaks,enemyPeaks,bpm,offset,difficulty,songName){
+ const beat=60000/bpm,step=beat/4,sectionMs=beat*4;
+ const all=[];
+ playerPeaks.forEach((p,i)=>all.push({time:p.time*1000+offset,side:'player',strength:p.strength,index:i}));
+ enemyPeaks.forEach((p,i)=>all.push({time:p.time*1000+offset,side:'enemy',strength:p.strength,index:i}));
+ const valid=all.filter(n=>n.time>=0).sort((a,b)=>a.time-b.time);
+ const totalMs=Math.max(sectionMs,valid.length?valid[valid.length-1].time+sectionMs:sectionMs);
+ const count=Math.ceil(totalMs/sectionMs),sections=[];
+ const patterns={easy:[0,2,1,3],normal:[0,2,1,3],hard:[0,2,1,3],erect:[0,1,2,3],nightmare:[0,1,2,3]};
+ const pattern=patterns[difficulty]||patterns.normal;
+ for(let i=0;i<count;i++){
+  const start=i*sectionMs,end=start+sectionMs;
+  const chunk=valid.filter(n=>n.time>=start&&n.time<end);
+  const playerCount=chunk.filter(n=>n.side==='player').length,enemyCount=chunk.length-playerCount;
+  const mustHit=playerCount>=enemyCount;
+  const sectionNotes=chunk.map((n,j)=>{
+   const beatPos=(n.time-start)/step;
+   const snapped=start+Math.round(beatPos)*step;
+   const lane=pattern[(n.index+j)%pattern.length];
+   const noteData=n.side=== (mustHit?'player':'enemy')?lane:lane+4;
+   return [Math.max(0,Math.round(snapped)),noteData,0,""];
+  }).sort((a,b)=>a[0]-b[0]);
+  sections.push({sectionNotes:sectionNotes,sectionBeats:4, mustHitSection:mustHit, gfSection:false, bpm:bpm, changeBPM:false, altAnim:false, lengthInSteps:16});
+ }
+ return {song:{
+  song:songName||'generated-song',
+  notes:sections,
+  bpm:bpm,
+  needsVoices:true,
+  speed:1,
+  player1:'bf',
+  player2:'dad',
+  gfVersion:'gf',
+  stage:'stage',
+  arrowSkin:'',
+  splashSkin:'',
+  validScore:true
+ }};
+}
+$('voice-chart-run').onclick=async()=>{
+ const playerFile=$('voice-chart-player').files[0],enemyFile=$('voice-chart-enemy').files[0];
+ if(!playerFile&&!enemyFile)return status('voice-chart-status','Cargá al menos un archivo Voice Player o Voice Enemy.','warn');
+ const bpm=Number($('voice-chart-bpm').value),offset=Number($('voice-chart-offset').value),difficulty=$('voice-chart-difficulty').value;
+ const songName=($('voice-chart-name').value||'generated-song').trim().replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'').toLowerCase()||'generated-song';
+ if(!Number.isFinite(bpm)||bpm<40||bpm>300||!Number.isFinite(offset))return status('voice-chart-status','Revisá el BPM (40–300) y el desfase.','warn');
+ const btn=$('voice-chart-run'),Ctx=audioContextCtor();
+ if(!Ctx)return status('voice-chart-status','Este navegador no permite analizar audio. Probá Chrome actualizado.','warn');
+ btn.disabled=true;setProgress('voice-chart-progress','voice-chart-progress-label',0,'Preparando análisis');let ctx;
+ try{
+  ctx=new Ctx();let playerPeaks=[],enemyPeaks=[];
+  const tasks=[{file:playerFile,side:'player'},{file:enemyFile,side:'enemy'}].filter(x=>x.file);
+  for(let i=0;i<tasks.length;i++){
+   const task=tasks[i];setProgress('voice-chart-progress','voice-chart-progress-label',10+i*35,'Decodificando '+(task.side==='player'?'Voice Player':'Voice Enemy'));
+   const decoded=await ctx.decodeAudioData(await task.file.arrayBuffer());
+   const envelope=voiceChartEnvelope(decoded);
+   const peaks=voiceChartDetect(envelope,difficulty);
+   if(task.side==='player')playerPeaks=peaks;else enemyPeaks=peaks;
+   setProgress('voice-chart-progress','voice-chart-progress-label',35+i*30,'Detectando entradas vocales');
+  }
+  const total=playerPeaks.length+enemyPeaks.length;
+  if(!total)throw new Error('No se detectaron entradas vocales claras. Probá otro archivo o revisá que tenga audio.');
+  const chart=voiceChartBuildSections(playerPeaks,enemyPeaks,bpm,offset,difficulty,songName);
+  const blob=new Blob([JSON.stringify(chart,null,2)],{type:'application/json'});
+  downloadBlob(blob,songName+'-'+difficulty+'.json');
+  setProgress('voice-chart-progress','voice-chart-progress-label',100,'¡Chart generado!');
+  status('voice-chart-status','Chart Psych Engine generado: '+total+' notas aproximadas ('+playerPeaks.length+' Player · '+enemyPeaks.length+' Enemy), '+chart.song.notes.length+' secciones. Dificultad '+difficulty.toUpperCase()+'. Revisalo en Psych Engine/FMM: el análisis vocal es automático y puede necesitar correcciones.','good');
+ }catch(err){setProgress('voice-chart-progress','voice-chart-progress-label',0,'Error');status('voice-chart-status','No se pudo generar el chart: '+err.message,'warn')}
+ finally{if(ctx)try{await ctx.close()}catch(e){}btn.disabled=false}
+};
 
 // Simultaneous audio mixer (Inst + player vocals + opponent vocals) -> WAV
 function audioContextCtor(){return window.AudioContext||window.webkitAudioContext}
