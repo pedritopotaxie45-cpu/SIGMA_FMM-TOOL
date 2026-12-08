@@ -83,6 +83,18 @@ button:focus-visible,a.btn:focus-visible{
 body.beta-locked{overflow:hidden}
 
 
+
+/* Peluche Among Us flotante en la esquina inferior derecha */
+#among-float-btn{position:fixed;right:16px;bottom:16px;z-index:900;width:76px;height:76px;padding:5px;display:grid;place-items:center;border:1px solid #ff5b72;border-radius:22px;background:linear-gradient(145deg,#3a2035,#171b30);box-shadow:0 8px 28px #0009,0 0 20px #ff526644;cursor:pointer;animation:amongFloat 2.8s ease-in-out infinite}
+#among-float-btn img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#among-float-btn:active{transform:scale(.9)}
+#among-float-btn.reporting{animation:amongPop .55s ease}
+#among-float-status{position:fixed;right:104px;bottom:30px;z-index:899;max-width:min(240px,60vw);padding:9px 12px;border:1px solid #ff7184;border-radius:12px;background:#171b30;color:#fff;font-size:12px;box-shadow:0 8px 25px #0008;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+#among-float-status.show{opacity:1;transform:translateY(0)}
+@keyframes amongFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes amongPop{0%{transform:scale(1)}35%{transform:scale(1.3) rotate(-12deg)}70%{transform:scale(.75) rotate(12deg)}100%{transform:scale(1)}}
+@media(max-width:430px){#among-float-btn{width:64px;height:64px;right:11px;bottom:12px;border-radius:18px}#among-float-status{right:84px;bottom:22px}}
+
 /* Evento sorpresa: explosión visual del menú (25% por visita) */
 @keyframes sigmaMenuExplosion{
   0%,100%{opacity:1;transform:translate(0,0) rotate(0) scale(1);filter:blur(0)}
@@ -112,6 +124,8 @@ body.beta-locked{overflow:hidden}
   <button class="btn" id="beta-notice-accept" type="button">Entendido, continuar</button>
  </div>
 </div>
+
+<button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
 <header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 0.9 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Diseño y animaciones">🎨 Diseño</button><button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button><div class="headTag">BETA 0.9 · PROCESAMIENTO LOCAL</div></div></div></header>
 
@@ -324,30 +338,30 @@ const plushSound=new Audio('plush-button.mp3');const roleSound=new Audio('among-
 function explodeHomeMenu(){
  const menu=$('home-menu-grid');
  if(!menu)return;
- menu.classList.remove('sigma-menu-boom');
- void menu.offsetWidth;
- menu.classList.add('sigma-menu-boom');
- const lastCard=menu.querySelector('.card:last-child');
- let finished=false;
- const reset=()=>{if(finished)return;finished=true;menu.classList.remove('sigma-menu-boom')};
- if(lastCard)lastCard.addEventListener('animationend',reset,{once:true});
- setTimeout(reset,1600);
+ // Llevar el menú a la vista antes de iniciar la animación.
+ window.scrollTo({top:0,behavior:'smooth'});
+ setTimeout(()=>{
+  menu.classList.remove('sigma-menu-boom');
+  void menu.offsetWidth;
+  menu.classList.add('sigma-menu-boom');
+  const lastCard=menu.querySelector('.card:last-child');
+  let finished=false;
+  const reset=()=>{if(finished)return;finished=true;menu.classList.remove('sigma-menu-boom')};
+  if(lastCard)lastCard.addEventListener('animationend',reset,{once:true});
+  setTimeout(reset,1600);
+ },320);
 }
 function amongReport(){
- const b=$('among-btn');
- b.classList.remove('reporting');
- void b.offsetWidth;
- b.classList.add('reporting');
- $('among-status').textContent='¡EASTER EGG ACTIVADO! 💥';
+ const b=$('among-float-btn');
+ const toast=$('among-float-status');
+ if(b){b.classList.remove('reporting');void b.offsetWidth;b.classList.add('reporting')}
+ if(toast){toast.textContent='💥 ¡MENÚ EXPLOTANDO!';toast.classList.add('show');clearTimeout(window.sigmaAmongToastTimer);window.sigmaAmongToastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
  explodeHomeMenu();
- [plushSound,roleSound].forEach(a=>{
-  try{
-   a.pause();a.currentTime=0;
-   const p=a.play();
-   if(p&&p.catch)p.catch(()=>{$('among-status').textContent='¡El menú explotó! El navegador bloqueó el audio.'});
-  }catch(e){$('among-status').textContent='¡El menú explotó! No se pudo reproducir un sonido.'}
+ // Los sonidos se reproducen directamente desde el toque del usuario.
+ [plushSound,roleSound].forEach((a,i)=>{
+  try{a.pause();a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{if(toast)toast.textContent='¡Explosión activada! El navegador bloqueó el audio.'})}
+  catch(e){if(toast)toast.textContent='¡Explosión activada! No se pudo reproducir el audio.'}
  });
- setTimeout(()=>$('among-status').textContent='¡Peluche activado! Tocá de nuevo para repetir.',4300);
 }
 
 // FMM level editor
