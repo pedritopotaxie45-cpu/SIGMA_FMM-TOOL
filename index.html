@@ -1109,7 +1109,7 @@ function voiceChartBuildSections(playerPeaks,enemyPeaks,bpm,offset,difficulty,so
  enemyPeaks.forEach((p,i)=>all.push({time:p.time*1000+offset,side:'enemy',strength:p.strength,index:i}));
  const valid=all.filter(n=>n.time>=0).sort((a,b)=>a.time-b.time);
  const totalMs=Math.max(sectionMs,valid.length?valid[valid.length-1].time+sectionMs:sectionMs);
- const count=Math.ceil(totalMs/sectionMs),sections=[];
+ const count=Math.max(1,Math.floor((valid.length?valid[valid.length-1].time:0)/sectionMs)+1),sections=[];
  const patterns={easy:[0,2,1,3],normal:[0,2,1,3],hard:[0,2,1,3],erect:[0,1,2,3],nightmare:[0,1,2,3]};
  const pattern=patterns[difficulty]||patterns.normal;
  for(let i=0;i<count;i++){
@@ -1119,7 +1119,7 @@ function voiceChartBuildSections(playerPeaks,enemyPeaks,bpm,offset,difficulty,so
   const mustHit=playerCount>=enemyCount;
   const sectionNotes=chunk.map((n,j)=>{
    const beatPos=(n.time-start)/step;
-   const snapped=start+Math.round(beatPos)*step;
+   const snapped=start+Math.min(15,Math.round(beatPos))*step;
    const lane=pattern[(n.index+j)%pattern.length];
    const noteData=n.side=== (mustHit?'player':'enemy')?lane:lane+4;
    return [Math.max(0,Math.round(snapped)),noteData,0,""];
