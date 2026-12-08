@@ -5,6 +5,12 @@
 <meta name="theme-color" content="#111321">
 <title>SIGMA FMM TOOL</title>
 <style>
+/* Partículas SIGMA: capa ligera, interactiva y detrás del contenido */
+#sigma-particle-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none;opacity:.82;contain:strict}
+body.sigma-particles-on #sigma-particle-canvas{display:block}
+body.sigma-particles-on .wrap,body.sigma-particles-on footer{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){#sigma-particle-canvas{display:none!important}}
+
 :root{color-scheme:dark;--bg:#0d1020;--panel:#171b30;--panel2:#1e2440;--line:#333c60;--text:#f5f6ff;--muted:#aeb7d5;--accent:#8e7bff;--cyan:#50d9ed;--good:#6ee7a0;--warn:#ffd27b;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 *{box-sizing:border-box}select{color-scheme:dark}select option,select optgroup{background:#171b30;color:#f5f6ff}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#292450 0,var(--bg) 55%);color:var(--text);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}header{padding:20px 18px;border-bottom:1px solid #303653;background:#111426cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}.head{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;display:block;object-fit:cover;object-position:center;border-radius:14px;border:2px solid #8e7bff;box-shadow:0 5px 24px #8377ff55;flex:0 0 auto}.brand h1{font-size:19px;margin:0;letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.05em;margin-top:2px}.headTag{font-size:11px;border:1px solid #495275;color:#c8cfff;border-radius:99px;padding:6px 10px}.wrap{max-width:1050px;margin:0 auto;padding:26px 18px 60px}.hero{padding:25px 4px 22px}.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:11px}.hero h2{font-size:clamp(27px,5vw,42px);line-height:1.1;margin:10px 0}.hero p{color:var(--muted);max-width:650px;line-height:1.6;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin-top:18px}.card{background:linear-gradient(155deg,#1d2340,#15192b);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;min-height:240px;box-shadow:0 14px 35px #05071355}.card .icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#39345f;font-size:24px;margin-bottom:17px}.card:nth-child(2) .icon{background:#174457}.card:nth-child(3) .icon{background:#4a3154}.card h3{margin:0 0 8px;font-size:19px}.card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}.card button{margin-top:auto}.btn{border:0;border-radius:11px;padding:12px 16px;background:linear-gradient(100deg,var(--accent),#6a83ff);color:white;font-weight:800;box-shadow:0 7px 20px #716bff30}.btn.secondary{background:#2a3150;border:1px solid #495477;box-shadow:none}.btn.outline{background:transparent;border:1px solid #566187;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}.tool{display:none}.tool.active{display:block}.toolTop{display:flex;align-items:center;gap:12px;margin:15px 0 18px;flex-wrap:wrap}.toolTop h2{margin:0;font-size:25px}.back{background:none;border:1px solid #465071;color:#dfe4ff;border-radius:10px;padding:9px 12px}.panel{background:#171b30;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}.panel h3{margin:0 0 8px;font-size:18px}.hint{color:var(--muted);font-size:13px;line-height:1.55;margin:5px 0 14px}.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field label{font-size:12px;font-weight:700;color:#dbe0fa}.field input[type=file]{width:100%;color:var(--muted);font-size:12px;padding:10px;background:#101528;border:1px dashed #556184;border-radius:10px}.field input[type=number],.field select{background:#101528;border:1px solid #465071;color:white;border-radius:9px;padding:10px;width:100%;min-width:0}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.row.three{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.row.four{grid-template-columns:repeat(4,minmax(0,1fr))}.status{margin-top:12px;white-space:pre-wrap;font-size:13px;color:#cbd4ff;line-height:1.5}.status.good{color:var(--good)}.status.warn{color:var(--warn)}.progress-wrap{margin-top:14px}progress{width:100%;height:14px;appearance:none;border:0;border-radius:99px;overflow:hidden;background:#0d1225}progress::-webkit-progress-bar{background:#0d1225;border-radius:99px}progress::-webkit-progress-value{background:linear-gradient(90deg,var(--accent),var(--cyan));border-radius:99px}progress::-moz-progress-bar{background:linear-gradient(90deg,var(--accent),var(--cyan));border-radius:99px}.list{display:grid;gap:8px;margin-top:12px}.obj,.track{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;background:#101528;border:1px solid #2c3554;border-radius:10px;min-width:0}.obj span:first-child,.track .trackname{min-width:0;overflow-wrap:anywhere}.small{font-size:11px;color:var(--muted)}.pill{border:1px solid #495477;border-radius:99px;padding:4px 8px;color:#cbd3ff;font-size:11px;white-space:nowrap}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}.check{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px}.check input{accent-color:var(--accent)}.trackgrid{display:grid;grid-template-columns:1fr;gap:10px}.trackfields{display:grid;grid-template-columns:minmax(0,1fr) 110px 115px;gap:10px;align-items:end}.trackfields .field input[type=range]{width:100%;accent-color:var(--accent)}audio{width:100%;margin-top:12px}.hidden{display:none!important}footer{border-top:1px solid #29314e;color:#8590b3;font-size:11px;text-align:center;padding:20px}.note{border-left:3px solid var(--warn);padding:9px 12px;background:#352d1e55;color:#e9d7ac;font-size:12px;line-height:1.5;border-radius:0 8px 8px 0}.divider{height:1px;background:#2d3553;margin:16px 0}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.card{min-height:190px}.row,.row.three,.row.four{grid-template-columns:1fr 1fr}.trackfields{grid-template-columns:1fr 1fr}.trackfields .field:first-child{grid-column:1/-1}.headTag{display:none}}
@@ -662,12 +668,13 @@ body[data-theme="volcanic"] .btn{background:linear-gradient(110deg,#a82f27,#f15a
 </style>
 </head>
 <body class="beta-locked">
+<canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
 
 <div id="nebula-atmosphere" aria-hidden="true"><span class="nebula-orb orb-a"></span><span class="nebula-orb orb-b"></span><span class="nebula-orb orb-c"></span><span class="nebula-orbit orbit-a"></span><span class="nebula-orbit orbit-b"></span></div>
 <div id="matrix-rain" aria-hidden="true"><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span><span class="matrix-column"></span></div><div id="sonic-world" aria-hidden="true"><span class="sonic-cloud c1"></span><span class="sonic-cloud c2"></span><div class="sonic-mountains"><span class="sonic-mountain peak-a"></span><span class="sonic-mountain peak-b"></span><span class="sonic-mountain peak-c"></span><span class="sonic-waterfall fall-a"></span><span class="sonic-waterfall fall-b"></span><span class="sonic-waterfall fall-c"></span></div><div class="sonic-flowers" aria-hidden="true"><i class="flower f1"></i><i class="flower f2"></i><i class="flower f3"></i><i class="flower f4"></i><i class="flower f5"></i><i class="flower f6"></i><i class="flower f7"></i><i class="flower f8"></i><i class="flower f9"></i><i class="flower f10"></i><i class="flower f11"></i><i class="flower f12"></i></div><img class="sonic-character sonic-main" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-sonic.webp" alt=""><img class="sonic-character sonic-tails" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-tails.webp" alt=""></div><div id="gta6-atmosphere" aria-hidden="true"></div><div id="sunset-clouds" aria-hidden="true"><span class="sunset-cloud cloud-a"></span><span class="sunset-cloud cloud-b"></span><span class="sunset-cloud cloud-c"></span></div><div id="gta6-sun" aria-hidden="true"></div><div id="aurora-atmosphere" aria-hidden="true"></div><div id="volcanic-atmosphere" aria-hidden="true"></div>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 1.8"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 1.8 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 1.9"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 1.9 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -692,7 +699,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 1.8 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 1.8 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 1.9 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 1.9 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -767,6 +774,11 @@ window.sigmaContinueBeta=function(){
   <h3>Apariencia</h3>
   <p class="hint">Personalizá el aspecto de SIGMA. Tus elecciones se guardan en este navegador.</p>
   <button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Abrir temas y animaciones">🎨 Temas y animaciones</button>
+ </div>
+ <div class="panel">
+  <h3>Partículas interactivas</h3>
+  <p class="hint">Activá partículas flotantes que reaccionan suavemente al movimiento del dedo o del mouse. Se guarda tu preferencia en este dispositivo.</p>
+  <button class="btn secondary" id="sigma-particles-toggle" type="button" aria-pressed="false">✨ Partículas: OFF</button>
  </div>
  <div class="panel">
   <h3>Rendimiento</h3>
@@ -887,13 +899,56 @@ window.sigmaContinueBeta=function(){
  <div class="panel"><h3>2. Sello OptiJuegos</h3><p class="hint">Se intenta descargar una imagen pública del perfil de OptiJuegos e incorporarla al paquete como recurso y objeto de escena. La estructura de objetos puede variar entre versiones de Funky Maker; probá siempre la copia exportada.</p><p class="small">La imagen se incorpora desde una URL pública. Si el servidor impide la descarga desde el navegador, la optimización seguirá y te avisará.</p></div>
 </section>
 </main>
-<footer>SIGMA FMM TOOL · Beta 1.8 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
+<footer>SIGMA FMM TOOL · Beta 1.9 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
 <script>
+
+// Interactive SIGMA particles: lightweight, touch/mouse reactive, and pausable.
+(function(){
+ const canvas=document.getElementById('sigma-particle-canvas'),toggle=document.getElementById('sigma-particles-toggle');
+ if(!canvas||!toggle)return;
+ const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
+ const key='sigma-particles-enabled',reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let enabled=false,raf=0,w=0,h=0,dpr=1,particles=[],pointer={x:-9999,y:-9999,active:false};
+ function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(w<600?34:58,Math.max(18,Math.round(w*h/19000)));
+  particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.34,vy:(Math.random()-.5)*.34,r:1+Math.random()*2,a:.25+Math.random()*.48,phase:Math.random()*6.28}));
+ }
+ function draw(){
+  if(!enabled||document.hidden||document.body.classList.contains('ldm-mode')||reduced){raf=0;return}
+  ctx.clearRect(0,0,w,h);const accent=getComputedStyle(document.body).getPropertyValue('--cyan').trim()||'#50d9ed';
+  for(let i=0;i<particles.length;i++){
+   const p=particles[i];p.phase+=.012;p.x+=p.vx+Math.sin(p.phase)*.12;p.y+=p.vy;
+   if(p.x<-8)p.x=w+8;if(p.x>w+8)p.x=-8;if(p.y<-8)p.y=h+8;if(p.y>h+8)p.y=-8;
+   if(pointer.active){const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy);if(dist<125&&dist>1){const f=(1-dist/125)*.018;p.vx+=dx/dist*f;p.vy+=dy/dist*f}}
+   p.vx*=.994;p.vy*=.994;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=accent;ctx.globalAlpha=p.a;ctx.fill();
+   for(let j=i+1;j<particles.length;j++){const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);if(dist<92){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=accent;ctx.globalAlpha=(1-dist/92)*.12;ctx.lineWidth=.7;ctx.stroke()}}
+  }
+  ctx.globalAlpha=1;raf=requestAnimationFrame(draw);
+ }
+ function start(){if(enabled&&!reduced&&!document.body.classList.contains('ldm-mode')&&!document.hidden&&!raf)raf=requestAnimationFrame(draw)}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0}ctx.clearRect(0,0,w,h)}
+ function apply(value){
+  enabled=Boolean(value)&&!reduced;document.body.classList.toggle('sigma-particles-on',enabled);
+  toggle.textContent=enabled?'✨ Partículas: ON':'✨ Partículas: OFF';toggle.setAttribute('aria-pressed',String(enabled));
+  try{localStorage.setItem(key,enabled?'on':'off')}catch(e){}if(enabled)start();else stop();
+ }
+ let saved=false;try{saved=localStorage.getItem(key)==='on'}catch(e){}
+ resize();apply(saved);toggle.addEventListener('click',()=>apply(!enabled));
+ window.addEventListener('resize',resize,{passive:true});
+ window.addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true},{passive:true});
+ window.addEventListener('pointerleave',()=>{pointer.active=false},{passive:true});
+ window.addEventListener('blur',()=>{pointer.active=false});
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+ const ldm=document.getElementById('ldm-toggle');if(ldm)ldm.addEventListener('click',()=>{if(document.body.classList.contains('ldm-mode'))stop();else start()});
+})();
+
 const $=id=>document.getElementById(id);
 
 // Selector manual de interfaz: recuerda la elección en este navegador.
