@@ -855,6 +855,85 @@ body[data-theme="volcanic"] .btn.secondary{background:linear-gradient(120deg,#30
 body[data-theme="volcanic"] .btn:hover{filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 10px 25px #ff633d3b}
 @media(prefers-reduced-motion:reduce){#volcanic-atmosphere .volcanic-ground:before{animation:none!important}}
 
+
+
+/* SONIC 2.9 — acabado Green Hill + rendimiento */
+body[data-theme="sonic"]{
+ --panel:#07599d;--panel2:#0b70b5;--line:#ffe27a;
+ background:linear-gradient(180deg,#078bdc 0%,#39c4f3 48%,#b8edff 100%)!important;
+}
+body[data-theme="sonic"] #sonic-world{
+ contain:strict;isolation:isolate;
+ background:linear-gradient(180deg,#078bdc 0%,#55cef3 48%,#c4f0ff 100%);
+}
+body[data-theme="sonic"] #sonic-world:after{
+ background:radial-gradient(circle at 79% 16%,#fffbd2 0 4%,#fff3a866 5%,transparent 16%),
+ radial-gradient(ellipse at 50% 43%,#ffffff26,transparent 58%),
+ linear-gradient(180deg,transparent 54%,#075d9b20 100%);
+}
+body[data-theme="sonic"] #sonic-world:before{
+ height:36%;border-top:8px solid #eaff9b;
+ background:linear-gradient(180deg,#f2ff9b 0 2%,#b8f45a 2% 5%,#70db42 5% 12%,#2ca33b 12% 20%,transparent 20%),
+ repeating-conic-gradient(#98552b 0 25%,#bd793e 0 50%) 0 0/54px 54px;
+ box-shadow:0 -8px 0 #f6ffba,0 -18px 34px #c6ff6470;
+}
+.sonic-mountains{filter:drop-shadow(0 14px 12px #174c5350)}
+.sonic-mountain:before{
+ background:linear-gradient(112deg,#633019 0%,#9c5428 17%,#c78343 34%,#a76532 47%,#704026 70%,#44291f 100%);
+}
+.sonic-mountain:after{
+ background:linear-gradient(118deg,#ffd99a99 0%,#f6c17b44 22%,transparent 43%,#27170f66 78%,transparent 100%);
+}
+.sonic-waterfall{
+ background:linear-gradient(90deg,#61d7f477 0%,#eaffff 28%,#9cecff 55%,#ffffffdd 72%,#55c7ec66 100%);
+ background-size:100% 100%;animation:none!important;overflow:hidden;
+ box-shadow:0 0 10px #b9f7ff88,0 0 22px #65dfff44;
+}
+.sonic-waterfall:before{
+ content:"";position:absolute;inset:-30% 0;
+ background:repeating-linear-gradient(180deg,transparent 0 12px,#ffffff99 13px 16px,transparent 18px 28px);
+ transform:translateY(-24%);animation:sonicWaterSheen 1.5s linear infinite;
+}
+.sonic-waterfall:after{filter:blur(1px)}
+@keyframes sonicWaterSheen{to{transform:translateY(24%)}}
+.sonic-cloud{will-change:transform;animation-name:sonicCloudDrift}
+.sonic-character{will-change:transform;backface-visibility:hidden}
+.sonic-main{filter:drop-shadow(0 10px 12px #03477a55)}
+.sonic-tails{filter:drop-shadow(0 9px 11px #03477a44)}
+.sonic-flowers .flower{will-change:transform;animation-duration:3.2s}
+body[data-theme="sonic"] .hero{
+ background:linear-gradient(125deg,#075da9e8,#087fc9d9 58%,#0a69afe8);
+ border:2px solid #ffe27a;border-radius:22px;
+ box-shadow:0 8px 0 #064b8d,0 18px 34px #00447744,inset 0 1px #ffffff55;
+}
+body[data-theme="sonic"] .card{
+ background:linear-gradient(155deg,#0b83c9f5,#07559ff7);
+ border-color:#ffe27a;box-shadow:0 6px 0 #064b8d,0 13px 24px #00447744,inset 0 1px #ffffff30;
+}
+body[data-theme="sonic"] .panel{
+ background:linear-gradient(145deg,#0869b2f2,#075399f5);
+ border-color:#ffdf69;box-shadow:0 5px 0 #064b8d,inset 0 1px #ffffff26;
+}
+body[data-theme="sonic"] .btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+body[data-theme="sonic"] .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a65c12}
+@media(max-width:600px){
+ body[data-theme="sonic"] #sonic-world:before{height:32%;background-size:auto,46px 46px}
+ .sonic-waterfall.fall-c{display:none}
+ .sonic-flowers .f9,.sonic-flowers .f10,.sonic-flowers .f11,.sonic-flowers .f12{display:none}
+ .sonic-cloud{filter:drop-shadow(0 5px 5px #286a9a22)}
+ .sonic-character{will-change:auto}
+ body[data-theme="sonic"] .hero{box-shadow:0 5px 0 #064b8d,0 10px 20px #00447733}
+}
+body.ldm-mode[data-theme="sonic"] .sonic-cloud,
+body.ldm-mode[data-theme="sonic"] .sonic-waterfall:before,
+body.ldm-mode[data-theme="sonic"] .sonic-flowers .flower,
+body.ldm-mode[data-theme="sonic"] .sonic-character{animation:none!important;will-change:auto!important}
+body.ldm-mode[data-theme="sonic"] #sonic-world:after{opacity:.72}
+@media(prefers-reduced-motion:reduce){
+ .sonic-cloud,.sonic-waterfall:before,.sonic-flowers .flower,.sonic-character{animation:none!important;will-change:auto!important}
+ body[data-theme="sonic"] .btn{transition:none!important}
+}
+
 </style>
 </head>
 <body class="beta-locked">
