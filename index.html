@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGMA FMM TOOL</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,Arial}*{box-sizing:border-box}body{margin:0;background:#10131b;color:#f3f5fb}header{padding:22px 18px;background:#171d2a;border-bottom:1px solid #30394b}h1{margin:0;font-size:25px}header p{margin:7px 0 0;color:#aeb8cc}.wrap{max-width:900px;margin:auto;padding:18px}.panel{background:#171d2a;border:1px solid #30394b;border-radius:14px;padding:16px;margin:14px 0}.btn{background:#526dff;color:white;border:0;border-radius:9px;padding:12px 15px;font-weight:700;cursor:pointer}.muted{color:#aeb8cc;font-size:13px}.drop{border:2px dashed #53617a;border-radius:12px;padding:24px;text-align:center}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}input,select{background:#0e1320;color:#fff;border:1px solid #39445a;border-radius:8px;padding:10px;max-width:100%}input[type=number]{width:120px}.objects{display:grid;gap:8px;margin-top:12px}.obj{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px;background:#101623;border-radius:9px}.tag{font-size:12px;color:#aeb8cc}.status{white-space:pre-wrap;color:#b8c7ff}.warn{color:#ffd38a}.hidden{display:none}footer{padding:20px;color:#8792a8;text-align:center;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>⚡ SIGMA FMM TOOL</h1><p>Herramientas para inspeccionar y editar niveles .fmp</p></div></header>
+<main class="wrap">
+<section class="panel">
+<h2>1. Abrir nivel</h2>
+<div class="drop"><p>Seleccioná tu archivo .fmp</p><input id="file" type="file" accept=".fmp,.zip"></div>
+<p class="muted">El archivo se procesa en tu navegador. No se envía a ningún servidor.</p><div id="status" class="status"></div>
+</section>
+<section id="editor" class="hidden">
+<div class="panel"><h2>2. Objetos del nivel</h2><p class="muted">Objetos leídos desde scene.json.</p><div id="objects" class="objects"></div></div>
+<div class="panel"><h2>3. Crear evento de opacidad</h2>
+<div class="row"><label>Objeto <select id="object"></select></label><label>Tiempo (segundos) <input id="time" type="number" min="0" step=".001" value="0"></label><label>Opacidad (%) <input id="opacity" type="number" min="0" max="100" value="100"></label><label>Duración (segundos) <input id="duration" type="number" min="0" step=".1" value="1"></label></div>
+<p class="muted">Agrega una acción ObjectOpacitySet al evento correspondiente.</p><button class="btn" id="add">Agregar evento</button></div>
+<div class="panel"><h2>4. Exportar</h2><p id="summary" class="muted"></p><button class="btn" id="export">Exportar nivel .fmp</button></div>
+</section></main><footer>SIGMA FMM TOOL · Beta inicial · Conservá siempre una copia de seguridad</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);let zip=null,scene=null,events=null,filename='nivel_SIGMA.fmp';
+function say(t,cls=''){ $('status').className='status '+cls;$('status').textContent=t; }
+$('file').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;filename=f.name.replace(/\\.fmp$/i,'')+'_SIGMA.fmp';say('Abriendo y revisando el nivel…');
+ try{zip=await JSZip.loadAsync(f);for(const n of ['scene.json','events.json','data.json'])if(!zip.file(n))throw new Error('No se encontró '+n+' dentro del .fmp');
+ scene=JSON.parse(await zip.file('scene.json').async('string'));events=JSON.parse(await zip.file('events.json').async('string'));
+ if(!Array.isArray(scene.objects)||!Array.isArray(events.events))throw new Error('Estructura JSON no reconocida.');
+ $('editor').classList.remove('hidden');render();say('Nivel cargado: '+scene.objects.length+' objetos y '+events.events.length+' eventos.');
+ }catch(err){zip=null;scene=null;events=null;$('editor').classList.add('hidden');say('No pude abrir este archivo: '+err.message,'warn');}
+});
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){const list=$('objects'),sel=$('object');list.innerHTML='';sel.innerHTML='';
+ scene.objects.forEach((o,i)=>{const name=o.spr||'(sin sprite)',op=Math.round((Number(o.opacity)||0)*100);const d=document.createElement('div');d.className='obj';d.innerHTML='<span><b>#'+i+' · '+escapeHtml(name)+'</b><br><span class="tag">Opacidad '+op+'% · '+(o.visible?'visible':'oculto')+'</span></span><span class="tag">'+(o.fixed?'Fijo':'Móvil')+'</span>';list.appendChild(d);
+ const opt=document.createElement('option');opt.value=i;opt.textContent='#'+i+' · '+name;sel.appendChild(opt);});
+ $('summary').textContent=scene.objects.length+' objetos · '+events.events.length+' eventos · Se conservarán los demás archivos del proyecto.';}
+$('add').onclick=()=>{const obj=Number($('object').value),time=Number($('time').value),opacity=Number($('opacity').value),duration=Number($('duration').value);
+ if(!Number.isFinite(time)||time<0||!Number.isFinite(opacity)||opacity<0||opacity>100||!Number.isFinite(duration)||duration<0){say('Revisá los valores.','warn');return;}
+ let ev=events.events.find(x=>Math.abs(Number(x.time)-time)<1e-7);if(!ev){ev={time,actions:[]};events.events.push(ev);events.events.sort((a,b)=>Number(a.time)-Number(b.time));}
+ ev.actions=ev.actions||[];ev.actions.push({type:'ObjectOpacitySet',props:{object:obj,transitionTime:duration,transitionTimeUnit:'seconds',value:opacity/100}});
+ render();say('Evento agregado al objeto #'+obj+' en '+time+' s.');};
+$('export').onclick=async()=>{try{zip.file('events.json',JSON.stringify(events));const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);say('Exportación lista. Probá el archivo en Funky Maker y conservá el original.');}catch(err){say('Error al exportar: '+err.message,'warn');}};
+</script></body></html>
