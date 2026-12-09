@@ -4007,7 +4007,7 @@ window.sigmaContinueBeta=function(){
   <div class="panel"><h3>2. Objetos del nivel</h3><p class="hint">Objetos leídos desde scene.json.</p><div id="fmp-objects" class="list"></div></div>
   <div class="panel">
    <h3>3. Crear eventos FMM</h3>
-   <p class="hint">Creador basado en los 15 tipos de acciones encontrados en tu archivo de referencia. Elegí el evento, configurá sus propiedades y el segundo en que debe ejecutarse. Podés agregar varias acciones al mismo tiempo.</p>
+   <p class="hint">Catálogo inicial de acciones observadas en niveles de referencia. También podés editar acciones ya existentes, incluso si un port usa un tipo que SIGMA todavía no reconoce. Los campos desconocidos se conservan.</p>
    <div class="row three">
     <div class="field"><label>Tipo de evento</label><select id="fmp-event-type"></select></div>
     <div class="field"><label>Tiempo de ejecución (segundos)</label><input id="fmp-time" type="number" min="0" step=".001" value="0"></div>
@@ -4019,7 +4019,7 @@ window.sigmaContinueBeta=function(){
     <audio id="fmp-audio-player" controls preload="metadata"></audio>
     <div class="fmp-audio-note">Reproducí la música para ubicar golpes y cambios. El cursor de la línea de tiempo seguirá la canción; si movés el cursor manualmente, el audio saltará a ese segundo.</div>
    </div>
-   <div class="toolbar"><button class="btn" id="fmp-add">＋ Agregar evento en el cursor</button></div>
+   <div class="toolbar"><button class="btn" id="fmp-add">＋ Agregar evento en el cursor</button><button class="btn secondary" id="fmp-cancel-edit" type="button" hidden>Cancelar edición</button></div>
    <div class="fmp-timeline" id="fmp-timeline-panel">
     <div class="fmp-timeline-head"><b>⏱ Línea de tiempo FMM</b><strong id="fmp-playhead-label">0.00 s</strong></div>
     <div class="fmp-timebar"><label for="fmp-playhead">Cursor</label><input id="fmp-playhead" type="range" min="0" max="60" step="0.01" value="0"><span class="small">60 s+</span></div>
@@ -4613,8 +4613,46 @@ function amongReport(){
 }
 
 // FMM level editor
-let fmpZip=null,fmpScene=null,fmpEvents=null,fmpFilename='nivel_SIGMA.fmp';let fmpAudioUrl=null,fmpAudioFileName='';
-$('fmp-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;status('fmp-status','Leyendo nivel…');setProgress('fmp-progress','fmp-progress-label',0,'Leyendo archivo');try{const bytes=await readFileWithProgress(f,p=>setProgress('fmp-progress','fmp-progress-label',p*.35,'Leyendo archivo'));setProgress('fmp-progress','fmp-progress-label',35,'Abriendo paquete');fmpZip=await JSZip.loadAsync(bytes);for(const n of ['scene.json','events.json','data.json'])if(!fmpZip.file(n))throw new Error('Falta '+n);setProgress('fmp-progress','fmp-progress-label',55,'Leyendo escena y eventos');fmpScene=JSON.parse(await fmpZip.file('scene.json').async('string'));setProgress('fmp-progress','fmp-progress-label',78,'Leyendo eventos');fmpEvents=JSON.parse(await fmpZip.file('events.json').async('string'));if(fmpAudioUrl){URL.revokeObjectURL(fmpAudioUrl);fmpAudioUrl=null}const audioEntry=Object.values(fmpZip.files).find(entry=>!entry.dir&&/\.(ogg|mp3|wav|m4a|aac|flac)$/i.test(entry.name));const audioPlayer=$('fmp-audio-player'),audioStatus=$('fmp-audio-status');audioPlayer.pause();audioPlayer.removeAttribute('src');audioPlayer.load();if(audioEntry){const audioBlob=await audioEntry.async('blob');fmpAudioUrl=URL.createObjectURL(audioBlob);fmpAudioFileName=audioEntry.name;audioPlayer.src=fmpAudioUrl;audioStatus.textContent='Audio: '+audioEntry.name.split('/').pop();}else{fmpAudioFileName='';audioStatus.textContent='Este .fmp no incluye música'}fmpPlayhead=0;fmpLoopStart=0;fmpLoopEnd=Math.max(10,...(fmpEvents.events||[]).map(ev=>(Number(ev.time)||0)+2));fmpLoopEnabled=false;if(!Array.isArray(fmpScene.objects)||!Array.isArray(fmpEvents.events))throw new Error('Estructura de proyecto no reconocida');fmpFilename=f.name.replace(/\.fmp$/i,'')+'_SIGMA.fmp';$('fmp-editor').classList.remove('hidden');renderFmp();setProgress('fmp-progress','fmp-progress-label',100,'Nivel cargado');status('fmp-status','Nivel cargado: '+fmpScene.objects.length+' objetos y '+fmpEvents.events.length+' eventos.','good')}catch(err){fmpZip=null;fmpScene=null;fmpEvents=null;$('fmp-editor').classList.add('hidden');setProgress('fmp-progress','fmp-progress-label',0,'Error');status('fmp-status','No pude abrir el nivel: '+err.message,'warn')}});
+let fmpZip=null,fmpScene=null,fmpEvents=null,fmpData=null,fmpFilename='nivel_SIGMA.fmp';let fmpAudioUrl=null,fmpAudioFileName='';
+$('fmp-file').addEventListener('change',async e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ status('fmp-status','Revisando paquete externo…');setProgress('fmp-progress','fmp-progress-label',0,'Leyendo archivo');
+ try{
+  const bytes=await readFileWithProgress(f,p=>setProgress('fmp-progress','fmp-progress-label',p*.3,'Leyendo archivo'));
+  setProgress('fmp-progress','fmp-progress-label',30,'Abriendo paquete');
+  const nextZip=await JSZip.loadAsync(bytes);
+  for(const n of ['scene.json','events.json','data.json'])if(!nextZip.file(n))throw new Error('Falta '+n);
+  setProgress('fmp-progress','fmp-progress-label',48,'Leyendo archivos JSON');
+  const parsed=await Promise.all(['scene.json','events.json','data.json'].map(n=>nextZip.file(n).async('string')));
+  const nextScene=JSON.parse(parsed[0]),nextEvents=JSON.parse(parsed[1]),nextData=JSON.parse(parsed[2]);
+  if(!nextScene||typeof nextScene!=='object'||!Array.isArray(nextScene.objects))throw new Error('scene.json no contiene una lista válida de objetos.');
+  if(!nextEvents||typeof nextEvents!=='object'||!Array.isArray(nextEvents.events))throw new Error('events.json no contiene una lista válida de eventos.');
+  if(!nextData||typeof nextData!=='object'||Array.isArray(nextData))throw new Error('data.json no tiene una estructura de nivel reconocible.');
+  nextScene.objects.forEach((o,i)=>{if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('Objeto #'+i+' no es un objeto JSON válido.')});
+  nextEvents.events.forEach((ev,i)=>{
+   if(!ev||typeof ev!=='object'||Array.isArray(ev))throw new Error('Evento #'+i+' tiene una estructura inválida.');
+   if(!Array.isArray(ev.actions))throw new Error('Evento #'+i+' no contiene una lista de acciones.');
+   ev.actions.forEach((x,j)=>{if(!x||typeof x!=='object'||Array.isArray(x))throw new Error('Acción #'+j+' del evento #'+i+' tiene una estructura inválida.')});
+  });
+  setProgress('fmp-progress','fmp-progress-label',65,'Buscando audio');
+  const audioEntry=Object.values(nextZip.files).find(entry=>!entry.dir&&/\.(ogg|mp3|wav|m4a|aac|flac)$/i.test(entry.name));
+  let nextAudioBlob=null,nextAudioName='';if(audioEntry){nextAudioBlob=await audioEntry.async('blob');nextAudioName=audioEntry.name}
+  // Sustituir el proyecto actual solo después de validar la estructura mínima.
+  if(fmpAudioUrl){URL.revokeObjectURL(fmpAudioUrl);fmpAudioUrl=null}
+  const audioPlayer=$('fmp-audio-player'),audioStatus=$('fmp-audio-status');audioPlayer.pause();audioPlayer.removeAttribute('src');audioPlayer.load();
+  fmpZip=nextZip;fmpScene=nextScene;fmpEvents=nextEvents;fmpData=nextData;
+  if(nextAudioBlob){fmpAudioUrl=URL.createObjectURL(nextAudioBlob);fmpAudioFileName=nextAudioName;audioPlayer.src=fmpAudioUrl;audioStatus.textContent='Audio: '+nextAudioName.split('/').pop()}
+  else{fmpAudioFileName='';audioStatus.textContent='Este .fmp no incluye música'}
+  fmpEditingAction=null;fmpEditingProps=null;if($('fmp-cancel-edit'))$('fmp-cancel-edit').hidden=true;$('fmp-add').textContent='＋ Agregar evento en el cursor';
+  fmpPlayhead=0;fmpLoopStart=0;fmpLoopEnd=Math.max(10,...nextEvents.events.map(ev=>(Number(ev.time)||0)+2));fmpLoopEnabled=false;
+  fmpFilename=f.name.replace(/\.(fmp|zip)$/i,'')+'_SIGMA.fmp';$('fmp-editor').classList.remove('hidden');renderFmp();
+  setProgress('fmp-progress','fmp-progress-label',100,'Nivel cargado');
+  status('fmp-status','Nivel abierto: '+nextScene.objects.length+' objetos y '+nextEvents.events.length+' eventos. SIGMA no corrigió automáticamente ningún dato.','good');
+ }catch(err){
+  setProgress('fmp-progress','fmp-progress-label',0,'Archivo no abierto');
+  status('fmp-status','No pude abrir este port: '+err.message+' El nivel que ya estaba abierto se conserva sin cambios.','warn');
+ }
+});
 // Catálogo de acciones tomado del FMP de referencia proporcionado por el usuario.
 // Los nombres y propiedades se mantienen tal como aparecen en events.json.
 const fmpEventCatalog=[
@@ -4635,6 +4673,7 @@ const fmpEventCatalog=[
  {type:'ScreenFlash',label:'Flash de pantalla',props:{alpha:0.4,color_b:255,color_g:255,color_r:255,duration:0.2,timeUnit:'seconds'}}
 ];
 const fmpEventLabels=Object.fromEntries(fmpEventCatalog.map(x=>[x.type,x.label]));
+let fmpEditingAction=null,fmpEditingProps=null;
 function fmpFieldLabel(key){
  const labels={object:'Objeto',sprite:'Sprite / icono',target:'Objetivo',mode:'Modo',easingType:'Tipo de easing',transitionTime:'Duración de transición',transitionTimeUnit:'Unidad de transición',timeUnit:'Unidad de tiempo',delay:'Retraso',shakes:'Cantidad de sacudidas',strength:'Intensidad',visible:'Visible',anim:'Índice de animación',color_r:'Rojo (R)',color_g:'Verde (G)',color_b:'Azul (B)',strumLine:'Strum line',value:'Valor',transform:'Índice de transformación',minHealth:'Vida mínima',operation:'Operación',actionPack:'Paquete de acciones',alpha:'Opacidad del flash',duration:'Duración'};
  return labels[key]||key;
@@ -4643,16 +4682,20 @@ function fmpBuildField(key,value){
  const wrap=document.createElement('div');wrap.className='field';
  const label=document.createElement('label');label.textContent=fmpFieldLabel(key);wrap.appendChild(label);
  let input;
- if(typeof value==='boolean'){
+ if(value!==null&&typeof value==='object'){
+  input=document.createElement('input');input.type='text';input.value=JSON.stringify(value);input.dataset.fmpJson='1';
+ }else if(typeof value==='boolean'){
   input=document.createElement('input');input.type='checkbox';input.checked=value;
  }else if(key==='object'){
   input=document.createElement('select');
   (fmpScene.objects||[]).forEach((o,i)=>{const op=document.createElement('option');op.value=i;op.textContent='#'+i+' · '+(o.spr||'(sin sprite)');input.appendChild(op)});
   input.value=String(Number(value)||0);
+  if(!Array.from(input.options).some(op=>op.value===input.value)){const op=document.createElement('option');op.value=input.value;op.textContent='Valor original: '+input.value;input.appendChild(op)}
  }else if(['transitionTimeUnit','timeUnit'].includes(key)){
   input=document.createElement('select');
   ['seconds','beats'].forEach(v=>{const op=document.createElement('option');op.value=v;op.textContent=v==='seconds'?'Segundos':'Beats';input.appendChild(op)});
   input.value=String(value);
+  if(!Array.from(input.options).some(op=>op.value===input.value)){const op=document.createElement('option');op.value=input.value;op.textContent='Valor original: '+input.value;input.appendChild(op)}
  }else if(key==='easingType'){
   input=document.createElement('input');input.type='text';input.value=String(value);
  }else if(typeof value==='number'){
@@ -4664,10 +4707,12 @@ function fmpBuildField(key,value){
  }
  input.dataset.fmpProp=key;wrap.appendChild(input);return wrap;
 }
-function renderFmpEventFields(){
+function renderFmpEventFields(propsOverride){
  const type=$('fmp-event-type').value,def=fmpEventCatalog.find(x=>x.type===type);
- const box=$('fmp-event-fields');box.innerHTML='';if(!def)return;
- Object.entries(def.props).forEach(([k,v])=>box.appendChild(fmpBuildField(k,v)));
+ const box=$('fmp-event-fields');box.innerHTML='';
+ const props=propsOverride||(fmpEditingAction&&fmpEditingProps?fmpEditingProps:(def?def.props:null));
+ if(!props||typeof props!=='object')return;
+ Object.entries(props).forEach(([k,v])=>box.appendChild(fmpBuildField(k,v)));
 }
 let fmpPlayhead=0,fmpLoopStart=0,fmpLoopEnd=10,fmpLoopEnabled=false;
 function fmpTimelineMax(){const last=Math.max(0,...(fmpEvents?.events||[]).map(e=>Number(e.time)||0));const player=$('fmp-audio-player'),duration=player&&Number.isFinite(player.duration)?player.duration:0;return Math.max(60,last+10,fmpLoopEnd+5,duration)}
@@ -4684,17 +4729,34 @@ $('fmp-mark-loop-end').addEventListener('click',()=>{fmpLoopEnd=Math.max(fmpPlay
 $('fmp-loop-start').addEventListener('change',e=>{fmpLoopStart=Math.max(0,Number(e.target.value)||0);if(fmpLoopStart>fmpLoopEnd)fmpLoopEnd=fmpLoopStart;renderFmpTimeline()});
 $('fmp-loop-end').addEventListener('change',e=>{fmpLoopEnd=Math.max(fmpLoopStart,Number(e.target.value)||0);renderFmpTimeline()});
 $('fmp-loop-enabled').addEventListener('change',e=>{fmpLoopEnabled=e.target.checked;renderFmpTimeline()});
+function fmpResetActionEditor(){
+ fmpEditingAction=null;fmpEditingProps=null;
+ const add=$('fmp-add'),cancel=$('fmp-cancel-edit');
+ if(add)add.textContent='＋ Agregar evento en el cursor';
+ if(cancel)cancel.hidden=true;
+}
+function fmpLoadAction(ev,index){
+ const action=ev&&Array.isArray(ev.actions)?ev.actions[index]:null;if(!action||typeof action!=='object')return;
+ const sel=$('fmp-event-type'),type=String(action.type||'AccionPersonalizada');
+ if(!Array.from(sel.options).some(op=>op.value===type)){const option=document.createElement('option');option.value=type;option.textContent=type+' · tipo externo';sel.appendChild(option)}
+ fmpEditingAction={event:ev,action:action};
+ fmpEditingProps=deepClone(action.props&&typeof action.props==='object'&&!Array.isArray(action.props)?action.props:{});
+ sel.value=type;$('fmp-time').value=String(Number(ev.time)||0);fmpSetPlayhead(Number(ev.time)||0);
+ renderFmpEventFields(fmpEditingProps);$('fmp-add').textContent='Guardar cambios de acción';$('fmp-cancel-edit').hidden=false;
+ status('fmp-status','Editando '+type+'. Los campos no reconocidos se muestran como JSON y se conservan.','good');
+}
+$('fmp-cancel-edit').addEventListener('click',function(){fmpResetActionEditor();renderFmpEventFields();status('fmp-status','Edición cancelada; la acción original sigue intacta.','good')});
 function renderFmp(){
  const list=$('fmp-objects'),typeSel=$('fmp-event-type');list.innerHTML='';
- fmpScene.objects.forEach((o,i)=>{
-  const nm=o.spr||'(sin sprite)',d=document.createElement('div');d.className='obj';
+ fmpScene.objects.forEach((source,i)=>{
+  const o=source&&typeof source==='object'?source:{},nm=o.spr||'(sin sprite)',d=document.createElement('div');d.className='obj';
   const left=document.createElement('span'),b=document.createElement('b');b.textContent='#'+i+' · '+nm;left.appendChild(b);
-  const small=document.createElement('span');small.className='small';small.textContent='Opacidad '+Math.round((Number(o.opacity)||0)*100)+'% · '+(o.visible?'visible':'oculto');left.appendChild(document.createElement('br'));left.appendChild(small);
+  const small=document.createElement('span');small.className='small';small.textContent='Opacidad '+Math.round((o.opacity===undefined?1:(Number(o.opacity)||0))*100)+'% · '+(o.visible!==false?'visible':'oculto');left.appendChild(document.createElement('br'));left.appendChild(small);
   const pill=document.createElement('span');pill.className='pill';pill.textContent=o.fixed?'Fijo':'Móvil';d.append(left,pill);list.appendChild(d);
  });
  if(!typeSel.options.length){
   fmpEventCatalog.forEach(item=>{const op=document.createElement('option');op.value=item.type;op.textContent=item.label;typeSel.appendChild(op)});
-  typeSel.addEventListener('change',renderFmpEventFields);
+  typeSel.addEventListener('change',function(){if(fmpEditingAction){const selected=fmpEventCatalog.find(x=>x.type===typeSel.value);fmpEditingProps=selected?deepClone(selected.props):{}}renderFmpEventFields(fmpEditingAction?fmpEditingProps:null)});
  }
  renderFmpEventFields();
  const eventList=$('fmp-event-list');eventList.innerHTML='';
@@ -4713,10 +4775,13 @@ function renderFmp(){
    const detail=document.createElement('span');detail.className='small';
    detail.textContent=Object.entries(action.props||{}).map(([k,v])=>fmpFieldLabel(k)+': '+String(v)).join(' · ');
    info.appendChild(document.createElement('br'));info.appendChild(detail);
+   const controls=document.createElement('div');controls.className='toolbar';
+   const edit=document.createElement('button');edit.className='btn secondary';edit.type='button';edit.textContent='Editar';edit.addEventListener('click',()=>fmpLoadAction(ev,index));
    const del=document.createElement('button');del.className='btn secondary';del.type='button';del.textContent='Eliminar';del.addEventListener('click',()=>{
+    if(fmpEditingAction&&fmpEditingAction.action===ev.actions[index])fmpResetActionEditor();
     ev.actions.splice(index,1);if(!ev.actions.length)fmpEvents.events=fmpEvents.events.filter(x=>x!==ev);renderFmp();
    });
-   row.append(info,del);group.appendChild(row);
+   controls.append(edit,del);row.append(info,controls);group.appendChild(row);
   });
   eventList.appendChild(group);
  });
@@ -4727,24 +4792,40 @@ function renderFmp(){
 }
 $('fmp-add').onclick=()=>{
  if(!fmpScene||!fmpEvents)return;
- const type=$('fmp-event-type').value,time=fmpPlayhead;
+ const type=$('fmp-event-type').value,time=Number($('fmp-time').value);
  if(!Number.isFinite(time)||time<0){status('fmp-status','El tiempo debe ser un número igual o mayor que cero.','warn');return}
- const def=fmpEventCatalog.find(x=>x.type===type);if(!def)return;
+ const def=fmpEventCatalog.find(x=>x.type===type);
+ if(!def&&!fmpEditingAction){status('fmp-status','Ese tipo externo solo se puede editar desde una acción existente.','warn');return}
  const props={};
  for(const input of $('fmp-event-fields').querySelectorAll('[data-fmp-prop]')){
-  const key=input.dataset.fmpProp;
-  let value=input.type==='checkbox'?input.checked:(input.type==='number'?Number(input.value):input.value);
+  const key=input.dataset.fmpProp;let value;
+  if(input.type==='checkbox')value=input.checked;else if(input.type==='number')value=Number(input.value);else value=input.value;
+  if(input.dataset.fmpJson==='1'){try{value=JSON.parse(input.value)}catch(_){status('fmp-status','El campo '+fmpFieldLabel(key)+' necesita JSON válido.','warn');return}}
   if(input.type==='number'&&!Number.isFinite(value)){status('fmp-status','Revisá el valor de '+fmpFieldLabel(key)+'.','warn');return}
-  if(key==='object'&&(!Number.isInteger(value)||value<0||value>=fmpScene.objects.length)){status('fmp-status','Seleccioná un objeto válido.','warn');return}
+  if(key==='object'&&(!Number.isInteger(value)||value<0||value>=fmpScene.objects.length)){
+   const oldValue=fmpEditingAction&&fmpEditingAction.action.props?Number(fmpEditingAction.action.props.object):NaN;
+   if(!Number.isFinite(oldValue)||oldValue!==value){status('fmp-status','Seleccioná un objeto válido.','warn');return}
+  }
   if(key.startsWith('color_')&&(value<0||value>255)){status('fmp-status','Los canales de color deben estar entre 0 y 255.','warn');return}
   if(type==='ObjectOpacitySet'&&key==='value'&&(value<0||value>1)){status('fmp-status','La opacidad debe estar entre 0 y 1 (0% a 100%).','warn');return}
   props[key]=value;
  }
+ if(fmpEditingAction){
+  const oldEvent=fmpEditingAction.event,action=fmpEditingAction.action,oldIndex=oldEvent.actions.indexOf(action);
+  if(oldIndex<0){fmpResetActionEditor();renderFmp();status('fmp-status','La acción cambió mientras se editaba. Volvé a seleccionarla.','warn');return}
+  const oldTime=Number(oldEvent.time)||0;action.type=type;action.props=props;
+  if(Math.abs(oldTime-time)>1e-7){
+   const moved=deepClone(oldEvent);moved.time=time;moved.actions=[deepClone(action)];oldEvent.actions.splice(oldIndex,1);
+   if(!oldEvent.actions.length)fmpEvents.events=fmpEvents.events.filter(x=>x!==oldEvent);
+   const target=fmpEvents.events.find(x=>Math.abs(Number(x.time)-time)<1e-7);
+   if(target){if(!Array.isArray(target.actions))target.actions=[];target.actions.push(moved.actions[0])}else fmpEvents.events.push(moved);
+  }
+  fmpEvents.events.sort((x,y)=>Number(x.time)-Number(y.time));fmpResetActionEditor();renderFmp();
+  status('fmp-status','Acción actualizada y guardada en '+time.toFixed(3)+' s.','good');return;
+ }
  let ev=fmpEvents.events.find(x=>Math.abs(Number(x.time)-time)<1e-7);
- if(!ev){ev={time,actions:[]};fmpEvents.events.push(ev);fmpEvents.events.sort((a,b)=>Number(a.time)-Number(b.time))}
- if(!Array.isArray(ev.actions))ev.actions=[];
- ev.actions.push({type,props});
- renderFmp();
+ if(!ev){ev={time:time,actions:[]};fmpEvents.events.push(ev);fmpEvents.events.sort((x,y)=>Number(x.time)-Number(y.time))}
+ if(!Array.isArray(ev.actions))ev.actions=[];ev.actions.push({type:type,props:props});renderFmp();
  status('fmp-status',(fmpEventLabels[type]||type)+' agregado en '+time+' s.','good');
 };
 $('fmp-export').onclick=async()=>{const btn=$('fmp-export');btn.disabled=true;try{fmpZip.file('events.json',JSON.stringify(fmpEvents));const blob=await fmpZip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},m=>setProgress('fmp-export-progress','fmp-export-progress-label',m.percent,'Empaquetando nivel'));downloadBlob(blob,fmpFilename);setProgress('fmp-export-progress','fmp-export-progress-label',100,'¡Exportado!');status('fmp-status','Exportación lista. Probá el archivo en Funky Maker y conservá el original.','good')}catch(e){status('fmp-status','Error al exportar: '+e.message,'warn');setProgress('fmp-export-progress','fmp-export-progress-label',0,'Error')}finally{btn.disabled=false}};
@@ -5804,6 +5885,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  '.sigma-v4-duplicate{font-size:10px!important;padding:6px 8px!important;white-space:nowrap}'+
  '.sigma-v4-event-head{flex-wrap:wrap}'+
  '.sigma-v4-warning{color:#f5cb79!important}'+
+ '.sigma-v4-diagnostics{margin-top:12px;padding:12px;border:1px solid rgba(145,160,210,.22);border-radius:12px;background:rgba(8,12,24,.35)}'+
+ '.sigma-v4-diag-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}'+
+ '.sigma-v4-diag-list{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}'+
+ '.sigma-v4-diag-item{padding:8px 10px;border:1px solid rgba(145,160,210,.16);border-radius:8px;font-size:11px;line-height:1.45;color:var(--muted)}'+
+ '.sigma-v4-diag-item.warn{border-color:#a57d3c66;color:#f2d49a}'+
+ '.sigma-v4-diag-item.error{border-color:#c15b5b77;color:#ffb1b1}'+
+ '.sigma-v4-diag-item.info{border-color:#4d9dba55;color:#b6e9f5}'+
  '@media(max-width:760px){.sigma-v4-grid{grid-template-columns:1fr}.sigma-v4-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sigma-v4-object-row{padding:11px}.sigma-v4-actions .btn{flex:1}}'+
  '@media(prefers-reduced-motion:reduce){.sigma-v4-object-row{transition:none!important}}';
  document.head.appendChild(style);
@@ -5847,7 +5935,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  '</div>'+
  '<div class="sigma-v4-stats" id="sigma-v4-stats">'+
   '<div class="sigma-v4-stat"><span>BPM</span><strong>—</strong></div><div class="sigma-v4-stat"><span>Notas</span><strong>—</strong></div><div class="sigma-v4-stat"><span>Objetos</span><strong>—</strong></div><div class="sigma-v4-stat"><span>Cámaras</span><strong>—</strong></div><div class="sigma-v4-stat"><span>Eventos</span><strong>—</strong></div>'+
- '</div>';
+ '</div>'+
+ '<div class="sigma-v4-diagnostics" id="sigma-v4-diagnostics" aria-live="polite"><b>🧪 Chequeo de integridad</b><p class="sigma-v4-caption">Abrí un nivel para revisar su estructura. SIGMA no corrige automáticamente datos de ports externos.</p></div>';
  objectPanel.insertBefore(studio,objectList);
  var host=studio.querySelector('#sigma-v4-object-host');
  if(host)host.appendChild(objectList);
@@ -5884,13 +5973,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  }
  $('sigma-v4-undo').addEventListener('click',function(){restoreHistory(historyIndex-1)});
  $('sigma-v4-redo').addEventListener('click',function(){restoreHistory(historyIndex+1)});
- function getTransform(o){
-  if(!Array.isArray(o.transform))o.transform=[];
-  if(!o.transform[0])o.transform[0]={position:{x:1080,y:960},scrollFactor:{x:1,y:1},scale:{x:1,y:1}};
-  var t=o.transform[0];
-  if(!t.position)t.position={x:1080,y:960};
-  if(!t.scale)t.scale={x:1,y:1};
-  return t;
+ function getTransform(o,create){
+  var arr=Array.isArray(o.transform)?o.transform:[],source=arr[0]&&typeof arr[0]==='object'?arr[0]:null;
+  if(!source){
+   if(!create)return {position:{x:1080,y:960},scrollFactor:{x:1,y:1},scale:{x:1,y:1}};
+   if(!Array.isArray(o.transform))o.transform=[];
+   source={position:{x:1080,y:960},scrollFactor:{x:1,y:1},scale:{x:1,y:1}};o.transform[0]=source;
+  }
+  if(create){
+   if(!source.position||typeof source.position!=='object')source.position={x:1080,y:960};
+   if(!source.scale||typeof source.scale!=='object')source.scale={x:1,y:1};
+   return source;
+  }
+  return {position:Object.assign({x:1080,y:960},source.position||{}),scrollFactor:Object.assign({x:1,y:1},source.scrollFactor||{}),scale:Object.assign({x:1,y:1},source.scale||{})};
  }
  function selectObject(i){
   if(!fmpScene||!fmpScene.objects||!fmpScene.objects[i])return;
@@ -5913,12 +6008,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  }
  function renderCameraEditor(){
   if(!fmpScene)return;
-  if(!Array.isArray(fmpScene.cameras))fmpScene.cameras=[];
+  var cameras=Array.isArray(fmpScene.cameras)?fmpScene.cameras:[];
   var sel=$('sigma-v4-camera-select');sel.innerHTML='';
-  fmpScene.cameras.forEach(function(cam,i){var opt=document.createElement('option');opt.value=String(i);opt.textContent='Cámara #'+i;sel.appendChild(opt)});
-  if(fmpScene.cameras.length){
-   activeCamera=Math.max(0,Math.min(activeCamera,fmpScene.cameras.length-1));sel.value=String(activeCamera);
-   var cam=fmpScene.cameras[activeCamera]||{},p=cam.position||{};
+  cameras.forEach(function(cam,i){var opt=document.createElement('option');opt.value=String(i);opt.textContent='Cámara #'+i;sel.appendChild(opt)});
+  if(cameras.length){
+   activeCamera=Math.max(0,Math.min(activeCamera,cameras.length-1));sel.value=String(activeCamera);
+   var cam=cameras[activeCamera]||{},p=cam.position||{};
    $('sigma-v4-cam-x').value=Number(p.x)||0;$('sigma-v4-cam-y').value=Number(p.y)||0;$('sigma-v4-cam-scale').value=Number(cam.scale)||1;
   }else{
    $('sigma-v4-cam-x').value=1080;$('sigma-v4-cam-y').value=960;$('sigma-v4-cam-scale').value=1;
@@ -5927,7 +6022,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  function renderObjectList(){
   var list=$('fmp-objects');if(!list||!fmpScene||!Array.isArray(fmpScene.objects))return;
   list.innerHTML='';
-  fmpScene.objects.forEach(function(obj,i){
+  fmpScene.objects.forEach(function(source,i){
+   var obj=source&&typeof source==='object'?source:{};
    var b=document.createElement('button');b.type='button';b.className='sigma-v4-object-row'+(i===selectedObject?' is-selected':'');
    var name=document.createElement('span');name.textContent='#'+i+' · '+(obj.spr||'(sin sprite)');
    var sub=document.createElement('small');sub.textContent=(obj.fixed?'Fijo':'Móvil')+' · '+(obj.visible===false?'Oculto':'Visible')+' · '+Math.round((Number(obj.opacity===undefined?1:obj.opacity)||0)*100)+'%';
@@ -5961,7 +6057,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  }
  async function renderStage(){
   if(!canvas||!ctx||!fmpScene)return;
-  var token=++renderToken,objects=fmpScene.objects||[],cam=(fmpScene.cameras||[])[activeCamera]||{position:{x:1080,y:960},scale:1};
+  var token=++renderToken,objects=fmpScene.objects||[],cameras=Array.isArray(fmpScene.cameras)?fmpScene.cameras:[],cam=cameras[activeCamera]||{position:{x:1080,y:960},scale:1};
   var cp=cam.position||{x:1080,y:960},cameraScale=Math.max(.01,Number(cam.scale)||1),unit=Math.min(canvas.width/2160,canvas.height/1920);
   var camX=Number.isFinite(Number(cp.x))?Number(cp.x):1080,camY=Number.isFinite(Number(cp.y))?Number(cp.y):960;
   var zoomLabel=$('sigma-v4-zoom-value');if(zoomLabel)zoomLabel.textContent=Math.round(previewZoom*100)+'%';
@@ -6062,6 +6158,74 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    head.appendChild(dup);
   });
  }
+ function renderDiagnostics(){
+  var box=$('sigma-v4-diagnostics');if(!box||!fmpScene||!fmpEvents)return {errors:0,warnings:0,notes:0,actions:0};
+  var findings=[],errors=0,warnings=0,notes=0,actions=0;
+  function add(level,message){findings.push({level:level,message:message});if(level==='error')errors++;if(level==='warn')warnings++}
+  if(!fmpData||typeof fmpData!=='object')add('error','No se pudo leer data.json como objeto.');
+  else{
+   if(!Number.isFinite(Number(fmpData.bpm))||Number(fmpData.bpm)<=0)add('warn','El BPM falta o no es un número positivo.');
+   if(!Number.isFinite(Number(fmpData.npb))||Number(fmpData.npb)<=0)add('warn','El valor npb falta o no es positivo.');
+   if(!Array.isArray(fmpData.strumLines))add('warn','data.json no contiene strumLines en formato de lista; las estadísticas de notas pueden ser incompletas.');
+   else (function scan(v,path){
+    if(Array.isArray(v)){v.forEach(function(x,i){scan(x,path+'['+i+']')});return}
+    if(v&&typeof v==='object'){
+     if(Object.prototype.hasOwnProperty.call(v,'start')){
+      notes++;if(!Number.isFinite(Number(v.start)))add('warn','Nota en '+path+' con tiempo start no numérico.');
+      if(v.duration!==undefined&&(!Number.isFinite(Number(v.duration))||Number(v.duration)<0))add('warn','Nota en '+path+' con duración sospechosa.');
+     }else Object.keys(v).forEach(function(k){scan(v[k],path+'.'+k)});
+    }
+   })(fmpData.strumLines,'strumLines');
+  }
+  if(!Array.isArray(fmpScene.objects))add('error','scene.json no contiene una lista de objetos.');
+  else fmpScene.objects.forEach(function(o,i){
+   if(!o||typeof o!=='object'){add('error','Objeto #'+i+' no tiene una estructura válida.');return}
+   if(!o.spr)add('warn','Objeto #'+i+' no declara un sprite.');
+   else if(fmpZip&&!fmpZip.file('sprites/'+String(o.spr)+'/0.png'))add('warn','No se encontró sprites/'+String(o.spr)+'/0.png para la vista previa del objeto #'+i+'. El recurso no se elimina ni se reemplaza.');
+   if(!Array.isArray(o.transform)||!o.transform[0])add('warn','Objeto #'+i+' no tiene transform[0]; la vista previa usará valores de referencia sin escribirlos en el archivo.');
+   else{
+    var t=o.transform[0]||{},p=t.position||{},sc=t.scale||{};
+    if(!Number.isFinite(Number(p.x))||!Number.isFinite(Number(p.y)))add('warn','Objeto #'+i+' tiene posición incompleta o no numérica.');
+    if(!Number.isFinite(Number(sc.x))||!Number.isFinite(Number(sc.y)))add('warn','Objeto #'+i+' tiene escala incompleta o no numérica.');
+   }
+   if(o.opacity!==undefined&&(!Number.isFinite(Number(o.opacity))||Number(o.opacity)<0||Number(o.opacity)>1))add('warn','Objeto #'+i+' tiene opacidad fuera del rango habitual 0–1.');
+  });
+  var cameras=Array.isArray(fmpScene.cameras)?fmpScene.cameras:[];
+  if(!Array.isArray(fmpScene.cameras))add('warn','scene.json no contiene cameras como lista; el administrador mostrará una cámara de referencia.');
+  cameras.forEach(function(c,i){
+   var p=c&&c.position?c.position:{};
+   if(!c||typeof c!=='object'||!Number.isFinite(Number(p.x))||!Number.isFinite(Number(p.y)))add('warn','Cámara #'+i+' tiene posición incompleta o no numérica.');
+   if(c&&c.scale!==undefined&&(!Number.isFinite(Number(c.scale))||Number(c.scale)<=0))add('warn','Cámara #'+i+' tiene una escala no positiva.');
+  });
+  var known=new Set(fmpEventCatalog.map(function(x){return x.type}));
+  (fmpEvents.events||[]).forEach(function(ev,i){
+   if(!ev||typeof ev!=='object'){add('error','Evento #'+i+' no tiene estructura válida.');return}
+   if(!Number.isFinite(Number(ev.time))||Number(ev.time)<0)add('warn','Evento #'+i+' tiene un tiempo negativo o no numérico.');
+   if(!Array.isArray(ev.actions)){add('error','Evento #'+i+' no contiene una lista de acciones.');return}
+   ev.actions.forEach(function(a,j){
+    actions++;if(!a||typeof a!=='object'){add('error','Acción #'+j+' del evento #'+i+' tiene estructura inválida.');return}
+    if(!a.type)add('warn','Acción #'+j+' del evento #'+i+' no tiene tipo declarado.');
+    else if(!known.has(a.type))add('warn','Tipo de acción externo fuera del catálogo: '+String(a.type)+'. Se conserva sin convertir.');
+    if(a.props!==undefined&&(!a.props||typeof a.props!=='object'||Array.isArray(a.props)))add('warn','Acción '+String(a.type||'#'+j)+' tiene props con formato no habitual.');
+    if(a.props&&a.props.object!==undefined){
+     var oi=Number(a.props.object);
+     if(!Number.isInteger(oi)||oi<0||oi>=((fmpScene.objects||[]).length))add('warn','Acción '+String(a.type||'#'+j)+' apunta al objeto '+String(a.props.object)+', fuera de la lista actual.');
+    }
+   });
+  });
+  if(!Array.isArray(fmpEvents.action_packs))add('warn','events.json no contiene action_packs como lista.');
+  if(!findings.length)add('info','No se detectaron inconsistencias estructurales básicas. Esto no certifica que el port funcione en Funky Maker.');
+  box.innerHTML='';
+  var head=document.createElement('div');head.className='sigma-v4-diag-head';
+  var title=document.createElement('b');title.textContent='🧪 Chequeo de integridad';
+  var summary=document.createElement('span');summary.className='pill';summary.textContent=errors+' errores · '+warnings+' avisos · '+notes+' notas · '+actions+' acciones';
+  head.append(title,summary);box.appendChild(head);
+  var sub=document.createElement('p');sub.className='sigma-v4-caption';sub.textContent='Diagnóstico local orientativo para ports externos. No cambia ni repara el archivo; revisá los avisos antes de exportar.';box.appendChild(sub);
+  var list=document.createElement('ul');list.className='sigma-v4-diag-list';
+  findings.slice(0,16).forEach(function(f){var li=document.createElement('li');li.className='sigma-v4-diag-item '+f.level;li.textContent=(f.level==='error'?'Error: ':f.level==='warn'?'Aviso: ':'Info: ')+f.message;list.appendChild(li)});
+  if(findings.length>16){var more=document.createElement('li');more.className='sigma-v4-diag-item info';more.textContent='Y '+(findings.length-16)+' observaciones más.';list.appendChild(more)}
+  box.appendChild(list);return {errors:errors,warnings:warnings,notes:notes,actions:actions};
+ }
  function afterRender(){
   if(!fmpZip||!fmpScene||!fmpEvents)return;
   var snap=snapshot();
@@ -6072,7 +6236,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
     historyIndex=history.length-1;
    }
   }
-  updateHistoryButtons();renderStudio();decorateEvents();updateStats();
+  updateHistoryButtons();renderStudio();decorateEvents();updateStats();renderDiagnostics();
  }
  var originalRender=renderFmp;
  renderFmp=function(){
@@ -6091,7 +6255,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  ['x','y','sx','sy','opacity','visible'].forEach(function(key){
   var el=$('sigma-v4-'+key);el.addEventListener('change',function(){
    if(!fmpScene||!fmpScene.objects[selectedObject])return;
-   var obj=fmpScene.objects[selectedObject],t=getTransform(obj);
+   var obj=fmpScene.objects[selectedObject],t=getTransform(obj,true);
    if(key==='visible')obj.visible=el.checked;
    else if(key==='opacity'){obj.opacity=Math.max(0,Math.min(100,Number(el.value)||0))/100;$('sigma-v4-opacity-label').textContent=Math.round(obj.opacity*100)+'%'}
    else{
