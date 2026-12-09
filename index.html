@@ -2280,6 +2280,299 @@ body.starved-lab-mode #starved-lab-interior{isolation:isolate}
 }
 @media(prefers-reduced-motion:reduce){#starved-lab-interior .starved-lab-character img{filter:none}}
 </style>
+
+<style id="starved-sector-final-atmosphere">
+/* STARVED: metal envejecido, pared rota y ambiente de sector abandonado */
+#starved-lab-interior{
+ background:
+  radial-gradient(ellipse at 50% -8%,#a14a3726,transparent 48%),
+  radial-gradient(ellipse at 90% 100%,#862b211c,transparent 40%),
+  linear-gradient(180deg,#121113 0%,#09090a 100%)!important;
+}
+#starved-lab-interior .starved-lab-head{
+ border:1px solid #8a6252!important;
+ background:
+  repeating-linear-gradient(90deg,transparent 0 42px,#ffffff08 43px 44px),
+  linear-gradient(100deg,#35302c,#171515 58%,#2a1716)!important;
+ box-shadow:0 9px 30px #000c,inset 0 1px #d2b49a33!important;
+}
+#starved-lab-interior .starved-lab-room{
+ border:3px solid #5c4940!important;
+ background:
+  radial-gradient(ellipse at 46% 18%,#8e655022,transparent 34%),
+  radial-gradient(ellipse at 12% 75%,#a44a241b,transparent 24%),
+  linear-gradient(180deg,#37302d 0%,#25201e 53%,#181515 74%,#3a312b 75%,#151313 100%)!important;
+ box-shadow:inset 0 0 0 2px #a18a7533,inset 0 0 90px #000e,0 18px 46px #000b!important;
+}
+#starved-lab-interior .starved-lab-room:before{
+ z-index:1;
+ background:
+  linear-gradient(90deg,transparent 0 9%,#09080766 9.2% 9.7%,transparent 10% 31%,#0005 31.3% 31.8%,transparent 32% 65%,#0005 65.2% 65.7%,transparent 66%),
+  repeating-linear-gradient(0deg,transparent 0 43px,#0b09081c 44px 46px),
+  linear-gradient(180deg,#0003,transparent 34%,#0008 100%);
+}
+#starved-lab-interior .starved-lab-room:after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.38;
+ background:
+  radial-gradient(circle at 14% 23%,#d2a984 0 1px,transparent 2px),
+  radial-gradient(circle at 27% 67%,#d2a984 0 1px,transparent 2px),
+  radial-gradient(circle at 58% 34%,#d2a984 0 1px,transparent 2px),
+  radial-gradient(circle at 82% 72%,#d2a984 0 1px,transparent 2px),
+  linear-gradient(104deg,transparent 0 18%,#0003 18.2% 18.7%,transparent 19%);
+ background-size:97px 81px,131px 103px,117px 89px,151px 113px,100% 100%;
+}
+#starved-lab-interior .starved-lab-chains{
+ z-index:2;left:12%;right:12%;height:38%;border-left:0;border-right:0;
+ background:linear-gradient(90deg,transparent 0 3%,#a5957f 3.2% 3.5%,transparent 3.8% 96%,#a5957f 96.2% 96.5%,transparent 97%);
+ opacity:.8;
+}
+#starved-lab-interior .starved-ceiling-chains{position:absolute;z-index:3;inset:0;pointer-events:none}
+#starved-lab-interior .starved-ceiling-chains i{
+ position:absolute;top:0;width:11px;height:var(--chain-length,32%);display:block;
+ background:repeating-linear-gradient(180deg,transparent 0 3px,#b5a38d 3px 5px,#38312c 6px 8px,transparent 9px 11px);
+ filter:drop-shadow(2px 2px 2px #000);opacity:.92;
+}
+#starved-lab-interior .starved-ceiling-chains i:after{
+ content:"";position:absolute;left:1px;right:1px;bottom:-4px;height:9px;border:2px solid #9f907e;border-radius:50%;
+ background:#282321;
+}
+#starved-lab-interior .starved-ceiling-chains i:nth-child(1){left:8%;--chain-length:22%}
+#starved-lab-interior .starved-ceiling-chains i:nth-child(2){left:23%;--chain-length:35%}
+#starved-lab-interior .starved-ceiling-chains i:nth-child(3){left:43%;--chain-length:17%}
+#starved-lab-interior .starved-ceiling-chains i:nth-child(4){left:59%;--chain-length:30%}
+#starved-lab-interior .starved-ceiling-chains i:nth-child(5){left:75%;--chain-length:24%}
+#starved-lab-interior .starved-ceiling-chains i:nth-child(6){left:89%;--chain-length:39%}
+#starved-lab-interior .starved-ceiling-chains i:nth-child(7){left:97%;--chain-length:16%;width:7px}
+#starved-lab-interior .starved-wall-breach{
+ position:absolute;z-index:2;right:2.5%;top:18%;width:25%;height:38%;
+ clip-path:polygon(9% 0,28% 5%,38% 0,52% 9%,74% 2%,80% 14%,100% 19%,92% 37%,100% 55%,84% 68%,91% 89%,68% 94%,53% 100%,38% 91%,17% 100%,13% 81%,0 69%,8% 52%,0 33%,12% 21%);
+ background:
+  radial-gradient(ellipse at 50% 50%,#050505 0 52%,#090909 61%,transparent 69%),
+  repeating-linear-gradient(135deg,#806b5a 0 4px,#3a302b 5px 10px,#201b19 11px 15px);
+ filter:drop-shadow(0 4px 7px #000c);
+}
+#starved-lab-interior .starved-wall-breach i{position:absolute;display:block;background:linear-gradient(135deg,#b19a80,#514238 45%,#211b18);box-shadow:0 2px 5px #000}
+#starved-lab-interior .starved-wall-breach i:nth-child(1){width:24px;height:11px;left:8%;top:13%;transform:rotate(-16deg)}
+#starved-lab-interior .starved-wall-breach i:nth-child(2){width:18px;height:9px;right:5%;top:30%;transform:rotate(21deg)}
+#starved-lab-interior .starved-wall-breach i:nth-child(3){width:27px;height:10px;left:13%;bottom:6%;transform:rotate(12deg)}
+#starved-lab-interior .starved-wall-breach i:nth-child(4){width:15px;height:8px;right:12%;bottom:17%;transform:rotate(-20deg)}
+#starved-lab-interior .starved-specimen-corner{
+ position:absolute;z-index:3;left:34%;bottom:4%;width:22%;height:19%;opacity:.88;pointer-events:none;
+}
+#starved-lab-interior .specimen-shadow{
+ position:absolute;bottom:1%;height:42%;width:58%;background:#070707;
+ border-radius:55% 45% 32% 26%;filter:drop-shadow(0 3px 3px #000);
+}
+#starved-lab-interior .specimen-a{left:0;clip-path:polygon(0 43%,9% 22%,26% 15%,33% 0,43% 16%,62% 12%,82% 28%,100% 48%,94% 82%,76% 100%,19% 97%,5% 81%)}
+#starved-lab-interior .specimen-b{right:1%;width:42%;height:28%;clip-path:polygon(0 43%,19% 23%,30% 0,42% 21%,70% 19%,100% 49%,89% 87%,16% 100%)}
+#starved-lab-interior .specimen-tarp{
+ position:absolute;z-index:2;bottom:0;width:59%;height:67%;
+ background:linear-gradient(135deg,#897a68,#3b332d 46%,#171514);
+ clip-path:polygon(0 19%,16% 0,40% 9%,56% 0,100% 22%,88% 100%,7% 88%);
+ border-bottom:2px solid #a38f78;filter:drop-shadow(0 2px 4px #000);
+}
+#starved-lab-interior .tarp-a{left:0}
+#starved-lab-interior .tarp-b{right:0;transform:scale(.8);transform-origin:bottom right;opacity:.82}
+#starved-lab-interior .specimen-tag{
+ position:absolute;z-index:4;left:12%;top:0;padding:2px 5px;
+ background:#b9a58a;color:#241d19;border:1px solid #2c2420;
+ font:800 6px ui-monospace,monospace;letter-spacing:.5px;transform:rotate(-4deg);
+}
+#starved-lab-interior .specimen-cage{
+ position:absolute;right:-9%;bottom:0;width:19%;height:69%;
+ border:2px solid #8f8170;border-bottom:0;
+ background:repeating-linear-gradient(90deg,transparent 0 5px,#938675 6px 7px,transparent 8px 11px);
+ opacity:.7;
+}
+#starved-lab-interior .starved-lab-table{
+ position:absolute;z-index:6;left:39%;bottom:11%;width:39%;height:24%;
+ background:transparent;border:0;box-shadow:none;isolation:isolate;
+}
+#starved-lab-interior .starved-lab-table .table-surface{
+ position:absolute;z-index:4;left:0;top:31%;width:100%;height:17%;
+ border:3px solid #a48c75;border-bottom:2px solid #211a17;
+ background:
+  repeating-linear-gradient(90deg,transparent 0 22px,#15121044 23px 25px),
+  linear-gradient(180deg,#b4a18b 0%,#625347 18%,#2c2420 64%,#171312 100%);
+ box-shadow:0 3px 0 #17110f,0 7px 13px #000b,inset 0 1px #eee5;
+}
+#starved-lab-interior .starved-lab-table .table-front{
+ position:absolute;z-index:3;left:1%;top:48%;width:98%;height:38%;
+ border:2px solid #6e5c4d;border-top:0;
+ background:linear-gradient(180deg,#3a302a,#191615 70%,#0c0b0b);
+ box-shadow:inset 0 0 12px #000,0 9px 12px #0009;
+}
+#starved-lab-interior .table-drawer{
+ position:absolute;z-index:4;top:54%;width:28%;height:24%;
+ border:2px solid #776555;background:linear-gradient(180deg,#2c2420,#0f0e0d);
+ box-shadow:inset 0 2px 4px #000;
+}
+#starved-lab-interior .drawer-a{left:8%}.starved-lab-interior .drawer-b{right:8%}
+#starved-lab-interior .table-drawer:after{
+ content:"";position:absolute;left:44%;top:37%;width:12%;height:15%;
+ background:#b7a38c;box-shadow:0 0 4px #d6c3a0;
+}
+#starved-lab-interior .table-leg{
+ position:absolute;z-index:2;top:64%;width:5%;height:36%;
+ background:linear-gradient(90deg,#181514,#82705e,#211b17);
+}
+#starved-lab-interior .leg-a{left:7%}.starved-lab-interior .leg-b{right:7%}
+#starved-lab-interior .table-clamp{
+ position:absolute;z-index:6;top:19%;width:9%;height:30%;
+ border:3px solid #b19b82;border-bottom:0;border-radius:7px 7px 0 0;
+ background:linear-gradient(90deg,#241e1a,#9c8770,#2a211d);
+}
+#starved-lab-interior .clamp-a{left:13%}.starved-lab-interior .clamp-b{right:19%;height:25%;top:24%}
+#starved-lab-interior .table-lamp{
+ position:absolute;z-index:8;left:43%;top:-3%;width:20%;height:39%;
+ border-top:5px solid #66584b;border-right:5px solid #66584b;
+ transform:skew(-18deg);filter:drop-shadow(0 2px 3px #000);
+}
+#starved-lab-interior .table-lamp:after{
+ content:"";position:absolute;right:-15px;bottom:-7px;width:32px;height:17px;
+ background:linear-gradient(180deg,#fff2a8,#bc6d32 58%,#3d2116);
+ clip-path:polygon(0 0,100% 0,76% 100%,20% 100%);
+ box-shadow:0 0 17px #ffbb5c;
+}
+#starved-lab-interior .table-paper{
+ position:absolute;z-index:7;top:21%;width:17%;height:12%;
+ background:repeating-linear-gradient(0deg,#c4b69a 0 2px,#756a5b 3px 4px);
+ border:1px solid #171312;box-shadow:0 2px 4px #000;
+}
+#starved-lab-interior .paper-a{left:23%;transform:rotate(-8deg)}
+#starved-lab-interior .paper-b{right:18%;transform:rotate(7deg);height:9%}
+#starved-lab-interior .table-vial{
+ position:absolute;z-index:8;top:14%;width:4%;height:20%;
+ border:1px solid #b5a08a;border-radius:3px 3px 5px 5px;
+ background:linear-gradient(90deg,#36271f,#8c5b3b,#231916);
+ box-shadow:0 0 6px #ce613b55;
+}
+#starved-lab-interior .vial-a{left:9%}.starved-lab-interior .vial-b{right:10%;height:16%;top:18%}
+#starved-lab-interior .table-cable{
+ position:absolute;z-index:1;left:12%;top:46%;width:85%;height:35%;
+ border-bottom:3px solid #111;border-radius:0 0 50% 60%;transform:rotate(9deg);
+}
+#starved-lab-interior .table-gauge{
+ position:absolute;z-index:8;right:5%;top:2%;width:22px;height:22px;border:3px solid #aaa08f;
+ border-radius:50%;background:radial-gradient(circle,#9f2820 0 7%,#1a1715 9% 100%);
+ box-shadow:0 0 6px #000;
+}
+#starved-lab-interior .starved-lab-sign{
+ top:12%;z-index:5;padding:10px 20px;
+ border:3px double #d6b69b;
+ background:linear-gradient(135deg,#3b2923,#130f0f);
+ color:#efd6bd;text-shadow:0 0 9px #bb473c;
+ box-shadow:0 0 0 3px #130d0d,0 0 25px #9c342944,inset 0 0 12px #000;
+}
+#starved-lab-interior .starved-lab-stations{counter-reset:starved-station}
+#starved-lab-interior .starved-lab-station{
+ position:relative;overflow:hidden;min-height:108px!important;padding:15px 13px 13px!important;
+ border:1px solid #806453!important;border-radius:4px!important;
+ background:
+  linear-gradient(135deg,#ffffff0a,transparent 40%),
+  repeating-linear-gradient(0deg,transparent 0 9px,#0002 10px 11px),
+  linear-gradient(145deg,#48372f,#191514 74%,#100e0f)!important;
+ box-shadow:inset 0 1px #d0b69a35,0 6px 13px #0008!important;
+}
+#starved-lab-interior .starved-lab-station:before{
+ counter-increment:starved-station;content:"S-07 / " counter(starved-station,decimal-leading-zero);
+ display:block;margin-bottom:7px;color:#d4ac8c;font:800 8px ui-monospace,monospace;letter-spacing:1.5px;
+}
+#starved-lab-interior .starved-lab-station:after{
+ content:"";position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;
+ background:#8f2b21;box-shadow:0 0 7px #ce392b88;
+}
+#starved-lab-interior .starved-lab-station:hover{
+ border-color:#d5a77e!important;box-shadow:inset 0 1px #fff5,0 0 0 1px #b76a4e55,0 8px 20px #000b!important;
+}
+#starved-lab-interior .starved-lab-station strong{color:#f2d2b7!important;letter-spacing:1px}
+#starved-lab-interior .starved-lab-station span{color:#c1ada0!important}
+#starved-lab-interior .starved-spritebeat-station{
+ border-color:#9a7458!important;background:linear-gradient(135deg,#5b4235,#201718 70%,#101012)!important;
+}
+#starved-spritebeat-frame{
+ position:fixed;inset:0;z-index:1000002;display:none;
+ grid-template-rows:auto minmax(0,1fr);background:#0b0b0d;color:#f7e8dc;
+}
+#starved-spritebeat-frame.is-open{display:grid}
+#starved-spritebeat-frame>header{
+ display:flex;justify-content:space-between;align-items:center;gap:10px;
+ padding:9px 13px;background:linear-gradient(90deg,#382622,#131112);
+ border-bottom:1px solid #79513f;
+}
+#starved-spritebeat-frame>header>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#starved-spritebeat-frame iframe{display:block;width:100%;height:100%;border:0;background:#111}
+@media(max-width:700px){
+ #starved-lab-interior .starved-lab-room{min-height:310px}
+ #starved-lab-interior .starved-lab-table{left:31%;width:39%;bottom:8%;height:24%}
+ #starved-lab-interior .starved-specimen-corner{left:28%;width:21%;bottom:2%}
+ #starved-lab-interior .starved-wall-breach{right:1%;top:20%;width:27%;height:31%}
+ #starved-spritebeat-frame>header{align-items:flex-start;flex-direction:column}
+ #starved-spritebeat-frame>header>div{width:100%;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){
+ #starved-lab-interior .starved-ceiling-chains i{animation:none!important}
+ #starved-lab-interior .starved-lab-room:after{animation:none!important}
+}
+</style>
+<style id="starved-poster-final-detail">
+#starved-lab-poster{
+ border:9px solid #20272b!important;border-radius:20px!important;
+ background:
+  linear-gradient(120deg,#ffffff16,transparent 22% 58%,#0007 80%),
+  repeating-linear-gradient(0deg,#ffffff0b 0 1px,#0000 1px 4px),
+  repeating-linear-gradient(90deg,#0b10131c 0 2px,transparent 3px 8px),
+  linear-gradient(135deg,#7c858a 0%,#30383d 24%,#9da5a8 43%,#343b40 66%,#171b1f 100%)!important;
+ box-shadow:0 18px 42px #000d,inset 0 0 0 2px #d2d9dc,inset 0 0 0 7px #282e32,inset 0 0 34px #050708!important;
+}
+#starved-lab-poster:before{
+ z-index:1!important;opacity:.9;
+ background:
+  linear-gradient(90deg,transparent 0 9%,#1118 9.2% 9.5%,transparent 9.8% 90%,#ffffff12 90.2% 90.5%,transparent 91%),
+  repeating-linear-gradient(165deg,transparent 0 26px,#ffffff12 27px,#0002 28px 30px,transparent 32px 54px),
+  radial-gradient(ellipse at 30% 30%,#d1d7d833,transparent 45%);
+}
+#starved-lab-poster .poster-hardware{
+ position:absolute;z-index:18;width:15px;height:15px;border:2px solid #d1d6d7;border-radius:50%;
+ background:radial-gradient(circle at 32% 28%,#fff 0 8%,#b7c0c3 18%,#4c555a 55%,#14181a 75%);
+ box-shadow:0 2px 5px #000c,inset 0 0 2px #fff;
+}
+#starved-lab-poster .poster-hardware:after{
+ content:"";position:absolute;left:3px;right:3px;top:5px;height:2px;background:#343b3f;transform:rotate(-35deg)
+}
+#starved-lab-poster .hardware-tl{left:9px;top:9px}
+#starved-lab-poster .hardware-tr{right:9px;top:9px}
+#starved-lab-poster .hardware-bl{left:9px;bottom:9px}
+#starved-lab-poster .hardware-br{right:9px;bottom:9px}
+#starved-lab-poster .poster-caution{
+ position:absolute;z-index:19;left:15px;bottom:13px;padding:4px 8px;
+ background:repeating-linear-gradient(135deg,#d7af56 0 7px,#261e17 7px 14px);
+ border:1px solid #d4bd93;color:#fff4d2;text-shadow:0 1px 3px #000;
+ font:900 8px ui-monospace,monospace;letter-spacing:1px;
+ transform:rotate(-4deg);box-shadow:0 3px 7px #000b;
+}
+#starved-lab-poster .poster-serial{
+ position:absolute;z-index:19;right:14px;top:54px;padding:4px 6px;
+ background:#1b2023d9;border:1px solid #c0c7c9;color:#f0e1cb;
+ font:800 7px ui-monospace,monospace;letter-spacing:1.2px;
+}
+#starved-lab-poster .poster-scan{
+ position:absolute;z-index:17;left:12px;right:12px;top:42px;height:3px;
+ background:linear-gradient(90deg,transparent,#f1e8ce,#a93a31,transparent);
+ opacity:.8;box-shadow:0 0 9px #dd5244;
+}
+@media(max-width:520px){
+ #starved-lab-poster{border-width:6px!important;border-radius:16px!important}
+ #starved-lab-poster .poster-hardware{width:11px;height:11px}
+ #starved-lab-poster .hardware-tl{left:6px;top:6px}
+ #starved-lab-poster .hardware-tr{right:6px;top:6px}
+ #starved-lab-poster .hardware-bl{left:6px;bottom:6px}
+ #starved-lab-poster .hardware-br{right:6px;bottom:6px}
+ #starved-lab-poster .poster-caution{font-size:6px;left:7px;bottom:7px}
+ #starved-lab-poster .poster-serial{top:43px;right:7px;font-size:6px}
+}
+</style>
+
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -2315,7 +2608,7 @@ body.starved-lab-mode #starved-lab-interior{isolation:isolate}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.20"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.20 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.21"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.21 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -2340,7 +2633,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.20 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.20 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.21 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.21 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -2427,6 +2720,7 @@ window.sigmaContinueBeta=function(){
    </div>
    <div class="starved-poster-copy"><span>SUJETO: STARVED</span><strong>EL LABORATORIO<br>TE ESTÁ OBSERVANDO</strong><small>Si escuchás la maquinaria, ya es demasiado tarde.</small></div>
     <img class="starved-poster-face-display" src="SonicShowdown_StarvedIcon.webp?v=3.9" alt="Cara pixelada roja y negra de STARVED" loading="eager" decoding="async">
+    <span class="poster-hardware hardware-tl" aria-hidden="true"></span><span class="poster-hardware hardware-tr" aria-hidden="true"></span><span class="poster-hardware hardware-bl" aria-hidden="true"></span><span class="poster-hardware hardware-br" aria-hidden="true"></span><span class="poster-scan" aria-hidden="true"></span><span class="poster-serial">S-07 · 04/NULL</span><span class="poster-caution">NO ABRIR · CONTENCIÓN ACTIVA</span>
   </article>
   <article class="card dorado-menu-card hidden" id="dorado-secret-card"><div class="icon" style="background:linear-gradient(135deg,#fff1a8,#c58b20);color:#4a2d00">🌟</div><h3>Dorado Gamer</h3><p>Un rincón secreto para el caos dorado. Entrá y probá el aplastón.</p><button class="btn" type="button" onclick="openTool('dorado-gamer',this)">Entrar</button></article>
  </div>
@@ -3251,7 +3545,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
    </div>
    <div class="starved-lab-character" aria-label="Starved Eggman en la esquina del diálogo"><img src="2653371_dioxide350_starved-eggman.png" alt="Starved Eggman" loading="eager" decoding="async"><span class="starved-lab-character-tag">STARVED</span></div>
   </section>
-  <div class="starved-lab-room" aria-label="Interior de laboratorio industrial"><div class="starved-lab-chains"></div><div class="starved-lab-sign">NO HAY SALIDA</div><div class="starved-lab-furnace" aria-label="Horno industrial antiguo con cámara incandescente, medidores y tuberías">
+  <div class="starved-lab-room" aria-label="Interior de laboratorio industrial"><div class="starved-lab-chains"></div><div class="starved-ceiling-chains" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="starved-wall-breach" aria-label="Sección derrumbada de la pared"><i></i><i></i><i></i><i></i></div><div class="starved-specimen-corner" aria-hidden="true"><span class="specimen-shadow specimen-a"></span><span class="specimen-shadow specimen-b"></span><span class="specimen-tarp tarp-a"></span><span class="specimen-tarp tarp-b"></span><span class="specimen-tag">MUESTRAS · ARCHIVO 07</span><span class="specimen-cage"></span></div><div class="starved-lab-sign">NO HAY SALIDA</div><div class="starved-lab-furnace" aria-label="Horno industrial antiguo con cámara incandescente, medidores y tuberías">
    <span class="furnace-pipe"></span><span class="furnace-stack"></span><span class="furnace-stack-cap"></span><span class="furnace-pipe-clamp"></span>
    <span class="furnace-side-pipe"></span><span class="furnace-side-valve"></span><span class="furnace-heat"></span>
    <span class="furnace-chamber-rim"></span><span class="furnace-flame-core"></span><span class="furnace-flame-tongue"></span><span class="furnace-glass-reflection"></span>
@@ -3264,7 +3558,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
    <span class="furnace-foot foot-left"></span><span class="furnace-foot foot-right"></span>
    <span class="furnace-soot"></span><span class="furnace-heat-shimmer"></span>
    <span class="furnace-ember ember-a"></span><span class="furnace-ember ember-b"></span><span class="furnace-ember ember-c"></span>
-  </div><div class="starved-lab-table"></div><div class="starved-lab-character starved-lab-character-room" aria-label="Segunda aparición de Starved junto a la mesa"><img src="2653371_dioxide350_starved-eggman.png" alt="Starved Eggman junto a la mesa" loading="eager" decoding="async"></div></div>
+  </div><div class="starved-lab-table" aria-label="Mesa de experimentación metálica"><span class="table-surface"></span><span class="table-front"></span><span class="table-drawer drawer-a"></span><span class="table-drawer drawer-b"></span><span class="table-leg leg-a"></span><span class="table-leg leg-b"></span><span class="table-clamp clamp-a"></span><span class="table-clamp clamp-b"></span><span class="table-lamp"></span><span class="table-paper paper-a"></span><span class="table-paper paper-b"></span><span class="table-vial vial-a"></span><span class="table-vial vial-b"></span><span class="table-cable"></span><span class="table-gauge"></span></div><div class="starved-lab-character starved-lab-character-room" aria-label="Segunda aparición de Starved junto a la mesa"><img src="2653371_dioxide350_starved-eggman.png" alt="Starved Eggman junto a la mesa" loading="eager" decoding="async"></div></div>
   <div class="starved-lab-stations">
    <button class="starved-lab-station" data-tool="fmp"><strong>🎮 MESA FMM</strong><span>Editor de niveles, objetos y eventos.</span></button>
    <button class="starved-lab-station" data-tool="chart"><strong>🎼 CHART LAB</strong><span>Fusionar charts de Friday Night Funkin'.</span></button>
@@ -3274,12 +3568,14 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
    <button class="starved-lab-station" data-tool="audio"><strong>🎧 AUDIO TABLE</strong><span>Mezcla y sincronización de pistas.</span></button>
    <button class="starved-lab-station" id="starved-open-funky"><strong>🌐 FUNKIN TO FUNKY</strong><span>Abrir la herramienta original con sus funciones.</span></button>
    <button class="starved-lab-station" data-tool="optimal"><strong>⚡ OPTI CORE</strong><span>Optimización avanzada experimental.</span></button>
+   <button class="starved-lab-station starved-spritebeat-station" id="starved-open-spritebeat"><strong>👀 SPRITEBEAT TOOLKIT</strong><span>Sprite Studio, XML, vídeo a frames, editor, JSON y 12 herramientas.</span></button>
   </div>
  </div>
 </div>
 <div id="starved-funky-frame" aria-hidden="true"><header><strong>🧩 FUNKIN TO FUNKY</strong><button class="btn secondary" type="button" id="starved-funky-back">← Volver al laboratorio</button><a class="btn" href="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a></header><iframe title="Funkin to Funky" src="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div>
+<div id="starved-spritebeat-frame" aria-hidden="true"><header><strong>👀 SPRITEBEAT · TALLER DE HERRAMIENTAS</strong><div><a class="btn" href="spritebeat-tools.html" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a><button class="btn secondary" type="button" id="starved-spritebeat-back">← Volver al laboratorio</button></div></header><iframe title="SpriteBeat · Herramientas FNMM" src="spritebeat-tools.html" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div>
 <script id="starved-lab-interactions">
-(()=>{const poster=document.getElementById('starved-lab-poster'),lab=document.getElementById('starved-lab-interior'),exit=document.getElementById('starved-lab-exit'),frame=document.getElementById('starved-funky-frame'),funky=document.getElementById('starved-open-funky');if(!poster||!lab||!exit||!frame)return;
+(()=>{const poster=document.getElementById('starved-lab-poster'),lab=document.getElementById('starved-lab-interior'),exit=document.getElementById('starved-lab-exit'),frame=document.getElementById('starved-funky-frame'),funky=document.getElementById('starved-open-funky'),spritebeatFrame=document.getElementById('starved-spritebeat-frame'),spritebeatOpen=document.getElementById('starved-open-spritebeat'),spritebeatBack=document.getElementById('starved-spritebeat-back');if(!poster||!lab||!exit||!frame||!spritebeatFrame||!spritebeatOpen||!spritebeatBack)return;
 const dialogueText=document.getElementById('starved-dialogue-text'),dialogueCount=document.getElementById('starved-dialogue-count'),dialogueNext=document.getElementById('starved-dialogue-next'),dialogueMute=document.getElementById('starved-dialogue-mute');
 const dialogueLines=[
 "Ah... otro invitado. Y yo que creía que el menú de hoy sería aburrido.",
@@ -3454,7 +3750,7 @@ function farewellDialogue(){
 }
 function finishLeave(){
  if(!lab.classList.contains('is-open'))return;
- stopDialogueSound();lab.classList.remove('is-open');lab.setAttribute('aria-hidden','true');frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');
+ stopDialogueSound();spritebeatFrame.classList.remove('is-open');spritebeatFrame.setAttribute('aria-hidden','true');lab.classList.remove('is-open');lab.setAttribute('aria-hidden','true');frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');
  document.body.classList.remove('starved-lab-mode');document.body.style.overflow='';poster.classList.remove('starved-poster-launch');
  window.sigmaLabModeActive=false;dialogueClosing=false;
  if(exit)exit.disabled=false;if(dialogueNext)dialogueNext.disabled=false;
@@ -3479,7 +3775,9 @@ exit.addEventListener('click',()=>leave(true));
 lab.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{const name=b.getAttribute('data-tool');leave(false);if(typeof window.openTool==='function')window.openTool(name,b);}));
 funky.addEventListener('click',()=>{frame.classList.add('is-open');frame.setAttribute('aria-hidden','false');});
 document.getElementById('starved-funky-back').addEventListener('click',()=>{frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(frame.classList.contains('is-open')){frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');}else if(lab.classList.contains('is-open'))leave(true);}});
+spritebeatOpen.addEventListener('click',()=>{stopDialogueSound();spritebeatFrame.classList.add('is-open');spritebeatFrame.setAttribute('aria-hidden','false');});
+spritebeatBack.addEventListener('click',()=>{spritebeatFrame.classList.remove('is-open');spritebeatFrame.setAttribute('aria-hidden','true');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(spritebeatFrame.classList.contains('is-open')){spritebeatFrame.classList.remove('is-open');spritebeatFrame.setAttribute('aria-hidden','true');}else if(frame.classList.contains('is-open')){frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');}else if(lab.classList.contains('is-open'))leave(true);}});
 })();
 </script>
 </body></html>
