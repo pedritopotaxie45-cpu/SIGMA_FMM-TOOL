@@ -1078,9 +1078,9 @@ body.ldm-mode #sigma-heavy-world{display:none!important}
 
 
 /* STARVED LAB: cartel fijo, independiente de cualquier tema */
-.starved-poster-card{display:grid!important;position:relative;grid-column:1/-1;min-height:390px;overflow:hidden;isolation:isolate;padding:14px;background-color:#777;background-image:repeating-linear-gradient(45deg,transparent 0 7px,#e4e4e4 8px 10px,transparent 11px 20px),repeating-linear-gradient(135deg,#5a5a5a 0 7px,#999 8px 10px,#686868 11px 20px);border:7px solid #171717;border-radius:12px;box-shadow:0 14px 35px #000b,inset 0 0 0 3px #d8d8d8,inset 0 0 30px #111;color:#f5f5f5}
-.starved-poster-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,#fff3,transparent 28% 70%,#0005),repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 4px);pointer-events:none}
-.starved-poster-stamp{position:relative;z-index:4;grid-column:1/-1;margin:0 0 4px;padding:4px 8px;border-bottom:2px solid #25252588;color:#171717;text-shadow:0 1px #fff;font:900 11px/1.2 ui-monospace,monospace;letter-spacing:3px}
+.starved-poster-card{display:grid!important;position:relative;grid-column:1/-1;min-height:390px;overflow:hidden;isolation:isolate;padding:14px;background-color:#343a40;background-image:linear-gradient(115deg,#ffffff20 0%,transparent 18% 48%,#0007 50%,transparent 72%),repeating-linear-gradient(0deg,#ffffff12 0 1px,#00000012 1px 3px,transparent 3px 6px),linear-gradient(135deg,#737b82 0%,#343a40 24%,#aab1b6 43%,#41484e 62%,#171b1f 100%);border:7px solid #11171b;border-radius:10px;box-shadow:0 14px 35px #000c,inset 0 0 0 2px #c2c8cc,inset 0 0 28px #050708;color:#f5f5f5}
+.starved-poster-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 70% 40%,#c7d0d522,transparent 55%),linear-gradient(120deg,#fff4,transparent 25% 68%,#0008),repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 5px);pointer-events:none}
+.starved-poster-stamp{position:relative;z-index:4;grid-column:1/-1;margin:0 0 4px;padding:5px 9px;border:1px solid #c2c9ce;background:linear-gradient(180deg,#d8dde0,#727b82 48%,#333b41);color:#101518;text-shadow:0 1px #fff;font:900 11px/1.2 ui-monospace,monospace;letter-spacing:3px;box-shadow:inset 0 1px #fff8,0 2px 5px #0008}
 .starved-poster-art{position:absolute;inset:38px 10px 10px;display:block;min-height:0;background:transparent;border:0;overflow:hidden}
 .starved-poster-art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 45% 52%,#4442,transparent 60%);pointer-events:none}
 .starved-poster-art svg.face{position:absolute;z-index:2;left:1%;top:50%;width:min(40%,270px);height:94%;transform:translateY(-50%);image-rendering:pixelated;filter:drop-shadow(0 7px 5px #000b)}
@@ -1979,17 +1979,23 @@ window.sigmaContinueBeta=function(){
   <article class="card starved-poster-card" id="starved-lab-poster" aria-label="Cartel del laboratorio Starved">
    <div class="starved-poster-stamp">ARCHIVO CLASIFICADO · SIGMA LAB</div>
    <div class="starved-poster-art" aria-hidden="true">
-    <svg class="face" viewBox="0 0 180 220" shape-rendering="crispEdges">
-     <path fill="#050505" stroke="#fff" stroke-width="5" d="M22 205V160H12V75H22V42H42V22H72V12H112V22H142V42H158V75H168V160H158V190H138V210H42V205Z"/>
-     <path fill="#ed0710" d="M22 80V48H42V28H72V18H112V28H92V48H72V68H52V88H32V128H22V160H12V120H22Z"/>
-     <path fill="#ed0710" d="M32 145H52V155H72V165H112V155H142V145H158V175H142V190H122V200H62V190H42V175H32Z"/>
-     <path fill="#fff" d="M38 82H78V92H88V122H78V132H38V122H28V92H38Z M112 82H142V92H152V122H142V132H112V122H102V92H112Z"/>
-     <path fill="#050505" d="M42 92H76V122H42Z M114 92H138V122H114Z"/>
-     <path fill="#ed0710" d="M82 92H102V112H112V142H102V152H82V142H72V112H82Z"/>
-     <path fill="#050505" d="M72 142H112V152H132V162H122V172H62V162H52V152H72Z"/>
-     <path fill="#ed0710" d="M52 152H72V162H82V172H112V162H132V152H142V172H122V182H62V172H42V162H52Z"/>
-     <path fill="#050505" d="M62 162H72V172H82V182H112V172H122V162H132V182H112V192H82V182H62Z"/>
-     <path fill="#ed0710" d="M82 182H112V192H82Z M42 42H62V52H42Z M62 32H82V42H62Z M122 42H142V52H122Z"/>
+    <svg class="face" viewBox="0 0 220 250" role="img" aria-label="Retrato mecánico de Starved Eggman">
+     <defs>
+      <linearGradient id="eggMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0f1ef"/><stop offset=".28" stop-color="#727b80"/><stop offset=".55" stop-color="#d3d7d8"/><stop offset="1" stop-color="#252c31"/></linearGradient>
+      <linearGradient id="eggRed" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff4545"/><stop offset="1" stop-color="#650009"/></linearGradient>
+     </defs>
+     <path d="M42 226L27 204 18 165 25 116 40 78 58 46 84 26 111 17 139 25 163 47 181 80 194 122 198 168 184 207 165 229Z" fill="#11171b" stroke="#d9dfe2" stroke-width="6"/>
+     <path d="M48 142L39 105 54 66 82 39 111 29 143 39 169 67 184 108 175 147 155 170 66 170Z" fill="url(#eggMetal)" stroke="#171d21" stroke-width="5"/>
+     <path d="M65 87Q109 45 155 87L163 109 151 121 68 121 56 108Z" fill="#222a2f" stroke="#d9dfe2" stroke-width="4"/>
+     <path d="M69 94L99 87 104 108 72 113Z M119 87L151 94 148 113 116 108Z" fill="url(#eggRed)" stroke="#390006" stroke-width="4"/>
+     <path d="M108 101L122 101 131 139 112 151 96 139Z" fill="#858e93" stroke="#20272b" stroke-width="4"/>
+     <path d="M100 143L119 143 129 158 111 170 91 158Z" fill="#d7dcde" stroke="#20272b" stroke-width="4"/>
+     <path d="M54 150Q26 130 17 157L8 190 37 183 61 170 91 174 109 188 128 174 159 170 184 184 211 190 202 157Q193 130 168 150L145 158 129 151 111 160 91 151 75 158Z" fill="#30383d" stroke="#e2e5e6" stroke-width="5" stroke-linejoin="round"/>
+     <path d="M15 184L39 174 61 180 85 190 105 202 110 220 93 229 62 219 37 205Z M205 184L181 174 159 180 135 190 115 202 110 220 127 229 158 219 183 205Z" fill="#11171b" stroke="#b9c0c4" stroke-width="4"/>
+     <path d="M47 205L73 213 98 226 110 240 122 226 147 213 173 205 160 231 137 244 83 244 60 231Z" fill="url(#eggMetal)" stroke="#151b1f" stroke-width="4"/>
+     <path d="M83 244L83 229 110 220 137 229 137 244" fill="#181e22" stroke="#d0d5d7" stroke-width="3"/>
+     <path d="M33 77L48 58 58 69 47 96Z M172 77L158 58 148 69 159 96Z" fill="#8c969b" stroke="#20272b" stroke-width="4"/>
+     <path d="M78 51L95 42M126 42L144 51" stroke="#fff" stroke-width="4" opacity=".65"/>
     </svg>
     <svg class="splatter" viewBox="0 0 520 330" preserveAspectRatio="none">
      <g fill="#690008" stroke="#a90d18" stroke-width="2">
