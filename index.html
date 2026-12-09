@@ -3350,7 +3350,18 @@ body.starved-dark-transition{overflow:hidden!important}
 .starved-sheet-preview .small,.starved-sheet-body>.small{color:#a99685;font-size:10px;line-height:1.5}
 @media(max-width:620px){.starved-sheet-header{align-items:flex-start;flex-direction:column}.starved-sheet-header #starved-sheet-close{width:100%}.starved-sheet-grid{grid-template-columns:1fr}.starved-sheet-options{grid-template-columns:repeat(2,minmax(0,1fr))}.starved-sheet-actions{display:grid;grid-template-columns:1fr}.starved-sheet-actions button{width:100%}.starved-sheet-body{padding:11px}.starved-sheet-window{max-height:96dvh}}
 @media(prefers-reduced-motion:reduce){#starved-spritesheet-studio *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style></head>
+<style id="sigma-spritesheet-focus-mode">
+/* En el editor solo queda visible el creador; el audio ambiental STARVED sigue activo. */
+body.sigma-spritesheet-focus #starved-lab-interior{background:transparent!important;box-shadow:none!important}
+body.sigma-spritesheet-focus #starved-lab-interior>:not(#starved-ambient-audio){visibility:hidden!important;animation-play-state:paused!important}
+body.sigma-spritesheet-focus #starved-lab-interior *{animation-play-state:paused!important;transition:none!important}
+body.sigma-spritesheet-focus #starved-lab-interior #starved-ambient-audio{visibility:visible!important}
+body.sigma-spritesheet-focus #sigma-particle-canvas,
+body.sigma-spritesheet-focus #sigma-heavy-world,
+body.sigma-spritesheet-focus #gta6-atmosphere,
+body.sigma-spritesheet-focus #gta6-sun{display:none!important}
+@media(prefers-reduced-motion:reduce){body.sigma-spritesheet-focus *{scroll-behavior:auto!important}}
+</style></style></head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
 <div id="sigma-heavy-world" aria-hidden="true">
@@ -3385,7 +3396,7 @@ body.starved-dark-transition{overflow:hidden!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.50"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.48 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.51"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.51 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3410,7 +3421,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.48 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.48 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.51 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.51 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4606,6 +4617,8 @@ function startDialogueRotation(){
 function stopDialogueRotation(){
  if(dialogueRotationTimer){clearInterval(dialogueRotationTimer);dialogueRotationTimer=null;}
 }
+window.sigmaSuspendStarvedVisuals=function(){stopDialogueSound();stopDialogueRotation();};
+window.sigmaResumeStarvedVisuals=function(){if(lab.classList.contains('is-open')&&!dialogueClosing)startDialogueRotation();};
 function toggleDialogueMute(){
  dialogueMuted=!dialogueMuted;
  if(dialogueMute){dialogueMute.setAttribute('aria-pressed',String(dialogueMuted));dialogueMute.textContent=dialogueMuted?'🔇 TEXTO: OFF':'🔊 TEXTO: ON';}
@@ -4923,8 +4936,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  let outputBlob=null,outputMeta='',outputFormat='json';
  function say(message,kind){const el=$('starved-sheet-status');if(el){el.textContent=message;el.className='status '+(kind||'');}}
  function progress(value,label){$('starved-sheet-progress').value=Math.max(0,Math.min(100,value));$('starved-sheet-progress-label').textContent=label+' · '+Math.round(value)+'%';}
- function open(){panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');closeBtn.focus();}
- function close(){panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');openBtn.focus();}
+ function open(){document.body.classList.add('sigma-spritesheet-focus');if(typeof window.sigmaSuspendStarvedVisuals==='function')window.sigmaSuspendStarvedVisuals();panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');closeBtn.focus();}
+ function close(){panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');document.body.classList.remove('sigma-spritesheet-focus');if(typeof window.sigmaResumeStarvedVisuals==='function')window.sigmaResumeStarvedVisuals();openBtn.focus();}
  window.sigmaOpenSpritesheetCreator=open;window.sigmaCloseSpritesheetCreator=close;
  function animName(name){const base=String(name).replace(/\.[^.]+$/,'');const cleaned=base.replace(/(?:[_\-\s]?(?:frame|frm))?[_\-\s]*0*\d+$/i,'').replace(/[_\-\s]+$/,'').trim();return cleaned||'animacion';}
  function cropFrame(atlas,e){
