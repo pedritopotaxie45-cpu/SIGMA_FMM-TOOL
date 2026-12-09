@@ -3351,7 +3351,7 @@ body.starved-dark-transition{overflow:hidden!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.32"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.32 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.33"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.32 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4529,13 +4529,13 @@ const exitLines=[
 "Vuelve pronto. Prometo que el laboratorio seguirá siendo igual de extraño."
 ];
 function shuffleDialogues(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-let dialogueDeck=shuffleDialogues(dialogueLines),dialogueIndex=0,dialogueMuted=false,dialogueClosing=false,typeTimer=null,closeFallback=null,speechGuard=null,voiceContext=null,droneNodes=[];
+let dialogueDeck=shuffleDialogues(dialogueLines),dialogueIndex=0,dialogueMuted=false,dialogueClosing=false,typeTimer=null,closeFallback=null,voiceContext=null,dialogueRotationTimer=null;
 function clearTyping(){if(typeTimer){clearInterval(typeTimer);typeTimer=null;}}
 function typeLine(line){
  if(!dialogueText)return;
  clearTyping();dialogueText.textContent="";
  let i=0;
- typeTimer=setInterval(()=>{dialogueText.textContent+=line.charAt(i);i++;if(i%3===0)playRetroBlip();if(i>=line.length)clearTyping();},23);
+ typeTimer=setInterval(()=>{dialogueText.textContent+=line.charAt(i);i++;if(i%2===0)playRetroBlip();if(i>=line.length)clearTyping();},25);
 }
 function getVoiceContext(){
  if(voiceContext)return voiceContext;
@@ -4544,91 +4544,28 @@ function getVoiceContext(){
  try{voiceContext=new Ctx();}catch(e){return null;}
  return voiceContext;
 }
+/* Blip retro estilo Undertale: volumen aumentado al triple (+200%). */
 function playRetroBlip(){
  if(dialogueMuted)return;
  const ctx=getVoiceContext();if(!ctx)return;
  try{
   if(ctx.state==='suspended')ctx.resume();
   const osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.type='square';osc.frequency.value=185+Math.random()*55;
+  osc.type='square';osc.frequency.value=190+Math.random()*75;
   gain.gain.setValueAtTime(.0001,ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.072,ctx.currentTime+.004);
-  gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.045);
-  osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.03);
- }catch(e){}
-}
-function startVoiceDrone(){
- const ctx=getVoiceContext();if(!ctx)return;
- try{
-  if(ctx.state==='suspended')ctx.resume();
-  stopVoiceDrone();
-  const master=ctx.createGain(),filter=ctx.createBiquadFilter();
-  filter.type='lowpass';filter.frequency.value=82;filter.Q.value=1.35;
-  master.gain.setValueAtTime(.0001,ctx.currentTime);
-  master.gain.linearRampToValueAtTime(.045,ctx.currentTime+.55);
-  filter.connect(master);master.connect(ctx.destination);
-  const low=ctx.createOscillator(),body=ctx.createOscillator();
-  low.type='sawtooth';low.frequency.value=34;
-  body.type='sine';body.frequency.value=48;
-  const bodyGain=ctx.createGain();bodyGain.gain.value=.3;
-  low.connect(filter);body.connect(bodyGain);bodyGain.connect(filter);
-  low.start();body.start();droneNodes=[low,body,filter,bodyGain,master];
- }catch(e){}
-}
-function stopVoiceDrone(){
- if(!voiceContext||!droneNodes.length)return;
- const ctx=voiceContext,nodes=droneNodes;droneNodes=[];
- try{
-  const master=nodes[nodes.length-1];master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.0001,ctx.currentTime,.08);
-  nodes[0].stop(ctx.currentTime+.35);nodes[1].stop(ctx.currentTime+.35);
-  setTimeout(()=>{nodes.forEach(n=>{try{n.disconnect()}catch(e){}})},450);
+  gain.gain.exponentialRampToValueAtTime(.216,ctx.currentTime+.004);
+  gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.052);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.055);
  }catch(e){}
 }
 function stopDialogueSound(){
  clearTyping();
- if(speechGuard){clearTimeout(speechGuard);speechGuard=null;}
- if('speechSynthesis' in window){try{window.speechSynthesis.cancel();}catch(e){}}
- stopVoiceDrone();
  if(closeFallback){clearTimeout(closeFallback);closeFallback=null;}
 }
-function speakLine(line,onDone){
-  let finished=false;
-  const finish=()=>{
-   if(finished)return;finished=true;
-   if(speechGuard){clearTimeout(speechGuard);speechGuard=null;}
-   if(onDone)onDone();
-  };
-  if(!('speechSynthesis' in window)||typeof window.SpeechSynthesisUtterance!=='function'){
-   speechGuard=setTimeout(finish,Math.min(9000,Math.max(2600,line.length*62)));
-   return;
-  }
-  try{
-   window.speechSynthesis.cancel();
-   const utterance=new SpeechSynthesisUtterance(line);
-   utterance.lang='es-AR';
-   utterance.rate=.9;
-   utterance.pitch=.72;
-   utterance.volume=1;
-   const voices=window.speechSynthesis.getVoices();
-   const spanish=voices.find(v=>/^es-AR/i.test(v.lang))||voices.find(v=>/^es/i.test(v.lang));
-   if(spanish)utterance.voice=spanish;
-   utterance.onend=finish;
-   utterance.onerror=event=>{
-    if(event&&['canceled','interrupted'].includes(event.error))return;
-    finish();
-   };
-   window.speechSynthesis.speak(utterance);
-   /* Respaldo por si el motor de voz del navegador queda detenido. */
-   speechGuard=setTimeout(()=>{try{window.speechSynthesis.cancel();}catch(e){}finish();},13000);
-  }catch(e){
-   speechGuard=setTimeout(finish,Math.min(9000,Math.max(2600,line.length*62)));
-  }
- }
- function showDialogue(line,label,speak=true,onDone){
+function showDialogue(line,label,speak=true,onDone){
  if(dialogueCount)dialogueCount.textContent=label;
  typeLine(line);
- if(speak&&!dialogueMuted)speakLine(line,onDone);
- else if(onDone)setTimeout(onDone,850);
+ if(onDone)closeFallback=setTimeout(()=>{closeFallback=null;onDone();},Math.min(9000,Math.max(2600,line.length*62)));
 }
 let lastEntryIndex=-1,lastExitIndex=-1;
 function pickRandomDialogue(pool,lastIndex){
@@ -4644,9 +4581,16 @@ function playEntryDialogue(){
 }
 function playNextDialogue(){
  if(!dialogueText||dialogueClosing)return;
- if(dialogueIndex>=dialogueDeck.length){dialogueDeck=shuffleDialogues(dialogueLines);dialogueIndex=0;}
- const line=dialogueDeck[dialogueIndex++];
- showDialogue(line,'MENSAJE '+String(dialogueIndex).padStart(2,'0')+' / 40',true);
+ const pool=entryLines.concat(dialogueLines,exitLines);
+ const picked=pickRandomDialogue(pool,lastEntryIndex);lastEntryIndex=picked.index;
+ showDialogue(picked.line,'★ TRANSMISIÓN ALEATORIA',false);
+}
+function startDialogueRotation(){
+ if(dialogueRotationTimer)clearInterval(dialogueRotationTimer);
+ dialogueRotationTimer=setInterval(()=>{if(lab.classList.contains('is-open')&&!dialogueClosing)playNextDialogue();},15000);
+}
+function stopDialogueRotation(){
+ if(dialogueRotationTimer){clearInterval(dialogueRotationTimer);dialogueRotationTimer=null;}
 }
 function toggleDialogueMute(){
  dialogueMuted=!dialogueMuted;
@@ -4659,8 +4603,8 @@ function farewellDialogue(){
  if(dialogueNext)dialogueNext.disabled=true;
  if(exit)exit.disabled=true;
  const picked=pickRandomDialogue(exitLines,lastExitIndex);lastExitIndex=picked.index;
- showDialogue(picked.line,'★ DESPEDIDA',true,finishLeave);
- if(!dialogueMuted)closeFallback=setTimeout(finishLeave,14500);
+ showDialogue(picked.line,'★ DESPEDIDA',false,finishLeave);
+ closeFallback=setTimeout(()=>{closeFallback=null;finishLeave();},14500);
 }
 let starvedFadeTimer=null;
 function fadeStarvedAudio(target,duration,onComplete){
@@ -4679,7 +4623,7 @@ function fadeStarvedAudio(target,duration,onComplete){
 }
 function finishLeave(){
  if(!lab.classList.contains('is-open'))return;
- stopDialogueSound();fadeStarvedAudio(0,750,()=>{starvedAmbient.pause();starvedAmbient.currentTime=0;});document.getElementById('starved-utility-deck')?.classList.remove('is-open');document.getElementById('starved-utility-deck')?.setAttribute('aria-hidden','true');spritebeatFrame.classList.remove('is-open');spritebeatFrame.setAttribute('aria-hidden','true');lab.classList.remove('is-open');lab.setAttribute('aria-hidden','true');frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');
+ stopDialogueRotation();stopDialogueSound();fadeStarvedAudio(0,750,()=>{starvedAmbient.pause();starvedAmbient.currentTime=0;});document.getElementById('starved-utility-deck')?.classList.remove('is-open');document.getElementById('starved-utility-deck')?.setAttribute('aria-hidden','true');spritebeatFrame.classList.remove('is-open');spritebeatFrame.setAttribute('aria-hidden','true');lab.classList.remove('is-open');lab.setAttribute('aria-hidden','true');frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');
  document.body.classList.remove('starved-lab-mode');document.body.style.overflow='';poster.classList.remove('starved-poster-launch');
  window.sigmaLabModeActive=false;dialogueClosing=false;
  if(exit)exit.disabled=false;if(dialogueNext)dialogueNext.disabled=false;
@@ -4698,6 +4642,7 @@ function enter(){
  poster.classList.add('starved-poster-launch');lab.classList.add('is-open');lab.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
  if(starvedAmbient){if(starvedFadeTimer){clearInterval(starvedFadeTimer);starvedFadeTimer=null;}starvedAmbient.volume=0;starvedAmbient.currentTime=0;const playback=starvedAmbient.play();if(playback&&typeof playback.then==='function')playback.then(()=>fadeStarvedAudio(.42,1200)).catch(()=>{});else fadeStarvedAudio(.42,1200);}
  playEntryDialogue();
+ startDialogueRotation();
 }
 function leave(playFarewell=true){
  if(playFarewell&&lab.classList.contains('is-open')){farewellDialogue();return;}
@@ -4884,6 +4829,30 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 @media(max-width:700px){
  #starved-lab-interior .starved-character-dialogue{min-height:154px!important}
  #starved-lab-interior .starved-dialogue-caption{font-size:8px;letter-spacing:.7px}
+}
+</style>
+<style id="starved-dialogue-bubble-fix">
+#starved-lab-interior .starved-character-dialogue{position:relative;display:block;min-height:0!important;height:auto;overflow:visible!important;padding:14px 14px 12px!important;isolation:isolate}
+#starved-lab-interior .starved-character-dialogue:before{inset:5px;z-index:0}
+#starved-lab-interior .starved-dialogue-copy{position:relative;z-index:2;width:100%;min-width:0;padding:0 112px 0 0!important}
+#starved-lab-interior .starved-dialogue-kicker{font-size:9px;letter-spacing:1px;line-height:1.4}
+#starved-lab-interior .starved-dialogue-count{margin-left:0}
+#starved-lab-interior .starved-dialogue-text{width:100%;min-width:0;min-height:76px;height:auto;margin:9px 0 8px;padding:10px 12px;font-size:clamp(12px,1.5vw,16px);line-height:1.42;overflow-wrap:anywhere;word-break:normal;border-radius:10px 10px 10px 3px}
+#starved-lab-interior .starved-dialogue-text:after{right:9px;bottom:-8px;width:13px;height:13px;z-index:3}
+#starved-lab-interior .starved-dialogue-caption{position:relative;z-index:2;margin:7px 0 0;line-height:1.35}
+#starved-lab-interior .starved-lab-character{right:12px;bottom:9px;width:94px;height:122px;z-index:3}
+#starved-lab-interior .starved-lab-character-tag{right:0;bottom:0}
+@media(max-width:700px){
+ #starved-lab-interior .starved-character-dialogue{padding:11px!important}
+ #starved-lab-interior .starved-dialogue-copy{padding-right:82px!important}
+ #starved-lab-interior .starved-dialogue-text{min-height:72px;padding:9px;font-size:12px;line-height:1.4}
+ #starved-lab-interior .starved-lab-character{right:6px;bottom:8px;width:72px;height:98px}
+ #starved-lab-interior .starved-dialogue-kicker{font-size:8px;letter-spacing:.5px}
+ #starved-lab-interior .starved-dialogue-caption{font-size:7px;letter-spacing:.4px}
+}
+@media(max-width:370px){
+ #starved-lab-interior .starved-dialogue-copy{padding-right:69px!important}
+ #starved-lab-interior .starved-lab-character{width:61px;height:86px}
 }
 </style>
 </body></html>
