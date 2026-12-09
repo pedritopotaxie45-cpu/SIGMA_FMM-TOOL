@@ -48,6 +48,31 @@ body[data-theme="storm"]{--bg:#080e19;--panel:#101a2a;--panel2:#17263b;--line:#3
 @media(max-width:560px){.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-card{padding:17px}}
 
 
+/* TORMENTA: superposición frontal sobre la HUD, sin bloquear controles */
+#storm-overlay{display:none;position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden;isolation:isolate;contain:strict}
+body[data-theme="storm"] #storm-overlay{display:block}
+#storm-overlay .storm-overlay-rain{position:absolute;inset:-35% -20%;opacity:.82;background:
+ repeating-linear-gradient(106deg,transparent 0 13px,#e4f2ffcc 13.5px 14px,transparent 15px 29px),
+ repeating-linear-gradient(101deg,transparent 0 29px,#a9c9e999 29.5px 30px,transparent 31px 53px);
+ background-size:100% 100%;animation:stormOverlayRain .34s linear infinite;mix-blend-mode:screen}
+#storm-overlay .storm-overlay-rain:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(108deg,transparent 0 37px,#f5faffaa 37.5px 38px,transparent 39px 71px);opacity:.58;animation:stormOverlayRainFast .23s linear infinite}
+@keyframes stormOverlayRain{from{transform:translate3d(-12px,-65px,0)}to{transform:translate3d(18px,85px,0)}}
+@keyframes stormOverlayRainFast{from{transform:translate3d(9px,-78px,0)}to{transform:translate3d(-13px,90px,0)}}
+#storm-overlay .storm-overlay-bolt{position:absolute;top:-4%;width:clamp(70px,9vw,125px);height:78%;opacity:0;pointer-events:none;background:linear-gradient(180deg,#fff 0%,#eff8ff 45%,#b5d9ff 100%);clip-path:polygon(49% 0,100% 0,65% 33%,91% 33%,18% 100%,39% 49%,6% 49%);filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 22px #a9d7ff) drop-shadow(0 0 42px #79b7ff);animation:stormOverlayBolt 12s linear infinite}
+#storm-overlay .storm-overlay-bolt-a{left:25%}
+#storm-overlay .storm-overlay-bolt-b{left:68%;top:1%;width:clamp(48px,6vw,86px);height:58%;transform:scaleX(-1) rotate(8deg);animation-delay:-6s}
+@keyframes stormOverlayBolt{0%,45%,46.1%,47.5%,48.2%,100%{opacity:0}45.2%,45.55%{opacity:1}45.8%{opacity:.08}46.35%{opacity:.9}46.6%{opacity:0}}
+#storm-overlay .storm-overlay-flash{position:absolute;inset:0;background:#f7fbff;opacity:0;animation:stormOverlayFlash 12s linear infinite;mix-blend-mode:screen}
+@keyframes stormOverlayFlash{0%,45%,46.1%,47.5%,48.2%,100%{opacity:0}45.2%,45.52%{opacity:.92}45.8%{opacity:.08}46.35%{opacity:.68}46.6%{opacity:0}}
+body.ldm-mode #storm-overlay{display:none!important}
+body.sigma-spritesheet-focus #storm-overlay{display:none!important}
+@media(max-width:600px){#storm-overlay .storm-overlay-rain{opacity:.68}#storm-overlay .storm-overlay-bolt{height:58%}}
+@media(prefers-reduced-motion:reduce){
+ #storm-overlay .storm-overlay-rain,#storm-overlay .storm-overlay-rain:after,
+ #storm-overlay .storm-overlay-bolt,#storm-overlay .storm-overlay-flash{animation:none!important}
+ #storm-overlay .storm-overlay-bolt,#storm-overlay .storm-overlay-flash{display:none!important}
+}
+
 /* TORMENTA: lluvia intensa, nubes densas y relámpagos ocasionales */
 .world-storm{background:linear-gradient(180deg,#070d18 0%,#121f31 42%,#263a50 70%,#0a1421 100%)}
 .world-storm .storm-clouds{position:absolute;left:-12%;top:-17%;width:124%;height:69%;pointer-events:none;background:
@@ -62,14 +87,7 @@ body[data-theme="storm"]{--bg:#080e19;--panel:#101a2a;--panel2:#17263b;--line:#3
 @keyframes stormCloudDriftBack{from{transform:translate3d(2%,0,0) scale(1.16)}to{transform:translate3d(-3%,3%,0) scale(1.16)}}
 .world-storm .storm-horizon{position:absolute;left:-5%;right:-5%;bottom:-1%;height:29%;background:linear-gradient(180deg,#24384c 0%,#101c2b 35%,#070e18 100%);clip-path:polygon(0 34%,12% 18%,24% 30%,37% 4%,50% 28%,66% 13%,81% 34%,91% 16%,100% 29%,100% 100%,0 100%);opacity:.94}
 .world-storm .storm-horizon:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 8%,#a8c5df18 8.2% 8.5%,transparent 8.8% 12%);opacity:.65}
-.world-storm .storm-rain{position:absolute;z-index:4;inset:-28% -15%;pointer-events:none;opacity:.52;background:repeating-linear-gradient(106deg,transparent 0 8px,#d8eaffa8 9px,transparent 10px 24px);background-size:100% 100%;animation:stormRainFall .42s linear infinite}
-.world-storm .storm-rain:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(103deg,transparent 0 19px,#a8c9eb88 20px,transparent 21px 43px);opacity:.55;animation:stormRainFall .68s linear infinite}
-@keyframes stormRainFall{from{transform:translate3d(-9px,-22px,0)}to{transform:translate3d(15px,70px,0)}}
-.world-storm .storm-bolt{position:absolute;z-index:5;top:4%;left:28%;width:clamp(42px,7vw,92px);height:48%;opacity:0;pointer-events:none;background:linear-gradient(180deg,#f8fcff,#b8d9ff 68%,#fff);clip-path:polygon(53% 0,100% 0,66% 37%,91% 37%,22% 100%,39% 52%,8% 52%);filter:drop-shadow(0 0 10px #d8eaff) drop-shadow(0 0 28px #7fb8ff);animation:stormBoltFlash 16s linear infinite}
-.world-storm .storm-bolt-b{left:68%;top:1%;width:clamp(28px,5vw,65px);height:35%;transform:scaleX(-1) rotate(9deg);animation-delay:-8s}
-@keyframes stormBoltFlash{0%,31%,32.5%,33.4%,34%,100%{opacity:0}31.2%,31.7%,32.1%{opacity:.95}32.3%,33%,33.7%{opacity:.05}}
-.world-storm .storm-lightning-flash{position:absolute;z-index:6;inset:0;pointer-events:none;background:#f5f9ff;opacity:0;animation:stormWhiteFlash 16s linear infinite}
-@keyframes stormWhiteFlash{0%,31%,32.5%,33.4%,34%,100%{opacity:0}31.2%,31.7%,32.1%{opacity:.88}32.3%,33%,33.7%{opacity:.12}}
+
 .world-storm .storm-mist{position:absolute;z-index:3;left:-15%;right:-15%;bottom:17%;height:24%;pointer-events:none;background:radial-gradient(ellipse at 20% 60%,#b5d4ed25,transparent 43%),radial-gradient(ellipse at 72% 45%,#c6def025,transparent 48%);filter:blur(12px);animation:stormMistMove 17s ease-in-out infinite alternate}
 @keyframes stormMistMove{from{transform:translateX(-2%)}to{transform:translateX(3%)}}
 body[data-theme="storm"] .wrap,body[data-theme="storm"] footer{position:relative;z-index:2}
@@ -80,12 +98,8 @@ body[data-theme="storm"] .btn{background:linear-gradient(110deg,#47698d,#789fc4)
 body[data-theme="storm"] .btn.secondary{background:#1c3048;border-color:#58718e;color:#e8f3ff}
 body[data-theme="storm"] .logo{border-color:#9dc9f2;box-shadow:0 0 20px #9dc9f255}
 body[data-theme="storm"] .hero h2{text-shadow:0 0 22px #8eb7df55}
-@media(max-width:600px){.world-storm .storm-rain{opacity:.34}.world-storm .storm-clouds{filter:blur(9px)}.world-storm .storm-horizon{height:24%}.world-storm .storm-bolt{height:38%}}
-@media(prefers-reduced-motion:reduce){
- .world-storm .storm-clouds,.world-storm .storm-rain,.world-storm .storm-rain:after,
- .world-storm .storm-bolt,.world-storm .storm-lightning-flash,.world-storm .storm-mist{animation:none!important}
- .world-storm .storm-bolt,.world-storm .storm-lightning-flash{display:none!important}
-}
+@media(max-width:600px){.world-storm .storm-clouds{filter:blur(9px)}.world-storm .storm-horizon{height:24%}}
+@media(prefers-reduced-motion:reduce){.world-storm .storm-clouds,.world-storm .storm-mist{animation:none!important}}
 
 /* GTA 6: ciudad nocturna optimizada para fluidez */
 body[data-theme="gta"]{--bg:#100d1d;--panel:#1b1830;--panel2:#29213d;--line:#69445f;--text:#fff8f0;--muted:#d0bfd0;--accent:#ff4fa3;--cyan:#42e8e5;--good:#8df59a;--warn:#ffd166;background:linear-gradient(135deg,#100d1d,#20102b 48%,#10283a)}
@@ -3845,10 +3859,15 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
  <div class="world-scene world-dreamwave"><i class="dream-sun"></i><i class="dream-rainbow"></i><i class="dream-cloud"></i><i class="dream-cloud two"></i><i class="dream-island"></i><i class="dream-island two"></i></div>
  <div class="world-scene world-storm" aria-hidden="true">
  <div class="storm-clouds"></div><div class="storm-clouds storm-clouds-back"></div>
- <div class="storm-horizon"></div><div class="storm-rain"></div>
- <div class="storm-bolt storm-bolt-a"></div><div class="storm-bolt storm-bolt-b"></div>
- <div class="storm-lightning-flash"></div><div class="storm-mist"></div>
+ <div class="storm-horizon"></div><div class="storm-mist"></div>
 </div>
+</div>
+
+<div id="storm-overlay" aria-hidden="true">
+ <div class="storm-overlay-rain"></div>
+ <div class="storm-overlay-bolt storm-overlay-bolt-a"></div>
+ <div class="storm-overlay-bolt storm-overlay-bolt-b"></div>
+ <div class="storm-overlay-flash"></div>
 </div>
 
 <div id="nebula-atmosphere" aria-hidden="true"><span class="nebula-orb orb-a"></span><span class="nebula-orb orb-b"></span><span class="nebula-orb orb-c"></span><span class="nebula-orbit orbit-a"></span><span class="nebula-orbit orbit-b"></span></div>
