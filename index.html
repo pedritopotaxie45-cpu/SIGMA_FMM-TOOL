@@ -5960,6 +5960,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   if(!canvas||!ctx||!fmpScene)return;
   var token=++renderToken,objects=fmpScene.objects||[],cam=(fmpScene.cameras||[])[activeCamera]||{position:{x:1080,y:960},scale:1};
   var cp=cam.position||{x:1080,y:960},cameraScale=Math.max(.01,Number(cam.scale)||1),unit=Math.min(canvas.width/2160,canvas.height/1920);
+  var camX=Number.isFinite(Number(cp.x))?Number(cp.x):1080,camY=Number.isFinite(Number(cp.y))?Number(cp.y):960;
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.fillStyle='#090e1c';ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.strokeStyle='rgba(160,175,220,.07)';ctx.lineWidth=1;
@@ -5973,8 +5974,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    if(hidden&&!showHidden&&i!==selectedObject)continue;
    var t=(obj.transform||[])[0]||{},pos=t.position||{x:1080,y:960},scale=t.scale||{x:1,y:1},sf=t.scrollFactor||{x:1,y:1};
    var k=obj.fixed?unit:unit*cameraScale;
-   var px=obj.fixed?(Number(pos.x)||0)*canvas.width:canvas.width/2+((Number(pos.x)||0)-(Number(cp.x)||1080)*(Number(sf.x)===undefined?1:Number(sf.x)))*unit*cameraScale;
-   var py=obj.fixed?(Number(pos.y)||0)*canvas.height:canvas.height/2+((Number(pos.y)||0)-(Number(cp.y)||960)*(Number(sf.y)===undefined?1:Number(sf.y)))*unit*cameraScale;
+   var sfX=Number.isFinite(Number(sf.x))?Number(sf.x):1,sfY=Number.isFinite(Number(sf.y))?Number(sf.y):1;
+   var px=obj.fixed?(Number(pos.x)||0)*canvas.width:canvas.width/2+((Number(pos.x)||0)-camX*sfX)*unit*cameraScale;
+   var py=obj.fixed?(Number(pos.y)||0)*canvas.height:canvas.height/2+((Number(pos.y)||0)-camY*sfY)*unit*cameraScale;
    var sx=Math.abs(Number(scale.x)||1),sy=Math.abs(Number(scale.y)||1),opacity=Math.max(0,Math.min(1,Number(obj.opacity===undefined?1:obj.opacity)||0));
    var sprite=null,err=null;
    if(obj.spr){try{sprite=await getSprite(obj.spr)}catch(e){err=e.message;spriteErrors.set(obj.spr,err);warnings.push(obj.spr+': '+err)}}
