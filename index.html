@@ -3859,7 +3859,7 @@ window.sigmaContinueBeta=function(){
   <article class="card"><div class="icon">🎞️</div><h3>GIF / WEBP</h3><p>Convertí videos MP4 en GIF animados o cuadros WEBP numerados.</p><button class="btn" onclick="openTool('gif',this)">Convertir video</button></article>
   <article class="card"><div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px"><div class="icon" style="flex:0 0 96px;width:96px;height:96px;margin:0;border-radius:24px;font-size:42px">🧰</div><img src="IMG-20261209-WA0000.jpg" alt="Imagen de la tarjeta Optimizar nivel" loading="lazy" decoding="async" style="display:block;flex:1;min-width:0;width:0;height:116px;object-fit:cover;object-position:center;border-radius:0 14px 14px 0"></div><h3>Optimizar nivel</h3><p>Reempaquetá y comprimí el archivo .fmp sin eliminar recursos.</p><button class="btn" onclick="openTool('opt',this)">Optimizar .fmp</button></article>
 <article class="card" id="optijuegos-optimal-card"><div class="icon">⚡</div><h3>Optimización Óptima</h3><p>Compresión inteligente, limpieza prudente de recursos y sello OptiJuegos dentro del nivel.</p><button class="btn" onclick="openTool('optimal',this)">Optimizar al máximo</button></article>
-  <article class="card"><div class="icon">🎮</div><h3>Editor de niveles FMM</h3><p>Abrí un nivel .fmp, revisá sus objetos y agregá eventos de opacidad antes de exportarlo.</p><button class="btn" onclick="openTool('fmp',this)">Abrir editor</button></article>
+  <article class="card"><div class="icon">🎮</div><h3>Editor de niveles FMM</h3><p>Explorá la escena, seleccioná objetos, editá sus propiedades y cámaras, y administrá las acciones existentes antes de exportar.</p><button class="btn" onclick="openTool('fmp',this)">Abrir editor</button></article>
   <article class="card"><div class="icon">🎼</div><h3>Fusionar charts de FNF</h3><p>Uní dos charts compatibles en uno. Conservá las notas y eventos y ajustá el desfase del segundo chart.</p><button class="btn" onclick="openTool('chart',this)">Fusionar charts</button></article>
   <article class="card"><div class="icon">🎤</div><h3>Generador de charts por Voices</h3><p>Detectá entradas vocales y generá un chart Psych Engine con cinco dificultades.</p><button class="btn" onclick="openTool('generate-chart',this)">Generar chart</button></article>
   <article class="card audio-join-card"><img class="audio-join-card-image" src="Screenshot_20261209-0147042.jpg" alt="Imagen de la herramienta Juntar canciones" loading="lazy" decoding="async"><div class="icon">🎧</div><h3>Juntar canciones</h3><p>Mezclá Inst, Voice Player y Voice Enemy para que suenen al mismo tiempo. Ajustá volumen e inicio de cada pista.</p><button class="btn" onclick="openTool('audio',this)">Mezclar audio</button></article>
@@ -4006,7 +4006,7 @@ window.sigmaContinueBeta=function(){
  <div id="fmp-editor" class="hidden">
   <div class="panel"><h3>2. Objetos del nivel</h3><p class="hint">Objetos leídos desde scene.json.</p><div id="fmp-objects" class="list"></div></div>
   <div class="panel">
-   <h3>3. Crear eventos FMM</h3>
+   <h3>3. Eventos y acciones FMM</h3>
    <p class="hint">Catálogo inicial de acciones observadas en niveles de referencia. También podés editar acciones ya existentes, incluso si un port usa un tipo que SIGMA todavía no reconoce. Los campos desconocidos se conservan.</p>
    <div class="row three">
     <div class="field"><label>Tipo de evento</label><select id="fmp-event-type"></select></div>
@@ -4033,7 +4033,7 @@ window.sigmaContinueBeta=function(){
    </div>
    <div class="divider"></div>
    <h3>Eventos del nivel</h3>
-   <p class="hint">Se muestran agrupados por tiempo. Podés eliminar una acción sin borrar las demás del mismo instante.</p>
+   <p class="hint">Se muestran agrupados por tiempo. Podés editar una acción, cambiar su segundo de ejecución o eliminarla sin borrar las demás del mismo instante. Los tipos externos aparecen con su nombre original y se pueden revisar como JSON.</p>
    <div id="fmp-event-list" class="list"></div>
   </div>
   
@@ -4055,7 +4055,7 @@ window.sigmaContinueBeta=function(){
     <li><b>Agregar evento en el cursor:</b> crea la acción seleccionada en el segundo actual.</li>
     <li><b>Inicio y final del bucle:</b> delimitan una zona verde para organizar visualmente una sección musical. En esta versión son referencias de edición y no crean un bucle reproducible dentro del .fmp.</li>
    </ul></details>
-   <details><summary>🧩 Objetos y propiedades comunes</summary><p>La lista de objetos muestra el índice, el sprite, la opacidad, la visibilidad y si el objeto está fijo. En los eventos que piden <b>Objeto</b>, seleccioná el índice correspondiente. Los tiempos pueden expresarse en segundos o beats cuando el evento ofrece esa opción.</p></details>
+   <details><summary>🧩 Studio, objetos y cámaras</summary><ul><li><b>Vista previa:</b> muestra una aproximación estática de la escena usando el primer cuadro de los sprites disponibles. No reproduce animaciones ni efectos del motor.</li><li><b>Selección:</b> elegí un objeto desde la lista o tocá su zona en la vista previa.</li><li><b>Inspector:</b> permite cambiar posición X/Y, escala X/Y, opacidad y visibilidad del objeto seleccionado.</li><li><b>Zoom de vista previa:</b> acerca o aleja la representación visual entre 50% y 300%. No cambia la cámara real del nivel.</li><li><b>Cámaras:</b> elegí una cámara para inspeccionarla, ajustá su posición y escala o creá otra. No se ofrece eliminar cámaras para reducir el riesgo de romper referencias de eventos por índice.</li><li><b>Deshacer / rehacer:</b> recupera hasta 40 estados recientes de la escena y los eventos editados durante la sesión.</li><li><b>Mostrar ocultos:</b> permite inspeccionar objetos marcados como invisibles. Los recursos grandes o no compatibles pueden omitirse solo en la vista previa, no se borran del paquete.</li><li>En los eventos que piden <b>Objeto</b>, seleccioná el índice correspondiente. Los tiempos pueden expresarse en segundos o beats cuando el evento ofrece esa opción.</li></ul></details>
    <details><summary>🎬 Cámara, zoom y pantalla</summary><ul>
     <li><b>Cambiar cámara / enfoque:</b> selecciona el objetivo o modo de enfoque, el easing y la duración de transición.</li>
     <li><b>Sacudida de cámara:</b> ajusta retraso, cantidad de sacudidas, intensidad y unidad de tiempo.</li>
@@ -4077,8 +4077,8 @@ window.sigmaContinueBeta=function(){
     <li><b>Modificar vida:</b> selecciona la operación, el valor y la vida mínima.</li>
     <li><b>Ejecutar paquete de acciones:</b> llama a un paquete por su índice.</li>
    </ul></details>
-   <details><summary>⚙️ Automatizaciones experimentales</summary><p>Movimiento automático de notas, cambio automático a cámara enemiga, Heal Drain y efecto cine son ajustes experimentales de la interfaz. Los controles actuales no escriben esas automatizaciones en el .fmp. No las confundas con las 15 acciones de la lista de eventos.</p></details>
-   <details><summary>📦 Exportar el nivel</summary><p>Exportar reemplaza el <code>events.json</code> dentro de una copia del paquete y conserva los demás recursos originales. Probá el archivo exportado en Funky Maker y guardá siempre el .fmp original como respaldo. Los límites del bucle visual no se guardan como acciones porque el archivo de referencia no define una acción de bucle.</p></details>
+   <details><summary>⚙️ Automatizaciones experimentales</summary><p>Movimiento automático de notas según la cámara, cambio automático a cámara enemiga, Heal Drain y efecto cine siguen siendo configuraciones de prueba. Todavía no generan acciones dentro del .fmp porque falta validar sus estructuras y su comportamiento en el motor. No las confundas con el catálogo de acciones existentes.</p></details>
+   <details><summary>📦 Exportar el nivel</summary><p>Exportar genera una copia del paquete original: guarda los cambios de escena en <code>scene.json</code> y las acciones en <code>events.json</code>, conservando los demás recursos del archivo. Los límites del bucle visual no se exportan como una acción FMM. Mantené una copia del nivel original y probá primero el resultado en Funky Maker: la vista previa y el chequeo de integridad de SIGMA no garantizan compatibilidad total con ports externos.</p></details>
   </div>
 </div>
 </section>
