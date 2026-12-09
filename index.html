@@ -6394,4 +6394,28 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 })();
 
 </script>
+
+<style id="sigma-starved-splatter-stability-fix">
+/* La salpicadura roja del cartel queda fija; solo se mueve la decoración de cadenas. */
+#starved-lab-poster .starved-poster-art svg.splatter{
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+  bottom:0!important;
+  left:auto!important;
+  width:65%!important;
+  height:100%!important;
+  margin:0!important;
+  transform:none!important;
+  translate:none!important;
+  animation:none!important;
+  transition:none!important;
+  offset-path:none!important;
+  will-change:auto!important;
+}
+@media(max-width:520px){
+  #starved-lab-poster .starved-poster-art svg.splatter{width:68%!important}
+}
+</style>
+
 </body></html>
