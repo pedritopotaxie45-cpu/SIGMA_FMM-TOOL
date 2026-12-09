@@ -1092,6 +1092,11 @@ body.ldm-mode #sigma-heavy-world{display:none!important}
 .starved-poster-side{position:absolute;z-index:4;right:8px;top:8px;color:#f1dede;background:#601018e8;border:1px solid #b65c61;padding:5px 7px;font:900 8px/1.25 ui-monospace,monospace;letter-spacing:1px;text-align:center;transform:rotate(4deg)}
 @media(max-width:520px){.starved-poster-card{min-height:300px;padding:9px;border-width:5px}.starved-poster-stamp{font-size:8px;letter-spacing:1.5px}.starved-poster-art{inset:34px 5px 5px}.starved-poster-art svg.face{width:43%;height:90%;left:-1%}.starved-poster-art svg.splatter{width:68%}.starved-poster-copy{right:2%;bottom:4%;width:48%;gap:5px}.starved-poster-copy span{font-size:7px;letter-spacing:1px}.starved-poster-copy strong{font-size:clamp(14px,4.2vw,20px)}.starved-poster-copy small{font-size:9px}.starved-poster-side{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.starved-poster-art svg{animation:none!important}}
+
+#starved-spritesheet-studio .starved-sheet-opt-toggle{display:flex;gap:12px;align-items:flex-start;padding:14px;margin:12px 0;border:1px solid rgba(120,220,120,.28);border-radius:12px;background:rgba(25,70,35,.22);cursor:pointer}
+#starved-spritesheet-studio .starved-sheet-opt-toggle input{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;accent-color:#79d34b}
+#starved-spritesheet-studio .starved-sheet-opt-toggle span{display:grid;gap:5px}
+#starved-spritesheet-studio .starved-sheet-opt-toggle small{opacity:.8;line-height:1.45}
 </style>
 
 <style>
@@ -3380,7 +3385,7 @@ body.starved-dark-transition{overflow:hidden!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.49"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.48 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.50"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.48 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3747,7 +3752,7 @@ window.sigmaContinueBeta=function(){
 
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
-<footer>SIGMA FMM TOOL · Beta 3.49 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador</footer>
+<footer>SIGMA FMM TOOL · Beta 3.50 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
@@ -4473,6 +4478,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
     <label class="starved-sheet-upload"><span>02 · DATOS XML / JSON</span><input id="starved-sheet-data" type="file" accept=".xml,.json,.txt,application/json,text/xml"></label>
    </div>
    <div class="starved-sheet-info"><b>Modo automático activado:</b> SIGMA detecta si cargaste XML o JSON, reconoce las animaciones y calcula la separación y los márgenes según el tamaño de los cuadros. El archivo de salida conserva el formato de entrada.</div>
+   <label class="starved-sheet-opt-toggle" for="starved-sheet-optimize"><input id="starved-sheet-optimize" type="checkbox"><span><b>Optimizar imágenes del resultado</b><small>Desactivado por defecto. Recorta los bordes transparentes de cada cuadro y conserva sus desplazamientos en los datos XML/JSON. Puede reducir el tamaño del atlas sin cambiar la escala de los sprites.</small></span></label>
    <div class="starved-sheet-info" id="starved-sheet-info">Esperando imagen y archivo XML/JSON. Los nombres como <b>idle_0001</b>, <b>idle_0002</b> se agrupan en la fila <b>idle</b>.</div>
    <div class="starved-sheet-actions"><button class="btn" type="button" id="starved-sheet-build">⚙️ Crear spritesheet ordenado</button><button class="btn secondary" type="button" id="starved-sheet-download" disabled>⬇ Descargar PNG + datos (.zip)</button></div>
    <div class="progress-wrap"><progress id="starved-sheet-progress" max="100" value="0"></progress><div class="small" id="starved-sheet-progress-label">Esperando archivos · 0%</div></div>
@@ -4932,15 +4938,25 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   }
   return c;
  }
+ function optimizeTransparentFrame(canvas){
+  const ctx=canvas.getContext('2d',{willReadFrequently:true}),w=canvas.width,h=canvas.height,d=ctx.getImageData(0,0,w,h).data;
+  let minX=w,minY=h,maxX=-1,maxY=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>0){if(x<minX)minX=x;if(y<minY)minY=y;if(x>maxX)maxX=x;if(y>maxY)maxY=y;}
+  if(maxX<0||(minX===0&&minY===0&&maxX===w-1&&maxY===h-1))return {canvas,sourceW:w,sourceH:h,offsetX:0,offsetY:0,trimmed:false};
+  const tw=maxX-minX+1,th=maxY-minY+1,out=document.createElement('canvas');out.width=tw;out.height=th;
+  out.getContext('2d').drawImage(canvas,minX,minY,tw,th,0,0,tw,th);
+  return {canvas:out,sourceW:w,sourceH:h,offsetX:minX,offsetY:minY,trimmed:true};
+ }
+
  function xmlEscape(v){return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
  function createMetadata(groups,format,width,height){
-  const frames=[];groups.forEach(g=>g.frames.forEach(f=>frames.push({name:f.name,x:f.x,y:f.y,w:f.canvas.width,h:f.canvas.height})));
+  const frames=[];groups.forEach(g=>g.frames.forEach(f=>frames.push({name:f.name,x:f.x,y:f.y,w:f.canvas.width,h:f.canvas.height,sourceW:f.sourceW||f.canvas.width,sourceH:f.sourceH||f.canvas.height,offsetX:f.offsetX||0,offsetY:f.offsetY||0,trimmed:!!f.trimmed})));
   if(format==='xml'){
-   const rows=groups.map(g=>'  <!-- Animacion: '+xmlEscape(g.name)+' -->\n'+g.frames.map(f=>'  <SubTexture name="'+xmlEscape(f.name)+'" x="'+f.x+'" y="'+f.y+'" width="'+f.canvas.width+'" height="'+f.canvas.height+'"/>').join('\n')).join('\n');
+   const rows=groups.map(g=>'  <!-- Animacion: '+xmlEscape(g.name)+' -->\n'+g.frames.map(f=>'  <SubTexture name="'+xmlEscape(f.name)+'" x="'+f.x+'" y="'+f.y+'" width="'+f.canvas.width+'" height="'+f.canvas.height+'" frameX="'+(-(f.offsetX||0))+'" frameY="'+(-(f.offsetY||0))+'" frameWidth="'+(f.sourceW||f.canvas.width)+'" frameHeight="'+(f.sourceH||f.canvas.height)+'"/>').join('\n')).join('\n');
    return '<?xml version="1.0" encoding="UTF-8"?>\n<TextureAtlas imagePath="spritesheet_ordenado.png" width="'+width+'" height="'+height+'">\n'+rows+'\n</TextureAtlas>';
   }
-  const frameMap={};frames.forEach(f=>{frameMap[f.name]={frame:{x:f.x,y:f.y,w:f.w,h:f.h},rotated:false,trimmed:false,spriteSourceSize:{x:0,y:0,w:f.w,h:f.h},sourceSize:{w:f.w,h:f.h}}});
-  return JSON.stringify({frames:frameMap,animations:groups.map(g=>({name:g.name,frames:g.frames.map(f=>f.name)})),meta:{app:'SIGMA FMM TOOL · STARVED SPRITESHEET CREATOR',version:'1.0',image:'spritesheet_ordenado.png',format:'RGBA8888',size:{w:width,h:height},scale:'1'}},null,2);
+  const frameMap={};frames.forEach(f=>{frameMap[f.name]={frame:{x:f.x,y:f.y,w:f.w,h:f.h},rotated:false,trimmed:f.trimmed,spriteSourceSize:{x:f.offsetX,y:f.offsetY,w:f.w,h:f.h},sourceSize:{w:f.sourceW,h:f.sourceH}}});
+  return JSON.stringify({frames:frameMap,animations:groups.map(g=>({name:g.name,frames:g.frames.map(f=>f.name)})),meta:{app:'SIGMA FMM TOOL · STARVED SPRITESHEET CREATOR',version:'1.0',image:'spritesheet_ordenado.png',format:'RGBA8888',size:{w:width,h:height},scale:'1',optimized:!!$('starved-sheet-optimize')?.checked}},null,2);
  }
  async function build(){
   buildBtn.disabled=true;downloadBtn.disabled=true;outputBlob=null;outputMeta='';
@@ -4959,7 +4975,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    for(let i=0;i<parsed.length;i++){
     const e=parsed[i],key=e.animation||animName(e.name);
     if(!byName.has(key))byName.set(key,[]);
-    byName.get(key).push({name:e.name,canvas:cropFrame(atlas,e)});
+    const cropped=cropFrame(atlas,e);const optimized=$('starved-sheet-optimize')?.checked?optimizeTransparentFrame(cropped):{canvas:cropped,sourceW:cropped.width,sourceH:cropped.height,offsetX:0,offsetY:0,trimmed:false};byName.get(key).push({name:e.name,...optimized});
     if(i%16===0){progress(5+(i+1)/parsed.length*40,'Extrayendo cuadros '+(i+1)+'/'+parsed.length);await new Promise(requestAnimationFrame);}
    }
    atlas.close();atlas=null;
@@ -4990,7 +5006,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    outputBlob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('No se pudo crear el PNG.')),'image/png'));
    const preview=$('starved-sheet-preview');preview.hidden=false;
    const view=$('starved-sheet-canvas');view.width=width;view.height=height;view.getContext('2d').drawImage(canvas,0,0);
-   $('starved-sheet-summary').textContent=groups.length+' animaciones · '+parsed.length+' cuadros · '+width+' × '+height+' px · salida '+outputFormat.toUpperCase();
+   $('starved-sheet-summary').textContent=groups.length+' animaciones · '+parsed.length+' cuadros · '+width+' × '+height+' px · salida '+outputFormat.toUpperCase()+($('starved-sheet-optimize')?.checked?' · optimización activada':'');
    progress(100,'Spritesheet listo');
    say('¡Listo! El sistema detectó '+outputFormat.toUpperCase()+', organizó '+groups.length+' animaciones y ordenó '+parsed.length+' cuadros automáticamente.','good');
    downloadBtn.disabled=false;
