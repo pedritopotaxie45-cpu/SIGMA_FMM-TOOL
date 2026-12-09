@@ -2032,9 +2032,25 @@ async function openTool(name,trigger){
 
 function goHome(){document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));document.body.classList.remove('sigma-tool-open');$('home').classList.remove('hidden');window.scrollTo(0,0)}
 let sigmaToastTimer=null;
+/* Sonidos de interfaz del tema Sonic: error, finalización y pulsación */
+const sigmaSonicUiSounds={
+ error:'assets/sonic-error-sound.mp3',
+ done:'assets/sonic-ring-use-pls.mp3',
+ click:'assets/sonic-click-sound.wav'
+};
+function playSonicUiSound(type){
+ if(document.body.dataset.theme!=='sonic')return;
+ const src=sigmaSonicUiSounds[type];if(!src)return;
+ try{const audio=new Audio(src);audio.preload='auto';audio.volume=.38;audio.play().catch(()=>{});}catch(e){}
+}
+document.addEventListener('click',function(e){
+ if(document.body.dataset.theme!=='sonic')return;
+ const target=e.target&&e.target.closest('button,a,[role="button"],input[type="button"],input[type="submit"]');
+ if(target&&!target.disabled)playSonicUiSound('click');
+},true);
 function showSigmaToast(msg,kind='good'){
  const box=$('sigma-toast'),title=$('sigma-toast-title'),body=$('sigma-toast-message'),ico=box&&box.querySelector('.sigma-toast-icon');if(!box)return;
- box.dataset.kind=kind;title.textContent=kind==='warn'?'Atención SIGMA':'¡Listo, SIGMA!';ico.textContent=kind==='warn'?'⚠️':'✓';body.textContent=String(msg).replace(/\\s+/g,' ').slice(0,190);box.classList.add('show');clearTimeout(sigmaToastTimer);sigmaToastTimer=setTimeout(()=>box.classList.remove('show'),3800);
+ box.dataset.kind=kind;title.textContent=kind==='warn'?'Atención SIGMA':'¡Listo, SIGMA!';ico.textContent=kind==='warn'?'⚠️':'✓';body.textContent=String(msg).replace(/\\s+/g,' ').slice(0,190);playSonicUiSound(kind==='warn'?'error':'done');box.classList.add('show');clearTimeout(sigmaToastTimer);sigmaToastTimer=setTimeout(()=>box.classList.remove('show'),3800);
 }
 function status(id,msg,kind=''){const el=$(id);el.className='status '+kind;el.textContent=msg;if(kind==='good'||kind==='warn')showSigmaToast(msg,kind);if(kind==='good'&&document.body.dataset.theme==='roblox'&&window.sigmaRobloxCompleteSound)window.sigmaRobloxCompleteSound()}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)}
