@@ -3377,7 +3377,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 @media(max-width:620px){#starved-spritesheet-studio #fmm-character-builder .row{grid-template-columns:1fr}#starved-spritesheet-studio #fmm-character-builder .toolbar button{width:100%}}
 </style></style>
 <style id="starved-lab-visual-refresh-358">
-/* BETA 3.65 · STARVED LAB visual polish: industrial depth, clearer hierarchy, restrained motion */
+/* BETA 3.66 · STARVED LAB visual polish: industrial depth, clearer hierarchy, restrained motion */
 #starved-lab-interior{background:radial-gradient(ellipse at 50% 0%,#873d302b,transparent 42%),radial-gradient(ellipse at 88% 85%,#6d251b20,transparent 34%),linear-gradient(180deg,#171516 0%,#080809 100%)!important}
 #starved-lab-interior:before{opacity:.3;background:repeating-linear-gradient(0deg,transparent 0 4px,#e6c9a30a 5px,transparent 6px),linear-gradient(115deg,#fff0,transparent 38%,#a63d2910 72%,#0005)}
 #starved-lab-interior .starved-lab-head{position:relative;overflow:hidden;border:1px solid #8b5948!important;border-radius:9px;background:linear-gradient(105deg,#302522 0%,#171415 48%,#0c0c0d 100%)!important;box-shadow:0 10px 28px #000b,inset 0 1px #e4bda522}
@@ -3421,7 +3421,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 
 
 <style id="starved-card-entry-hitbox-362">
-/* BETA 3.65 · Asegurar que toda la tarjeta STARVED reciba el toque */
+/* BETA 3.66 · Asegurar que toda la tarjeta STARVED reciba el toque */
 #starved-lab-poster{
  position:relative!important;
  z-index:20!important;
@@ -3437,7 +3437,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 </style>
 
 <style id="starved-interior-polish-360">
-/* BETA 3.65 · Marco interior y tarjetas STARVED: acabado industrial más limpio */
+/* BETA 3.66 · Marco interior y tarjetas STARVED: acabado industrial más limpio */
 #starved-lab-interior{
  border:1px solid #9b7058;
  border-radius:18px;
@@ -3547,7 +3547,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 
 
 <style id="sigma-visual-identity-363">
-/* BETA 3.65 · Identidad visual SIGMA: mejoras estáticas y transiciones cortas */
+/* BETA 3.66 · Identidad visual SIGMA: mejoras estáticas y transiciones cortas */
 body[data-theme="sigma"]{
  --bg:#0b0e1c;
  --panel:#151a31;
@@ -3747,17 +3747,21 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
  <div class="volcanic-crater"></div><div class="volcanic-lava-flow"></div>
  <div class="volcanic-ridge volcanic-ridge-front"></div><div class="volcanic-ground"></div>
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
-<button id="sigma-universal-music" type="button" aria-label="Activar o pausar música" aria-pressed="true" title="Pausar música">🔊 Música ON</button>
-<style id="sigma-universal-music-style-364">
-#sigma-universal-music{position:fixed;left:14px;bottom:16px;z-index:1000004;min-height:44px;padding:10px 15px;border:1px solid #7770b8;border-radius:999px;background:linear-gradient(110deg,#28234f,#183b50);color:#f5f3ff;font:800 12px/1.1 system-ui,sans-serif;letter-spacing:.03em;box-shadow:0 6px 18px #03061588,inset 0 1px #ffffff22;cursor:pointer;touch-action:manipulation}
-#sigma-universal-music[aria-pressed="false"]{background:linear-gradient(110deg,#252a3e,#182333);border-color:#566078;color:#c2c9dd}
-#sigma-universal-music:focus-visible{outline:2px solid #9c8aff;outline-offset:3px}
-@media(max-width:600px){#sigma-universal-music{left:10px;bottom:12px;min-height:42px;padding:9px 12px;font-size:11px}}
+
+<style id="sigma-universal-music-style-366">
+#sigma-music-controls{display:grid;gap:15px}
+#sigma-music-controls .music-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#sigma-universal-music{min-height:44px;padding:11px 17px;border:1px solid #7770b8;border-radius:12px;background:linear-gradient(110deg,#51449b,#176078);color:#fff;font-weight:850;box-shadow:0 6px 18px #03061555;cursor:pointer;touch-action:manipulation}
+#sigma-universal-music[aria-pressed="false"]{background:#252a3e;border-color:#566078;color:#c2c9dd}
+#sigma-universal-music:focus-visible,#sigma-music-volume:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#sigma-music-volume{width:100%;accent-color:var(--accent);cursor:pointer}
+#sigma-music-controls .music-volume-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:750}
+#sigma-music-controls .music-volume-value{color:var(--cyan);font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){#sigma-universal-music{transition:none}}
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.65"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.65 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.66"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.66 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3782,7 +3786,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.65 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.65 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.66 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.66 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -3945,11 +3949,22 @@ window.sigmaContinueBeta=function(){
    <label class="check"><input id="starved-dark-entry-toggle" type="checkbox" checked> Activar oscurecimiento de entrada</label>
   </div>
 
- <div class="panel" id="sonic-music-settings">
-  <h3>🎵 Música de Sonic 1 &amp; 2</h3>
-  <p class="hint">Elegí qué versión del tema musical de Sonic querés escuchar. El botón universal de música controla la reproducción desde cualquier sección.</p>
+ <div class="panel" id="sigma-music-controls">
+  <h3>🎵 Control de música</h3>
+  <p class="hint">Controlá la reproducción general y ajustá el volumen de la música de los temas compatibles.</p>
+  <div class="music-toggle-row">
+   <span class="small">Reproducción universal</span>
+   <button id="sigma-universal-music" type="button" aria-label="Activar o pausar música" aria-pressed="true" title="Pausar música">🔊 Música ON</button>
+  </div>
+  <div class="field">
+   <div class="music-volume-head"><label for="sigma-music-volume">Volumen de música</label><output class="music-volume-value" id="sigma-music-volume-value" for="sigma-music-volume">35%</output></div>
+   <input id="sigma-music-volume" type="range" min="0" max="100" step="1" value="35">
+  </div>
+  <div class="divider"></div>
+  <h3>🎮 Música de Sonic 1 &amp; 2</h3>
+  <p class="hint">Elegí qué versión del tema musical de Sonic querés escuchar.</p>
   <div class="field"><label for="sonic-track-choice">Cambiar música de Sonic</label><select id="sonic-track-choice"><option value="main">🎮 Sonic the Hedgehog 2013</option><option value="alt">💿 Sonic Origins</option></select></div>
-  <p class="hint" id="sonic-music-status" role="status" aria-live="polite">La música se controla desde el botón universal.</p>
+  <p class="hint" id="sonic-music-status" role="status" aria-live="polite">La música se controla desde esta tarjeta.</p>
  </div>
  <div class="panel">
   <h3>Partículas interactivas</h3>
@@ -4679,6 +4694,26 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 
 ;
 
+/* Volumen universal compartido entre los temas compatibles. */
+(function(){
+ const slider=document.getElementById('sigma-music-volume');
+ const output=document.getElementById('sigma-music-volume-value');
+ if(!slider||!output)return;
+ let volume=35;
+ try{const saved=localStorage.getItem('sigma-universal-music-volume');if(saved!==null&&Number.isFinite(Number(saved)))volume=Math.max(0,Math.min(100,Number(saved)))}catch(e){}
+ slider.value=String(volume);
+ function apply(value){
+  volume=Math.max(0,Math.min(100,Number(value)||0));
+  output.value=volume+'%';output.textContent=volume+'%';
+  try{localStorage.setItem('sigma-universal-music-volume',String(volume))}catch(e){}
+  const sonic=document.getElementById('sonic-theme-audio');if(sonic)sonic.volume=volume/100;
+  document.dispatchEvent(new CustomEvent('sigma-music-volume-change',{detail:{volume:volume/100}}));
+ }
+ slider.addEventListener('input',()=>apply(slider.value));
+ apply(volume);
+ window.sigmaSetMusicVolume=apply;
+})();
+
 /* Música Sonic integrada + control universal de reproducción. */
 (function(){
  const audio=document.getElementById('sonic-theme-audio');
@@ -4708,7 +4743,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
  async function play(){
   if(!enabled||document.body.dataset.theme!=='sonic'||window.sigmaLabModeActive)return;
   selectTrack(choice.value);
-  let volume=35;try{volume=Number(localStorage.getItem('sigma-sonic-music-volume')||35)}catch(e){}
+  let volume=35;try{volume=Number(localStorage.getItem('sigma-universal-music-volume')||35)}catch(e){}
   audio.volume=Math.max(0,Math.min(100,volume))/100;
   try{await audio.play();if(status)status.textContent='Reproduciendo '+(choice.value==='main'?'Sonic the Hedgehog 2013':'Sonic Origins')+'.'}
   catch(e){if(status)status.textContent='La pista está lista. Tocá el botón universal para iniciar la reproducción.';}
@@ -4752,7 +4787,10 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 (function(){
  const root='https://pedritopotaxie45-cpu.github.io/SIGMA_FMM-TOOL/';
  const music=new Audio(root+'09.%20Nighttime%20Theme.mp3'),tap=new Audio(root+'roblox-button-sfx%20_%20memetap.pk.mp3'),win=new Audio(root+'roblox-old-winning-sound-effect.mp3');
- music.loop=true;music.preload='auto';music.volume=.32;tap.preload='auto';tap.volume=.55;win.preload='auto';win.volume=.7;
+ music.loop=true;music.preload='auto';music.volume=.35;
+ function syncMusicVolume(){let v=.35;try{v=Math.max(0,Math.min(1,Number(localStorage.getItem('sigma-universal-music-volume')||35)/100))}catch(e){}music.volume=v}
+ syncMusicVolume();
+ document.addEventListener('sigma-music-volume-change',e=>{const v=Number(e.detail&&e.detail.volume);if(Number.isFinite(v))music.volume=Math.max(0,Math.min(1,v))});tap.preload='auto';tap.volume=.55;win.preload='auto';win.volume=.7;
  let active=false;
  function play(a){try{a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}}
  function theme(t){active=t==='roblox';let allowed=true;try{allowed=localStorage.getItem('sigma-universal-music-enabled')!=='false'}catch(e){}if(active&&allowed){if(music.paused)play(music)}else{music.pause();music.currentTime=0}}
