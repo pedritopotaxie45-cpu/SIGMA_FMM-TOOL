@@ -1097,6 +1097,16 @@ body.ldm-mode #sigma-heavy-world{display:none!important}
 #starved-spritesheet-studio .starved-sheet-opt-toggle input{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;accent-color:#79d34b}
 #starved-spritesheet-studio .starved-sheet-opt-toggle span{display:grid;gap:5px}
 #starved-spritesheet-studio .starved-sheet-opt-toggle small{opacity:.8;line-height:1.45}
+
+/* FMM-style timeline for the level editor */
+.fmp-timeline{display:grid;gap:12px;margin:14px 0;padding:14px;border:1px solid var(--border,rgba(255,255,255,.14));border-radius:16px;background:linear-gradient(135deg,rgba(90,130,190,.10),rgba(20,25,40,.18));}
+.fmp-timeline-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.fmp-timeline-head strong{font-variant-numeric:tabular-nums}
+.fmp-track{position:relative;height:58px;border-radius:12px;border:1px solid rgba(150,170,205,.24);background:repeating-linear-gradient(90deg,rgba(150,170,205,.09) 0,rgba(150,170,205,.09) 1px,transparent 1px,transparent 10% ),linear-gradient(180deg,rgba(10,15,25,.65),rgba(35,45,65,.48));overflow:hidden;cursor:pointer;touch-action:pan-y}
+.fmp-loop-band{position:absolute;top:0;bottom:0;background:rgba(70,190,130,.18);border-left:2px solid #55d69a;border-right:2px solid #55d69a;pointer-events:none}
+.fmp-event-markers{position:absolute;inset:0 0 18px;pointer-events:none}.fmp-event-marker{position:absolute;top:7px;transform:translateX(-50%);width:13px;height:32px;padding:0;border:2px solid #fff;border-radius:5px;background:#8c78ff;box-shadow:0 0 12px rgba(140,120,255,.65);pointer-events:auto;cursor:pointer}.fmp-event-marker:hover{transform:translateX(-50%) scale(1.18)}
+.fmp-playhead-line{position:absolute;top:0;bottom:0;width:2px;background:#ffcf5a;box-shadow:0 0 8px #ffcf5a;pointer-events:none;z-index:2}
+.fmp-timebar{display:grid;grid-template-columns:auto minmax(80px,1fr) auto;align-items:center;gap:10px}.fmp-timebar input{width:100%;accent-color:#ffcf5a}.fmp-loop-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fmp-loop-controls .field{min-width:0}.fmp-loop-controls input{width:100%;box-sizing:border-box}.fmp-loop-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.fmp-loop-actions .btn{flex:1 1 130px}.fmp-loop-toggle{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06)}
+@media(max-width:600px){.fmp-timeline{padding:10px}.fmp-timebar{grid-template-columns:1fr auto}.fmp-timebar input{grid-column:1/-1;grid-row:2}.fmp-loop-controls{grid-template-columns:1fr 1fr}}
 </style>
 
 <style>
@@ -4001,7 +4011,18 @@ window.sigmaContinueBeta=function(){
     <div class="field"><label>Acciones en este instante</label><div id="fmp-event-count" class="status">0 acciones</div></div>
    </div>
    <div id="fmp-event-fields" class="row three"></div>
-   <div class="toolbar"><button class="btn" id="fmp-add">＋ Agregar evento</button></div>
+   <div class="toolbar"><button class="btn" id="fmp-add">＋ Agregar evento en el cursor</button></div>
+   <div class="fmp-timeline" id="fmp-timeline-panel">
+    <div class="fmp-timeline-head"><b>⏱ Línea de tiempo FMM</b><strong id="fmp-playhead-label">0.00 s</strong></div>
+    <div class="fmp-timebar"><label for="fmp-playhead">Cursor</label><input id="fmp-playhead" type="range" min="0" max="60" step="0.01" value="0"><span class="small">60 s+</span></div>
+    <div class="fmp-track" id="fmp-timeline-track" aria-label="Línea de tiempo; tocá para mover el cursor"><div class="fmp-loop-band" id="fmp-loop-band"></div><div class="fmp-event-markers" id="fmp-event-markers"></div><div class="fmp-playhead-line" id="fmp-playhead-line"></div></div>
+    <div class="fmp-loop-controls">
+     <div class="field"><label for="fmp-loop-start">Inicio del bucle (s)</label><input id="fmp-loop-start" type="number" min="0" step="0.01" value="0"></div>
+     <div class="field"><label for="fmp-loop-end">Final del bucle (s)</label><input id="fmp-loop-end" type="number" min="0" step="0.01" value="10"></div>
+    </div>
+    <div class="fmp-loop-actions"><button class="btn secondary" id="fmp-mark-loop-start" type="button">Marcar inicio aquí</button><button class="btn secondary" id="fmp-mark-loop-end" type="button">Marcar final aquí</button><label class="fmp-loop-toggle"><input id="fmp-loop-enabled" type="checkbox"> Bucle activo (referencia visual)</label></div>
+    <p class="hint">Los rombos marcan eventos existentes. Tocá una marca para llevar el cursor a ese instante. El área verde señala el rango del bucle; estos límites son guías de edición y no se exportan como una acción FMM.</p>
+   </div>
    <div class="divider"></div>
    <h3>Eventos del nivel</h3>
    <p class="hint">Se muestran agrupados por tiempo. Podés eliminar una acción sin borrar las demás del mismo instante.</p>
@@ -4550,7 +4571,7 @@ function amongReport(){
 
 // FMM level editor
 let fmpZip=null,fmpScene=null,fmpEvents=null,fmpFilename='nivel_SIGMA.fmp';
-$('fmp-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;status('fmp-status','Leyendo nivel…');setProgress('fmp-progress','fmp-progress-label',0,'Leyendo archivo');try{const bytes=await readFileWithProgress(f,p=>setProgress('fmp-progress','fmp-progress-label',p*.35,'Leyendo archivo'));setProgress('fmp-progress','fmp-progress-label',35,'Abriendo paquete');fmpZip=await JSZip.loadAsync(bytes);for(const n of ['scene.json','events.json','data.json'])if(!fmpZip.file(n))throw new Error('Falta '+n);setProgress('fmp-progress','fmp-progress-label',55,'Leyendo escena y eventos');fmpScene=JSON.parse(await fmpZip.file('scene.json').async('string'));setProgress('fmp-progress','fmp-progress-label',78,'Leyendo eventos');fmpEvents=JSON.parse(await fmpZip.file('events.json').async('string'));if(!Array.isArray(fmpScene.objects)||!Array.isArray(fmpEvents.events))throw new Error('Estructura de proyecto no reconocida');fmpFilename=f.name.replace(/\.fmp$/i,'')+'_SIGMA.fmp';$('fmp-editor').classList.remove('hidden');renderFmp();setProgress('fmp-progress','fmp-progress-label',100,'Nivel cargado');status('fmp-status','Nivel cargado: '+fmpScene.objects.length+' objetos y '+fmpEvents.events.length+' eventos.','good')}catch(err){fmpZip=null;fmpScene=null;fmpEvents=null;$('fmp-editor').classList.add('hidden');setProgress('fmp-progress','fmp-progress-label',0,'Error');status('fmp-status','No pude abrir el nivel: '+err.message,'warn')}});
+$('fmp-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;status('fmp-status','Leyendo nivel…');setProgress('fmp-progress','fmp-progress-label',0,'Leyendo archivo');try{const bytes=await readFileWithProgress(f,p=>setProgress('fmp-progress','fmp-progress-label',p*.35,'Leyendo archivo'));setProgress('fmp-progress','fmp-progress-label',35,'Abriendo paquete');fmpZip=await JSZip.loadAsync(bytes);for(const n of ['scene.json','events.json','data.json'])if(!fmpZip.file(n))throw new Error('Falta '+n);setProgress('fmp-progress','fmp-progress-label',55,'Leyendo escena y eventos');fmpScene=JSON.parse(await fmpZip.file('scene.json').async('string'));setProgress('fmp-progress','fmp-progress-label',78,'Leyendo eventos');fmpEvents=JSON.parse(await fmpZip.file('events.json').async('string'));fmpPlayhead=0;fmpLoopStart=0;fmpLoopEnd=Math.max(10,...(fmpEvents.events||[]).map(ev=>(Number(ev.time)||0)+2));fmpLoopEnabled=false;if(!Array.isArray(fmpScene.objects)||!Array.isArray(fmpEvents.events))throw new Error('Estructura de proyecto no reconocida');fmpFilename=f.name.replace(/\.fmp$/i,'')+'_SIGMA.fmp';$('fmp-editor').classList.remove('hidden');renderFmp();setProgress('fmp-progress','fmp-progress-label',100,'Nivel cargado');status('fmp-status','Nivel cargado: '+fmpScene.objects.length+' objetos y '+fmpEvents.events.length+' eventos.','good')}catch(err){fmpZip=null;fmpScene=null;fmpEvents=null;$('fmp-editor').classList.add('hidden');setProgress('fmp-progress','fmp-progress-label',0,'Error');status('fmp-status','No pude abrir el nivel: '+err.message,'warn')}});
 // Catálogo de acciones tomado del FMP de referencia proporcionado por el usuario.
 // Los nombres y propiedades se mantienen tal como aparecen en events.json.
 const fmpEventCatalog=[
@@ -4605,6 +4626,18 @@ function renderFmpEventFields(){
  const box=$('fmp-event-fields');box.innerHTML='';if(!def)return;
  Object.entries(def.props).forEach(([k,v])=>box.appendChild(fmpBuildField(k,v)));
 }
+let fmpPlayhead=0,fmpLoopStart=0,fmpLoopEnd=10,fmpLoopEnabled=false;
+function fmpTimelineMax(){const last=Math.max(0,...(fmpEvents?.events||[]).map(e=>Number(e.time)||0));return Math.max(60,last+10,fmpLoopEnd+5)}
+function fmpSetPlayhead(value){const max=fmpTimelineMax();fmpPlayhead=Math.max(0,Math.min(max,Number(value)||0));const slider=$('fmp-playhead');if(slider){slider.max=String(max);slider.value=String(fmpPlayhead)}const label=$('fmp-playhead-label');if(label)label.textContent=fmpPlayhead.toFixed(2)+' s';const time=$('fmp-time');if(time)time.value=fmpPlayhead.toFixed(2);const line=$('fmp-playhead-line');if(line)line.style.left=(fmpPlayhead/max*100)+'%'}
+function renderFmpTimeline(){if(!$('fmp-timeline-track'))return;const max=fmpTimelineMax(),track=$('fmp-timeline-track'),markers=$('fmp-event-markers'),band=$('fmp-loop-band');markers.innerHTML='';const start=Math.max(0,Math.min(max,fmpLoopStart)),end=Math.max(start,Math.min(max,fmpLoopEnd));band.style.left=(start/max*100)+'%';band.style.width=((end-start)/max*100)+'%';band.style.opacity=fmpLoopEnabled?'1':'.45';(fmpEvents?.events||[]).forEach((ev,index)=>{const t=Math.max(0,Number(ev.time)||0),marker=document.createElement('button');marker.type='button';marker.className='fmp-event-marker';marker.style.left=(t/max*100)+'%';marker.title=t.toFixed(2)+' s · '+(ev.actions||[]).length+' acciones';marker.setAttribute('aria-label','Ir al evento en '+t.toFixed(2)+' segundos');marker.addEventListener('click',e=>{e.stopPropagation();fmpSetPlayhead(t)});markers.appendChild(marker)});$('fmp-loop-start').value=String(fmpLoopStart);$('fmp-loop-end').value=String(fmpLoopEnd);$('fmp-loop-enabled').checked=fmpLoopEnabled;fmpSetPlayhead(fmpPlayhead)}
+$('fmp-playhead').addEventListener('input',e=>fmpSetPlayhead(e.target.value));
+$('fmp-time').addEventListener('change',e=>fmpSetPlayhead(e.target.value));
+$('fmp-timeline-track').addEventListener('click',e=>{if(e.target.closest('.fmp-event-marker'))return;const r=e.currentTarget.getBoundingClientRect();fmpSetPlayhead((e.clientX-r.left)/r.width*fmpTimelineMax())});
+$('fmp-mark-loop-start').addEventListener('click',()=>{fmpLoopStart=fmpPlayhead;if(fmpLoopEnd<fmpLoopStart)fmpLoopEnd=fmpLoopStart;renderFmpTimeline()});
+$('fmp-mark-loop-end').addEventListener('click',()=>{fmpLoopEnd=Math.max(fmpPlayhead,fmpLoopStart);renderFmpTimeline()});
+$('fmp-loop-start').addEventListener('change',e=>{fmpLoopStart=Math.max(0,Number(e.target.value)||0);if(fmpLoopStart>fmpLoopEnd)fmpLoopEnd=fmpLoopStart;renderFmpTimeline()});
+$('fmp-loop-end').addEventListener('change',e=>{fmpLoopEnd=Math.max(fmpLoopStart,Number(e.target.value)||0);renderFmpTimeline()});
+$('fmp-loop-enabled').addEventListener('change',e=>{fmpLoopEnabled=e.target.checked;renderFmpTimeline()});
 function renderFmp(){
  const list=$('fmp-objects'),typeSel=$('fmp-event-type');list.innerHTML='';
  fmpScene.objects.forEach((o,i)=>{
@@ -4644,10 +4677,11 @@ function renderFmp(){
  if(!events.length){const empty=document.createElement('p');empty.className='hint';empty.textContent='Este nivel todavía no contiene eventos.';eventList.appendChild(empty)}
  $('fmp-event-count').textContent=actionTotal+' acciones en '+events.length+' instantes';
  $('fmp-summary').textContent=fmpScene.objects.length+' objetos · '+events.length+' instantes · '+actionTotal+' acciones. Los recursos originales se conservan.';
+ renderFmpTimeline();
 }
 $('fmp-add').onclick=()=>{
  if(!fmpScene||!fmpEvents)return;
- const type=$('fmp-event-type').value,time=Number($('fmp-time').value);
+ const type=$('fmp-event-type').value,time=fmpPlayhead;
  if(!Number.isFinite(time)||time<0){status('fmp-status','El tiempo debe ser un número igual o mayor que cero.','warn');return}
  const def=fmpEventCatalog.find(x=>x.type===type);if(!def)return;
  const props={};
