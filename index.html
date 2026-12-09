@@ -48,30 +48,56 @@ body[data-theme="storm"]{--bg:#080e19;--panel:#101a2a;--panel2:#17263b;--line:#3
 @media(max-width:560px){.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-card{padding:17px}}
 
 
-/* TORMENTA: lluvia frontal refinada, gotas separadas y relámpagos cinematográficos */
-#storm-overlay{display:block;visibility:hidden;opacity:0;position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden;isolation:isolate;contain:strict;transition:opacity 1.6s ease,visibility 0s linear 1.6s}
-body[data-theme="storm"] #storm-overlay{visibility:visible;opacity:1;transition:opacity 1.6s ease,visibility 0s linear 0s}
-#storm-overlay .storm-overlay-rain{position:absolute;inset:-24% -18%;pointer-events:none;mix-blend-mode:screen;mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 92%,transparent 100%)}
+/* TORMENTA: lluvia continua, con capas de profundidad y bucles sin saltos */
+#storm-overlay{
+ display:block;visibility:hidden;opacity:0;position:fixed;inset:0;z-index:8;
+ pointer-events:none;overflow:hidden;isolation:isolate;contain:strict;
+ transition:opacity 1.6s ease,visibility 0s linear 1.6s;
+}
+body[data-theme="storm"] #storm-overlay{
+ visibility:visible;opacity:1;
+ transition:opacity 1.6s ease,visibility 0s linear 0s;
+}
+#storm-overlay .storm-overlay-rain{
+ position:absolute;inset:-24% -18%;pointer-events:none;
+ mix-blend-mode:screen;
+ mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 92%,transparent 100%);
+ background-repeat:repeat,repeat,repeat;
+ will-change:background-position;
+}
 #storm-overlay .storm-rain-far{
  z-index:1;opacity:.38;
  background-image:
   radial-gradient(ellipse 1px 7px at 18px 24px,#d9eaffb8 0 65%,transparent 100%),
   radial-gradient(ellipse 1px 5px at 61px 79px,#bcd8f29c 0 65%,transparent 100%),
   radial-gradient(ellipse 1px 6px at 96px 43px,#eef6ff99 0 65%,transparent 100%);
- background-size:91px 104px,112px 128px,134px 119px;
- animation:stormRainFar .58s linear infinite;
+ background-size:128px 128px,128px 128px,128px 128px;
+ background-position:0 0,48px -64px,96px -32px;
+ animation:stormRainFar 1.42s linear infinite;
 }
 #storm-overlay .storm-rain-near{
  z-index:2;opacity:.48;filter:blur(.18px);
  background-image:
   radial-gradient(ellipse 1.3px 10px at 27px 38px,#eaf5ffcc 0 62%,transparent 100%),
   radial-gradient(ellipse 1px 8px at 102px 112px,#c6def2b8 0 62%,transparent 100%);
- background-size:119px 139px,148px 161px;
- animation:stormRainNear .36s linear infinite;
+ background-size:128px 128px,128px 128px;
+ background-position:16px 0,80px -64px;
+ animation:stormRainNear 1.08s linear infinite;
 }
-@keyframes stormRainFar{from{transform:translate3d(-7px,-34px,0) skewX(-8deg)}to{transform:translate3d(8px,66px,0) skewX(-8deg)}}
-@keyframes stormRainNear{from{transform:translate3d(8px,-48px,0) skewX(-11deg)}to{transform:translate3d(-5px,82px,0) skewX(-11deg)}}
-#storm-overlay .storm-overlay-bolt{position:absolute;z-index:4;top:-3%;width:clamp(56px,7vw,94px);height:68%;opacity:0;pointer-events:none;filter:drop-shadow(0 0 7px #e8f5ff) drop-shadow(0 0 20px #a5ceff) drop-shadow(0 0 38px #6aa8ec);animation:stormOverlayBolt 18s linear infinite}
+@keyframes stormRainFar{
+ from{background-position:0 0,48px -64px,96px -32px}
+ to{background-position:0 128px,48px 64px,96px 96px}
+}
+@keyframes stormRainNear{
+ from{background-position:16px 0,80px -64px}
+ to{background-position:16px 128px,80px 64px}
+}
+#storm-overlay .storm-overlay-bolt{
+ position:absolute;z-index:4;top:-3%;width:clamp(56px,7vw,94px);height:68%;
+ opacity:0;pointer-events:none;
+ filter:drop-shadow(0 0 7px #e8f5ff) drop-shadow(0 0 20px #a5ceff) drop-shadow(0 0 38px #6aa8ec);
+ animation:stormOverlayBolt 18s linear infinite;
+}
 #storm-overlay .storm-overlay-bolt-a{left:23%}
 #storm-overlay .storm-overlay-bolt-b{left:69%;top:1%;width:clamp(42px,5.5vw,74px);height:52%;animation-delay:-9s}
 #storm-overlay .storm-overlay-bolt svg{display:block;width:100%;height:100%;overflow:visible}
@@ -85,8 +111,15 @@ body[data-theme="storm"] #storm-overlay{visibility:visible;opacity:1;transition:
  20.05%{opacity:.88}
  20.3%{opacity:0}
 }
-#storm-overlay .storm-overlay-flash{position:absolute;z-index:3;inset:0;pointer-events:none;background:radial-gradient(ellipse at 52% 28%,#f5f9ff55 0%,#e5f1ff22 40%,transparent 78%);opacity:0;mix-blend-mode:screen;animation:stormOverlayFlash 18s linear infinite}
-#storm-overlay .storm-overlay-flash:after{content:"";position:absolute;inset:0;background:#edf5ff;opacity:0;animation:stormOverlayFlashSecond 18s linear infinite}
+#storm-overlay .storm-overlay-flash{
+ position:absolute;z-index:3;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 52% 28%,#f5f9ff55 0%,#e5f1ff22 40%,transparent 78%);
+ opacity:0;mix-blend-mode:screen;animation:stormOverlayFlash 18s linear infinite;
+}
+#storm-overlay .storm-overlay-flash:after{
+ content:"";position:absolute;inset:0;background:#edf5ff;opacity:0;
+ animation:stormOverlayFlashSecond 18s linear infinite;
+}
 @keyframes stormOverlayFlash{
  0%,19%,19.8%,21.2%,21.8%,100%{opacity:0}
  19.15%,19.42%{opacity:.42}
@@ -103,8 +136,8 @@ body[data-theme="storm"] #storm-overlay{visibility:visible;opacity:1;transition:
 }
 body.ldm-mode #storm-overlay,body.sigma-spritesheet-focus #storm-overlay{display:none!important}
 @media(max-width:600px){
- #storm-overlay .storm-rain-far{opacity:.3}
- #storm-overlay .storm-rain-near{opacity:.39}
+ #storm-overlay .storm-rain-far{opacity:.32}
+ #storm-overlay .storm-rain-near{opacity:.4}
  #storm-overlay .storm-overlay-bolt{height:55%}
 }
 @media(prefers-reduced-motion:reduce){
@@ -6677,22 +6710,27 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 </style>
 
 <script id="sigma-storm-audio-controller">
-/* Ambiente Tormenta: lluvia más densa y audio con fundidos suaves. */
+/* Audio de tormenta: volumen interior y filtro suave tipo lluvia tras una ventana. */
 (function(){
  const audio=document.getElementById('sigma-storm-audio');
  const toggle=document.getElementById('sigma-storm-audio-toggle');
  const volumeSlider=document.getElementById('sigma-music-volume');
  if(!audio||!toggle)return;
  const storageKey='sigma-storm-audio-enabled';
- const FADE_MS=1800;
+ const FADE_MS=2000;
+ const INDOOR_VOLUME=.72;
  let enabled=true,baseVolume=.35,gain=0,fadeFrame=0,fadeToken=0;
+ let corsReady=false,corsChecked=false,audioContext=null,audioGraphReady=false,audioGraphFailed=false;
+
  try{enabled=localStorage.getItem(storageKey)!=='false'}catch(e){}
  function paint(){
   toggle.textContent=enabled?'🌧️ Lluvia ON':'🔇 Lluvia OFF';
   toggle.setAttribute('aria-pressed',String(enabled));
   toggle.title=enabled?'Desactivar sonido de lluvia':'Activar sonido de lluvia';
  }
- function applyVolume(){audio.volume=Math.max(0,Math.min(1,baseVolume*gain))}
+ function applyVolume(){
+  audio.volume=Math.max(0,Math.min(1,baseVolume*gain*INDOOR_VOLUME));
+ }
  function setVolume(value){
   const n=Number(value);
   baseVolume=Math.max(0,Math.min(1,Number.isFinite(n)?n/100:.35));
@@ -6703,6 +6741,47 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  setVolume(initialVolume);
  if(volumeSlider)volumeSlider.addEventListener('input',()=>setVolume(volumeSlider.value));
  document.addEventListener('sigma-music-volume-change',e=>setVolume(e.detail&&e.detail.volume));
+
+ /* Comprobamos CORS antes de crear el filtro: si el servidor no lo permite,
+    el audio original sigue funcionando con el volumen reducido. */
+ const sourceUrl=audio.getAttribute('src')||audio.src;
+ if(sourceUrl){
+  fetch(sourceUrl,{method:'HEAD',mode:'cors',cache:'force-cache'})
+   .then(response=>{corsReady=response.ok;corsChecked=true})
+   .catch(()=>{corsReady=false;corsChecked=true});
+ }
+ function setupIndoorFilter(){
+  if(audioGraphReady||audioGraphFailed||!corsChecked||!corsReady)return;
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass){audioGraphFailed=true;return}
+  let source=null,context=null;
+  try{
+   audio.crossOrigin='anonymous';
+   audio.load();
+   context=new AudioContextClass();
+   source=context.createMediaElementSource(audio);
+   const lowPass=context.createBiquadFilter();
+   lowPass.type='lowpass';
+   lowPass.frequency.value=1050;
+   lowPass.Q.value=.68;
+   const warmth=context.createBiquadFilter();
+   warmth.type='lowshelf';
+   warmth.frequency.value=185;
+   warmth.gain.value=1.2;
+   source.connect(lowPass);
+   lowPass.connect(warmth);
+   warmth.connect(context.destination);
+   audioContext=context;
+   audioGraphReady=true;
+  }catch(error){
+   /* Si el filtro no puede montarse, no dejamos el audio desconectado. */
+   try{
+    if(source&&context){source.disconnect();source.connect(context.destination)}
+    else if(context)context.close();
+   }catch(e){}
+   audioGraphFailed=true;
+  }
+ }
  function fadeTo(target,after){
   if(fadeFrame)cancelAnimationFrame(fadeFrame);
   const token=++fadeToken,from=gain,started=performance.now();
@@ -6717,8 +6796,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   fadeFrame=requestAnimationFrame(step);
  }
  async function activateStorm(){
-  if(!enabled||document.body.dataset.theme!=='storm'){fadeTo(0,()=>{if(document.body.dataset.theme!=='storm'||!enabled)audio.pause()});return}
-  try{await audio.play();fadeTo(1)}catch(e){toggle.dataset.state='blocked'}
+  if(!enabled||document.body.dataset.theme!=='storm'){
+   fadeTo(0,()=>{if(document.body.dataset.theme!=='storm'||!enabled)audio.pause()});
+   return;
+  }
+  setupIndoorFilter();
+  if(audioContext&&audioContext.state==='suspended')audioContext.resume().catch(()=>{});
+  try{await audio.play();fadeTo(1)}
+  catch(e){toggle.dataset.state='blocked'}
  }
  toggle.addEventListener('click',()=>{
   enabled=!enabled;
