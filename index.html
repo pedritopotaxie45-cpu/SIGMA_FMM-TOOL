@@ -1633,6 +1633,208 @@ body[data-theme="sonic"] #sonic-world .sonic-grass-blades{
  body[data-theme="sonic"] #sonic-world .sonic-ground-soil:before{top:-18%!important;height:25%!important}
 }
 
+
+/* ═════════════════════════════════════════════════════════════════════
+   SIGMA THEME FINISH · polish visual global para los 23 temas
+   Acabados, superficies, foco accesible y ambientes ligeros por paleta.
+   ═════════════════════════════════════════════════════════════════════ */
+body[data-theme]{
+ color-scheme:dark;
+ --sigma-edge:color-mix(in srgb,var(--accent) 42%,var(--line));
+ --sigma-glow:color-mix(in srgb,var(--accent) 24%,transparent);
+ --sigma-surface:color-mix(in srgb,var(--panel) 92%,var(--accent) 8%);
+}
+body[data-theme]:not([data-theme="optijuegos"]):not([data-theme="sonic"]) header{
+ background:linear-gradient(105deg,color-mix(in srgb,var(--panel) 96%,var(--accent) 4%),color-mix(in srgb,var(--panel2) 88%,var(--cyan) 12%));
+ border-bottom:1px solid var(--sigma-edge);
+ box-shadow:0 8px 28px #0004,inset 0 -1px #ffffff12;
+}
+body[data-theme]:not([data-theme="optijuegos"]):not([data-theme="sonic"]) .hero{
+ position:relative;
+ border:1px solid color-mix(in srgb,var(--line) 72%,var(--accent) 28%);
+ border-radius:22px;
+ padding:clamp(18px,3vw,28px);
+ margin:10px 0 16px;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--panel) 88%,transparent),color-mix(in srgb,var(--panel2) 82%,transparent));
+ box-shadow:0 14px 34px #0003,inset 0 1px #ffffff16;
+ overflow:hidden;
+}
+body[data-theme]:not([data-theme="optijuegos"]):not([data-theme="sonic"]) .hero:before{
+ content:"";position:absolute;right:-8%;top:-95%;width:46%;height:230%;
+ border-radius:50%;pointer-events:none;
+ background:radial-gradient(ellipse,color-mix(in srgb,var(--accent) 18%,transparent),transparent 68%);
+}
+body[data-theme]:not([data-theme="optijuegos"]):not([data-theme="sonic"]) .hero .eyebrow{
+ display:inline-flex;align-items:center;gap:7px;padding:6px 10px;
+ border:1px solid color-mix(in srgb,var(--cyan) 36%,transparent);
+ border-radius:999px;background:color-mix(in srgb,var(--cyan) 9%,transparent);
+}
+body[data-theme]:not([data-theme="optijuegos"]):not([data-theme="sonic"]) .card{
+ border:1px solid color-mix(in srgb,var(--line) 72%,var(--accent) 28%);
+ border-radius:20px;
+ box-shadow:0 13px 30px #0004,inset 0 1px #ffffff16;
+}
+body[data-theme]:not([data-theme="optijuegos"]):not([data-theme="sonic"]) .card .icon{
+ border:1px solid color-mix(in srgb,var(--cyan) 32%,transparent);
+ border-radius:16px;
+ box-shadow:inset 0 1px #ffffff22,0 7px 18px #0002;
+}
+body[data-theme]:not([data-theme="optijuegos"]):not([data-theme="sonic"]) .panel{
+ border:1px solid color-mix(in srgb,var(--line) 65%,var(--accent) 35%);
+ border-radius:18px;
+ box-shadow:0 12px 28px #0003,inset 0 1px #ffffff12;
+}
+body[data-theme]:not([data-theme="optijuegos"]):not([data-theme="sonic"]) .toolTop{
+ padding:12px 14px;border:1px solid color-mix(in srgb,var(--line) 70%,var(--accent) 30%);
+ border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--panel) 92%,transparent),color-mix(in srgb,var(--panel2) 92%,transparent));
+ box-shadow:0 8px 22px #0003;
+}
+body[data-theme]:not([data-theme="optijuegos"]):not([data-theme="sonic"]) .toolTop h2{
+ text-shadow:0 2px 18px var(--sigma-glow);
+}
+body[data-theme]:not([data-theme="optijuegos"]) .btn{
+ font-weight:800;letter-spacing:.01em;touch-action:manipulation;
+}
+body[data-theme]:not([data-theme="optijuegos"]) .btn:active,
+body[data-theme]:not([data-theme="optijuegos"]) .choice:active{
+ transform:translateY(1px) scale(.985);
+}
+body[data-theme] .back{
+ border-color:var(--sigma-edge);background:color-mix(in srgb,var(--panel2) 86%,transparent);
+ color:var(--text);transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+body[data-theme] .back:hover{border-color:var(--accent);transform:translateY(-1px)}
+body[data-theme]:not([data-theme="optijuegos"]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body[data-theme]:not([data-theme="optijuegos"]) select,
+body[data-theme]:not([data-theme="optijuegos"]) textarea{
+ border-color:color-mix(in srgb,var(--line) 70%,var(--accent) 30%);
+ background:color-mix(in srgb,var(--bg) 76%,var(--panel) 24%);
+ border-radius:11px;
+ transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+body[data-theme]:not([data-theme="optijuegos"]) input:focus,
+body[data-theme]:not([data-theme="optijuegos"]) select:focus,
+body[data-theme]:not([data-theme="optijuegos"]) textarea:focus{
+ outline:none;border-color:var(--accent);
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent),0 0 18px var(--sigma-glow);
+}
+body[data-theme] input[type="range"]{accent-color:var(--accent)}
+body[data-theme] progress{border:1px solid color-mix(in srgb,var(--line) 70%,var(--accent) 30%);box-shadow:0 3px 12px #0003}
+body[data-theme] .status.good{color:var(--good)}
+body[data-theme] .status.warn{color:var(--warn)}
+body[data-theme] .note{border-radius:0 12px 12px 0;box-shadow:0 6px 18px #0002}
+body[data-theme] .divider{background:linear-gradient(90deg,transparent,var(--sigma-edge),transparent)}
+body[data-theme] .choice{
+ border-color:color-mix(in srgb,var(--line) 78%,var(--accent) 22%);
+ background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 94%,var(--accent) 6%),color-mix(in srgb,var(--panel) 94%,var(--cyan) 6%));
+}
+body[data-theme] .choice[aria-pressed="true"]{
+ border-color:var(--cyan);
+ box-shadow:0 0 0 2px color-mix(in srgb,var(--cyan) 26%,transparent),0 8px 22px #0003;
+}
+
+/* Identidad ambiental de los seis temas ligeros que antes solo tenían paleta. */
+body[data-theme="mint"]::before{
+ background:radial-gradient(ellipse at 18% 22%,#62e6b533,transparent 36%),radial-gradient(ellipse at 82% 70%,#21c9b833,transparent 39%),repeating-linear-gradient(125deg,transparent 0 86px,#b8ffe00b 87px 89px,transparent 90px 160px);
+ background-size:150% 150%;animation:sigmaMintAtmos 24s ease-in-out infinite alternate;
+}
+@keyframes sigmaMintAtmos{to{background-position:100% 20%,0 100%,80px 0}}
+body[data-theme="lavender"]::before{
+ background:radial-gradient(ellipse at 20% 25%,#b99aff3b,transparent 37%),radial-gradient(ellipse at 78% 68%,#e4c7ff25,transparent 38%),radial-gradient(circle at 70% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 35% 77%,#fff 0 1px,transparent 2px);
+ background-size:100% 100%,100% 100%,170px 150px,230px 190px;animation:sigmaLavenderAtmos 22s ease-in-out infinite alternate;
+}
+@keyframes sigmaLavenderAtmos{to{background-position:4% 0,96% 100%,30px 22px, -25px 30px}}
+body[data-theme="graphite"]::before{
+ background:linear-gradient(115deg,transparent 20%,#d2e0ee0c 48%,transparent 70%),repeating-linear-gradient(135deg,transparent 0 42px,#d2e0ee08 43px 44px,transparent 45px 86px),radial-gradient(ellipse at 50% 0%,#9eafc222,transparent 55%);
+ background-size:220% 100%,auto,100% 100%;animation:sigmaGraphiteAtmos 26s ease-in-out infinite alternate;
+}
+@keyframes sigmaGraphiteAtmos{to{background-position:100% 0,30px 0,0 0}}
+body[data-theme="sakura"]::before{
+ background:radial-gradient(ellipse at 18% 25%,#ff8fbd3d,transparent 36%),radial-gradient(ellipse at 86% 70%,#ffd4e52b,transparent 38%),radial-gradient(ellipse at 50% 110%,#d34d8733,transparent 45%);
+ background-size:150% 150%;animation:sigmaSakuraAtmos 19s ease-in-out infinite alternate;
+}
+@keyframes sigmaSakuraAtmos{to{background-position:100% 20%,0 80%,50% 90%}}
+body[data-theme="ocean"]::before{
+ background:repeating-linear-gradient(115deg,transparent 0 70px,#a2f2ff0b 72px 74px,transparent 76px 140px),radial-gradient(ellipse at 50% -4%,#39c9e833,transparent 48%),radial-gradient(ellipse at 80% 80%,#15508a55,transparent 42%);
+ background-size:180% 180%;animation:sigmaOceanAtmos 23s ease-in-out infinite alternate;
+}
+@keyframes sigmaOceanAtmos{to{background-position:100% 60%}}
+body[data-theme="sand"]::before{
+ background:radial-gradient(circle at 78% 19%,#ffe0a655 0 4%,#d9a75e22 9%,transparent 25%),linear-gradient(165deg,transparent 48%,#ffe0a611 63%,transparent 80%),radial-gradient(ellipse at 18% 90%,#b47b3b33,transparent 43%);
+ background-size:160% 160%;animation:sigmaSandAtmos 28s ease-in-out infinite alternate;
+}
+@keyframes sigmaSandAtmos{to{background-position:100% 0,0 100%,90% 80%}}
+
+/* Superficies especiales: cada paleta recibe un borde y un brillo propio. */
+body[data-theme="sigma"] .card:hover{box-shadow:0 20px 44px #0007,0 0 26px #9b83ff35,0 0 42px #54e8f418}
+body[data-theme="cyber"] .card:hover{box-shadow:0 18px 40px #0008,0 0 26px #00e5ff38}
+body[data-theme="sunset"] .card:hover{box-shadow:0 18px 40px #0007,0 0 28px #ff9b5238}
+body[data-theme="ice"] .card:hover{box-shadow:0 18px 40px #0007,0 0 30px #a8f0ff35}
+body[data-theme="mint"] .card:hover{box-shadow:0 18px 40px #0007,0 0 28px #62e6b538}
+body[data-theme="lavender"] .card:hover{box-shadow:0 18px 40px #0007,0 0 28px #b99aff38}
+body[data-theme="graphite"] .card:hover{box-shadow:0 18px 40px #0007,0 0 24px #9eafc228}
+body[data-theme="sakura"] .card:hover{box-shadow:0 18px 40px #0007,0 0 30px #ff8fbd38}
+body[data-theme="ocean"] .card:hover{box-shadow:0 18px 40px #0007,0 0 30px #39c9e838}
+body[data-theme="sand"] .card:hover{box-shadow:0 18px 40px #0007,0 0 28px #d9a75e38}
+body[data-theme="matrix"] .card:hover{box-shadow:0 18px 40px #0008,0 0 28px #39e66b38}
+body[data-theme="nebula"] .card:hover{box-shadow:0 18px 40px #0008,0 0 32px #9b73ff3d}
+body[data-theme="gta"] .card:hover{box-shadow:0 18px 40px #0008,0 0 30px #ff4fa33d}
+body[data-theme="aurora"] .card:hover{box-shadow:0 18px 40px #0008,0 0 30px #75ffca36}
+body[data-theme="volcanic"] .card:hover,
+body[data-theme="inferno"] .card:hover{box-shadow:0 18px 40px #0008,0 0 30px #ff653b3b}
+body[data-theme="cyberpunk"] .card:hover{box-shadow:0 18px 40px #0008,0 0 30px #ff42d544,0 0 48px #35edff20}
+body[data-theme="galaxy"] .card:hover{box-shadow:0 18px 40px #0008,0 0 34px #a879ff44}
+body[data-theme="toxic"] .card:hover{box-shadow:0 18px 40px #0008,0 0 30px #b5f52b3d}
+body[data-theme="dreamwave"] .card:hover{box-shadow:0 18px 40px #0008,0 0 32px #ff8fdb3d}
+body[data-theme="roblox"] .card:hover{box-shadow:0 16px 32px #537bb52c,0 0 24px #ff8fc833}
+
+/* OptiJuegos mantiene su identidad rápida y estática, pero con mejor acabado. */
+body[data-theme="optijuegos"] header{
+ background:linear-gradient(100deg,#17653b,#258653)!important;
+ box-shadow:0 3px 0 #155b35,0 8px 20px #1e51301c!important;
+}
+body[data-theme="optijuegos"] .hero,
+body[data-theme="optijuegos"] .card,
+body[data-theme="optijuegos"] .panel,
+body[data-theme="optijuegos"] .toolTop{
+ border-radius:8px!important;
+ box-shadow:0 3px 12px #203b2b12!important;
+}
+body[data-theme="optijuegos"] .card{border-left:4px solid #70ad47!important}
+body[data-theme="optijuegos"] .card .icon{
+ border-radius:7px!important;background:#e8f3eb!important;color:#217346!important;
+}
+body[data-theme="optijuegos"] .btn:not(.secondary){
+ background:#217346!important;color:#fff!important;border-color:#185c37!important;
+}
+body[data-theme="optijuegos"] .btn:focus-visible,
+body[data-theme="optijuegos"] .choice:focus-visible{
+ outline:3px solid #70ad47!important;outline-offset:3px!important;
+}
+
+/* Accesibilidad, móvil y LDM: nada de efectos costosos cuando se desactivan. */
+body[data-theme] :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@media(hover:none){
+ body[data-theme]:not([data-theme="optijuegos"]) .card:hover{transform:none}
+ body[data-theme] .choice:hover{transform:none}
+}
+@media(max-width:600px){
+ body[data-theme]:not([data-theme="optijuegos"]):not([data-theme="sonic"]) .hero{padding:17px;border-radius:18px}
+ body[data-theme]:not([data-theme="optijuegos"]):not([data-theme="sonic"]) .toolTop{gap:9px;padding:10px;border-radius:14px}
+ body[data-theme]:not([data-theme="optijuegos"]):not([data-theme="sonic"]) .panel{border-radius:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-theme]::before,body[data-theme]::after{animation:none!important}
+ body[data-theme] .card,body[data-theme] .btn,body[data-theme] .choice,body[data-theme] .back{transition:none!important}
+}
+body.ldm-mode[data-theme]::before,body.ldm-mode[data-theme]::after{animation:none!important}
+body.ldm-mode[data-theme="mint"]::before,
+body.ldm-mode[data-theme="lavender"]::before,
+body.ldm-mode[data-theme="graphite"]::before,
+body.ldm-mode[data-theme="sakura"]::before,
+body.ldm-mode[data-theme="ocean"]::before,
+body.ldm-mode[data-theme="sand"]::before{opacity:.45}
+
 </style>
 </head>
 <body class="beta-locked">
