@@ -5977,7 +5977,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    var py=obj.fixed?(Number(pos.y)||0)*canvas.height:canvas.height/2+((Number(pos.y)||0)-(Number(cp.y)||960)*(Number(sf.y)===undefined?1:Number(sf.y)))*unit*cameraScale;
    var sx=Math.abs(Number(scale.x)||1),sy=Math.abs(Number(scale.y)||1),opacity=Math.max(0,Math.min(1,Number(obj.opacity===undefined?1:obj.opacity)||0));
    var sprite=null,err=null;
-   if(obj.spr){try{sprite=await getSprite(obj.spr)}catch(e){err=e.message;warnings.push(obj.spr+': '+err)}}
+   if(obj.spr){try{sprite=await getSprite(obj.spr)}catch(e){err=e.message;spriteErrors.set(obj.spr,err);warnings.push(obj.spr+': '+err)}}
    if(token!==renderToken)return;
    var w=sprite?sprite.width*sx*k:80,h=sprite?sprite.height*sy*k:54;
    var ox=sprite?Number(sprite.offset.x)||sprite.width/2:w/2,oy=sprite?Number(sprite.offset.y)||sprite.height/2:h/2;
