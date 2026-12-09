@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Tinky Wiki">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <title>👀 SpriteBeat · Herramientas FNMM</title>
 <style>#tk-app{--bg:#f3f1ec;--panel:#fff;--ink:#1c1b19;--mut:#6d6a63;--line:#d9d5cb;--acc:#0f766e;--chk:#e6e2d8;--chk2:#f3f1ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -160,6 +161,10 @@
 #tk-app .kv b{font-weight:600}
 #tk-app .foot{max-width:960px;margin:0 auto;padding:6px 16px 40px;text-align:center;color:var(--mut);font-size:13px}
 @media (prefers-reduced-motion:reduce){#tk-app *,#tk-app *::before,#tk-app *::after{animation:none!important;transition:none!important}}
+
+#tk-app .tk-author-credit{font-size:12px;color:var(--mut);margin-top:7px}
+#tk-app .tk-author-credit strong{color:var(--acc)}
+#tk-app .foot{line-height:1.55}
 </style>
 </head>
 <body>
@@ -167,6 +172,7 @@
 <header>
 <h1><span>👀</span><span class="wm">SpriteBeat</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></h1>
 <p>El taller de herramientas para niveles FNMM. Todo se procesa en tu dispositivo. Puedes arrastrar archivos encima de cada herramienta.</p>
+<p class="tk-author-credit">HTML base y autoría original: <strong>Tinky Wiki</strong>. Todos los créditos del proyecto original pertenecen a su autor.</p>
 <button class="btn alt" id="tk-back" hidden style="margin-top:10px">🏠 Inicio</button>
 </header>
 <nav role="tablist">
@@ -417,7 +423,7 @@
 <div class="row"><button class="btn" id="tk-iczip" disabled>Descargar ZIP</button><button class="btn alt" id="tk-icsend" disabled>Enviar al alineador</button></div>
 </section>
 </main>
-<footer class="foot">SpriteBeat · hecho con 💜 para la comunidad FNMM</footer>
+<footer class="foot">SpriteBeat · Basado en el HTML original de <strong>Tinky Wiki</strong>. Todos los créditos del código y proyecto base corresponden a Tinky Wiki. Adaptación e integración en SIGMA FMM TOOL.</footer>
 <div id="tk-toast" hidden><b id="tk-tmsg"></b><progress id="tk-tprog" max="100" value="0" hidden></progress><button class="btn alt" id="tk-tcancel" hidden>Cancelar</button></div>
 </div>
 <script>
