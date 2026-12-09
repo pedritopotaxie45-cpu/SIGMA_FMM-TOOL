@@ -948,6 +948,26 @@ body.ldm-mode[data-theme="sonic"] #sonic-world:after{opacity:.72}
 #dorado-secret-card p{font-size:11px;line-height:1.35;margin:0 0 9px;color:#e2d1a8}
 #dorado-secret-card .btn{font-size:11px;padding:8px 11px;min-height:34px}
 #dorado-secret-card.hidden{display:none!important}
+
+/* 11 temas nuevos: seis ligeros y cinco de alto impacto */
+body[data-theme="mint"]{--bg:#081c1a;--panel:#102b27;--panel2:#174139;--line:#286c5e;--accent:#62e6b5;--cyan:#b8ffe0;background:linear-gradient(145deg,#071b18,#103b32 60%,#071b26)}
+body[data-theme="lavender"]{--bg:#171126;--panel:#241b3b;--panel2:#332650;--line:#5a477d;--accent:#b99aff;--cyan:#e4c7ff;background:linear-gradient(145deg,#171126,#30214c 65%,#171b35)}
+body[data-theme="graphite"]{--bg:#10151c;--panel:#1b2530;--panel2:#263442;--line:#46586a;--accent:#9eafc2;--cyan:#d2e0ee;background:linear-gradient(145deg,#10151c,#26313d 55%,#111923)}
+body[data-theme="sakura"]{--bg:#25121e;--panel:#351b2c;--panel2:#49243b;--line:#824563;--accent:#ff8fbd;--cyan:#ffd4e5;background:linear-gradient(145deg,#25121e,#4a2039 60%,#21162e)}
+body[data-theme="ocean"]{--bg:#071a2a;--panel:#102b42;--panel2:#173b59;--line:#28607b;--accent:#39c9e8;--cyan:#a2f2ff;background:linear-gradient(145deg,#061827,#104d70 58%,#071b35)}
+body[data-theme="sand"]{--bg:#241b12;--panel:#382a1c;--panel2:#4b3925;--line:#806342;--accent:#d9a75e;--cyan:#ffe0a6;background:linear-gradient(145deg,#241b12,#57412a 62%,#282018)}
+body[data-theme="cyberpunk"]{--bg:#10091e;--panel:#211332;--panel2:#301944;--line:#743d85;--accent:#ff42d5;--cyan:#35edff;background:radial-gradient(ellipse at 12% 18%,#ff27c755,transparent 35%),radial-gradient(ellipse at 88% 72%,#00eaff44,transparent 38%),linear-gradient(135deg,#10091e,#21103a 55%,#071b2c);background-size:150% 150%;animation:sigmaCyberDrift 12s ease-in-out infinite alternate}
+@keyframes sigmaCyberDrift{to{background-position:100% 0}}
+body[data-theme="galaxy"]{--bg:#080d25;--panel:#141d40;--panel2:#202d59;--line:#485ca0;--accent:#a879ff;--cyan:#62dfff;background:radial-gradient(ellipse at 22% 22%,#8a58ff66,transparent 35%),radial-gradient(ellipse at 78% 72%,#17cde955,transparent 40%),linear-gradient(145deg,#080d25,#151b43,#070d20);background-size:180% 180%;animation:sigmaGalaxyDrift 18s ease-in-out infinite alternate}
+@keyframes sigmaGalaxyDrift{to{background-position:100% 100%}}
+body[data-theme="inferno"]{--bg:#1c0b12;--panel:#32131b;--panel2:#4a1d21;--line:#8e382c;--accent:#ff653b;--cyan:#ffd16b;background:radial-gradient(ellipse at 50% 110%,#ff5a1f66,transparent 45%),linear-gradient(145deg,#1c0b12,#43151b 55%,#180d1b);background-size:150% 150%;animation:sigmaInfernoDrift 10s ease-in-out infinite alternate}
+@keyframes sigmaInfernoDrift{to{background-position:100% 70%}}
+body[data-theme="toxic"]{--bg:#07170e;--panel:#102a18;--panel2:#1a3d23;--line:#3b7b3e;--accent:#b5f52b;--cyan:#d5ff79;background:radial-gradient(ellipse at 18% 15%,#b5f52b44,transparent 34%),radial-gradient(ellipse at 80% 80%,#00d87944,transparent 38%),linear-gradient(145deg,#07170e,#14351b,#061a16);background-size:160% 160%;animation:sigmaToxicDrift 15s ease-in-out infinite alternate}
+@keyframes sigmaToxicDrift{to{background-position:100% 0}}
+body[data-theme="dreamwave"]{--bg:#160e2b;--panel:#261b45;--panel2:#38265b;--line:#70508e;--accent:#ff8fdb;--cyan:#65eaff;background:radial-gradient(ellipse at 10% 20%,#ff79cb55,transparent 38%),radial-gradient(ellipse at 90% 75%,#4bdfff55,transparent 40%),linear-gradient(135deg,#160e2b,#30205b,#101d3b);background-size:170% 170%;animation:sigmaDreamDrift 14s ease-in-out infinite alternate}
+@keyframes sigmaDreamDrift{to{background-position:100% 100%}}
+@media(prefers-reduced-motion:reduce){body[data-theme="cyberpunk"],body[data-theme="galaxy"],body[data-theme="inferno"],body[data-theme="toxic"],body[data-theme="dreamwave"]{animation:none!important}}
+body.ldm-mode[data-theme="cyberpunk"],body.ldm-mode[data-theme="galaxy"],body.ldm-mode[data-theme="inferno"],body.ldm-mode[data-theme="toxic"],body.ldm-mode[data-theme="dreamwave"]{animation:none!important;background-size:100% 100%}
 </style>
 </head>
 <body class="beta-locked">
@@ -962,7 +982,7 @@ body.ldm-mode[data-theme="sonic"] #sonic-world:after{opacity:.72}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 3.0"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.0 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 3.1"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.1 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -987,7 +1007,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.0 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.0 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.1 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.1 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -1002,6 +1022,7 @@ window.sigmaContinueBeta=function(){
      <button class="choice" data-theme-value="sunset" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff7b54,#ffc36b)"></span>Sunset</button>
      <button class="choice" data-theme-value="ice" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#69bfff,#a8f0ff)"></span>Ice</button>
      <button class="choice" data-theme-value="optijuegos" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#08b6a8,#b8ff4b 55%,#142e2d)"></span>OptiJuegos</button>
+     <button class="choice" data-theme-value="mint" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#b8ffe0,#176b61)"></span>Mint</button><button class="choice" data-theme-value="lavender" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#e4c7ff,#6550a8)"></span>Lavender</button><button class="choice" data-theme-value="graphite" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#aab4c4,#202a38)"></span>Graphite</button><button class="choice" data-theme-value="sakura" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ffd4e5,#a74375)"></span>Sakura</button><button class="choice" data-theme-value="ocean" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#79e5f2,#15508a)"></span>Ocean</button><button class="choice" data-theme-value="sand" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ffe0a6,#87613a)"></span>Sand</button>
     </div>
    </section>
    <section class="theme-category">
@@ -1013,6 +1034,7 @@ window.sigmaContinueBeta=function(){
      <button class="choice" data-theme-value="sonic" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#078de0 0 55%,#62d83b 56%,#ffd52e)"></span>Sonic 1 &amp; 2</button>
      <button class="choice" data-theme-value="aurora" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#75ffca,#1a9b9b 52%,#101b3b)"></span>🌌 Aurora</button>
      <button class="choice" data-theme-value="volcanic" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ffe08a,#ff572e 48%,#291020)"></span>🌋 Volcánico</button>
+     <button class="choice" data-theme-value="cyberpunk" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff35d3,#00eaff,#16112d)"></span>Cyberpunk</button><button class="choice" data-theme-value="galaxy" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#a66bff,#182d70,#071024)"></span>Galaxy</button><button class="choice" data-theme-value="inferno" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ffcf62,#f04b32,#350d1c)"></span>Inferno</button><button class="choice" data-theme-value="toxic" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#d5ff38,#16c56d,#08231c)"></span>Toxic</button><button class="choice" data-theme-value="dreamwave" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff9ed8,#8a7cff,#36d9e8)"></span>Dreamwave</button>
     </div>
    </section>
   </div>
@@ -1213,7 +1235,7 @@ window.sigmaContinueBeta=function(){
  <div class="panel"><h3>2. Sello OptiJuegos</h3><p class="hint">Se intenta descargar una imagen pública del perfil de OptiJuegos e incorporarla al paquete como recurso y objeto de escena. La estructura de objetos puede variar entre versiones de Funky Maker; probá siempre la copia exportada.</p><p class="small">La imagen se incorpora desde una URL pública. Si el servidor impide la descarga desde el navegador, la optimización seguirá y te avisará.</p></div>
 </section>
 </main>
-<footer>SIGMA FMM TOOL · Beta 3.0 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
+<footer>SIGMA FMM TOOL · Beta 3.1 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
@@ -1314,7 +1336,7 @@ let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
  }
  let saved='sigma';
  try{saved=localStorage.getItem('sigma-theme')||'sigma'}catch(e){}
- if(!['sigma','cyber','sunset','matrix','ice','nebula','gta','sonic','optijuegos','aurora','volcanic'].includes(saved))saved='sigma';
+ if(!['sigma','cyber','sunset','matrix','ice','nebula','gta','sonic','optijuegos','aurora','volcanic','mint','lavender','graphite','sakura','ocean','sand','cyberpunk','galaxy','inferno','toxic','dreamwave'].includes(saved))saved='sigma';
  applyTheme(saved);
  toggle.addEventListener('click',()=>modal.classList.add('open'));
  close.addEventListener('click',()=>modal.classList.remove('open'));
