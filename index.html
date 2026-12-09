@@ -1852,6 +1852,46 @@ body.ldm-mode[data-theme="ocean"]::before,
 body.ldm-mode[data-theme="sand"]::before{opacity:.45}
 
 </style>
+
+<style id="starved-poster-polish">
+/* Ajustes finales del cartel STARVED */
+#starved-lab-poster{
+  border:7px solid #252c31!important;
+  border-radius:26px!important;
+  outline:0!important;
+  box-shadow:0 16px 38px #000d,inset 0 0 0 2px #aeb7bc,inset 0 0 26px #050708!important;
+  background-color:#343a40!important;
+  overflow:hidden!important;
+  isolation:isolate;
+}
+#starved-lab-poster:after{
+  content:"";
+  position:absolute;
+  z-index:6;
+  top:0;left:0;
+  width:112px;height:126px;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 17% 16%,#b20b19 0 8%,transparent 9%),
+    radial-gradient(ellipse at 37% 8%,#78000b 0 11%,transparent 12%),
+    radial-gradient(ellipse at 62% 19%,#a80816 0 7%,transparent 8%),
+    linear-gradient(112deg,transparent 0 20%,#8d0712 21% 29%,transparent 30%),
+    linear-gradient(180deg,#970713 0 10%,transparent 11% 100%);
+  clip-path:polygon(0 0,100% 0,83% 13%,75% 30%,61% 24%,55% 48%,43% 39%,34% 70%,21% 59%,14% 100%,0 88%);
+  filter:drop-shadow(0 2px 2px #000b);
+  opacity:.96;
+}
+#starved-lab-poster .starved-poster-stamp{
+  border-radius:5px;
+  border-color:#aeb7bc;
+  background:linear-gradient(180deg,#d8dde0,#737d83 48%,#30383d);
+}
+@media(max-width:520px){
+  #starved-lab-poster{border-radius:20px!important;border-width:5px!important}
+  #starved-lab-poster:after{width:82px;height:96px}
+}
+</style>
+
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
