@@ -3380,7 +3380,7 @@ body.starved-dark-transition{overflow:hidden!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.48"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.48 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.49"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.48 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3747,7 +3747,7 @@ window.sigmaContinueBeta=function(){
 
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
-<footer>SIGMA FMM TOOL · Beta 3.48 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador</footer>
+<footer>SIGMA FMM TOOL · Beta 3.49 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
@@ -4953,7 +4953,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    outputFormat=first==='<'?'xml':'json';
    if(first!=='<'&&first!=='{'&&first!=='[')throw new Error('El archivo de datos no parece XML ni JSON.');
    const parsed=window.parseAtlasEntries(dataText,dataFile.name);
-   if(parsed.length>1200)throw new Error('El atlas tiene más de 1200 cuadros. Dividilo para proteger la memoria del dispositivo.');
+   if(parsed.length>4000)throw new Error('El atlas supera los 4000 cuadros. Dividilo en partes para evitar que el navegador se quede sin memoria.');
    atlas=await createImageBitmap(imageFile);
    const byName=new Map();
    for(let i=0;i<parsed.length;i++){
@@ -4966,14 +4966,26 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    const groups=[...byName.entries()].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true,sensitivity:'base'})).map(([name,frames])=>({name,frames:frames.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}))}));
    const allFrames=groups.flatMap(g=>g.frames),smallest=Math.max(1,Math.min(...allFrames.map(f=>Math.min(f.canvas.width,f.canvas.height))));
    const gap=Math.max(1,Math.min(8,Math.round(smallest*.025))),rowGap=gap*3,pad=gap*2;
+   const maxRowWidth=8192-pad*2,rows=[];
+   for(const g of groups){
+    let row={name:g.name,frames:[],width:0,height:0};
+    for(const f of g.frames){
+     const fw=f.canvas.width,fh=f.canvas.height;
+     if(fw>maxRowWidth)throw new Error('Un cuadro de la animación '+g.name+' supera el ancho máximo de 8192 px.');
+     const needed=fw+(row.frames.length?gap:0);
+     if(row.frames.length&&row.width+needed>maxRowWidth){rows.push(row);row={name:g.name,frames:[],width:0,height:0};}
+     row.frames.push(f);row.width+=fw+(row.frames.length>1?gap:0);row.height=Math.max(row.height,fh);
+    }
+    if(row.frames.length)rows.push(row);
+   }
    let y=pad,maxWidth=0;
-   for(const g of groups){g.height=Math.max(...g.frames.map(f=>f.canvas.height));g.width=g.frames.reduce((n,f)=>n+f.canvas.width,0)+gap*Math.max(0,g.frames.length-1);g.y=y;maxWidth=Math.max(maxWidth,g.width);y+=g.height+rowGap;}
+   for(const row of rows){row.y=y;maxWidth=Math.max(maxWidth,row.width);y+=row.height+rowGap;}
    const width=Math.max(1,maxWidth+pad*2),height=Math.max(1,y-rowGap+pad);
-   if(width>8192||height>8192||width*height>32000000)throw new Error('El nuevo atlas sería demasiado grande para este dispositivo.');
+   if(width>8192||height>8192||width*height>32000000)throw new Error('El resultado todavía supera la memoria gráfica disponible. Probá con una imagen de menor resolución o dividí el XML/JSON en varios grupos.');
    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
    const ctx=canvas.getContext('2d');if(!ctx)throw new Error('No se pudo crear la imagen de salida.');
    let done=0;
-   for(const g of groups){let x=pad;for(const f of g.frames){ctx.drawImage(f.canvas,x,g.y);f.x=x;f.y=g.y;x+=f.canvas.width+gap;done++;}progress(45+done/parsed.length*35,'Ordenando animaciones '+done+'/'+parsed.length);if(done%24===0)await new Promise(requestAnimationFrame);}
+   for(const row of rows){let x=pad;for(const f of row.frames){ctx.drawImage(f.canvas,x,row.y);f.x=x;f.y=row.y;x+=f.canvas.width+gap;done++;}progress(45+done/parsed.length*35,'Ordenando animaciones '+done+'/'+parsed.length);if(done%24===0)await new Promise(requestAnimationFrame);}
    outputMeta=createMetadata(groups,outputFormat,width,height);
    outputBlob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('No se pudo crear el PNG.')),'image/png'));
    const preview=$('starved-sheet-preview');preview.hidden=false;
