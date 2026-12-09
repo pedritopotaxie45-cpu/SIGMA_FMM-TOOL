@@ -49,25 +49,25 @@ body[data-theme="storm"]{--bg:#080e19;--panel:#101a2a;--panel2:#17263b;--line:#3
 
 
 /* TORMENTA: lluvia frontal refinada, gotas separadas y relámpagos cinematográficos */
-#storm-overlay{display:none;position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden;isolation:isolate;contain:strict}
-body[data-theme="storm"] #storm-overlay{display:block}
+#storm-overlay{display:block;visibility:hidden;opacity:0;position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden;isolation:isolate;contain:strict;transition:opacity 1.6s ease,visibility 0s linear 1.6s}
+body[data-theme="storm"] #storm-overlay{visibility:visible;opacity:1;transition:opacity 1.6s ease,visibility 0s linear 0s}
 #storm-overlay .storm-overlay-rain{position:absolute;inset:-24% -18%;pointer-events:none;mix-blend-mode:screen;mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 92%,transparent 100%)}
 #storm-overlay .storm-rain-far{
- z-index:1;opacity:.25;
+ z-index:1;opacity:.38;
  background-image:
   radial-gradient(ellipse 1px 7px at 18px 24px,#d9eaffb8 0 65%,transparent 100%),
   radial-gradient(ellipse 1px 5px at 61px 79px,#bcd8f29c 0 65%,transparent 100%),
   radial-gradient(ellipse 1px 6px at 96px 43px,#eef6ff99 0 65%,transparent 100%);
- background-size:118px 132px,147px 169px,171px 151px;
- animation:stormRainFar .78s linear infinite;
+ background-size:91px 104px,112px 128px,134px 119px;
+ animation:stormRainFar .58s linear infinite;
 }
 #storm-overlay .storm-rain-near{
- z-index:2;opacity:.34;filter:blur(.18px);
+ z-index:2;opacity:.48;filter:blur(.18px);
  background-image:
   radial-gradient(ellipse 1.3px 10px at 27px 38px,#eaf5ffcc 0 62%,transparent 100%),
   radial-gradient(ellipse 1px 8px at 102px 112px,#c6def2b8 0 62%,transparent 100%);
- background-size:153px 178px,191px 207px;
- animation:stormRainNear .48s linear infinite;
+ background-size:119px 139px,148px 161px;
+ animation:stormRainNear .36s linear infinite;
 }
 @keyframes stormRainFar{from{transform:translate3d(-7px,-34px,0) skewX(-8deg)}to{transform:translate3d(8px,66px,0) skewX(-8deg)}}
 @keyframes stormRainNear{from{transform:translate3d(8px,-48px,0) skewX(-11deg)}to{transform:translate3d(-5px,82px,0) skewX(-11deg)}}
@@ -103,8 +103,8 @@ body[data-theme="storm"] #storm-overlay{display:block}
 }
 body.ldm-mode #storm-overlay,body.sigma-spritesheet-focus #storm-overlay{display:none!important}
 @media(max-width:600px){
- #storm-overlay .storm-rain-far{opacity:.2}
- #storm-overlay .storm-rain-near{opacity:.27}
+ #storm-overlay .storm-rain-far{opacity:.3}
+ #storm-overlay .storm-rain-near{opacity:.39}
  #storm-overlay .storm-overlay-bolt{height:55%}
 }
 @media(prefers-reduced-motion:reduce){
@@ -6677,55 +6677,71 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 </style>
 
 <script id="sigma-storm-audio-controller">
-/* Ambiente Tormenta: audio CC0 externo, activado solo al elegir el tema. */
+/* Ambiente Tormenta: lluvia más densa y audio con fundidos suaves. */
 (function(){
  const audio=document.getElementById('sigma-storm-audio');
  const toggle=document.getElementById('sigma-storm-audio-toggle');
  const volumeSlider=document.getElementById('sigma-music-volume');
  if(!audio||!toggle)return;
  const storageKey='sigma-storm-audio-enabled';
- let enabled=true;
+ const FADE_MS=1800;
+ let enabled=true,baseVolume=.35,gain=0,fadeFrame=0,fadeToken=0;
  try{enabled=localStorage.getItem(storageKey)!=='false'}catch(e){}
  function paint(){
   toggle.textContent=enabled?'🌧️ Lluvia ON':'🔇 Lluvia OFF';
   toggle.setAttribute('aria-pressed',String(enabled));
   toggle.title=enabled?'Desactivar sonido de lluvia':'Activar sonido de lluvia';
  }
+ function applyVolume(){audio.volume=Math.max(0,Math.min(1,baseVolume*gain))}
  function setVolume(value){
   const n=Number(value);
-  audio.volume=Math.max(0,Math.min(1,Number.isFinite(n)?n:.35));
+  baseVolume=Math.max(0,Math.min(1,Number.isFinite(n)?n/100:.35));
+  applyVolume();
  }
  let initialVolume=35;
  try{initialVolume=Number(localStorage.getItem('sigma-universal-music-volume')||35)}catch(e){}
- setVolume(initialVolume/100);
- if(volumeSlider)volumeSlider.addEventListener('input',()=>setVolume(Number(volumeSlider.value)/100));
+ setVolume(initialVolume);
+ if(volumeSlider)volumeSlider.addEventListener('input',()=>setVolume(volumeSlider.value));
  document.addEventListener('sigma-music-volume-change',e=>setVolume(e.detail&&e.detail.volume));
- async function playIfAllowed(){
-  if(!enabled||document.body.dataset.theme!=='storm'){audio.pause();return}
-  try{await audio.play();toggle.dataset.state='playing'}
-  catch(e){toggle.dataset.state='blocked'}
+ function fadeTo(target,after){
+  if(fadeFrame)cancelAnimationFrame(fadeFrame);
+  const token=++fadeToken,from=gain,started=performance.now();
+  function step(now){
+   if(token!==fadeToken)return;
+   const progress=Math.min(1,(now-started)/FADE_MS);
+   const eased=progress*progress*(3-2*progress);
+   gain=from+(target-from)*eased;applyVolume();
+   if(progress<1)fadeFrame=requestAnimationFrame(step);
+   else{fadeFrame=0;gain=target;applyVolume();if(after)after()}
+  }
+  fadeFrame=requestAnimationFrame(step);
+ }
+ async function activateStorm(){
+  if(!enabled||document.body.dataset.theme!=='storm'){fadeTo(0,()=>{if(document.body.dataset.theme!=='storm'||!enabled)audio.pause()});return}
+  try{await audio.play();fadeTo(1)}catch(e){toggle.dataset.state='blocked'}
  }
  toggle.addEventListener('click',()=>{
   enabled=!enabled;
   try{localStorage.setItem(storageKey,String(enabled))}catch(e){}
   paint();
-  if(enabled)playIfAllowed();else{audio.pause();audio.currentTime=0}
+  if(enabled)activateStorm();
+  else fadeTo(0,()=>{audio.pause();audio.currentTime=0});
  });
  const previousThemeHandler=window.sigmaMusicOnThemeChange;
  window.sigmaMusicOnThemeChange=function(theme){
   if(typeof previousThemeHandler==='function')previousThemeHandler(theme);
-  if(theme==='storm')playIfAllowed();
-  else audio.pause();
+  if(theme==='storm')activateStorm();
+  else fadeTo(0,()=>audio.pause());
  };
  document.addEventListener('pointerdown',()=>{
-  if(enabled&&document.body.dataset.theme==='storm'&&audio.paused)playIfAllowed();
+  if(enabled&&document.body.dataset.theme==='storm'&&audio.paused)activateStorm();
  },{passive:true});
  document.addEventListener('keydown',()=>{
-  if(enabled&&document.body.dataset.theme==='storm'&&audio.paused)playIfAllowed();
+  if(enabled&&document.body.dataset.theme==='storm'&&audio.paused)activateStorm();
  });
  audio.addEventListener('error',()=>{toggle.title='No se pudo cargar el audio externo. Revisá tu conexión.'});
  paint();
- if(document.body.dataset.theme==='storm')playIfAllowed();
+ if(document.body.dataset.theme==='storm')activateStorm();
 })();
 </script>
 
