@@ -5784,6 +5784,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  '.sigma-v4-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.85fr);gap:14px;align-items:start}'+
  '.sigma-v4-stagebox,.sigma-v4-sidebox{min-width:0;border:1px solid rgba(145,160,210,.2);background:rgba(8,12,24,.42);border-radius:14px;padding:12px}'+
  '.sigma-v4-stagebar{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px}'+
+ '.sigma-v4-zoom-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}'+
+ '.sigma-v4-zoom-controls button{min-width:32px;padding:6px 9px!important;font-size:12px!important}'+
+ '.sigma-v4-zoom-value{min-width:48px;text-align:center;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;color:#e3e6ff}'+
  '.sigma-v4-stagecanvas{display:block;width:100%;height:auto;aspect-ratio:9/8;background:#0a0e1b;border:1px solid rgba(150,165,210,.25);border-radius:10px;touch-action:manipulation;cursor:crosshair}'+
  '.sigma-v4-caption{font-size:11px;line-height:1.5;color:var(--muted);margin:8px 2px 0}'+
  '.sigma-v4-object-row{display:flex!important;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:1px solid rgba(140,155,200,.15);border-radius:9px;padding:9px 10px;margin:0 0 6px;background:rgba(255,255,255,.035);color:inherit;cursor:pointer}'+
@@ -5818,7 +5821,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  '<div class="sigma-v4-head"><div><div class="sigma-v4-kicker">SIGMA FMM TOOL · STUDIO UPDATE</div><strong>Editor visual FMM 2.0</strong><div class="small">Escena · objetos · cámaras · historial</div></div>'+
  '<div class="sigma-v4-actions"><button type="button" class="btn secondary" id="sigma-v4-undo">↶ Deshacer</button><button type="button" class="btn secondary" id="sigma-v4-redo">↷ Rehacer</button></div></div>'+
  '<div class="sigma-v4-grid">'+
-  '<div class="sigma-v4-stagebox"><div class="sigma-v4-stagebar"><b>🎬 Vista previa de escena</b><label class="sigma-v4-check"><input type="checkbox" id="sigma-v4-show-hidden"> Mostrar ocultos</label></div>'+
+  '<div class="sigma-v4-stagebox"><div class="sigma-v4-stagebar"><b>🎬 Vista previa de escena</b><div class="sigma-v4-zoom-controls" aria-label="Controles de zoom de la vista previa"><button type="button" class="btn secondary" id="sigma-v4-zoom-out" aria-label="Alejar vista previa" title="Alejar">−</button><span class="sigma-v4-zoom-value" id="sigma-v4-zoom-value">100%</span><button type="button" class="btn secondary" id="sigma-v4-zoom-in" aria-label="Acercar vista previa" title="Acercar">＋</button><button type="button" class="btn secondary" id="sigma-v4-zoom-reset" aria-label="Restablecer zoom" title="Restablecer al 100%">↺</button></div><label class="sigma-v4-check"><input type="checkbox" id="sigma-v4-show-hidden"> Mostrar ocultos</label></div>'+
    '<canvas id="sigma-v4-stage" class="sigma-v4-stagecanvas" width="900" height="800" aria-label="Vista previa estática de la escena"></canvas>'+
    '<p class="sigma-v4-caption" id="sigma-v4-preview-note">Vista 2D aproximada basada en la primera transformación y el primer cuadro de cada sprite. No reproduce animaciones ni efectos en tiempo real.</p></div>'+
   '<div class="sigma-v4-sidebox"><b>Objetos del nivel</b><div class="small">Tocá un objeto para seleccionarlo o tocá directamente en la vista previa.</div><div id="sigma-v4-object-host" style="margin-top:9px"></div>'+
@@ -5849,7 +5852,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  var host=studio.querySelector('#sigma-v4-object-host');
  if(host)host.appendChild(objectList);
  var history=[],historyIndex=-1,historyZip=null,restoring=false;
- var selectedObject=0,activeCamera=0,showHidden=false,renderToken=0,previewBoxes=[],spriteCache=new Map(),spriteErrors=new Map(),statsZip=null,statsCache=null;
+ var selectedObject=0,activeCamera=0,showHidden=false,previewZoom=1,renderToken=0,previewBoxes=[],spriteCache=new Map(),spriteErrors=new Map(),statsZip=null,statsCache=null;
  var canvas=$('sigma-v4-stage'),ctx=canvas?canvas.getContext('2d'):null;
  function clone(v){return JSON.parse(JSON.stringify(v))}
  function snapshot(){return JSON.stringify({scene:fmpScene,events:fmpEvents})}
@@ -5961,6 +5964,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   var token=++renderToken,objects=fmpScene.objects||[],cam=(fmpScene.cameras||[])[activeCamera]||{position:{x:1080,y:960},scale:1};
   var cp=cam.position||{x:1080,y:960},cameraScale=Math.max(.01,Number(cam.scale)||1),unit=Math.min(canvas.width/2160,canvas.height/1920);
   var camX=Number.isFinite(Number(cp.x))?Number(cp.x):1080,camY=Number.isFinite(Number(cp.y))?Number(cp.y):960;
+  var zoomLabel=$('sigma-v4-zoom-value');if(zoomLabel)zoomLabel.textContent=Math.round(previewZoom*100)+'%';
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.fillStyle='#090e1c';ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.strokeStyle='rgba(160,175,220,.07)';ctx.lineWidth=1;
@@ -5973,10 +5977,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    var obj=objects[i]||{},hidden=obj.visible===false;
    if(hidden&&!showHidden&&i!==selectedObject)continue;
    var t=(obj.transform||[])[0]||{},pos=t.position||{x:1080,y:960},scale=t.scale||{x:1,y:1},sf=t.scrollFactor||{x:1,y:1};
-   var k=obj.fixed?unit:unit*cameraScale;
+   var k=(obj.fixed?unit:unit*cameraScale)*previewZoom;
    var sfX=Number.isFinite(Number(sf.x))?Number(sf.x):1,sfY=Number.isFinite(Number(sf.y))?Number(sf.y):1;
-   var px=obj.fixed?(Number(pos.x)||0)*canvas.width:canvas.width/2+((Number(pos.x)||0)-camX*sfX)*unit*cameraScale;
-   var py=obj.fixed?(Number(pos.y)||0)*canvas.height:canvas.height/2+((Number(pos.y)||0)-camY*sfY)*unit*cameraScale;
+   var pxBase=obj.fixed?(Number(pos.x)||0)*canvas.width:canvas.width/2+((Number(pos.x)||0)-camX*sfX)*unit*cameraScale;
+   var pyBase=obj.fixed?(Number(pos.y)||0)*canvas.height:canvas.height/2+((Number(pos.y)||0)-camY*sfY)*unit*cameraScale;
+   var px=canvas.width/2+(pxBase-canvas.width/2)*previewZoom;
+   var py=canvas.height/2+(pyBase-canvas.height/2)*previewZoom;
    var sx=Math.abs(Number(scale.x)||1),sy=Math.abs(Number(scale.y)||1),opacity=Math.max(0,Math.min(1,Number(obj.opacity===undefined?1:obj.opacity)||0));
    var sprite=null,err=null;
    if(obj.spr){try{sprite=await getSprite(obj.spr)}catch(e){err=e.message;spriteErrors.set(obj.spr,err);warnings.push(obj.spr+': '+err)}}
@@ -6001,6 +6007,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   var note=$('sigma-v4-preview-note');
   if(note)note.textContent='Vista estática · primer cuadro · '+(warnings.length?'Recursos omitidos: '+Array.from(new Set(warnings)).slice(0,3).join(' | ')+(warnings.length>3?' y otros.':''):'sin recursos omitidos por tamaño')+'. No reproduce animaciones ni efectos del motor.';
  }
+ function setPreviewZoom(value){
+  previewZoom=Math.max(.5,Math.min(3,Math.round(Number(value)*100)/100));
+  var label=$('sigma-v4-zoom-value');if(label)label.textContent=Math.round(previewZoom*100)+'%';
+  renderStage();
+ }
+ $('sigma-v4-zoom-in').addEventListener('click',function(){setPreviewZoom(previewZoom+.25)});
+ $('sigma-v4-zoom-out').addEventListener('click',function(){setPreviewZoom(previewZoom-.25)});
+ $('sigma-v4-zoom-reset').addEventListener('click',function(){setPreviewZoom(1)});
  function renderStudio(){
   if(!fmpScene||!Array.isArray(fmpScene.objects))return;
   renderObjectList();renderInspector();renderCameraEditor();renderStage();
