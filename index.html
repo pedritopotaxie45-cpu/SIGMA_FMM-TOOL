@@ -1311,6 +1311,137 @@ body[data-theme="sonic"] #sonic-world .sonic-cloud{z-index:2}
 }
 body.ldm-mode[data-theme="sonic"] #sonic-world .sonic-waterfall-mists{display:none!important}
 
+
+/* Green Hill Pixel Refresh · inspirado en las referencias aportadas */
+body[data-theme="sonic"] #sonic-world{
+ background:linear-gradient(180deg,#1200a8 0%,#1710b8 43%,#2439bd 60%,#1267a0 100%);
+}
+body[data-theme="sonic"] #sonic-world:after{
+ z-index:0;opacity:.42;
+ background:linear-gradient(180deg,transparent 0 47%,#071d4822 72%,#042a5522 100%);
+}
+body[data-theme="sonic"] #sonic-world .sonic-cloud{
+ width:clamp(105px,13vw,175px);height:17px;border-radius:0;
+ background:linear-gradient(180deg,#ffffff 0 48%,#d8f4ff 49% 100%);
+ filter:none;opacity:.97;
+ box-shadow:12px 8px 0 -4px #e6f8ff,-9px 6px 0 -5px #fff,32px 5px 0 -6px #fff;
+}
+body[data-theme="sonic"] #sonic-world .sonic-cloud:before,
+body[data-theme="sonic"] #sonic-world .sonic-cloud:after{
+ border-radius:0;background:linear-gradient(180deg,#fff 0 54%,#d9f4ff 55% 100%);
+}
+body[data-theme="sonic"] #sonic-world .sonic-cloud:before{width:44px;height:27px;left:20px;bottom:5px}
+body[data-theme="sonic"] #sonic-world .sonic-cloud:after{width:55px;height:34px;left:55px;bottom:4px}
+body[data-theme="sonic"] #sonic-world .sonic-mountains{
+ z-index:2;height:70%;
+}
+body[data-theme="sonic"] #sonic-world .sonic-mountain{
+ bottom:0;filter:drop-shadow(0 7px 0 #21100888);
+}
+body[data-theme="sonic"] #sonic-world .sonic-mountain:before{
+ background:
+  repeating-linear-gradient(0deg,transparent 0 13px,#26100855 13px 16px,transparent 16px 24px),
+  repeating-linear-gradient(90deg,transparent 0 17px,#f5a13b30 17px 20px,transparent 20px 29px),
+  linear-gradient(110deg,#a94e17 0%,#54230f 26%,#28150e 52%,#713011 76%,#32170c 100%);
+ clip-path:polygon(0 100%,0 76%,4% 76%,4% 62%,10% 62%,10% 48%,16% 48%,16% 34%,22% 34%,22% 20%,28% 20%,28% 8%,33% 8%,33% 0,39% 0,39% 18%,45% 18%,45% 31%,52% 31%,52% 43%,59% 43%,59% 31%,66% 31%,66% 18%,72% 18%,72% 7%,78% 7%,78% 22%,84% 22%,84% 40%,91% 40%,91% 58%,100% 58%,100% 100%);
+}
+body[data-theme="sonic"] #sonic-world .sonic-mountain:after{
+ inset:0;
+ background:
+  linear-gradient(90deg,transparent 0 8%,#e58b25 8% 10%,#74320f 10% 12%,transparent 12% 31%,#f3a12b 31% 34%,#71300d 34% 37%,transparent 37% 63%,#d77a1a 63% 66%,#54220c 66% 69%,transparent 69% 100%);
+ clip-path:polygon(0 100%,0 83%,9% 83%,9% 66%,15% 66%,15% 47%,21% 47%,21% 30%,27% 30%,27% 8%,32% 8%,32% 0,37% 0,37% 31%,43% 31%,43% 56%,50% 56%,50% 100%,58% 100%,58% 63%,65% 63%,65% 36%,70% 36%,70% 15%,76% 15%,76% 0,81% 0,81% 28%,88% 28%,88% 59%,100% 59%,100% 100%);
+ opacity:.95;
+}
+body[data-theme="sonic"] #sonic-world .sonic-mountain.peak-a{left:-7%;width:48%;height:63%}
+body[data-theme="sonic"] #sonic-world .sonic-mountain.peak-b{left:28%;width:49%;height:57%;opacity:.98}
+body[data-theme="sonic"] #sonic-world .sonic-mountain.peak-c{right:-8%;width:48%;height:68%;opacity:.98}
+body[data-theme="sonic"] #sonic-world .sonic-water-plane{
+ position:absolute;z-index:1;left:-3%;right:-3%;top:55%;height:17%;
+ background:
+  repeating-linear-gradient(174deg,transparent 0 12px,#c4f5ff75 13px 15px,transparent 16px 25px),
+  repeating-linear-gradient(2deg,transparent 0 19px,#168aca77 20px 23px,transparent 24px 33px),
+  linear-gradient(180deg,#4bbce9 0%,#258fce 48%,#1268ad 100%);
+ box-shadow:inset 0 5px 0 #b4f6ff99,inset 0 -8px 0 #075b9e55;
+ overflow:hidden;
+}
+body[data-theme="sonic"] #sonic-world .sonic-water-plane:before{
+ content:"";position:absolute;inset:-20% -30%;
+ background:repeating-linear-gradient(90deg,transparent 0 37px,#e0fbff66 38px 42px,transparent 43px 76px);
+ transform:skewY(-5deg);animation:sonicPixelWater 8s linear infinite;
+ opacity:.62;
+}
+body[data-theme="sonic"] #sonic-world .sonic-water-plane:after{
+ content:"";position:absolute;left:0;right:0;top:0;height:5px;
+ background:repeating-linear-gradient(90deg,#eaffff 0 19px,transparent 19px 34px,#9ceaff 34px 43px,transparent 43px 57px);
+ opacity:.8;
+}
+@keyframes sonicPixelWater{to{background-position:150px 0}}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall-mists{z-index:3}
+body[data-theme="sonic"] #sonic-world .sonic-ground-soil{
+ height:33%;z-index:4;
+ background:
+  repeating-conic-gradient(#6f2e17 0 25%,#c0782a 0 50%) 0 0/34px 34px,
+  linear-gradient(180deg,#8a451d,#4b210f);
+ box-shadow:inset 0 9px 0 #21130d55;
+}
+body[data-theme="sonic"] #sonic-world .sonic-ground-soil:before{
+ content:"";position:absolute;left:-2%;right:-2%;top:-36%;height:43%;
+ background:
+  radial-gradient(ellipse 8% 75% at 4% 100%,#137c20 0 62%,transparent 65%),
+  radial-gradient(ellipse 7% 72% at 12% 86%,#39b52a 0 62%,transparent 65%),
+  radial-gradient(ellipse 8% 78% at 21% 100%,#168523 0 62%,transparent 65%),
+  radial-gradient(ellipse 9% 78% at 31% 88%,#48c42b 0 62%,transparent 65%),
+  radial-gradient(ellipse 8% 78% at 41% 100%,#177a20 0 62%,transparent 65%),
+  radial-gradient(ellipse 10% 82% at 51% 86%,#38b32a 0 62%,transparent 65%),
+  radial-gradient(ellipse 8% 78% at 62% 100%,#147c21 0 62%,transparent 65%),
+  radial-gradient(ellipse 9% 78% at 72% 86%,#3cb62b 0 62%,transparent 65%),
+  radial-gradient(ellipse 8% 77% at 82% 100%,#167d22 0 62%,transparent 65%),
+  radial-gradient(ellipse 10% 78% at 93% 87%,#41bd2c 0 62%,transparent 65%);
+ filter:drop-shadow(0 4px 0 #174b17);
+}
+body[data-theme="sonic"] #sonic-world .sonic-ground-soil:after{
+ content:"";position:absolute;left:0;right:0;top:-31%;height:42%;
+ background:
+  linear-gradient(90deg,transparent 0 10%,#633014 10% 11.4%,transparent 11.4% 28%,#603016 28% 29.2%,transparent 29.2% 47%,#633116 47% 48.2%,transparent 48.2% 68%,#5d2d13 68% 69.2%,transparent 69.2% 88%,#613014 88% 89.2%,transparent 89.2% 100%);
+ opacity:.82;
+}
+body[data-theme="sonic"] #sonic-world .sonic-grass-surface{
+ z-index:5;bottom:22%;height:16%;
+ clip-path:polygon(0 37%,5% 37%,5% 20%,10% 20%,10% 34%,15% 34%,15% 14%,20% 14%,20% 31%,26% 31%,26% 12%,31% 12%,31% 30%,38% 30%,38% 8%,43% 8%,43% 29%,50% 29%,50% 12%,56% 12%,56% 32%,63% 32%,63% 10%,69% 10%,69% 30%,76% 30%,76% 13%,82% 13%,82% 33%,89% 33%,89% 15%,95% 15%,95% 34%,100% 34%,100% 100%,0 100%);
+ background:
+  repeating-linear-gradient(90deg,transparent 0 9px,#7ce33b 9px 13px,transparent 13px 19px),
+  linear-gradient(180deg,#c9ff57 0%,#84df32 24%,#3db52c 62%,#16812b 100%);
+ box-shadow:0 -7px 0 #e3ff87,0 -13px 17px #c7ff5b66;
+}
+body[data-theme="sonic"] #sonic-world .sonic-grass-blades{
+ z-index:6;bottom:31%;height:9%;opacity:1;
+ background:
+  repeating-linear-gradient(78deg,transparent 0 12px,#c1ff5b 13px 16px,transparent 17px 24px),
+  repeating-linear-gradient(101deg,transparent 0 18px,#238e27 19px 22px,transparent 23px 31px);
+}
+body[data-theme="sonic"] #sonic-world .sonic-flowers .flower{
+ width:5px;border-radius:1px;filter:none;
+}
+body[data-theme="sonic"] #sonic-world .sonic-flowers .flower:before{
+ width:11px;height:11px;border-radius:1px;filter:none;
+}
+@media(max-width:600px){
+ body[data-theme="sonic"] #sonic-world .sonic-water-plane{top:51%;height:20%}
+ body[data-theme="sonic"] #sonic-world .sonic-mountains{height:60%}
+ body[data-theme="sonic"] #sonic-world .sonic-mountain.peak-a{left:-10%;width:54%;height:65%}
+ body[data-theme="sonic"] #sonic-world .sonic-mountain.peak-b{left:23%;width:59%;height:57%}
+ body[data-theme="sonic"] #sonic-world .sonic-mountain.peak-c{right:-12%;width:55%;height:68%}
+ body[data-theme="sonic"] #sonic-world .sonic-ground-soil{height:30%}
+ body[data-theme="sonic"] #sonic-world .sonic-ground-soil:before{top:-31%;height:38%}
+ body[data-theme="sonic"] #sonic-world .sonic-ground-soil:after{top:-27%;height:38%}
+ body[data-theme="sonic"] #sonic-world .sonic-grass-surface{bottom:20%;height:15%}
+ body[data-theme="sonic"] #sonic-world .sonic-grass-blades{bottom:28%;height:8%}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-theme="sonic"] #sonic-world .sonic-water-plane:before{animation:none!important}
+}
+body.ldm-mode[data-theme="sonic"] #sonic-world .sonic-water-plane:before{animation:none!important}
+
 </style>
 </head>
 <body class="beta-locked">
@@ -1330,7 +1461,7 @@ body.ldm-mode[data-theme="sonic"] #sonic-world .sonic-waterfall-mists{display:no
 </div>
 
 <div id="nebula-atmosphere" aria-hidden="true"><span class="nebula-orb orb-a"></span><span class="nebula-orb orb-b"></span><span class="nebula-orb orb-c"></span><span class="nebula-orbit orbit-a"></span><span class="nebula-orbit orbit-b"></span></div>
-<div id="matrix-rain" aria-hidden="true"><span class="matrix-code">0101011010010110</span><span class="matrix-code">1011010011100101</span><span class="matrix-code">0010111010101101</span><span class="matrix-code">1100101011010011</span><span class="matrix-code">0110100111011010</span><span class="matrix-code">1001011010011101</span><span class="matrix-code">1010010110100110</span><span class="matrix-code">0101101001110101</span><span class="matrix-code">1101010010111010</span><span class="matrix-code">0011010110101101</span><span class="matrix-code">1011100101010011</span><span class="matrix-code">0110011010110101</span><span class="matrix-code">1001101011010010</span><span class="matrix-code">0100111010011011</span><span class="matrix-code">1110010101101001</span><span class="matrix-code">0011011010010110</span><span class="matrix-code">1010110011101001</span><span class="matrix-code">0111001011010010</span><span class="matrix-code">1100101101001011</span><span class="matrix-code">0010110101110010</span><span class="matrix-code">1011001010110101</span><span class="matrix-code">0101011100101101</span></div><div id="sonic-world" aria-hidden="true"><span class="sonic-cloud c1"></span><span class="sonic-cloud c2"></span><div class="sonic-mountains"><span class="sonic-mountain peak-a"></span><span class="sonic-mountain peak-b"></span><span class="sonic-mountain peak-c"></span><span class="sonic-waterfall fall-a"></span><span class="sonic-waterfall fall-b"></span><span class="sonic-waterfall fall-c"></span></div>
+<div id="matrix-rain" aria-hidden="true"><span class="matrix-code">0101011010010110</span><span class="matrix-code">1011010011100101</span><span class="matrix-code">0010111010101101</span><span class="matrix-code">1100101011010011</span><span class="matrix-code">0110100111011010</span><span class="matrix-code">1001011010011101</span><span class="matrix-code">1010010110100110</span><span class="matrix-code">0101101001110101</span><span class="matrix-code">1101010010111010</span><span class="matrix-code">0011010110101101</span><span class="matrix-code">1011100101010011</span><span class="matrix-code">0110011010110101</span><span class="matrix-code">1001101011010010</span><span class="matrix-code">0100111010011011</span><span class="matrix-code">1110010101101001</span><span class="matrix-code">0011011010010110</span><span class="matrix-code">1010110011101001</span><span class="matrix-code">0111001011010010</span><span class="matrix-code">1100101101001011</span><span class="matrix-code">0010110101110010</span><span class="matrix-code">1011001010110101</span><span class="matrix-code">0101011100101101</span></div><div id="sonic-world" aria-hidden="true"><span class="sonic-cloud c1"></span><span class="sonic-cloud c2"></span><div class="sonic-water-plane" aria-hidden="true"></div><div class="sonic-mountains"><span class="sonic-mountain peak-a"></span><span class="sonic-mountain peak-b"></span><span class="sonic-mountain peak-c"></span><span class="sonic-waterfall fall-a"></span><span class="sonic-waterfall fall-b"></span><span class="sonic-waterfall fall-c"></span></div>
 <div class="sonic-waterfall-mists" aria-hidden="true">
  <span class="sonic-waterfall-mist mist-a"><i class="mist-plume"></i><i class="mist-pool"></i><i class="mist-spray"></i></span>
  <span class="sonic-waterfall-mist mist-b"><i class="mist-plume"></i><i class="mist-pool"></i><i class="mist-spray"></i></span>
