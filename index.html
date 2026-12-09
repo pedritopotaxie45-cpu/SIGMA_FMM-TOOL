@@ -2973,6 +2973,121 @@ html body.ldm-mode #starved-lab-poster .starved-poster-art svg.splatter{
 }
 </style>
 
+
+<style id="starved-metal-surface-and-clear-text-v329">
+/* Metal real: juntas, refuerzos, soldaduras, arañazos y remaches */
+#starved-lab-poster .poster-metal-gusset{
+ position:absolute;z-index:12;width:24px;height:78px;pointer-events:none;
+ border:1px solid #c5cdd0;
+ background:linear-gradient(90deg,#151b1e 0 12%,#9aa5a9 15% 21%,#424c51 25% 70%,#c2c9ca 74% 79%,#252c30 84%);
+ box-shadow:inset 0 0 0 2px #242c30,inset 0 0 8px #000,0 3px 8px #000b;
+ clip-path:polygon(0 0,100% 8%,100% 92%,0 100%,12% 50%);
+}
+#starved-lab-poster .poster-metal-gusset:before,
+#starved-lab-poster .poster-metal-gusset:after{
+ content:"";position:absolute;left:8px;width:6px;height:6px;border-radius:50%;
+ background:radial-gradient(circle at 30% 25%,#fff 0 8%,#bac3c6 18%,#59646a 58%,#14191c 78%);
+ border:1px solid #d3dadb;box-shadow:0 1px 3px #000;
+}
+#starved-lab-poster .poster-metal-gusset:before{top:8px}
+#starved-lab-poster .poster-metal-gusset:after{bottom:8px}
+#starved-lab-poster .gusset-left{left:47%;top:48%;transform:rotate(-7deg)}
+#starved-lab-poster .gusset-right{right:4%;top:55%;height:66px;transform:rotate(5deg)}
+#starved-lab-poster .poster-weld-track{
+ position:absolute;z-index:13;left:5%;right:5%;bottom:3.5%;height:5px;
+ border-top:1px solid #d3dcde;border-bottom:1px solid #20272b;
+ background:repeating-linear-gradient(90deg,#d7dfe0 0 2px,#49545a 2px 8px,#151b1f 8px 12px);
+ opacity:.72;
+}
+#starved-lab-poster .poster-weld-track i{
+ position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;
+ border:1px solid #c4ccce;background:radial-gradient(circle at 30% 25%,#fff 0 5%,#849197 35%,#242c31 72%);
+ box-shadow:0 1px 3px #000b;
+}
+#starved-lab-poster .poster-weld-track i:nth-child(1){left:8%}
+#starved-lab-poster .poster-weld-track i:nth-child(2){left:29%}
+#starved-lab-poster .poster-weld-track i:nth-child(3){left:54%}
+#starved-lab-poster .poster-weld-track i:nth-child(4){left:76%}
+#starved-lab-poster .poster-weld-track i:nth-child(5){right:3%}
+#starved-lab-poster .poster-surface-scratches{
+ position:absolute;z-index:11;pointer-events:none;opacity:.48;
+ background:
+  linear-gradient(172deg,transparent 0 18%,#e7edef 19%,#222b30 20%,transparent 22%),
+  linear-gradient(166deg,transparent 0 38%,#11181c 39%,#c6d0d2 40%,transparent 42%),
+  linear-gradient(176deg,transparent 0 64%,#d8dfe0 65%,#303a40 66%,transparent 69%),
+  linear-gradient(169deg,transparent 0 83%,#11181c 84%,#9aa4a8 85%,transparent 88%);
+}
+#starved-lab-poster .scratch-top{left:52%;top:13%;width:35%;height:28%;transform:rotate(-3deg)}
+#starved-lab-poster .scratch-side{left:5%;bottom:15%;width:28%;height:18%;transform:rotate(4deg);opacity:.32}
+#starved-lab-poster .poster-rivet-cluster{
+ position:absolute;z-index:21;right:13%;bottom:17%;display:flex;gap:8px;
+ padding:5px 7px;border:1px solid #9ea9ad;background:linear-gradient(180deg,#7b8589,#20282c);
+ box-shadow:inset 0 1px #fff8,0 2px 5px #000b;transform:rotate(-5deg);
+}
+#starved-lab-poster .poster-rivet-cluster i{
+ display:block;width:7px;height:7px;border-radius:50%;
+ background:radial-gradient(circle at 30% 25%,#fff 0 8%,#d2d9db 18%,#58636a 54%,#11171b 76%);
+ border:1px solid #d5dcde;box-shadow:0 1px 2px #000;
+}
+#starved-lab-poster .poster-metal-patch{
+ position:absolute;z-index:10;left:5%;top:37%;width:27%;height:8%;
+ border:1px solid #c1cbce;transform:rotate(-4deg);
+ background:linear-gradient(180deg,#aeb9bd 0%,#566168 16%,#20282d 48%,#727d82 82%,#293136 100%);
+ box-shadow:inset 0 1px #fff8,inset 0 -2px #0008,0 3px 6px #0009;
+ clip-path:polygon(4% 0,100% 0,96% 100%,0 88%);
+}
+#starved-lab-poster .poster-metal-patch:before{
+ content:"";position:absolute;inset:3px 7px;
+ background:repeating-linear-gradient(90deg,transparent 0 6px,#d8e0e255 7px 8px,transparent 9px 13px);
+ border-top:1px solid #dce3e4aa;border-bottom:1px solid #151a1d99;
+}
+#starved-lab-poster .poster-grit-specks{
+ position:absolute;z-index:10;left:8%;top:14%;width:31%;height:18%;opacity:.55;
+ background:
+  radial-gradient(circle at 12% 21%,#11171b 0 1px,transparent 2px),
+  radial-gradient(circle at 27% 45%,#d7dfe0 0 1px,transparent 2px),
+  radial-gradient(circle at 53% 16%,#101619 0 1px,transparent 2px),
+  radial-gradient(circle at 72% 58%,#d0d7d8 0 1px,transparent 2px),
+  radial-gradient(circle at 88% 31%,#0d1316 0 1px,transparent 2px);
+}
+/* El módulo de presión queda en una zona libre: ya no se monta sobre el texto inferior. */
+#starved-lab-poster .poster-data-plate{
+ left:64%!important;top:42%!important;width:29%!important;min-height:52px!important;
+ padding:5px 6px!important;z-index:20!important;
+}
+#starved-lab-poster .poster-data-head{font-size:4.5px!important;letter-spacing:.45px!important}
+#starved-lab-poster .poster-data-plate>strong{font-size:15px!important}
+#starved-lab-poster .poster-data-foot{font-size:3.5px!important;letter-spacing:.2px!important}
+#starved-lab-poster .poster-inspection-seal{left:51%!important;top:34%!important}
+#starved-lab-poster .poster-micro-label{left:64%!important;top:37%!important}
+@media(max-width:600px){
+ #starved-lab-poster .poster-metal-gusset{width:18px;height:58px}
+ #starved-lab-poster .gusset-left{left:46%;top:49%}
+ #starved-lab-poster .gusset-right{right:3%;top:55%;height:51px}
+ #starved-lab-poster .poster-weld-track{bottom:4%}
+ #starved-lab-poster .poster-surface-scratches{opacity:.32}
+ #starved-lab-poster .scratch-top{left:50%;top:14%;width:39%;height:23%}
+ #starved-lab-poster .scratch-side{left:4%;bottom:14%;width:30%;height:16%}
+ #starved-lab-poster .poster-rivet-cluster{right:12%;bottom:17%;gap:5px;padding:4px 5px}
+ #starved-lab-poster .poster-rivet-cluster i{width:5px;height:5px}
+ #starved-lab-poster .poster-metal-patch{top:36%;width:24%;height:7%}
+ #starved-lab-poster .poster-data-plate{left:63%!important;top:42%!important;width:31%!important;min-height:47px!important;padding:4px!important}
+ #starved-lab-poster .poster-data-plate>strong{font-size:12px!important}
+ #starved-lab-poster .poster-data-head,#starved-lab-poster .poster-data-foot{font-size:3.5px!important}
+ #starved-lab-poster .poster-inspection-seal{left:50%!important;top:34%!important;width:31px;height:31px}
+ #starved-lab-poster .poster-micro-label{left:63%!important;top:37%!important;font-size:3.5px}
+}
+/* LDM also removes all the newly added physical trim while preserving the base sign and copy. */
+html body.ldm-mode #starved-lab-poster .poster-metal-gusset,
+html body.ldm-mode #starved-lab-poster .poster-weld-track,
+html body.ldm-mode #starved-lab-poster .poster-surface-scratches,
+html body.ldm-mode #starved-lab-poster .poster-rivet-cluster,
+html body.ldm-mode #starved-lab-poster .poster-metal-patch,
+html body.ldm-mode #starved-lab-poster .poster-grit-specks{
+ display:none!important;
+}
+</style>
+
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -3008,7 +3123,7 @@ html body.ldm-mode #starved-lab-poster .starved-poster-art svg.splatter{
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.28"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.28 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.29"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.29 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3033,7 +3148,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.28 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.28 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.29 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.29 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -3142,13 +3257,21 @@ window.sigmaContinueBeta=function(){
     <span class="poster-ldm-hide poster-edge-ruler" aria-hidden="true"></span>
     <span class="poster-ldm-hide poster-micro-label" aria-hidden="true">BIO-SIGNAL / CHANNEL 07</span>
     <div class="poster-ldm-hide poster-data-plate" aria-hidden="true">
-      <div class="poster-data-head"><span>CONTAINMENT SYSTEM</span><b>LIVE</b></div>
+      <div class="poster-data-head"><span>PRESSURE MONITOR</span><b>LIVE</b></div>
       <strong>07.09 <small>MPa</small></strong>
       <i class="poster-pressure-bar"><em></em></i>
       <div class="poster-data-foot"><span>PRESSURE: UNSTABLE</span><span>SECTOR 07</span></div>
     </div>
     <span class="poster-ldm-hide poster-wire-run" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="poster-ldm-hide poster-hazard-tabs" aria-hidden="true"></span>
+    <span class="poster-ldm-hide poster-metal-gusset gusset-left" aria-hidden="true"></span>
+    <span class="poster-ldm-hide poster-metal-gusset gusset-right" aria-hidden="true"></span>
+    <span class="poster-ldm-hide poster-weld-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="poster-ldm-hide poster-surface-scratches scratch-top" aria-hidden="true"></span>
+    <span class="poster-ldm-hide poster-surface-scratches scratch-side" aria-hidden="true"></span>
+    <span class="poster-ldm-hide poster-rivet-cluster" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="poster-ldm-hide poster-metal-patch" aria-hidden="true"></span>
+    <span class="poster-ldm-hide poster-grit-specks" aria-hidden="true"></span>
   </article>
   <article class="card dorado-menu-card hidden" id="dorado-secret-card"><div class="icon" style="background:linear-gradient(135deg,#fff1a8,#c58b20);color:#4a2d00">🌟</div><h3>Dorado Gamer</h3><p>Un rincón secreto para el caos dorado. Entrá y probá el aplastón.</p><button class="btn" type="button" onclick="openTool('dorado-gamer',this)">Entrar</button></article>
  </div>
