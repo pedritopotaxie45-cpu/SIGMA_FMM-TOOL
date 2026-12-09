@@ -3088,6 +3088,28 @@ html body.ldm-mode #starved-lab-poster .poster-grit-specks{
 }
 </style>
 
+
+<style id="starved-dark-entry-transition-v330">
+#starved-entry-blackout{
+ position:fixed;inset:0;z-index:999999;
+ background:#000;opacity:0;visibility:hidden;
+ pointer-events:none;
+ transition:opacity .9s cubic-bezier(.65,0,.35,1),visibility 0s linear .9s;
+}
+#starved-entry-blackout.is-active{
+ opacity:1;visibility:visible;
+ transition:opacity .9s cubic-bezier(.65,0,.35,1),visibility 0s;
+}
+#starved-entry-blackout.is-revealing{
+ opacity:0;visibility:visible;
+ transition:opacity .72s cubic-bezier(.2,.7,.2,1),visibility 0s;
+}
+body.starved-dark-transition{overflow:hidden!important}
+@media(prefers-reduced-motion:reduce){
+ #starved-entry-blackout{transition-duration:.01ms!important}
+}
+</style>
+
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -3123,7 +3145,7 @@ html body.ldm-mode #starved-lab-poster .poster-grit-specks{
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.29"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.29 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.30"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.30 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3148,7 +3170,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.29 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.29 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.30 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.30 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -3305,6 +3327,11 @@ window.sigmaContinueBeta=function(){
   <p class="hint">Personalizá el aspecto de SIGMA. Tus elecciones se guardan en este navegador.</p>
   <button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Abrir temas y animaciones">🎨 Temas y animaciones</button>
  </div>
+  <div class="panel">
+   <h3>🌑 Entrada STARVED</h3>
+   <p class="hint">Al entrar al laboratorio, la pantalla se oscurece hasta quedar negra y después revela el laboratorio. Podés activar o desactivar esta transición.</p>
+   <label class="check"><input id="starved-dark-entry-toggle" type="checkbox" checked> Activar oscurecimiento de entrada</label>
+  </div>
 
  <div class="panel" id="sonic-music-settings">
   <h3>🎵 Música de Sonic 1 &amp; 2</h3>
@@ -4337,6 +4364,9 @@ function finishLeave(){
 }
 if(dialogueNext)dialogueNext.addEventListener('click',playNextDialogue);
 if(dialogueMute)dialogueMute.addEventListener('click',toggleDialogueMute);
+function startStarvedEntry(){
+ if(typeof window.sigmaStartStarvedDarkEntry==='function')window.sigmaStartStarvedDarkEntry(enter);else enter();
+}
 function enter(){
  window.sigmaLabModeActive=true;
  const bgAudio=document.getElementById('sonic-theme-audio');if(bgAudio){bgAudio.pause();bgAudio.currentTime=0;}
@@ -4350,7 +4380,7 @@ function leave(playFarewell=true){
  if(playFarewell&&lab.classList.contains('is-open')){farewellDialogue();return;}
  finishLeave();
 }
-poster.setAttribute('role','button');poster.setAttribute('tabindex','0');poster.setAttribute('aria-label','Entrar al laboratorio STARVED');poster.addEventListener('click',enter);poster.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter();}});
+poster.setAttribute('role','button');poster.setAttribute('tabindex','0');poster.setAttribute('aria-label','Entrar al laboratorio STARVED');poster.addEventListener('click',startStarvedEntry);poster.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startStarvedEntry();}});
 exit.addEventListener('click',()=>leave(true));
 lab.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{const name=b.getAttribute('data-tool');leave(false);if(typeof window.openTool==='function')window.openTool(name,b);}));
 const stationSearch=document.getElementById('starved-station-search'),stationEmpty=document.getElementById('starved-station-empty'),stationCards=[...lab.querySelectorAll('.starved-lab-station')];
@@ -4402,7 +4432,47 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  const renameInput=document.getElementById('starved-renamer-files'),renamePattern=document.getElementById('starved-renamer-pattern'),renameStart=document.getElementById('starved-renamer-start'),renameDigits=document.getElementById('starved-renamer-digits'),renamePreview=document.getElementById('starved-renamer-preview'),renameCount=document.getElementById('starved-renamer-count'),renameZip=document.getElementById('starved-renamer-zip'),renameStatus=document.getElementById('starved-renamer-status');
  let renameFiles=[];
  function makeRenameRows(){const start= Math.max(0,Number(renameStart.value)||0),digits=Math.max(1,Math.min(8,Number(renameDigits.value)||3)),pattern=renamePattern.value||'{name}_{n}.{ext}',used=new Set();return renameFiles.map((file,i)=>{const dot=file.name.lastIndexOf('.'),hasExt=dot>0,ext=hasExt?file.name.slice(dot+1):'',base=hasExt?file.name.slice(0,dot):file.name;let out=pattern.replaceAll('{name}',base).replaceAll('{n}',String(start+i).padStart(digits,'0')).replaceAll('{ext}',ext);out=out.replace(/[^a-zA-Z0-9._-]/g,'_').replace(/^\.+/,'');if(!out||out==='.'||out==='..')out='archivo_'+(i+1)+(ext?'.'+ext:'');if(used.has(out.toLowerCase())){const d=out.lastIndexOf('.'),b=d>0?out.slice(0,d):out,x=d>0?out.slice(d):'';let n=2,candidate;do{candidate=b+'_'+n++ +x;}while(used.has(candidate.toLowerCase()));out=candidate;}used.add(out.toLowerCase());return{file,out};});}
- function renderRenamePreview(){renamePreview.innerHTML='';const rows=makeRenameRows();renameCount.textContent=rows.length+' archivos';if(!rows.length){renamePreview.innerHTML='<div class="utility-empty">La vista previa aparecerá al seleccionar archivos.</div>';renameZip.disabled=true;return;}rows.slice(0,250).forEach(r=>{const row=document.createElement('div');row.className='utility-file-row';const name=document.createElement('span');name.className='utility-file-name';name.textContent=r.file.name+' → '+r.out;const size=document.createElement('span');size.className='utility-file-meta';size.textContent=fmtBytes(r.file.size);row.append(name,size);renamePreview.appendChild(row);});if(rows.length>250){const note=document.createElement('div');note.className='utility-empty';note.textContent='Mostrando 250 de '+rows.length+' archivos.';renamePreview.appendChild(note);}renameZip.disabled=false;renameStatus.textContent='Vista previa lista. Los nombres originales no se modifican.';}
+ function renderRenamePreview(){renamePreview.innerHTML='';const rows=makeRenameRows();renameCount.textContent=rows.length+' archivos';if(!rows.length){renamePreview.innerHTML='<div class="utility-empty">La vista previa aparecerá al seleccionar archivos.</div>';renameZip.disabled=true;return;}rows.slice(0,250).forEach(r=>{const row=document.createElement('div');row.className='utility-file-row';const name=document.createElement('span');name.className='utility-file-name';name.textContent=r.file.name+' → '+r.out;const size=document.createElement('span');size.className='utility-file-meta';size.textContent=fmtBytes(r.file.size);row.append(name,size);renamePreview.appendChild(row);});if(rows.length>250){const note=document.createElement('div');note.className='utility-empty';note.textContent
+<script id="starved-dark-entry-controller-v330">
+(function(){
+ const toggle=document.getElementById('starved-dark-entry-toggle');
+ if(!toggle)return;
+ const key='sigma-starved-dark-entry';
+ let enabled=true;
+ try{const saved=localStorage.getItem(key);if(saved!==null)enabled=saved==='true';}catch(e){}
+ toggle.checked=enabled;
+ toggle.addEventListener('change',()=>{
+  enabled=toggle.checked;
+  try{localStorage.setItem(key,String(enabled));}catch(e){}
+ });
+ const blackout=document.createElement('div');
+ blackout.id='starved-entry-blackout';
+ blackout.setAttribute('aria-hidden','true');
+ document.body.appendChild(blackout);
+ window.sigmaStartStarvedDarkEntry=function(openLab){
+  if(!enabled||document.body.classList.contains('ldm-mode')&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   openLab();return;
+  }
+  if(blackout.classList.contains('is-active'))return;
+  document.body.classList.add('starved-dark-transition');
+  blackout.classList.remove('is-revealing');
+  blackout.classList.add('is-active');
+  window.setTimeout(()=>{
+   openLab();
+   window.setTimeout(()=>{
+    blackout.classList.remove('is-active');
+    blackout.classList.add('is-revealing');
+    window.setTimeout(()=>{
+     blackout.classList.remove('is-revealing');
+     document.body.classList.remove('starved-dark-transition');
+    },760);
+   },220);
+  },930);
+ };
+})();
+</script>
+
+='Mostrando 250 de '+rows.length+' archivos.';renamePreview.appendChild(note);}renameZip.disabled=false;renameStatus.textContent='Vista previa lista. Los nombres originales no se modifican.';}
  renameInput.addEventListener('change',()=>{renameFiles=[...renameInput.files];renderRenamePreview();});[renamePattern,renameStart,renameDigits].forEach(el=>el.addEventListener('input',renderRenamePreview));
  renameZip.addEventListener('click',async()=>{const rows=makeRenameRows();if(!rows.length)return;if(typeof JSZip==='undefined'){renameStatus.textContent='No se pudo cargar el creador ZIP.';return;}renameZip.disabled=true;renameStatus.textContent='Creando ZIP...';try{const zip=new JSZip();for(const row of rows)zip.file(row.out,row.file);const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:4}});downloadBlob(blob,'renamed-assets.zip');renameStatus.textContent='ZIP listo · '+rows.length+' archivos renombrados.';}catch(e){renameStatus.textContent='No se pudo crear ZIP: '+e.message;}finally{renameZip.disabled=false;}});
 })();
