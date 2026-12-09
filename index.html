@@ -5798,8 +5798,9 @@ function startStarvedEntry(){
  const darkToggle=document.getElementById('starved-dark-entry-toggle');
  const darkEnabled=!darkToggle||darkToggle.checked;
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(darkEnabled&&!reduce&&typeof window.sigmaStartStarvedDarkEntry==='function'){
-  animateStarvedMuffle(1,980);
+ if(darkEnabled&&typeof window.sigmaStartStarvedDarkEntry==='function'){
+  if(reduce)setStarvedMuffle(1);
+  else animateStarvedMuffle(1,980);
   window.sigmaStartStarvedDarkEntry(enter);
   return;
  }
