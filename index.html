@@ -2816,6 +2816,25 @@ body.starved-lab-mode #starved-lab-interior{isolation:isolate}
  #starved-lab-poster{transition:none!important}
 }
 </style>
+<style id="starved-metal-texture-v326">
+.starved-poster-card{
+ background-image:
+  repeating-linear-gradient(91deg,rgba(255,255,255,.075) 0px,rgba(255,255,255,.018) 1px,transparent 2px,rgba(0,0,0,.09) 3px,transparent 5px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0px,transparent 1px,rgba(0,0,0,.045) 2px,transparent 4px),
+  linear-gradient(115deg,#ffffff20 0%,transparent 18% 48%,#0007 50%,transparent 72%),
+  repeating-linear-gradient(0deg,#ffffff12 0 1px,#00000012 1px 3px,transparent 3px 6px),
+  linear-gradient(135deg,#737b82 0%,#343a40 24%,#aab1b6 43%,#41484e 62%,#171b1f 100%)!important;
+}
+.starved-poster-card:before{
+ background:
+  radial-gradient(ellipse at 70% 40%,#dce5eb25,transparent 55%),
+  radial-gradient(ellipse at 18% 78%,#0005,transparent 38%),
+  repeating-linear-gradient(90deg,#fff2 0 1px,transparent 1px 5px),
+  repeating-linear-gradient(177deg,transparent 0 19px,#00000012 20px,#ffffff0c 21px,transparent 23px)!important;
+ opacity:.9;
+}
+.starved-poster-card{box-shadow:0 14px 35px #000c,inset 0 0 0 2px #d2d9de,inset 0 0 28px #050708,inset 0 1px 9px #fff5,0 0 0 1px #69747b!important}
+</style>
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -2851,7 +2870,7 @@ body.starved-lab-mode #starved-lab-interior{isolation:isolate}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.25"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.25 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.26"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.26 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -2876,7 +2895,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.25 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.25 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.26 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.26 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -3786,6 +3805,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 
 
 <div id="starved-lab-interior" aria-hidden="true">
+ <audio id="starved-ambient-audio" src="Inst.ogg" preload="auto" loop playsinline></audio>
  <div class="starved-lab-head"><div><small>SIGMA FACILITY · SECTOR 07</small><h2>STARVED LAB</h2></div><button class="btn secondary" type="button" id="starved-lab-exit">✕ Salir</button></div>
  <div class="starved-lab-content">
   <section class="starved-character-dialogue" aria-label="Diálogos de Starved">
@@ -3794,8 +3814,8 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
     <p class="starved-dialogue-text" id="starved-dialogue-text" aria-live="polite">Vaya... alguien encontró la entrada. Qué curiosidad tan peligrosa.</p>
     <div class="starved-dialogue-controls">
      <button type="button" id="starved-dialogue-next">▶ SIGUIENTE</button>
-     <button type="button" id="starved-dialogue-mute" aria-pressed="false">🔊 SONIDO: ON</button>
-     <span class="starved-dialogue-note" id="starved-dialogue-note">TEXTO RETRO · VOZ ALTERADA</span>
+     <button type="button" id="starved-dialogue-mute" aria-pressed="false">🔊 TEXTO: ON</button>
+     <span class="starved-dialogue-note" id="starved-dialogue-note">TEXTO RETRO · SIN VOZ</span>
     </div>
    </div>
    <div class="starved-lab-character" aria-label="Starved Eggman en la esquina del diálogo"><img src="2653371_dioxide350_starved-eggman.png" alt="Starved Eggman" loading="eager" decoding="async"><span class="starved-lab-character-tag">STARVED</span></div>
@@ -3854,7 +3874,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 <div id="starved-spritebeat-frame" aria-hidden="true"><header><strong>👀 SPRITEBEAT · TALLER DE HERRAMIENTAS</strong><div><a class="btn" href="spritebeat-tools.html" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a><button class="btn secondary" type="button" id="starved-spritebeat-back">← Volver al laboratorio</button></div></header><iframe title="SpriteBeat · Herramientas FNMM" src="spritebeat-tools.html" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div>
 <script id="starved-lab-interactions">
 (()=>{const poster=document.getElementById('starved-lab-poster'),lab=document.getElementById('starved-lab-interior'),exit=document.getElementById('starved-lab-exit'),frame=document.getElementById('starved-funky-frame'),funky=document.getElementById('starved-open-funky'),spritebeatFrame=document.getElementById('starved-spritebeat-frame'),spritebeatOpen=document.getElementById('starved-open-spritebeat'),spritebeatBack=document.getElementById('starved-spritebeat-back');if(!poster||!lab||!exit||!frame||!spritebeatFrame||!spritebeatOpen||!spritebeatBack)return;
-const dialogueText=document.getElementById('starved-dialogue-text'),dialogueCount=document.getElementById('starved-dialogue-count'),dialogueNext=document.getElementById('starved-dialogue-next'),dialogueMute=document.getElementById('starved-dialogue-mute');
+const dialogueText=document.getElementById('starved-dialogue-text'),dialogueCount=document.getElementById('starved-dialogue-count'),dialogueNext=document.getElementById('starved-dialogue-next'),dialogueMute=document.getElementById('starved-dialogue-mute'),starvedAmbient=document.getElementById('starved-ambient-audio');
 const dialogueLines=[
 "Ah... otro invitado. Y yo que creía que el menú de hoy sería aburrido.",
 "¿Te quedaste mirando? Lo entiendo. Mi presencia es difícil de ignorar.",
@@ -3943,8 +3963,8 @@ function playRetroBlip(){
   const osc=ctx.createOscillator(),gain=ctx.createGain();
   osc.type='square';osc.frequency.value=185+Math.random()*55;
   gain.gain.setValueAtTime(.0001,ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.012,ctx.currentTime+.004);
-  gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.026);
+  gain.gain.exponentialRampToValueAtTime(.038,ctx.currentTime+.004);
+  gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.038);
   osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.03);
  }catch(e){}
 }
@@ -3977,26 +3997,15 @@ function stopVoiceDrone(){
 }
 function stopDialogueSound(){
  clearTyping();
- if('speechSynthesis' in window)window.speechSynthesis.cancel();
+ 
  stopVoiceDrone();
  if(closeFallback){clearTimeout(closeFallback);closeFallback=null;}
 }
 function speakLine(line,onDone){
- if(dialogueMuted||!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){if(onDone)onDone();return;}
- try{
-  window.speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(line);
-  utterance.lang='es-AR';utterance.rate=.56;utterance.pitch=.16;utterance.volume=1;
-  const voices=window.speechSynthesis.getVoices();
-  const voice=voices.find(v=>/^es[-_]AR/i.test(v.lang))||voices.find(v=>/^es/i.test(v.lang));
-  if(voice)utterance.voice=voice;
-  utterance.onstart=()=>startVoiceDrone();
-  utterance.onend=()=>{stopVoiceDrone();if(onDone)onDone();};
-  utterance.onerror=()=>{stopVoiceDrone();if(onDone)onDone();};
-  window.speechSynthesis.speak(utterance);
- }catch(e){if(onDone)onDone();}
-}
-function showDialogue(line,label,speak=true,onDone){
+  // Solo texto escrito y sonido de tipeo; voz sintetizada desactivada.
+  if(onDone)setTimeout(onDone,850);
+ }
+ function showDialogue(line,label,speak=true,onDone){
  if(dialogueCount)dialogueCount.textContent=label;
  typeLine(line);
  if(speak&&!dialogueMuted)speakLine(line,onDone);
@@ -4014,7 +4023,7 @@ function playNextDialogue(){
 }
 function toggleDialogueMute(){
  dialogueMuted=!dialogueMuted;
- if(dialogueMute){dialogueMute.setAttribute('aria-pressed',String(dialogueMuted));dialogueMute.textContent=dialogueMuted?'🔇 SONIDO: OFF':'🔊 SONIDO: ON';}
+ if(dialogueMute){dialogueMute.setAttribute('aria-pressed',String(dialogueMuted));dialogueMute.textContent=dialogueMuted?'🔇 TEXTO: OFF':'🔊 TEXTO: ON';}
  if(dialogueMuted)stopDialogueSound();
 }
 function farewellDialogue(){
@@ -4028,7 +4037,7 @@ function farewellDialogue(){
 }
 function finishLeave(){
  if(!lab.classList.contains('is-open'))return;
- stopDialogueSound();document.getElementById('starved-utility-deck')?.classList.remove('is-open');document.getElementById('starved-utility-deck')?.setAttribute('aria-hidden','true');spritebeatFrame.classList.remove('is-open');spritebeatFrame.setAttribute('aria-hidden','true');lab.classList.remove('is-open');lab.setAttribute('aria-hidden','true');frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');
+ stopDialogueSound();if(starvedAmbient){starvedAmbient.pause();starvedAmbient.currentTime=0;}document.getElementById('starved-utility-deck')?.classList.remove('is-open');document.getElementById('starved-utility-deck')?.setAttribute('aria-hidden','true');spritebeatFrame.classList.remove('is-open');spritebeatFrame.setAttribute('aria-hidden','true');lab.classList.remove('is-open');lab.setAttribute('aria-hidden','true');frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');
  document.body.classList.remove('starved-lab-mode');document.body.style.overflow='';poster.classList.remove('starved-poster-launch');
  window.sigmaLabModeActive=false;dialogueClosing=false;
  if(exit)exit.disabled=false;if(dialogueNext)dialogueNext.disabled=false;
@@ -4042,6 +4051,7 @@ function enter(){
  document.querySelectorAll('audio').forEach(a=>{if(a!==bgAudio&&!a.closest('#starved-lab-interior,#starved-funky-frame'))a.pause();});
  document.body.classList.add('starved-lab-mode');
  poster.classList.add('starved-poster-launch');lab.classList.add('is-open');lab.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ if(starvedAmbient){starvedAmbient.volume=.42;starvedAmbient.currentTime=0;const playback=starvedAmbient.play();if(playback&&typeof playback.catch==='function')playback.catch(()=>{});}
  playEntryDialogue();
 }
 function leave(playFarewell=true){
