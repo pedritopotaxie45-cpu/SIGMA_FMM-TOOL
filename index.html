@@ -3396,7 +3396,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.54"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.54 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.55"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.55 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3421,7 +3421,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.54 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.54 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.55 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.55 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4490,6 +4490,22 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
    </div>
    <div class="starved-sheet-info"><b>Modo automático activado:</b> SIGMA detecta si cargaste XML o JSON, reconoce las animaciones y calcula la separación y los márgenes según el tamaño de los cuadros. El XML/JSON solo se usa para reconocer y ordenar los cuadros. Se descargará un PNG independiente por animación, sin archivos de coordenadas.</div>
    <label class="starved-sheet-opt-toggle" for="starved-sheet-optimize"><input id="starved-sheet-optimize" type="checkbox"><span><b>Optimizar imágenes del resultado</b><small>Desactivado por defecto. Recorta los bordes transparentes de cada cuadro y conserva sus desplazamientos en los datos XML/JSON. Puede reducir el tamaño del atlas sin cambiar la escala de los sprites.</small></span></label>
+   <section class="panel" id="fmm-character-builder" style="margin-top:22px;border-color:#557d65">
+    <h3>🧬 FMM CHARACTER BUILDER</h3>
+    <p class="hint">Importá un personaje de FNF a un proyecto Funky Maker. También podés crear un proyecto nuevo usando un FMP base (por ejemplo, gpt.fmp). No incluye vista previa animada.</p>
+    <div class="row">
+     <label class="field"><span>01 · PROYECTO FMP BASE</span><input id="fmm-builder-project" type="file" accept=".fmp,.zip,application/zip"></label>
+     <label class="field"><span>02 · TIPO DE PROYECTO</span><select id="fmm-builder-mode"><option value="existing">Añadir / reemplazar en un FMP existente</option><option value="new">Crear proyecto nuevo desde esta plantilla</option></select></label>
+     <label class="field"><span>03 · PERSONAJE COMO</span><select id="fmm-builder-role"><option value="player">Player</option><option value="enemy">Enemy</option></select></label>
+     <label class="field"><span>04 · SPRITESHEET PNG</span><input id="fmm-builder-image" type="file" accept="image/png,image/webp"></label>
+     <label class="field"><span>05 · XML DE COORDENADAS</span><input id="fmm-builder-xml" type="file" accept=".xml,text/xml"></label>
+     <label class="field"><span>06 · CHARACTER.JSON</span><input id="fmm-builder-json" type="file" accept=".json,application/json"></label>
+    </div>
+    <div class="note" style="margin-top:12px">El FMP base es obligatorio en ambos modos. Para un proyecto nuevo, elegí gpt.fmp como plantilla. El importador conserva los demás recursos del FMP y reemplaza únicamente el sprite Player o Enemy seleccionado.</div>
+    <div class="toolbar"><button class="btn" type="button" id="fmm-builder-export">⚙️ Crear / importar personaje y exportar FMP</button></div>
+    <div class="progress-wrap"><progress id="fmm-builder-progress" max="100" value="0"></progress><div class="small" id="fmm-builder-progress-label">Esperando archivos · 0%</div></div>
+    <div class="status" id="fmm-builder-status" role="status" aria-live="polite"></div>
+   </section>
    <div class="starved-sheet-info" id="starved-sheet-info">Esperando imagen y archivo XML/JSON. Los nombres como <b>idle_0001</b>, <b>idle_0002</b> se agrupan en la fila <b>idle</b>.</div>
    <div class="starved-sheet-actions"><button class="btn" type="button" id="starved-sheet-build">⚙️ Separar animaciones en PNG</button><button class="btn secondary" type="button" id="starved-sheet-download" disabled>⬇ Descargar animaciones PNG (.zip)</button></div>
    <div class="progress-wrap"><progress id="starved-sheet-progress" max="100" value="0"></progress><div class="small" id="starved-sheet-progress-label">Esperando archivos · 0%</div></div>
@@ -5033,4 +5049,90 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  });
 })();
 </script>
+<script id="fmm-character-builder-script">
+(()=> {
+ const $=id=>document.getElementById(id),btn=$('fmm-builder-export');
+ if(!btn||btn.dataset.ready)return;btn.dataset.ready='1';
+ const status=(m,k)=>{const e=$('fmm-builder-status');e.textContent=m;e.className='status '+(k||'');};
+ const prog=(v,m)=>{$('fmm-builder-progress').value=v;$('fmm-builder-progress-label').textContent=m+' · '+Math.round(v)+'%';};
+ const clean=s=>String(s||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+ function crop(atlas,e){
+  const c=document.createElement('canvas'),sw=Math.round(e.source?.w||e.w),sh=Math.round(e.source?.h||e.h);
+  c.width=sw;c.height=sh;const x=c.getContext('2d');if(!x)throw Error('No se pudo crear un canvas.');
+  const part=document.createElement('canvas');part.width=Math.round(e.rotated?e.h:e.w);part.height=Math.round(e.rotated?e.w:e.h);
+  const p=part.getContext('2d');
+  if(e.rotated){p.translate(0,part.height);p.rotate(-Math.PI/2);p.drawImage(atlas,e.x,e.y,e.w,e.h,0,0,e.w,e.h);}
+  else p.drawImage(atlas,e.x,e.y,e.w,e.h,0,0,e.w,e.h);
+  const tx=e.trim?Math.max(0,e.trim.x):0,ty=e.trim?Math.max(0,e.trim.y):0;x.drawImage(part,tx,ty);return c;
+ }
+ const blobOf=c=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(Error('No se pudo crear PNG.')),'image/png'));
+ async function run(){
+  btn.disabled=true;let atlas=null,frames=[];
+  try{
+   const project=$('fmm-builder-project').files[0],image=$('fmm-builder-image').files[0],xml=$('fmm-builder-xml').files[0],json=$('fmm-builder-json').files[0],role=$('fmm-builder-role').value;
+   if(!project||!image||!xml||!json)throw Error('Seleccioná el FMP base, PNG, XML y character.json.');
+   if(!window.JSZip)throw Error('JSZip no está disponible. Recargá la página e intentá otra vez.');
+   prog(2,'Leyendo archivos');
+   const character=JSON.parse(await json.text());
+   if(!Array.isArray(character.animations)||!character.animations.length)throw Error('El character.json no contiene una lista animations válida.');
+   const xmlText=await xml.text(),entries=window.parseAtlasEntries(xmlText,xml.name);
+   if(entries.length>2500)throw Error('El XML supera 2500 frames; dividí el personaje para evitar falta de memoria.');
+   atlas=await createImageBitmap(image);
+   const groups=[];
+   for(const a of character.animations){
+    const label=String(a.name||a.anim||'').trim();
+    if(!label)continue;
+    const token=clean(label.replace(/^.*?\s/,''));
+    const related=entries.filter(e=>{
+     const base=clean(e.name).replace(/\d+$/,'');
+     const full=clean(label);
+     return base===full||base.endsWith(token)||base.includes(token);
+    });
+    if(!related.length)throw Error('No encontré frames XML para la animación "'+label+'". Revisá que el nombre coincida con el JSON.');
+    related.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));
+    groups.push({label,anim:String(a.anim||label),fps:Number(a.fps)||24,loop:!!a.loop,offsets:Array.isArray(a.offsets)?a.offsets:[0,0],entries:related});
+   }
+   if(!groups.length)throw Error('No se reconocieron animaciones en el JSON.');
+   const total=groups.reduce((n,g)=>n+g.entries.length,0);
+   if(total>2500)throw Error('El personaje supera el límite de 2500 cuadros.');
+   const zip=await JSZip.loadAsync(project);
+   for(const required of ['scene.json','events.json','data.json'])if(!zip.file(required))throw Error('El FMP base no contiene '+required+'.');
+   const scene=JSON.parse(await zip.file('scene.json').async('string'));
+   const objects=Array.isArray(scene.objects)?scene.objects:[];
+   let target=objects.find(o=>o.spr===role)||(objects.find(o=>Number(o.strumLine)===(role==='player'?0:1)&&!o.fixed));
+   if(!target)throw Error('No encontré el objeto '+role+' en scene.json. Usá una plantilla con Player y Enemy.');
+   const spritePath='sprites/'+role+'/';
+   Object.keys(zip.files).forEach(name=>{if(name.startsWith(spritePath)&&!zip.files[name].dir)zip.remove(name);});
+   const spriteData=[];let frameIndex=0;
+   for(let gi=0;gi<groups.length;gi++){
+    const g=groups[gi];
+    for(const e of g.entries){
+     if(e.x<0||e.y<0||e.x+e.w>atlas.width+1||e.y+e.h>atlas.height+1)throw Error('Coordenadas fuera del PNG en '+e.name+'.');
+     const c=crop(atlas,e);frames.push(c);
+     const b=await blobOf(c);zip.file(spritePath+frameIndex+'.png',b);frameIndex++;
+     if(frameIndex%8===0){prog(8+frameIndex/total*65,'Extrayendo frames '+frameIndex+'/'+total);await new Promise(requestAnimationFrame);}
+     c.width=1;c.height=1;
+    }
+    const off=g.offsets;
+    spriteData.push({num:g.entries.length,spd:g.fps,spd_fps:true,scale:1,loop:g.loop,bilinear:!character.no_antialiasing,offset:{x:Number(off[0])||0,y:Number(off[1])||0}});
+   }
+   atlas.close();atlas=null;
+   zip.file(spritePath+'sprite.json',JSON.stringify({type:1,data:spriteData}));
+   const scale=Number(character.scale);
+   if(Number.isFinite(scale)&&scale>0&&target.transform?.[0]?.scale){
+    target.transform[0].scale.x=scale;target.transform[0].scale.y=scale;
+   }
+   zip.file('scene.json',JSON.stringify(scene));
+   prog(82,'Empaquetando proyecto FMP');
+   const out=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:3}},m=>prog(82+m.percent*.18,'Comprimiendo FMP'));
+   const url=URL.createObjectURL(out),a=document.createElement('a');a.href=url;a.download=(project.name.replace(/\.fmp$/i,'')+'_'+role+'_importado.fmp');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+   prog(100,'FMP exportado');
+   status('¡Listo! Se exportó '+a.download+' con '+groups.length+' animaciones y '+total+' frames. Se conservaron los demás archivos del proyecto. Probalo primero en una copia del nivel.','good');
+  }catch(e){if(atlas)atlas.close();frames.forEach(c=>{c.width=1;c.height=1;});prog(0,'Error');status('No se pudo generar el FMP: '+e.message,'warn');}
+  finally{btn.disabled=false;}
+ }
+ btn.addEventListener('click',run);
+})();
+</script>
+
 </body></html>
