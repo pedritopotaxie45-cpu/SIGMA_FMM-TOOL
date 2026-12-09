@@ -4201,11 +4201,6 @@ window.sigmaContinueBeta=function(){
    <h3>Tinky Winky</h3>
    <p>El teletubbie morado llegó para supervisar el laboratorio.</p>
   </article>
-  <article class="sigma-credit-card sigma-guest-nyan">
-   <div class="sigma-credit-role">INVITADO ESPECIAL</div>
-   <h3>Nyan Cat</h3>
-   <p>Ayudó a crear imágenes para las tarjetas de SIGMA FMM TOOL.</p>
-  </article>
  </div>
  <p class="sigma-credits-note">Los personajes y marcas mencionados pertenecen a sus respectivos creadores. Se incluyen como menciones de fan y agradecimiento.</p>
 </section>
@@ -5592,7 +5587,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 .sigma-credits-heading h2{font-size:clamp(25px,4vw,34px);margin:8px 0}
 .sigma-credits-heading h3{font-size:22px;margin:7px 0}
 .sigma-credits-heading p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
-.sigma-credits-team,.sigma-credits-guests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:850px;margin:0 auto}
+.sigma-credits-team,.sigma-credits-guests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:850px;margin:0 auto}.sigma-credits-guests{grid-template-columns:minmax(0,1fr);max-width:420px}
 .sigma-credit-card{position:relative;overflow:hidden;min-width:0;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#202746,#12182b);text-align:center;box-shadow:0 12px 30px #05071355}
 .sigma-credit-card h3{font-size:20px;margin:10px 0 6px}
 .sigma-credit-card p{color:var(--muted);font-size:12px;line-height:1.55;margin:0 auto;max-width:310px}
