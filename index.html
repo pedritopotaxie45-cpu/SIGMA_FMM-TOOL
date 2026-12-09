@@ -1070,6 +1070,12 @@ body.ldm-mode #sigma-heavy-world{display:none!important}
 
 /* Accesibilidad: anular movimiento ambiental cuando se solicita */
 @media(prefers-reduced-motion:reduce){#sigma-heavy-world,#sigma-heavy-world *{animation:none!important;transition:none!important}}
+
+
+/* FIX: elevar el botón Among Us para que no quede debajo del menú/barra SIGMA */
+#among-float-btn{bottom:104px!important}
+@media(max-width:430px){#among-float-btn{bottom:92px!important}}
+
 </style>
 
 <style>
