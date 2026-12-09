@@ -6747,7 +6747,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  const sourceUrl=audio.getAttribute('src')||audio.src;
  if(sourceUrl){
   fetch(sourceUrl,{method:'HEAD',mode:'cors',cache:'force-cache'})
-   .then(response=>{corsReady=response.ok;corsChecked=true})
+   .then(response=>{
+    corsReady=response.ok;corsChecked=true;
+    if(corsReady&&audio.paused)setupIndoorFilter();
+   })
    .catch(()=>{corsReady=false;corsChecked=true});
  }
  function setupIndoorFilter(){
