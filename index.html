@@ -1478,15 +1478,6 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-b{
 }
 
 
-#theme-editor-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:14px;background:#030817eF;backdrop-filter:blur(10px)}
-#theme-editor-modal.open{display:flex}
-.theme-editor-card{width:min(620px,100%);max-height:92vh;overflow:auto}
-.theme-editor-card input[type="color"]{width:100%;height:44px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
-.theme-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.theme-editor-control{margin:13px 0}
-.theme-editor-control label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700}
-.theme-editor-control output{color:var(--cyan);font-variant-numeric:tabular-nums}
-.theme-editor-control input{width:100%;accent-color:var(--accent)}
 body[data-theme] #sonic-world .sonic-waterfall{width:var(--sigma-sonic-fall-width,24px)!important}
 body[data-theme] #sonic-world .sonic-waterfall.fall-a{width:calc(var(--sigma-sonic-fall-width,24px)*.78)!important}
 body[data-theme] #sonic-world .sonic-waterfall.fall-b{width:var(--sigma-sonic-fall-width,24px)!important}
@@ -1498,7 +1489,6 @@ body[data-theme] #sonic-world .sonic-water-plane{top:var(--sigma-sonic-waterline
 body[data-theme="sonic"] #sonic-world .sonic-mountains{height:var(--sigma-sonic-mountain,57%)!important}
 body[data-theme="sonic"] #sonic-world .sonic-mountain:before{background:repeating-linear-gradient(0deg,transparent 0 13px,#26100855 13px 16px,transparent 16px 24px),repeating-linear-gradient(90deg,transparent 0 17px,#f5a13b30 17px 20px,transparent 20px 29px),linear-gradient(110deg,var(--sigma-sonic-rock,#a94e17),#28150e 52%,var(--sigma-sonic-rock,#713311))!important}
 body[data-theme="sonic"] #sonic-world .sonic-grass-surface{background:repeating-linear-gradient(90deg,transparent 0 9px,#7ce33b 9px 13px,transparent 13px 19px),linear-gradient(180deg,#c9ff57,var(--sigma-sonic-grass,#48bd2e) 62%,#16812b)!important}
-@media(max-width:600px){.theme-editor-grid{grid-template-columns:1fr 1fr}#theme-editor-modal{padding:8px}.theme-editor-card{max-height:95vh;padding:16px}}
 
 </style>
 </head>
@@ -1611,32 +1601,6 @@ window.sigmaContinueBeta=function(){
 </div>
 
 
-<div id="theme-editor-modal" role="dialog" aria-modal="true" aria-labelledby="theme-editor-title" aria-hidden="true">
- <div class="picker-card theme-editor-card">
-  <div class="eyebrow">SIGMA CUSTOMIZER</div>
-  <h2 id="theme-editor-title">🛠️ Editor visual de temas</h2>
-  <p class="hint">Elegí un tema y ajustá sus colores y escenario. Los cambios se guardan solamente en este navegador y podés restaurarlos cuando quieras.</p>
-  <div class="field"><label for="theme-editor-select">Tema que vas a editar</label><select id="theme-editor-select"></select></div>
-  <div class="theme-editor-grid">
-   <div class="field"><label for="theme-editor-bg">Color principal del tema</label><input id="theme-editor-bg" type="color" value="#1200a8"></div>
-   <div class="field"><label for="theme-editor-accent">Color de acento</label><input id="theme-editor-accent" type="color" value="#ffd52e"></div>
-   <div class="field"><label for="theme-editor-rock">Montañas / roca (Sonic)</label><input id="theme-editor-rock" type="color" value="#713311"></div>
-   <div class="field"><label for="theme-editor-grass">Césped (Sonic)</label><input id="theme-editor-grass" type="color" value="#48bd2e"></div>
-   <div class="field"><label for="theme-editor-water">Agua (Sonic)</label><input id="theme-editor-water" type="color" value="#258fce"></div>
-  </div>
-  <div class="theme-editor-control"><label for="theme-editor-fall-top">Altura donde nace la cascada <output id="theme-editor-fall-top-value">27%</output></label><input id="theme-editor-fall-top" type="range" min="5" max="48" value="27"></div>
-  <div class="theme-editor-control"><label for="theme-editor-waterline">Altura de la superficie del agua <output id="theme-editor-waterline-value">55%</output></label><input id="theme-editor-waterline" type="range" min="35" max="78" value="55"></div>
-  <div class="theme-editor-control"><label for="theme-editor-width">Ancho de las cascadas <output id="theme-editor-width-value">24 px</output></label><input id="theme-editor-width" type="range" min="8" max="60" value="24"></div>
-  <div class="theme-editor-control"><label for="theme-editor-mountain">Altura de las montañas <output id="theme-editor-mountain-value">57%</output></label><input id="theme-editor-mountain" type="range" min="25" max="85" value="57"></div>
-  <p class="hint" id="theme-editor-status" role="status" aria-live="polite">Los cambios se aplican en tiempo real.</p>
-  <div class="picker-actions">
-   <button class="btn secondary" id="theme-editor-reset" type="button">Restaurar este tema</button>
-   <button class="btn secondary" id="theme-editor-close" type="button">Cerrar</button>
-   <button class="btn" id="theme-editor-save" type="button">Guardar cambios</button>
-  </div>
- </div>
-</div>
-
 <main class="wrap">
 <section id="home">
  <div class="hero"><div class="eyebrow">Centro de herramientas</div><h2>¿Qué querés hacer hoy?</h2><p>Elegí una herramienta antes de cargar tus archivos. Todo se procesa en tu navegador: tus niveles y audios no se suben a un servidor.</p></div>
@@ -1681,7 +1645,6 @@ window.sigmaContinueBeta=function(){
   <h3>Apariencia</h3>
   <p class="hint">Personalizá el aspecto de SIGMA. Tus elecciones se guardan en este navegador.</p>
   <button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Abrir temas y animaciones">🎨 Temas y animaciones</button>
-  <button class="btn" id="theme-editor-open" type="button" style="margin-left:8px">🛠️ Abrir editor visual de temas</button>
  </div>
  <div class="panel" id="sonic-music-settings">
   <h3>🎵 Música de Sonic 1 &amp; 2</h3>
@@ -2414,36 +2377,6 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 <script>
 (()=>{const target=document.getElementById('dorado-target'),b=document.getElementById('dorado-squash'),toggle=document.getElementById('dorado-mode-toggle'),audio=document.getElementById('dorado-shot-audio'),help=document.getElementById('dorado-help'),status=document.getElementById('dorado-mode-status');if(!target||!b||!toggle||!audio)return;let arcade=false;function setMode(on){arcade=on;target.classList.toggle('arcade-mode',on);toggle.setAttribute('aria-pressed',String(on));toggle.textContent=on?'✋ Desactivar modo arcade':'🔫 Activar modo arcade';help.textContent=on?'Modo arcade: tocá cualquier punto de la imagen para dejar una marca.':'Tocá la imagen para activar el aplastón.';status.textContent=on?'Modo arcade activado · aplastón desactivado':'Modo aplastón activado';}toggle.addEventListener('click',()=>setMode(!arcade));b.addEventListener('click',e=>{if(!arcade){b.classList.remove('is-squashing');void b.offsetWidth;b.classList.add('is-squashing');return;}const r=b.getBoundingClientRect(),x=Math.max(0,Math.min(r.width,e.clientX-r.left)),y=Math.max(0,Math.min(r.height,e.clientY-r.top)),mark=document.createElement('span');mark.className='dorado-impact';mark.setAttribute('aria-hidden','true');mark.style.left=(x/r.width*100)+'%';mark.style.top=(y/r.height*100)+'%';target.appendChild(mark);const marks=target.querySelectorAll('.dorado-impact');if(marks.length>24)marks[0].remove();try{audio.currentTime=0;const p=audio.play();if(p&&p.catch)p.catch(()=>{});}catch(err){}});b.addEventListener('animationend',()=>b.classList.remove('is-squashing'));})();</script>
 
-<script>
-(function(){
- const $=id=>document.getElementById(id),modal=$('theme-editor-modal'),open=$('theme-editor-open'),close=$('theme-editor-close'),select=$('theme-editor-select'),status=$('theme-editor-status');
- if(!modal||!open||!close||!select)return;
- const keys=['bg','accent','rock','grass','water','fallTop','waterline','width','mountain'];
- const defaults={bg:'#1200a8',accent:'#ffd52e',rock:'#713311',grass:'#48bd2e',water:'#258fce',fallTop:27,waterline:55,width:24,mountain:57};
- const ids={bg:'theme-editor-bg',accent:'theme-editor-accent',rock:'theme-editor-rock',grass:'theme-editor-grass',water:'theme-editor-water',fallTop:'theme-editor-fall-top',waterline:'theme-editor-waterline',width:'theme-editor-width',mountain:'theme-editor-mountain'};
- let current='sonic',draft={...defaults},saved={};
- const themeNames={sigma:'Sigma',cyber:'Cyber',sunset:'Sunset',matrix:'Matrix',ice:'Ice',nebula:'Nebula X',gta:'GTA 6',sonic:'Sonic 1 & 2',optijuegos:'OptiJuegos',aurora:'Aurora',volcanic:'Volcánico',mint:'Mint',lavender:'Lavender',graphite:'Graphite',sakura:'Sakura',ocean:'Ocean',sand:'Sand',cyberpunk:'Cyberpunk',galaxy:'Galaxy',inferno:'Inferno',toxic:'Toxic',dreamwave:'Dreamwave'};
- Object.keys(themeNames).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=themeNames[k];select.appendChild(o)});
- try{saved=JSON.parse(localStorage.getItem('sigma-theme-editor')||'{}')}catch(e){saved={}}
- function read(k){return Object.assign({},defaults,saved[k]||{})}
- function paintInputs(){keys.forEach(k=>{const el=$(ids[k]);if(el)el.value=draft[k]});['fallTop','waterline','width','mountain'].forEach(k=>{$('theme-editor-'+(k==='fallTop'?'fall-top':k)).dispatchEvent(new Event('input'))})}
- function apply(){
-  const b=document.body;b.style.setProperty('--bg',draft.bg);b.style.setProperty('--accent',draft.accent);
-  b.style.setProperty('--sigma-sonic-rock',draft.rock);b.style.setProperty('--sigma-sonic-grass',draft.grass);b.style.setProperty('--sigma-sonic-water',draft.water);
-  b.style.setProperty('--sigma-sonic-fall-top',draft.fallTop+'%');b.style.setProperty('--sigma-sonic-waterline',draft.waterline+'%');b.style.setProperty('--sigma-sonic-fall-width',draft.width+'px');b.style.setProperty('--sigma-sonic-mountain',draft.mountain+'%');
-  status.textContent='Vista previa activa para '+(themeNames[current]||current)+'. Guardá para conservarla en este navegador.';
- }
- function loadTheme(k){current=k;select.value=k;if(document.body.dataset.theme!==k){document.body.dataset.theme=k;if(window.sigmaMusicOnThemeChange)window.sigmaMusicOnThemeChange(k);try{localStorage.setItem('sigma-theme',k)}catch(e){}document.querySelectorAll('[data-theme-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeValue===k)))}draft=read(k);paintInputs();apply()}
- select.addEventListener('change',()=>loadTheme(select.value));
- keys.forEach(k=>{const el=$(ids[k]);el.addEventListener('input',()=>{draft[k]=el.type==='range'?Number(el.value):el.value;const out=$('theme-editor-'+(k==='fallTop'?'fall-top':k)+'-value');if(out)out.textContent=draft[k]+(k==='width'?' px':(el.type==='range'?'%':''));apply()})});
- open.addEventListener('click',()=>{const theme=document.body.dataset.theme||'sonic';loadTheme(theme);modal.classList.add('open');modal.setAttribute('aria-hidden','false')});
- close.addEventListener('click',()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true')});
- modal.addEventListener('click',e=>{if(e.target===modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}});
- $('theme-editor-save').addEventListener('click',()=>{saved[current]={...draft};try{localStorage.setItem('sigma-theme-editor',JSON.stringify(saved));status.textContent='¡Cambios guardados para '+themeNames[current]+' en este navegador!'}catch(e){status.textContent='No se pudieron guardar. El navegador puede tener el almacenamiento desactivado.'}});
- $('theme-editor-reset').addEventListener('click',()=>{delete saved[current];draft={...defaults};paintInputs();apply();try{localStorage.setItem('sigma-theme-editor',JSON.stringify(saved))}catch(e){}status.textContent='Valores originales restaurados para '+themeNames[current]+'.'});
- const observer=new MutationObserver(()=>{if(!modal.classList.contains('open')){const k=document.body.dataset.theme;if(k&&k!==current)loadTheme(k)}});observer.observe(document.body,{attributes:true,attributeFilter:['data-theme']});
- loadTheme(document.body.dataset.theme||'sonic');
-})();
-</script>
+
 
 </body></html>
