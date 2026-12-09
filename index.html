@@ -2188,31 +2188,36 @@ body.starved-lab-mode #starved-lab-interior{isolation:isolate}
 </style>
 <style id="starved-character-dialogue-style">
 #starved-lab-interior .starved-lab-content{align-content:start}
-#starved-lab-interior .starved-lab-character{position:absolute;z-index:4;left:27%;bottom:20%;width:17%;height:58%;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;filter:drop-shadow(0 0 12px #c13a3266)}
-#starved-lab-interior .starved-lab-character:after{content:"";position:absolute;left:12%;right:12%;bottom:-2%;height:8%;border-radius:50%;background:#000b;filter:blur(7px);z-index:-1}
-#starved-lab-interior .starved-lab-character img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:auto;filter:drop-shadow(0 0 8px #be352e77)}
-#starved-lab-interior .starved-lab-character-tag{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);padding:3px 6px;background:#260e10eF;border:1px solid #a34a43;color:#f2c9bd;font:900 8px ui-monospace,monospace;letter-spacing:1.5px;text-shadow:0 1px 4px #000;white-space:nowrap}
-#starved-lab-interior .starved-character-dialogue{grid-column:1/-1;position:relative;z-index:2;padding:15px 17px 13px;border:3px double #d8c9b6;background:linear-gradient(135deg,#09090b 0%,#171114 72%,#250f12 100%);box-shadow:0 0 0 2px #000,0 10px 28px #000a,inset 0 0 25px #000;overflow:hidden}
+#starved-lab-interior .starved-character-dialogue{grid-column:1/-1;position:relative;z-index:2;min-height:188px;padding:15px 17px 13px;border:3px double #d8c9b6;background:linear-gradient(135deg,#09090b 0%,#171114 72%,#250f12 100%);box-shadow:0 0 0 2px #000,0 10px 28px #000a,inset 0 0 25px #000;overflow:hidden;isolation:isolate}
 #starved-lab-interior .starved-character-dialogue:before{content:"";position:absolute;inset:5px;border:1px solid #8e776a55;pointer-events:none}
-#starved-lab-interior .starved-dialogue-copy{position:relative;z-index:1;min-width:0}
+#starved-lab-interior .starved-dialogue-copy{position:relative;z-index:2;min-width:0;padding-right:125px}
 #starved-lab-interior .starved-dialogue-kicker{display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:#f0c7a0;font:800 10px ui-monospace,monospace;letter-spacing:2px}
 #starved-lab-interior .starved-dialogue-count{margin-left:auto;color:#b9aaa0;letter-spacing:1px}
-#starved-lab-interior .starved-dialogue-text{min-height:52px;margin:10px 0 12px;color:#fff1df;font:600 clamp(14px,1.65vw,18px)/1.55 ui-monospace,monospace;text-shadow:0 2px 7px #000;overflow-wrap:anywhere;white-space:pre-wrap}
+#starved-lab-interior .starved-dialogue-text{position:relative;min-height:78px;margin:11px 0 12px;padding:12px 14px;color:#fff1df;background:linear-gradient(145deg,#292126,#100e11 72%);border:2px solid #eadcc8;border-radius:13px 13px 13px 3px;box-shadow:0 4px 15px #0009,inset 0 0 16px #0008;font:600 clamp(14px,1.65vw,18px)/1.5 ui-monospace,monospace;text-shadow:0 2px 7px #000;overflow-wrap:anywhere;white-space:pre-wrap}
 #starved-lab-interior .starved-dialogue-text:before{content:"▶";display:inline-block;margin-right:9px;color:#e4b16e;text-shadow:0 0 9px #e49b55}
+#starved-lab-interior .starved-dialogue-text:after{content:"";position:absolute;right:-12px;bottom:12px;width:17px;height:17px;background:#171316;border-right:2px solid #eadcc8;border-bottom:2px solid #eadcc8;transform:skew(0deg,35deg) rotate(-14deg);border-radius:0 0 4px 0}
 #starved-lab-interior .starved-dialogue-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #starved-lab-interior .starved-dialogue-controls button{min-height:35px;padding:7px 12px;border:1px solid #b08b6a;border-radius:2px;background:linear-gradient(180deg,#4a2925,#211517);color:#fff0df;font:800 10px ui-monospace,monospace;letter-spacing:.7px;cursor:pointer}
 #starved-lab-interior .starved-dialogue-controls button:hover{border-color:#f0c18d;filter:brightness(1.13)}
 #starved-lab-interior .starved-dialogue-controls button:focus-visible{outline:2px solid #f4c08a;outline-offset:3px}
 #starved-lab-interior .starved-dialogue-controls button:disabled{opacity:.5;cursor:wait}
 #starved-lab-interior .starved-dialogue-note{color:#a58e87;font:9px ui-monospace,monospace;letter-spacing:.8px}
+#starved-lab-interior .starved-lab-character{position:absolute;z-index:3;right:13px;bottom:8px;width:111px;height:144px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;filter:drop-shadow(0 0 12px #c13a3266)}
+#starved-lab-interior .starved-lab-character:after{content:"";position:absolute;left:12%;right:12%;bottom:-1%;height:8%;border-radius:50%;background:#000b;filter:blur(7px);z-index:-1}
+#starved-lab-interior .starved-lab-character img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:auto;filter:drop-shadow(0 0 8px #be352e77)}
+#starved-lab-interior .starved-lab-character-tag{position:absolute;right:2px;bottom:3%;padding:3px 6px;background:#260e10ef;border:1px solid #a34a43;color:#f2c9bd;font:900 8px ui-monospace,monospace;letter-spacing:1.5px;text-shadow:0 1px 4px #000;white-space:nowrap}
 @media(max-width:700px){
- #starved-lab-interior .starved-lab-character{left:27%;width:19%;height:53%;bottom:21%}
+ #starved-lab-interior .starved-character-dialogue{min-height:178px;padding:12px}
+ #starved-lab-interior .starved-dialogue-copy{padding-right:91px}
+ #starved-lab-interior .starved-dialogue-text{font-size:13px;min-height:82px;padding:10px}
+ #starved-lab-interior .starved-lab-character{right:7px;bottom:7px;width:83px;height:116px}
  #starved-lab-interior .starved-lab-character-tag{font-size:7px}
- #starved-lab-interior .starved-character-dialogue{padding:12px}
- #starved-lab-interior .starved-dialogue-text{font-size:13px;min-height:68px}
  #starved-lab-interior .starved-dialogue-controls button{font-size:9px;padding:7px 8px}
 }
-@media(max-width:380px){#starved-lab-interior .starved-lab-character{left:25%;width:21%;height:48%}}
+@media(max-width:380px){
+ #starved-lab-interior .starved-dialogue-copy{padding-right:77px}
+ #starved-lab-interior .starved-lab-character{width:71px;height:103px}
+}
 @media(prefers-reduced-motion:reduce){#starved-lab-interior .starved-lab-character img{filter:none}}
 </style>
 </head>
@@ -2250,7 +2255,7 @@ body.starved-lab-mode #starved-lab-interior{isolation:isolate}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.16"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.16 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.17"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.17 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -2275,7 +2280,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.16 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.16 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.17 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.17 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -2692,13 +2697,13 @@ function playSonicUiSound(type){
  try{const audio=new Audio(src);audio.preload='auto';audio.volume=.38;audio.play().catch(()=>{});}catch(e){}
 }
 document.addEventListener('click',function(e){
- if(document.body.dataset.theme!=='sonic')return;
+ if(document.body.dataset.theme!=='sonic'||document.body.classList.contains('starved-lab-mode'))return;
  const target=e.target&&e.target.closest('button,a,[role="button"],input[type="button"],input[type="submit"]');
  if(target&&!target.disabled)playSonicUiSound('click');
 },true);
 function showSigmaToast(msg,kind='good'){
  const box=$('sigma-toast'),title=$('sigma-toast-title'),body=$('sigma-toast-message'),ico=box&&box.querySelector('.sigma-toast-icon');if(!box)return;
- box.dataset.kind=kind;title.textContent=kind==='warn'?'Atención SIGMA':'¡Listo, SIGMA!';ico.textContent=kind==='warn'?'⚠️':'✓';body.textContent=String(msg).replace(/\\s+/g,' ').slice(0,190);playSonicUiSound(kind==='warn'?'error':'done');box.classList.add('show');clearTimeout(sigmaToastTimer);sigmaToastTimer=setTimeout(()=>box.classList.remove('show'),3800);
+ box.dataset.kind=kind;title.textContent=kind==='warn'?'Atención SIGMA':'¡Listo, SIGMA!';ico.textContent=kind==='warn'?'⚠️':'✓';body.textContent=String(msg).replace(/\\s+/g,' ').slice(0,190);if(!document.body.classList.contains('starved-lab-mode'))playSonicUiSound(kind==='warn'?'error':'done');box.classList.add('show');clearTimeout(sigmaToastTimer);sigmaToastTimer=setTimeout(()=>box.classList.remove('show'),3800);
 }
 function status(id,msg,kind=''){const el=$(id);el.className='status '+kind;el.textContent=msg;if(kind==='good'||kind==='warn')showSigmaToast(msg,kind);if(kind==='good'&&document.body.dataset.theme==='roblox'&&window.sigmaRobloxCompleteSound)window.sigmaRobloxCompleteSound()}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)}
@@ -3184,8 +3189,9 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
      <span class="starved-dialogue-note" id="starved-dialogue-note">TEXTO RETRO · VOZ ALTERADA</span>
     </div>
    </div>
+   <div class="starved-lab-character" aria-label="Starved Eggman en la esquina del diálogo"><img src="2653371_dioxide350_starved-eggman.png" alt="Starved Eggman" loading="eager" decoding="async"><span class="starved-lab-character-tag">STARVED</span></div>
   </section>
-  <div class="starved-lab-room" aria-label="Interior de laboratorio industrial"><div class="starved-lab-chains"></div><div class="starved-lab-sign">NO HAY SALIDA</div><div class="starved-lab-furnace" aria-label="Horno industrial con fuego y rejillas"><span class="furnace-pipe"></span><span class="furnace-heat"></span><span class="furnace-vent left"></span><span class="furnace-vent right"></span><span class="furnace-bolt"></span><span class="furnace-bolt"></span><span class="furnace-bolt"></span><span class="furnace-bolt"></span><span class="furnace-grate"></span></div><div class="starved-lab-table"></div><div class="starved-lab-character" aria-label="Starved Eggman junto a la mesa"><img src="2653371_dioxide350_starved-eggman.png" alt="Starved Eggman" loading="eager" decoding="async"><span class="starved-lab-character-tag">STARVED</span></div></div>
+  <div class="starved-lab-room" aria-label="Interior de laboratorio industrial"><div class="starved-lab-chains"></div><div class="starved-lab-sign">NO HAY SALIDA</div><div class="starved-lab-furnace" aria-label="Horno industrial con fuego y rejillas"><span class="furnace-pipe"></span><span class="furnace-heat"></span><span class="furnace-vent left"></span><span class="furnace-vent right"></span><span class="furnace-bolt"></span><span class="furnace-bolt"></span><span class="furnace-bolt"></span><span class="furnace-bolt"></span><span class="furnace-grate"></span></div><div class="starved-lab-table"></div></div>
   <div class="starved-lab-stations">
    <button class="starved-lab-station" data-tool="fmp"><strong>🎮 MESA FMM</strong><span>Editor de niveles, objetos y eventos.</span></button>
    <button class="starved-lab-station" data-tool="chart"><strong>🎼 CHART LAB</strong><span>Fusionar charts de Friday Night Funkin'.</span></button>
@@ -3203,58 +3209,68 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 (()=>{const poster=document.getElementById('starved-lab-poster'),lab=document.getElementById('starved-lab-interior'),exit=document.getElementById('starved-lab-exit'),frame=document.getElementById('starved-funky-frame'),funky=document.getElementById('starved-open-funky');if(!poster||!lab||!exit||!frame)return;
 const dialogueText=document.getElementById('starved-dialogue-text'),dialogueCount=document.getElementById('starved-dialogue-count'),dialogueNext=document.getElementById('starved-dialogue-next'),dialogueMute=document.getElementById('starved-dialogue-mute');
 const dialogueLines=[
-"Vaya... una visita. Qué detalle. Hace mucho que nadie entraba por voluntad propia.",
-"El laboratorio te reconoce. Yo todavía estoy decidiendo si eso es bueno.",
-"★ Has encontrado el Sector 07. No hay premio, pero sí consecuencias.",
-"¿Escuchaste el horno? Dice que hoy tiene hambre de electricidad.",
-"Qué valiente. O qué despistado. A veces es difícil notar la diferencia.",
-"Mis cámaras dicen que estás mirando la mesa. La mesa también te mira.",
-"No toques los cables. La última persona que lo hizo dejó una reseña bastante negativa.",
-"El silencio de aquí es caro. Por favor, no lo rompas sin permiso.",
-"¡Oh! Un visitante nuevo. Voy a anotarlo en mi lista de cosas inesperadas.",
-"El sistema está funcionando perfectamente. No le hagas preguntas.",
-"Te daría la bienvenida con una sonrisa, pero ya conoces el problema de este rostro.",
-"Hay tres reglas: mira al frente, no corras y nunca confíes en una puerta abierta.",
-"¿Buscas una salida? Qué coincidencia. Yo también colecciono mapas de salidas.",
-"Tu curiosidad tiene un sonido muy particular. Suena como pasos acercándose.",
-"★ El laboratorio te observa. Tú puedes observarlo también. Es justo, ¿no?",
-"Si la luz roja parpadea, significa que todo está bien. Si deja de parpadear... también.",
-"Me gusta tu determinación. Tiene una fecha de vencimiento, como todo aquí.",
-"¿Sabías que las máquinas sueñan? Las de este sector sueñan con apagarse.",
-"No te preocupes por esa sombra. Llegó antes que tú y todavía no se ha ido.",
-"El informe dice: visitante tranquilo. El informe suele equivocarse.",
-"¡Toc toc! ¿Quién está ahí? El eco. Siempre responde el eco.",
-"Esta mesa es para trabajar. No para esconderse. Aunque tiene espacio suficiente.",
-"El horno está encendido. No preguntes qué hay dentro; arruinarías la sorpresa.",
-"Tu nombre no aparece en los registros. Qué emocionante. Un error nuevo.",
-"Si encuentras una nota firmada por mí, no la leas en voz alta. Me da vergüenza.",
-"★ Has desbloqueado otra frase inquietante. Tu colección va creciendo.",
-"Los botones hacen cosas. A veces incluso hacen lo que dicen en la etiqueta.",
-"Me dijeron que fuera amable con los invitados. Estoy haciendo un esfuerzo enorme.",
-"El reloj se detuvo hace rato. Aun así, llegaste justo a tiempo.",
-"¿Quieres un consejo? No sigas las voces que vienen del conducto.",
-"El sector siete tiene una política de privacidad. Nadie sabe dónde está el documento.",
-"Qué bonito sonido hace el metal cuando se enfría. Qué pena que aquí nunca se enfríe.",
-"Estoy seguro de que ya nos vimos. Tal vez fue en otro archivo. Tal vez en otro intento.",
-"Si escuchas dos golpes, responde con uno. Si escuchas tres... mejor no respondas.",
-"Tu presencia mejoró las estadísticas del laboratorio. La tranquilidad, en cambio, bajó.",
-"¡Excelente! Has llegado hasta aquí sin romper nada. Todavía.",
-"El pasillo parece más largo cuando sabes que alguien te espera al final.",
-"Hay secretos bajo la mesa. No son tuyos. Todavía.",
-"★ La transmisión termina cuando tú quieras. Yo no tengo tanta suerte.",
-"Gracias por visitar el Sector 07. Recuerda dejar una reseña... si encuentras la salida."
+"Ah... otro invitado. Y yo que creía que el menú de hoy sería aburrido.",
+"¿Te quedaste mirando? Lo entiendo. Mi presencia es difícil de ignorar.",
+"Este lugar huele a metal caliente... y a decisiones bastante pobres.",
+"Ja. Ja. Ja. No pongas esa cara. Todavía no empezó lo interesante.",
+"¿Viniste a salvar a alguien? Qué costumbre tan adorable.",
+"El horno está encendido. Por fin, algo aquí entiende mis necesidades.",
+"Tu expediente está vacío. No importa. Me gustan las sorpresas con pulso.",
+"Qué modales. Entras sin llamar y encima inspeccionas mis herramientas.",
+"Las cámaras no parpadean. Yo tampoco. ¿Ves? Ya tenemos algo en común.",
+"No temas al ruido. Teme al momento en que deje de escucharse.",
+"¿Eso fue un paso atrás? No te culpo. Yo también me evitaría.",
+"Mi paciencia es enorme. Mi apetito, todavía más.",
+"El laboratorio no está abandonado. Está esperando a que alguien haga algo interesante.",
+"Puedes tocar los botones. Me encanta ver cómo la curiosidad toma malas decisiones.",
+"¡Oh, una mente inquieta! Espero que también tengas buenos reflejos... para pensar.",
+"No confundas mi cortesía con amistad. La cortesía es gratis; la confianza no.",
+"El metal cruje, las luces tiemblan y tú sigues aquí. Qué invitado tan persistente.",
+"¿Escuchaste eso? No fui yo. Esta vez.",
+"Tu sombra parece nerviosa. Dile que no voy a perseguirla... todavía.",
+"Mi nombre aparece en los registros como una advertencia. Qué título tan elegante.",
+"Hay cosas que se arreglan con herramientas. Otras necesitan una conversación muy larga.",
+"¿Tienes hambre? Qué pregunta tan graciosa. Yo siempre tengo.",
+"Este horno produce un calor precioso. Casi tan precioso como mi colección de secretos.",
+"El sistema dice que eres una visita autorizada. El sistema tiene un sentido del humor terrible.",
+"Me encanta cuando alguien cree que encontró una salida. Esa expresión es inolvidable.",
+"Una regla del laboratorio: jamás alimentes las máquinas. Se ponen exigentes.",
+"¿Quieres ver el interior del sector? Primero tendrás que dejar de mirar la puerta.",
+"¡Qué entusiasmo! Hace mucho que no recibía una visita con tantas preguntas.",
+"Los interruptores rojos son decorativos. Bueno... algunos.",
+"Mi paciencia se está agotando. Por suerte, el generador no.",
+"Si el reloj vuelve a funcionar, avísame. Me gustaría saber cuánto tiempo llevo esperando.",
+"¿Un héroe? No, no, no. Aquí solo tenemos técnicos, visitantes y problemas.",
+"Las paredes guardan secretos. Yo guardo los mejores.",
+"Tu curiosidad hace ruido. Es un ruido delicioso para los sistemas de vigilancia.",
+"No te acerques demasiado al horno. Ni siquiera yo confío en él.",
+"¿Ya terminaste de inspeccionar? Tengo una reputación de anfitrión que mantener.",
+"Qué extraño... el laboratorio parece más animado desde que llegaste.",
+"No sonrías todavía. Aún no te conté la parte divertida.",
+"Podría dejarte una pista. Pero entonces tendría que admitir que quiero que vuelvas.",
+"Bueno, visitante... has conseguido entretenerme. Eso no ocurre todos los días."
 ];
 const entryLines=[
-"Ah... por fin. Un visitante. Acércate, no muerdo... casi nunca.",
-"★ ENTRADA REGISTRADA. Bienvenido al Sector 07. Tu expediente ya estaba preparado.",
-"¡Oh! ¡No esperaba compañía! Quédate un momento. Tenemos mucho de qué hablar.",
-"Has cruzado la puerta. Qué decisión tan interesante. La salida está... por ahí. Creo."
+"Ah... ¡una visita! Entra, entra. No todos los días aparece alguien por aquí.",
+"★ REGISTRO NUEVO. Tu llegada mejora mi tarde... y quizá mi apetito.",
+"¡Bienvenido al Sector 07! No mires tanto el horno. Se pone tímido.",
+"Vaya, vaya... cruzaste la puerta. Ya me caes mejor que los últimos visitantes.",
+"Por fin alguien llamó la atención del laboratorio. Pasa, tengo preguntas.",
+"¡Oh! ¡Un invitado! Quédate cerca. No quiero que te pierdas... todavía.",
+"Entrada confirmada. Puedes respirar tranquilo. El permiso para salir es otro asunto.",
+"Je, je... sabía que alguien encontraría este lugar. No sabía que sería tan curioso.",
+"★ SECTOR 07 ACTIVADO. Starved te da la bienvenida. Intenta no decepcionarme."
 ];
 const exitLines=[
-"¿Ya te vas? Qué lástima. Apenas estaba empezando a acostumbrarme a tu presencia.",
-"★ DESPEDIDA REGISTRADA. No olvides cerrar la puerta. Aunque ella sabe cerrarse sola.",
-"Vuelve cuando quieras. El laboratorio recordará tus pasos.",
-"Te dejaré ir esta vez. No prometo que el pasillo haga lo mismo."
+"¿Ya te marchas? Qué descortés. Ni siquiera terminamos nuestra pequeña charla.",
+"★ SALIDA REGISTRADA. Vuelve pronto. El laboratorio ya se acostumbró a ti.",
+"Qué pena... justo estaba por ofrecerte el recorrido completo.",
+"Está bien, vete. Pero no olvides quién te abrió la puerta.",
+"¿Tan rápido? Ja. La próxima vez intentaré ser un anfitrión menos encantador.",
+"Adiós, visitante. No mires atrás. Bueno... puedes mirar una vez.",
+"El pasillo te espera. Yo también... cuando decidas regresar.",
+"★ DESPEDIDA CONFIRMADA. Tu expediente queda abierto. Qué conveniente.",
+"Vuelve cuando quieras. Prometo tener una bienvenida todavía más... memorable."
 ];
 function shuffleDialogues(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 let dialogueDeck=shuffleDialogues(dialogueLines),dialogueIndex=0,dialogueMuted=false,dialogueClosing=false,typeTimer=null,closeFallback=null,voiceContext=null,droneNodes=[];
