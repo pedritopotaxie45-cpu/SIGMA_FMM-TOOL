@@ -3396,7 +3396,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.51"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.51 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.52"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.52 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3421,7 +3421,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.51 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.51 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.52 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.52 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4933,7 +4933,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  const openBtn=$('starved-open-spritesheet'),panel=$('starved-spritesheet-studio'),closeBtn=$('starved-sheet-close');
  const buildBtn=$('starved-sheet-build'),downloadBtn=$('starved-sheet-download');
  if(!openBtn||!panel||!closeBtn||!buildBtn||!downloadBtn)return;
- let outputBlob=null,outputMeta='',outputFormat='json';
+ let outputFiles=[];
  function say(message,kind){const el=$('starved-sheet-status');if(el){el.textContent=message;el.className='status '+(kind||'');}}
  function progress(value,label){$('starved-sheet-progress').value=Math.max(0,Math.min(100,value));$('starved-sheet-progress-label').textContent=label+' · '+Math.round(value)+'%';}
  function open(){document.body.classList.add('sigma-spritesheet-focus');if(typeof window.sigmaSuspendStarvedVisuals==='function')window.sigmaSuspendStarvedVisuals();panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');closeBtn.focus();}
@@ -4945,85 +4945,74 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   const c=document.createElement('canvas');c.width=Math.round(e.rotated?e.h:e.w);c.height=Math.round(e.rotated?e.w:e.h);
   const ctx=c.getContext('2d');if(!ctx)throw new Error('El navegador no pudo crear un canvas.');
   if(e.rotated){ctx.translate(0,c.height);ctx.rotate(-Math.PI/2);ctx.drawImage(atlas,e.x,e.y,e.w,e.h,0,0,e.w,e.h)}else ctx.drawImage(atlas,e.x,e.y,e.w,e.h,0,0,e.w,e.h);
-  if(e.source&&e.trim&&e.source.w>0&&e.source.h>0){
-   const full=document.createElement('canvas');full.width=Math.round(e.source.w);full.height=Math.round(e.source.h);
-   full.getContext('2d').drawImage(c,e.trim.x,e.trim.y);return full;
-  }
+  if(e.source&&e.trim&&e.source.w>0&&e.source.h>0){const full=document.createElement('canvas');full.width=Math.round(e.source.w);full.height=Math.round(e.source.h);full.getContext('2d').drawImage(c,e.trim.x,e.trim.y);return full;}
   return c;
  }
  function optimizeTransparentFrame(canvas){
   const ctx=canvas.getContext('2d',{willReadFrequently:true}),w=canvas.width,h=canvas.height,d=ctx.getImageData(0,0,w,h).data;
   let minX=w,minY=h,maxX=-1,maxY=-1;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>0){if(x<minX)minX=x;if(y<minY)minY=y;if(x>maxX)maxX=x;if(y>maxY)maxY=y;}
-  if(maxX<0||(minX===0&&minY===0&&maxX===w-1&&maxY===h-1))return {canvas,sourceW:w,sourceH:h,offsetX:0,offsetY:0,trimmed:false};
-  const tw=maxX-minX+1,th=maxY-minY+1,out=document.createElement('canvas');out.width=tw;out.height=th;
-  out.getContext('2d').drawImage(canvas,minX,minY,tw,th,0,0,tw,th);
-  return {canvas:out,sourceW:w,sourceH:h,offsetX:minX,offsetY:minY,trimmed:true};
+  if(maxX<0||(minX===0&&minY===0&&maxX===w-1&&maxY===h-1))return canvas;
+  const out=document.createElement('canvas');out.width=maxX-minX+1;out.height=maxY-minY+1;out.getContext('2d').drawImage(canvas,minX,minY,out.width,out.height);return out;
  }
-
- function xmlEscape(v){return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
- function createMetadata(groups,format,width,height){
-  const frames=[];groups.forEach(g=>g.frames.forEach(f=>frames.push({name:f.name,x:f.x,y:f.y,w:f.canvas.width,h:f.canvas.height,sourceW:f.sourceW||f.canvas.width,sourceH:f.sourceH||f.canvas.height,offsetX:f.offsetX||0,offsetY:f.offsetY||0,trimmed:!!f.trimmed})));
-  if(format==='xml'){
-   const rows=groups.map(g=>'  <!-- Animacion: '+xmlEscape(g.name)+' -->\n'+g.frames.map(f=>'  <SubTexture name="'+xmlEscape(f.name)+'" x="'+f.x+'" y="'+f.y+'" width="'+f.canvas.width+'" height="'+f.canvas.height+'" frameX="'+(-(f.offsetX||0))+'" frameY="'+(-(f.offsetY||0))+'" frameWidth="'+(f.sourceW||f.canvas.width)+'" frameHeight="'+(f.sourceH||f.canvas.height)+'"/>').join('\n')).join('\n');
-   return '<?xml version="1.0" encoding="UTF-8"?>\n<TextureAtlas imagePath="spritesheet_ordenado.png" width="'+width+'" height="'+height+'">\n'+rows+'\n</TextureAtlas>';
-  }
-  const frameMap={};frames.forEach(f=>{frameMap[f.name]={frame:{x:f.x,y:f.y,w:f.w,h:f.h},rotated:false,trimmed:f.trimmed,spriteSourceSize:{x:f.offsetX,y:f.offsetY,w:f.w,h:f.h},sourceSize:{w:f.sourceW,h:f.sourceH}}});
-  return JSON.stringify({frames:frameMap,animations:groups.map(g=>({name:g.name,frames:g.frames.map(f=>f.name)})),meta:{app:'SIGMA FMM TOOL · STARVED SPRITESHEET CREATOR',version:'1.0',image:'spritesheet_ordenado.png',format:'RGBA8888',size:{w:width,h:height},scale:'1',optimized:!!$('starved-sheet-optimize')?.checked}},null,2);
- }
+ function safeFileName(name){return String(name).trim().replace(/[\\/:*?"<>|]/g,'_').replace(/\s+/g,' ').slice(0,100)||'animacion';}
+ async function canvasBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('No se pudo exportar una animación PNG.')),'image/png'));}
  async function build(){
-  buildBtn.disabled=true;downloadBtn.disabled=true;outputBlob=null;outputMeta='';
-  let atlas=null;
+  buildBtn.disabled=true;downloadBtn.disabled=true;outputFiles=[];
+  let atlas=null,frameCanvases=[];
   try{
-   progress(0,'Detectando formato y leyendo archivos');
+   progress(0,'Leyendo imagen y coordenadas');
    const imageFile=$('starved-sheet-image').files[0],dataFile=$('starved-sheet-data').files[0];
    if(!imageFile||!dataFile)throw new Error('Seleccioná la imagen del atlas y su XML o JSON.');
    const dataText=await dataFile.text(),first=dataText.trimStart()[0];
-   outputFormat=first==='<'?'xml':'json';
    if(first!=='<'&&first!=='{'&&first!=='[')throw new Error('El archivo de datos no parece XML ni JSON.');
    const parsed=window.parseAtlasEntries(dataText,dataFile.name);
+   if(!parsed.length)throw new Error('No se encontraron cuadros en el XML/JSON.');
    if(parsed.length>4000)throw new Error('El atlas supera los 4000 cuadros. Dividilo en partes para evitar que el navegador se quede sin memoria.');
    atlas=await createImageBitmap(imageFile);
    const byName=new Map();
    for(let i=0;i<parsed.length;i++){
     const e=parsed[i],key=e.animation||animName(e.name);
     if(!byName.has(key))byName.set(key,[]);
-    const cropped=cropFrame(atlas,e);const optimized=$('starved-sheet-optimize')?.checked?optimizeTransparentFrame(cropped):{canvas:cropped,sourceW:cropped.width,sourceH:cropped.height,offsetX:0,offsetY:0,trimmed:false};byName.get(key).push({name:e.name,...optimized});
-    if(i%16===0){progress(5+(i+1)/parsed.length*40,'Extrayendo cuadros '+(i+1)+'/'+parsed.length);await new Promise(requestAnimationFrame);}
+    let frame=cropFrame(atlas,e);
+    if($('starved-sheet-optimize')?.checked)frame=optimizeTransparentFrame(frame);
+    byName.get(key).push({name:e.name,canvas:frame});frameCanvases.push(frame);
+    if(i%12===0){progress(5+(i+1)/parsed.length*45,'Separando cuadros '+(i+1)+'/'+parsed.length);await new Promise(requestAnimationFrame);}
    }
    atlas.close();atlas=null;
-   const groups=[...byName.entries()].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true,sensitivity:'base'})).map(([name,frames])=>({name,frames:frames.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}))}));
-   const allFrames=groups.flatMap(g=>g.frames),smallest=Math.max(1,Math.min(...allFrames.map(f=>Math.min(f.canvas.width,f.canvas.height))));
-   const gap=Math.max(1,Math.min(8,Math.round(smallest*.025))),rowGap=gap*3,pad=gap*2;
-   const maxRowWidth=8192-pad*2,rows=[];
-   for(const g of groups){
-    let row={name:g.name,frames:[],width:0,height:0};
-    for(const f of g.frames){
-     const fw=f.canvas.width,fh=f.canvas.height;
-     if(fw>maxRowWidth)throw new Error('Un cuadro de la animación '+g.name+' supera el ancho máximo de 8192 px.');
-     const needed=fw+(row.frames.length?gap:0);
-     if(row.frames.length&&row.width+needed>maxRowWidth){rows.push(row);row={name:g.name,frames:[],width:0,height:0};}
-     row.frames.push(f);row.width+=fw+(row.frames.length>1?gap:0);row.height=Math.max(row.height,fh);
+   const groups=[...byName.entries()].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true,sensitivity:'base'}));
+   const usedNames=new Set();let completed=0,previewDone=false;
+   for(const [name,frames] of groups){
+    frames.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));
+    const gap=Math.max(0,Math.min(8,Math.round(Math.min(...frames.map(f=>Math.min(f.canvas.width,f.canvas.height)))*.025)));
+    const width=frames.reduce((sum,f)=>sum+f.canvas.width,0)+gap*Math.max(0,frames.length-1);
+    const height=Math.max(...frames.map(f=>f.canvas.height));
+    if(width>16384||height>8192||width*height>32000000)throw new Error('La animación '+name+' es demasiado grande para una sola imagen. Reducí el tamaño de origen o dividí esa animación.');
+    const canvas=document.createElement('canvas');canvas.width=Math.max(1,width);canvas.height=Math.max(1,height);
+    const ctx=canvas.getContext('2d');if(!ctx)throw new Error('No se pudo crear la imagen de '+name+'.');
+    let x=0;
+    for(const f of frames){ctx.drawImage(f.canvas,x,0);x+=f.canvas.width+gap;}
+    let filename=safeFileName(name),candidate=filename,n=2;
+    while(usedNames.has(candidate.toLowerCase()))candidate=filename+' ('+(n++)+')';
+    usedNames.add(candidate.toLowerCase());
+    outputFiles.push({name:candidate+'.png',blob:await canvasBlob(canvas)});
+    if(!previewDone){
+     const preview=$('starved-sheet-canvas'),maxW=1100,scale=Math.min(1,maxW/canvas.width);
+     preview.width=Math.max(1,Math.round(canvas.width*scale));preview.height=Math.max(1,Math.round(canvas.height*scale));
+     preview.getContext('2d').clearRect(0,0,preview.width,preview.height);
+     preview.getContext('2d').drawImage(canvas,0,0,preview.width,preview.height);
+     $('starved-sheet-summary').textContent='Vista previa: '+candidate+'.png · '+frames.length+' cuadros · '+canvas.width+' × '+canvas.height+' px. Se exportarán '+groups.length+' PNG independientes.';
+     $('starved-sheet-preview').hidden=false;previewDone=true;
     }
-    if(row.frames.length)rows.push(row);
+    completed+=frames.length;progress(50+groups.indexOf([name,frames])/groups.length*45,'Creando PNG '+outputFiles.length+'/'+groups.length);
+    canvas.width=1;canvas.height=1;
+    await new Promise(requestAnimationFrame);
    }
-   let y=pad,maxWidth=0;
-   for(const row of rows){row.y=y;maxWidth=Math.max(maxWidth,row.width);y+=row.height+rowGap;}
-   const width=Math.max(1,maxWidth+pad*2),height=Math.max(1,y-rowGap+pad);
-   if(width>8192||height>8192||width*height>32000000)throw new Error('El resultado todavía supera la memoria gráfica disponible. Probá con una imagen de menor resolución o dividí el XML/JSON en varios grupos.');
-   const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
-   const ctx=canvas.getContext('2d');if(!ctx)throw new Error('No se pudo crear la imagen de salida.');
-   let done=0;
-   for(const row of rows){let x=pad;for(const f of row.frames){ctx.drawImage(f.canvas,x,row.y);f.x=x;f.y=row.y;x+=f.canvas.width+gap;done++;}progress(45+done/parsed.length*35,'Ordenando animaciones '+done+'/'+parsed.length);if(done%24===0)await new Promise(requestAnimationFrame);}
-   outputMeta=createMetadata(groups,outputFormat,width,height);
-   outputBlob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('No se pudo crear el PNG.')),'image/png'));
-   const preview=$('starved-sheet-preview');preview.hidden=false;
-   const view=$('starved-sheet-canvas');view.width=width;view.height=height;view.getContext('2d').drawImage(canvas,0,0);
-   $('starved-sheet-summary').textContent=groups.length+' animaciones · '+parsed.length+' cuadros · '+width+' × '+height+' px · salida '+outputFormat.toUpperCase()+($('starved-sheet-optimize')?.checked?' · optimización activada':'');
-   progress(100,'Spritesheet listo');
-   say('¡Listo! El sistema detectó '+outputFormat.toUpperCase()+', organizó '+groups.length+' animaciones y ordenó '+parsed.length+' cuadros automáticamente.','good');
+   frameCanvases.forEach(c=>{c.width=1;c.height=1;});frameCanvases=[];
+   progress(100,'Imágenes listas');
+   say('¡Listo! Se crearon '+outputFiles.length+' PNG independientes, uno por animación. No se exporta XML ni JSON.','good');
    downloadBtn.disabled=false;
-  }catch(err){if(atlas)atlas.close();say('No se pudo crear el spritesheet: '+err.message,'warn');progress(0,'Error');}
+  }catch(err){if(atlas)atlas.close();frameCanvases.forEach(c=>{c.width=1;c.height=1;});outputFiles=[];say('No se pudo separar las animaciones: '+err.message,'warn');progress(0,'Error');}
   finally{buildBtn.disabled=false;}
  }
  openBtn.addEventListener('click',open);closeBtn.addEventListener('click',close);
@@ -5031,13 +5020,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('is-open'))close()});
  buildBtn.addEventListener('click',build);
  downloadBtn.addEventListener('click',async()=>{
-  if(!outputBlob||!outputMeta)return;downloadBtn.disabled=true;
+  if(!outputFiles.length)return;downloadBtn.disabled=true;
   try{
    if(!window.JSZip)throw new Error('No se cargó JSZip. Recargá SIGMA con conexión y volvé a intentar.');
-   const zip=new JSZip();zip.file('spritesheet_ordenado.png',outputBlob);zip.file('spritesheet_ordenado.'+outputFormat,outputMeta);
-   const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},m=>progress(90+m.percent*.1,'Preparando descarga'));
-   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='spritesheet_ordenado.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
-   progress(100,'ZIP descargado');say('ZIP preparado: PNG + archivo '+outputFormat.toUpperCase()+'.','good');
+   const zip=new JSZip();
+   outputFiles.forEach(file=>zip.file(file.name,file.blob));
+   const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:4}},m=>progress(90+m.percent*.1,'Preparando ZIP'));
+   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='animaciones_png.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+   progress(100,'ZIP descargado');say('ZIP descargado con '+outputFiles.length+' imágenes PNG. Solo contiene las animaciones separadas.','good');
   }catch(err){say(err.message,'warn');}
   finally{downloadBtn.disabled=false;}
  });
