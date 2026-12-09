@@ -1504,6 +1504,85 @@ body[data-theme="roblox"] .hero:after{content:"☁️  ✦  ♡  ✧  ☁️";di
 @keyframes roblox-cloud-drift{from{transform:translateX(-8px);opacity:.65}to{transform:translateX(8px);opacity:1}}
 @media(prefers-reduced-motion:reduce){body[data-theme="roblox"] .hero:after{animation:none}}
 #sigma-ai-dock{position:fixed;z-index:1200;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 28px));border:1px solid rgba(142,125,255,.55);border-radius:20px;padding:9px 15px;background:linear-gradient(110deg,rgba(24,22,48,.96),rgba(45,34,78,.96));box-shadow:0 12px 38px #0005,0 0 24px #8e7bff3d;display:flex;align-items:center;justify-content:center;gap:11px;color:#fff;backdrop-filter:blur(16px);cursor:pointer}#sigma-ai-dock .ai-orb{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8e7bff,#50d9ed);box-shadow:0 0 18px #8e7bff88;font-weight:900}#sigma-ai-dock .ai-copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}#sigma-ai-dock strong{font-size:14px;letter-spacing:.08em}#sigma-ai-dock .ai-prompt{font-size:11px;color:#e5dcff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;animation:sigmaAiBlink 1.5s ease-in-out infinite}@keyframes sigmaAiBlink{0%,100%{opacity:1;text-shadow:0 0 8px #c9baff}50%{opacity:.38;text-shadow:none}}#sigma-ai-dock:active{transform:translateX(-50%) scale(.97)}#tool-sigma-ai{padding-bottom:90px}#sigma-ai-results{margin-top:16px;display:grid;gap:12px}#sigma-ai-results .ai-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#sigma-ai-results .ai-metric,#sigma-ai-results .ai-report{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}#sigma-ai-results .ai-metric strong{display:block;font-size:21px}#sigma-ai-results .ai-report h4{margin:0 0 8px}#sigma-ai-results ul{margin:0;padding-left:20px}#sigma-ai-results li{margin:5px 0}@media(max-width:420px){#sigma-ai-dock{bottom:max(8px,env(safe-area-inset-bottom));padding:8px 12px}#sigma-ai-dock .ai-prompt{font-size:10px}}
+/* SIGMA IA dock: centrado real y respetando el área segura del móvil */
+#sigma-ai-dock{
+ position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important;
+ margin:0!important;width:calc(100vw - 32px)!important;max-width:420px!important;
+ min-height:58px;box-sizing:border-box!important;transform:translate3d(-50%,0,0)!important;
+ z-index:99999!important;display:flex!important;flex-direction:row!important;
+ align-items:center!important;justify-content:center!important;text-align:left!important;
+ padding:9px 16px!important;line-height:1.25!important;overflow:hidden;
+}
+#sigma-ai-dock:active{transform:translate3d(-50%,0,0) scale(.97)!important}
+#sigma-ai-dock .ai-copy{flex:0 1 auto!important;min-width:0!important}
+#sigma-ai-dock .ai-prompt{display:block!important;max-width:100%!important;white-space:normal!important;line-height:1.25!important}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+
+/* Adopt Me / Roblox: fondo autónomo sin imágenes externas que puedan fallar */
+body[data-theme="roblox"]{
+ --bg:#b8e5ff;--panel:rgba(255,255,255,.91);--panel2:rgba(248,252,255,.96);
+ --line:rgba(92,143,202,.28);--text:#354768;--muted:#687f9e;
+ --accent:#ff83bd;--cyan:#55c9ec;
+ background-color:#b8e5ff!important;
+ background-image:
+  radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.9) 0 3%,transparent 3.5%),
+  radial-gradient(ellipse at 17% 17%,rgba(255,255,255,.8) 0 4%,transparent 4.5%),
+  radial-gradient(ellipse at 83% 26%,rgba(255,255,255,.72) 0 4%,transparent 4.5%),
+  radial-gradient(ellipse at 88% 25%,rgba(255,255,255,.7) 0 3.5%,transparent 4%),
+  linear-gradient(180deg,#8fd3ff 0%,#d7f0ff 48%,#ffe1f0 100%)!important;
+ background-size:100% 100%!important;background-position:center top!important;
+ background-attachment:scroll!important;
+}
+body[data-theme="roblox"] #sigma-heavy-world{opacity:.12;pointer-events:none}
+body[data-theme="roblox"] .panel,
+body[data-theme="roblox"] .card,
+body[data-theme="roblox"] .hero,
+body[data-theme="roblox"] .toolTop,
+body[data-theme="roblox"] .picker-card{
+ background:rgba(255,255,255,.9)!important;
+ border:1px solid rgba(116,166,218,.3)!important;
+ border-radius:20px!important;
+ box-shadow:0 10px 28px rgba(73,126,185,.12),inset 0 1px 0 rgba(255,255,255,.9)!important;
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+body[data-theme="roblox"] h1,body[data-theme="roblox"] h2,
+body[data-theme="roblox"] h3,body[data-theme="roblox"] h4{color:#40577e!important;text-shadow:0 1px 0 #fff8}
+body[data-theme="roblox"] p,body[data-theme="roblox"] label,
+body[data-theme="roblox"] .hint,body[data-theme="roblox"] .small{color:#607795}
+body[data-theme="roblox"] input:not([type="checkbox"]):not([type="radio"]),
+body[data-theme="roblox"] select,body[data-theme="roblox"] textarea{
+ color:#354768!important;background:rgba(255,255,255,.96)!important;
+ border:1px solid #c7ddf3!important;border-radius:12px!important;
+ box-shadow:inset 0 1px 3px rgba(55,100,150,.06);
+}
+body[data-theme="roblox"] input:focus,body[data-theme="roblox"] select:focus,
+body[data-theme="roblox"] textarea:focus{outline:3px solid rgba(255,131,189,.25)!important;border-color:#ff83bd!important}
+body[data-theme="roblox"] .btn:not(.secondary){
+ background:linear-gradient(135deg,#ff8fc5,#a18cff)!important;color:#fff!important;
+ border:1px solid rgba(255,255,255,.65)!important;
+ box-shadow:0 6px 16px rgba(168,128,222,.24)!important;
+}
+body[data-theme="roblox"] .btn.secondary,body[data-theme="roblox"] .choice{
+ background:rgba(255,255,255,.94)!important;color:#536b91!important;
+ border:1px solid rgba(122,165,211,.32)!important;
+}
+body[data-theme="roblox"] .choice[aria-pressed="true"]{
+ background:linear-gradient(135deg,#ffe0ef,#e3e1ff)!important;
+ border-color:#e9a9d0!important;color:#554a7c!important;
+}
+body[data-theme="roblox"] .hero:after{content:"☁  ✦  ♡  ✧  ☁";display:block;margin:12px auto 0;color:#8b8cda;letter-spacing:10px;animation:roblox-cloud-drift 8s ease-in-out infinite alternate}
+body[data-theme="roblox"] .toolTop{position:relative;overflow:hidden}
+body[data-theme="roblox"] .toolTop:after{content:"✦";position:absolute;right:18px;top:12px;color:#ffacd1;font-size:22px;pointer-events:none;opacity:.8}
+body[data-theme="roblox"] hr{border-color:rgba(105,153,205,.22)}
+@media(max-width:480px){
+ #sigma-ai-dock{width:calc(100vw - 24px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 10px)!important;padding:8px 12px!important}
+ #sigma-ai-dock .ai-orb{width:32px;height:32px;flex-basis:32px}
+ body[data-theme="roblox"]{background-attachment:scroll!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #sigma-ai-dock .ai-prompt,body[data-theme="roblox"] .hero:after{animation:none!important}
+}
 </style>
 </head>
 <body class="beta-locked">
