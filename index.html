@@ -3086,10 +3086,14 @@ html body.ldm-mode #starved-lab-poster .poster-metal-patch,
 html body.ldm-mode #starved-lab-poster .poster-grit-specks{
  display:none!important;
 }
+/* Pausa efectos decorativos STARVED cuando la tarjeta está fuera de pantalla. */
+#starved-lab-poster.starved-poster-offscreen *,
+#starved-lab-poster.starved-poster-offscreen *::before,
+#starved-lab-poster.starved-poster-offscreen *::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){#starved-lab-poster *{animation:none!important;transition:none!important}}
 </style>
 
-
-<style id="starved-dark-entry-transition-v330">
+<style id="starved-dark-entry-transition-v331">
 #starved-entry-blackout{
  position:fixed;inset:0;z-index:999999;
  background:#000;opacity:0;visibility:hidden;
@@ -3145,7 +3149,7 @@ body.starved-dark-transition{overflow:hidden!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.30"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.30 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.31"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.31 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3170,7 +3174,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.30 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.30 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.31 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.31 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -3523,6 +3527,15 @@ window.sigmaContinueBeta=function(){
 
 const $=id=>document.getElementById(id);
 
+// Pausa animaciones de la tarjeta STARVED cuando no está visible.
+(function(){
+ const card=document.getElementById('starved-lab-poster');
+ if(!card||!('IntersectionObserver' in window))return;
+ const observer=new IntersectionObserver(entries=>{
+  card.classList.toggle('starved-poster-offscreen',!entries.some(entry=>entry.isIntersecting));
+ },{threshold:0.02});
+ observer.observe(card);
+})();
 // Selector manual de interfaz: recuerda la elección en este navegador.
 (function(){
  const btn=document.getElementById('layout-toggle');
@@ -4450,24 +4463,43 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  blackout.setAttribute('aria-hidden','true');
  document.body.appendChild(blackout);
  window.sigmaStartStarvedDarkEntry=function(openLab){
-  if(!enabled||document.body.classList.contains('ldm-mode')&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-   openLab();return;
-  }
-  if(blackout.classList.contains('is-active'))return;
+  if(!enabled){openLab();return;}
+  if(blackout.classList.contains('is-active')||document.body.classList.contains('starved-dark-transition'))return;
+  const card=document.getElementById('starved-lab-poster');
+  if(!card){openLab();return;}
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rect=card.getBoundingClientRect();
+  const original={position:card.style.position,top:card.style.top,left:card.style.left,width:card.style.width,height:card.style.height,margin:card.style.margin,zIndex:card.style.zIndex,transform:card.style.transform,transformOrigin:card.style.transformOrigin};
+  const restore=()=>{Object.keys(original).forEach(k=>card.style[k]=original[k]);};
   document.body.classList.add('starved-dark-transition');
-  blackout.classList.remove('is-revealing');
-  blackout.classList.add('is-active');
-  window.setTimeout(()=>{
-   openLab();
+  card.style.position='fixed';card.style.top=rect.top+'px';card.style.left=rect.left+'px';card.style.width=rect.width+'px';card.style.height=rect.height+'px';card.style.margin='0';card.style.zIndex='1000000';card.style.transformOrigin='top left';card.style.willChange='transform,filter';
+  const targetWidth=Math.min(window.innerWidth*.88,620);
+  const scale=Math.max(1,Math.min(targetWidth/Math.max(1,rect.width),2.35));
+  const dx=(window.innerWidth-rect.width*scale)/2-rect.left;
+  const dy=(window.innerHeight-rect.height*scale)/2-rect.top;
+  const finish=()=>{
+   restore();card.style.willChange='';
+   blackout.classList.remove('is-revealing');blackout.classList.add('is-active');
    window.setTimeout(()=>{
-    blackout.classList.remove('is-active');
-    blackout.classList.add('is-revealing');
+    openLab();
     window.setTimeout(()=>{
-     blackout.classList.remove('is-revealing');
-     document.body.classList.remove('starved-dark-transition');
-    },760);
-   },220);
-  },930);
+     blackout.classList.remove('is-active');blackout.classList.add('is-revealing');
+     window.setTimeout(()=>{blackout.classList.remove('is-revealing');document.body.classList.remove('starved-dark-transition');},760);
+    },180);
+   },reduce?20:760);
+  };
+  if(reduce){finish();return;}
+  const zoom=card.animate([{transform:'translate(0,0) scale(1)',filter:'brightness(1)'},{transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')',filter:'brightness(.72)'}],{duration:720,easing:'cubic-bezier(.2,.75,.25,1)',fill:'forwards'});
+  zoom.finished.then(()=>{
+   const shake=card.animate([
+    {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'},
+    {transform:'translate('+(dx-4)+'px,'+(dy+2)+'px) scale('+scale+')'},
+    {transform:'translate('+(dx+4)+'px,'+(dy-2)+'px) scale('+scale+')'},
+    {transform:'translate('+(dx-2)+'px,'+(dy+1)+'px) scale('+scale+')'},
+    {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'}
+   ],{duration:300,easing:'ease-in-out',fill:'forwards'});
+   return shake.finished;
+  }).then(finish).catch(()=>{restore();document.body.classList.remove('starved-dark-transition');finish();});
  };
 })();
 </script>
