@@ -2186,6 +2186,31 @@ body.starved-lab-mode #starved-lab-interior{isolation:isolate}
 @keyframes starvedFloorGlow{to{opacity:.3;transform:scaleX(.8)}}
 @media(prefers-reduced-motion:reduce){.starved-lab-furnace:after,.starved-lab-furnace .furnace-heat,.starved-lab-room:after{animation:none!important}}
 </style>
+<style id="starved-character-dialogue-style">
+#starved-lab-interior .starved-lab-content{align-content:start}
+#starved-lab-interior .starved-character-dialogue{grid-column:1/-1;position:relative;z-index:2;display:grid;grid-template-columns:minmax(105px,158px) minmax(0,1fr);gap:16px;align-items:center;min-height:158px;padding:13px 16px;border:1px solid #85534a;background:linear-gradient(110deg,#271719 0%,#171314 58%,#2a1718 100%);box-shadow:inset 0 0 24px #000b,0 8px 22px #0008;overflow:hidden}
+#starved-lab-interior .starved-character-dialogue:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(0deg,transparent 0 4px,#fff2 5px,transparent 6px)}
+#starved-lab-interior .starved-character-frame{position:relative;display:grid;place-items:center;height:142px;min-width:0;border:1px solid #74443e;background:radial-gradient(ellipse at 50% 65%,#a3312b66,transparent 68%),linear-gradient(180deg,#120e0f,#281719);box-shadow:inset 0 0 22px #000}
+#starved-lab-interior .starved-character-frame img{display:block;width:100%;height:100%;max-height:142px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 10px #b83c35aa);image-rendering:auto}
+#starved-lab-interior .starved-character-stamp{position:absolute;left:6px;top:6px;padding:3px 5px;background:#6e171b;color:#ffe8e2;border:1px solid #b95b52;font:800 8px ui-monospace,monospace;letter-spacing:1px}
+#starved-lab-interior .starved-dialogue-copy{position:relative;z-index:1;min-width:0}
+#starved-lab-interior .starved-dialogue-kicker{display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:#d37d71;font:800 10px ui-monospace,monospace;letter-spacing:2px}
+#starved-lab-interior .starved-dialogue-count{margin-left:auto;color:#bda9a2;letter-spacing:1px}
+#starved-lab-interior .starved-dialogue-text{min-height:52px;margin:9px 0 10px;color:#f1e4dc;font:600 clamp(14px,1.65vw,18px)/1.45 ui-monospace,monospace;text-shadow:0 2px 7px #000;overflow-wrap:anywhere}
+#starved-lab-interior .starved-dialogue-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#starved-lab-interior .starved-dialogue-controls button{min-height:34px;padding:7px 11px;border:1px solid #8b5147;border-radius:5px;background:linear-gradient(180deg,#59302c,#29191a);color:#f6e9df;font:800 10px ui-monospace,monospace;letter-spacing:.7px;cursor:pointer}
+#starved-lab-interior .starved-dialogue-controls button:hover{border-color:#e49a80;filter:brightness(1.12)}
+#starved-lab-interior .starved-dialogue-controls button:focus-visible{outline:2px solid #f4c08a;outline-offset:3px}
+#starved-lab-interior .starved-dialogue-note{color:#a58e87;font:9px ui-monospace,monospace;letter-spacing:.8px}
+@media(max-width:700px){
+ #starved-lab-interior .starved-character-dialogue{grid-template-columns:100px minmax(0,1fr);gap:10px;padding:10px}
+ #starved-lab-interior .starved-character-frame{height:124px}
+ #starved-lab-interior .starved-character-frame img{max-height:124px}
+ #starved-lab-interior .starved-dialogue-text{font-size:13px;min-height:68px}
+ #starved-lab-interior .starved-dialogue-controls button{font-size:9px;padding:7px 8px}
+}
+@media(prefers-reduced-motion:reduce){#starved-lab-interior .starved-character-frame img{filter:none}}
+</style>
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -2221,7 +2246,7 @@ body.starved-lab-mode #starved-lab-interior{isolation:isolate}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.14"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.14 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.15"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.15 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -2246,7 +2271,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.14 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.14 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.15 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.15 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -3145,6 +3170,18 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 <div id="starved-lab-interior" aria-hidden="true">
  <div class="starved-lab-head"><div><small>SIGMA FACILITY · SECTOR 07</small><h2>STARVED LAB</h2></div><button class="btn secondary" type="button" id="starved-lab-exit">✕ Salir</button></div>
  <div class="starved-lab-content">
+  <section class="starved-character-dialogue" aria-label="Diálogos de Starved">
+   <div class="starved-character-frame"><img src="2653371_dioxide350_starved-eggman.png" alt="Starved Eggman" loading="eager" decoding="async"><span class="starved-character-stamp">SUJETO 07</span></div>
+   <div class="starved-dialogue-copy">
+    <div class="starved-dialogue-kicker"><span>📡 TRANSMISIÓN · STARVED</span><span class="starved-dialogue-count" id="starved-dialogue-count">MENSAJE 1 / 30</span></div>
+    <p class="starved-dialogue-text" id="starved-dialogue-text" aria-live="polite">Vaya... alguien encontró la entrada. Qué curiosidad tan peligrosa.</p>
+    <div class="starved-dialogue-controls">
+     <button type="button" id="starved-dialogue-next">▶ SIGUIENTE DIÁLOGO</button>
+     <button type="button" id="starved-dialogue-mute" aria-pressed="false">🔊 SONIDO: ON</button>
+     <span class="starved-dialogue-note" id="starved-dialogue-note">VOZ DEL DISPOSITIVO + EFECTO</span>
+    </div>
+   </div>
+  </section>
   <div class="starved-lab-room" aria-label="Interior de laboratorio industrial"><div class="starved-lab-chains"></div><div class="starved-lab-sign">NO HAY SALIDA</div><div class="starved-lab-furnace" aria-label="Horno industrial con fuego y rejillas"><span class="furnace-pipe"></span><span class="furnace-heat"></span><span class="furnace-vent left"></span><span class="furnace-vent right"></span><span class="furnace-bolt"></span><span class="furnace-bolt"></span><span class="furnace-bolt"></span><span class="furnace-bolt"></span><span class="furnace-grate"></span></div><div class="starved-lab-table"></div></div>
   <div class="starved-lab-stations">
    <button class="starved-lab-station" data-tool="fmp"><strong>🎮 MESA FMM</strong><span>Editor de niveles, objetos y eventos.</span></button>
@@ -3161,15 +3198,69 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 <div id="starved-funky-frame" aria-hidden="true"><header><strong>🧩 FUNKIN TO FUNKY</strong><button class="btn secondary" type="button" id="starved-funky-back">← Volver al laboratorio</button><a class="btn" href="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a></header><iframe title="Funkin to Funky" src="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div>
 <script id="starved-lab-interactions">
 (()=>{const poster=document.getElementById('starved-lab-poster'),lab=document.getElementById('starved-lab-interior'),exit=document.getElementById('starved-lab-exit'),frame=document.getElementById('starved-funky-frame'),funky=document.getElementById('starved-open-funky');if(!poster||!lab||!exit||!frame)return;
+const dialogueText=document.getElementById('starved-dialogue-text'),dialogueCount=document.getElementById('starved-dialogue-count'),dialogueNext=document.getElementById('starved-dialogue-next'),dialogueMute=document.getElementById('starved-dialogue-mute');
+const dialogueLines=[
+"Vaya... alguien encontró la entrada. Qué curiosidad tan peligrosa.",
+"Bienvenido al sector siete. No esperábamos visitas.",
+"Ese zumbido no es una alarma. Es el laboratorio despertando.",
+"Las luces parpadean cuando alguien se acerca. Qué detalle tan atento.",
+"No te preocupes por las cadenas. Solo están aquí para mantener todo en su sitio.",
+"¿Viniste por respuestas? Aquí solemos guardar preguntas.",
+"La puerta se cerró sola. Interesante, ¿verdad?",
+"Cada máquina tiene una función. Algunas todavía no quieren explicarla.",
+"No hace falta correr. El pasillo no va a ninguna parte.",
+"He registrado tu presencia. El sistema también.",
+"¿Oíste eso? El horno siempre tiene algo que decir.",
+"No confundas silencio con tranquilidad.",
+"Este lugar fue construido para resistir mucho más que una visita.",
+"La pantalla está encendida. Eso significa que alguien te está mirando.",
+"Puedes revisar las estaciones. Solo no cambies los interruptores rojos.",
+"Los archivos están ordenados. Bueno... casi todos.",
+"No recuerdo haber invitado a nadie. Mi memoria es excelente.",
+"La temperatura subió. Tal vez el laboratorio está contento.",
+"El monitor acaba de mostrar tu nombre. Qué extraño.",
+"Cada clic queda registrado en algún rincón.",
+"¿Buscabas la salida? Yo también la estoy buscando.",
+"No te quedes quieto demasiado tiempo. Las cámaras se aburren.",
+"He preparado treinta mensajes. Espero que llegues hasta el final.",
+"El sector siete tiene reglas. La primera es escuchar.",
+"El sistema dice que todo funciona. El sistema suele exagerar.",
+"¿Te gusta la decoración? Las cadenas fueron idea del departamento de seguridad.",
+"Hay una estación libre. Tal vez encuentres algo útil.",
+"No apagues la luz principal... aunque ya está apagada.",
+"Una última cosa: no todos los sonidos vienen de las máquinas.",
+"Disfruta tu visita. La próxima vez, quizá el laboratorio hable primero."
+];
+let dialogueDeck=dialogueLines.slice().sort(()=>Math.random()-.5),dialogueIndex=0,dialogueMuted=false;
+const dialogueSfx=new Audio('sonic-error-sound.mp3');dialogueSfx.preload='auto';dialogueSfx.volume=.48;
+function stopDialogueSound(){if('speechSynthesis' in window)window.speechSynthesis.cancel();dialogueSfx.pause();dialogueSfx.currentTime=0;}
+function playNextDialogue(){
+ if(!dialogueText)return;
+ if(dialogueIndex>=dialogueDeck.length){dialogueDeck=dialogueLines.slice().sort(()=>Math.random()-.5);dialogueIndex=0;}
+ const line=dialogueDeck[dialogueIndex++];
+ dialogueText.textContent=line;
+ if(dialogueCount)dialogueCount.textContent='MENSAJE '+dialogueIndex+' / 30';
+ if(dialogueMuted)return;
+ dialogueSfx.currentTime=0;dialogueSfx.playbackRate=.94+Math.random()*.12;dialogueSfx.play().catch(()=>{});
+ if('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window){
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(line);utterance.lang='es-AR';utterance.rate=.9;utterance.pitch=.72;utterance.volume=.9;
+  const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>/^es[-_]AR/i.test(v.lang))||voices.find(v=>/^es/i.test(v.lang));if(voice)utterance.voice=voice;
+  window.speechSynthesis.speak(utterance);
+ }
+}
+if(dialogueNext)dialogueNext.addEventListener('click',playNextDialogue);
+if(dialogueMute)dialogueMute.addEventListener('click',()=>{dialogueMuted=!dialogueMuted;dialogueMute.setAttribute('aria-pressed',String(dialogueMuted));dialogueMute.textContent=dialogueMuted?'🔇 SONIDO: OFF':'🔊 SONIDO: ON';if(dialogueMuted)stopDialogueSound();});
 function enter(){
  window.sigmaLabModeActive=true;
  const bgAudio=document.getElementById('sonic-theme-audio');if(bgAudio){bgAudio.pause();bgAudio.currentTime=0;}
  document.querySelectorAll('audio').forEach(a=>{if(a!==bgAudio&&!a.closest('#starved-lab-interior,#starved-funky-frame'))a.pause();});
  document.body.classList.add('starved-lab-mode');
  poster.classList.add('starved-poster-launch');lab.classList.add('is-open');lab.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ playNextDialogue();
 }
 function leave(){
- lab.classList.remove('is-open');lab.setAttribute('aria-hidden','true');frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');
+ stopDialogueSound();lab.classList.remove('is-open');lab.setAttribute('aria-hidden','true');frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');
  document.body.classList.remove('starved-lab-mode');document.body.style.overflow='';poster.classList.remove('starved-poster-launch');
  window.sigmaLabModeActive=false;
  if(document.body.dataset.theme==='sonic'&&typeof window.sigmaMusicOnThemeChange==='function')window.sigmaMusicOnThemeChange('sonic');
