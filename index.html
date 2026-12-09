@@ -1940,6 +1940,42 @@ body.ldm-mode[data-theme="sand"]::before{opacity:.45}
 }
 </style>
 
+
+<style id="starved-face-top-layer-v38">
+/* La cara vive directamente en el cartel: no queda atrapada en el recorte del arte */
+#starved-lab-poster{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+#starved-lab-poster>.starved-poster-stamp{position:relative!important;z-index:12!important}
+#starved-lab-poster>.starved-poster-face-display{
+  display:block!important;
+  position:absolute!important;
+  z-index:10!important;
+  top:54px!important;
+  left:16px!important;
+  width:min(43%,270px)!important;
+  height:calc(100% - 70px)!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  image-rendering:pixelated!important;
+  filter:drop-shadow(0 7px 6px #000d)!important;
+  pointer-events:none!important;
+}
+#starved-lab-poster>.starved-poster-art{z-index:4!important}
+#starved-lab-poster>.starved-poster-side{z-index:11!important}
+#starved-lab-poster>.starved-poster-copy{z-index:13!important}
+#starved-lab-poster:after{z-index:14!important;pointer-events:none!important}
+@media(max-width:520px){
+ #starved-lab-poster>.starved-poster-face-display{
+   top:43px!important;left:8px!important;
+   width:46%!important;height:calc(100% - 55px)!important;
+ }
+}
+</style>
+
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -1975,7 +2011,7 @@ body.ldm-mode[data-theme="sand"]::before{opacity:.45}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 3.7"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.7 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 3.8"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.8 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -2000,7 +2036,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.7 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.7 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.8 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.8 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -2066,8 +2102,9 @@ window.sigmaContinueBeta=function(){
   <article class="card"><div class="icon">🧩</div><h3>Funkin to Funky</h3><p>Crea tus spritesheets aquí. Herramienta externa para preparar spritesheets para tus proyectos.</p><a class="btn" href="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:auto">Entra a Funkin to Funky ↗</a><span class="small" style="margin-top:10px;text-align:center">Mención honorífica: Abelitogamer</span></article>
   <article class="card starved-poster-card" id="starved-lab-poster" aria-label="Cartel del laboratorio Starved">
    <div class="starved-poster-stamp">ARCHIVO CLASIFICADO · SIGMA LAB</div>
+    <img class="starved-poster-face-display" src="SonicShowdown_StarvedIcon.webp?v=3.8" alt="Cara pixelada roja y negra de STARVED" loading="eager" decoding="async">
    <div class="starved-poster-art" aria-hidden="true">
-    <img class="face" src="SonicShowdown_StarvedIcon.webp" alt="Cara pixelada roja y negra de STARVED" loading="lazy" decoding="async">
+    
     <svg class="splatter" viewBox="0 0 520 330" preserveAspectRatio="none">
      <g fill="#690008" stroke="#a90d18" stroke-width="2">
       <path d="M170 65C190 42 218 52 232 71c10 15 0 24-16 20-20-4-28 13-40 4-12-8-18-17-6-30Z"/>
