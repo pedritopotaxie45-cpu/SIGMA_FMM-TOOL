@@ -1439,7 +1439,7 @@ $('optimal-run').onclick=async()=>{
   for(const n of ['scene.json','events.json','data.json'])if(!z.file(n))throw new Error('Falta '+n+'; el archivo no parece un .fmp válido.');
   const jsonNames=Object.keys(z.files).filter(n=>!z.files[n].dir&&/\.json$/i.test(n));
   const jsonTexts=[];
-  for(const name of jsonNames){try{const raw=await z.file(name).async('string');const compact=JSON.stringify(JSON.parse(raw));jsonTexts.push(compact);if(compact.length<raw.length){z.file(name,compact);jsonCount++}else jsonTexts.push(raw)}catch(e){try{jsonTexts.push(await z.file(name).async('string'))}catch(_){}}}
+  for(const name of jsonNames){try{const raw=await z.file(name).async('string');const compact=JSON.stringify(JSON.parse(raw));jsonTexts.push(raw);if(compact.length<raw.length){z.file(name,compact);jsonCount++}}catch(e){try{jsonTexts.push(await z.file(name).async('string'))}catch(_){}}}
   setProgress('optimal-progress','optimal-progress-label',25,'Analizando recursos');
   const mediaNames=Object.keys(z.files).filter(n=>!z.files[n].dir&&!/\.json$/i.test(n));
   let processed=0;
@@ -1465,11 +1465,17 @@ $('optimal-run').onclick=async()=>{
   }
   if(clean){
    const references=jsonTexts.join('\n').toLowerCase();
+   // FMM carga sprites por carpeta y audio por convención: no aparecen como nombres literales en los JSON.
+   const spriteDirs=new Set();
+   try{const sc=JSON.parse(await z.file('scene.json').async('string'));(sc.objects||[]).forEach(o=>{if(o&&typeof o.spr==='string'&&o.spr.trim())spriteDirs.add(('sprites/'+o.spr.replace(/^\/+|\/+$/g,'')+'/').toLowerCase())})}catch(_){}
    for(const name of mediaNames){
     const ext=(name.split('.').pop()||'').toLowerCase();
     if(!['png','jpg','jpeg','webp','gif','mp3','ogg','wav','m4a','mp4'].includes(ext))continue;
+    const lower=name.toLowerCase();
+    // Conserva audio y todos los cuadros de sprites para evitar romper animaciones o música.
+    if(['mp3','ogg','wav','m4a','mp4'].includes(ext)||[...spriteDirs].some(dir=>lower.startsWith(dir)))continue;
     const base=name.split('/').pop().toLowerCase(),stem=base.replace(/\.[^.]+$/,'');
-    if(!references.includes(base)&&!references.includes(stem)&&!references.includes(name.toLowerCase())){z.remove(name);removedCount++}
+    if(!references.includes(base)&&!references.includes(stem)&&!references.includes(lower)){z.remove(name);removedCount++}
    }
   }
   setProgress('optimal-progress','optimal-progress-label',78,'Incorporando sello OptiJuegos');
