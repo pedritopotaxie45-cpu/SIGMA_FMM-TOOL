@@ -2152,6 +2152,21 @@ body.ldm-mode[data-theme="sand"]::before{opacity:.45}
 @media(max-width:700px){.starved-lab-content{grid-template-columns:1fr;overflow:auto}.starved-lab-room{min-height:270px}.starved-lab-stations{grid-template-columns:1fr 1fr}.starved-lab-station{min-height:88px;padding:10px}}
 @media(prefers-reduced-motion:reduce){#starved-lab-interior{transition:none}#starved-lab-interior *{animation:none!important;transition:none!important}}
 </style>
+
+<style id="starved-lab-performance">
+body.starved-lab-mode{background:#090909!important}
+body.starved-lab-mode #sigma-heavy-world,
+body.starved-lab-mode .sonic-sky,
+body.starved-lab-mode .sonic-background,
+body.starved-lab-mode .sonic-landscape,
+body.starved-lab-mode .sonic-scenery,
+body.starved-lab-mode .sonic-flowers,
+body.starved-lab-mode .sonic-character,
+body.starved-lab-mode .sonic-clouds,
+body.starved-lab-mode .sonic-hills{display:none!important;visibility:hidden!important}
+body.starved-lab-mode *:not(#starved-lab-interior):not(#starved-lab-interior *):not(#starved-funky-frame):not(#starved-funky-frame *){animation-play-state:paused!important;transition:none!important}
+body.starved-lab-mode #starved-lab-interior{isolation:isolate}
+</style>
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -2187,7 +2202,7 @@ body.ldm-mode[data-theme="sand"]::before{opacity:.45}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.12"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.12 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.13"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.13 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -2212,7 +2227,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.12 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.12 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.13 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.13 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -3037,7 +3052,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
   audio.load();
  }
  async function play(){
-  if(!enabled||document.body.dataset.theme!=='sonic')return;
+  if(!enabled||document.body.dataset.theme!=='sonic'||window.sigmaLabModeActive)return;
   selectTrack(choice.value);
   audio.volume=Number(volume.value)/100;
   try{
@@ -3061,14 +3076,14 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
  choice.addEventListener('change',()=>{
   try{localStorage.setItem('sigma-sonic-track',choice.value)}catch(e){}
   selectTrack(choice.value);
-  if(enabled&&document.body.dataset.theme==='sonic')play();
+  if(enabled&&document.body.dataset.theme==='sonic'&&!window.sigmaLabModeActive)play();
  });
  window.sigmaMusicOnThemeChange=function(theme){
-  if(theme==='sonic'){if(enabled)play()}
+  if(theme==='sonic'){if(enabled&&!window.sigmaLabModeActive)play()}
   else audio.pause();
  };
  document.addEventListener('pointerdown',()=>{
-  if(enabled&&document.body.dataset.theme==='sonic'&&audio.paused)play();
+  if(enabled&&document.body.dataset.theme==='sonic'&&!window.sigmaLabModeActive&&audio.paused)play();
  },{passive:true});
  document.addEventListener('keydown',()=>{
   if(enabled&&document.body.dataset.theme==='sonic'&&audio.paused)play();
@@ -3127,8 +3142,19 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 <div id="starved-funky-frame" aria-hidden="true"><header><strong>🧩 FUNKIN TO FUNKY</strong><button class="btn secondary" type="button" id="starved-funky-back">← Volver al laboratorio</button><a class="btn" href="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a></header><iframe title="Funkin to Funky" src="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div>
 <script id="starved-lab-interactions">
 (()=>{const poster=document.getElementById('starved-lab-poster'),lab=document.getElementById('starved-lab-interior'),exit=document.getElementById('starved-lab-exit'),frame=document.getElementById('starved-funky-frame'),funky=document.getElementById('starved-open-funky');if(!poster||!lab||!exit||!frame)return;
-function enter(){poster.classList.add('starved-poster-launch');lab.classList.add('is-open');lab.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
-function leave(){lab.classList.remove('is-open');lab.setAttribute('aria-hidden','true');frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');document.body.style.overflow='';poster.classList.remove('starved-poster-launch');}
+function enter(){
+ window.sigmaLabModeActive=true;
+ const bgAudio=document.getElementById('sonic-theme-audio');if(bgAudio){bgAudio.pause();bgAudio.currentTime=0;}
+ document.querySelectorAll('audio').forEach(a=>{if(a!==bgAudio&&!a.closest('#starved-lab-interior,#starved-funky-frame'))a.pause();});
+ document.body.classList.add('starved-lab-mode');
+ poster.classList.add('starved-poster-launch');lab.classList.add('is-open');lab.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function leave(){
+ lab.classList.remove('is-open');lab.setAttribute('aria-hidden','true');frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');
+ document.body.classList.remove('starved-lab-mode');document.body.style.overflow='';poster.classList.remove('starved-poster-launch');
+ window.sigmaLabModeActive=false;
+ if(document.body.dataset.theme==='sonic'&&typeof window.sigmaMusicOnThemeChange==='function')window.sigmaMusicOnThemeChange('sonic');
+}
 poster.setAttribute('role','button');poster.setAttribute('tabindex','0');poster.setAttribute('aria-label','Entrar al laboratorio STARVED');poster.addEventListener('click',enter);poster.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter();}});
 exit.addEventListener('click',leave);
 lab.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{const name=b.getAttribute('data-tool');leave();if(typeof window.openTool==='function')window.openTool(name,b);}));
