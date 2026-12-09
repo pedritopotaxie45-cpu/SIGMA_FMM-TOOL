@@ -940,6 +940,14 @@ body.ldm-mode[data-theme="sonic"] #sonic-world:after{opacity:.72}
 .dorado-menu-card{position:relative;overflow:hidden;border:1px solid #d9aa45!important;background:linear-gradient(145deg,rgba(255,218,112,.13),rgba(36,24,7,.22))!important}.dorado-menu-card:before{content:"";position:absolute;inset:-60% 35%;background:linear-gradient(90deg,transparent,#ffe7a455,transparent);transform:rotate(28deg);animation:doradoShine 5s ease-in-out infinite;pointer-events:none}@keyframes doradoShine{0%,65%,100%{translate:-120% 0}35%{translate:120% 0}}.dorado-stage{display:flex;align-items:center;flex-direction:column;gap:12px;text-align:center;padding:24px}.dorado-squash{display:grid;place-items:center;width:min(76vw,420px);aspect-ratio:1;border:2px solid #d6a63c;border-radius:26px;padding:10px;background:radial-gradient(circle,#fff1b8,#6c4815);box-shadow:0 12px 40px #0005;cursor:pointer;touch-action:manipulation}.dorado-squash img{width:100%;height:100%;object-fit:contain;border-radius:16px;user-select:none;pointer-events:none}.dorado-squash.is-squashing img{animation:doradoSquash .42s cubic-bezier(.2,.8,.25,1)}@keyframes doradoSquash{0%{transform:scale(1,1)}22%{transform:scale(1.18,.48) translateY(16px)}42%{transform:scale(.92,1.12)}62%{transform:scale(1.08,.82)}80%{transform:scale(.97,1.04)}100%{transform:scale(1,1)}}.dorado-caption{letter-spacing:.18em;color:#e8bd59;text-shadow:0 2px 14px #b57b20}@media(prefers-reduced-motion:reduce){.dorado-menu-card:before{animation:none}.dorado-squash.is-squashing img{animation-duration:.12s}}
 
 .dorado-mode-toggle{min-width:210px;background:linear-gradient(135deg,#7650c9,#43258c)!important}.dorado-target{position:relative;width:min(76vw,420px);aspect-ratio:1}.dorado-target .dorado-squash{width:100%;height:100%}.dorado-target.arcade-mode .dorado-squash{cursor:crosshair}.dorado-impact{position:absolute;z-index:3;width:30px;height:30px;border:2px solid #fff1bd;border-radius:50%;background:radial-gradient(circle,#18110b 0 22%,#55402c 24% 43%,#17120d 47% 58%,#0000 62%);box-shadow:0 0 0 2px #302014,0 2px 8px #0009;transform:translate(-50%,-50%);pointer-events:none;animation:doradoImpact .22s ease-out both}.dorado-impact:after{content:"";position:absolute;inset:7px;border:1px solid #d8b77d;border-radius:50%;opacity:.55}@keyframes doradoImpact{from{scale:1.55;opacity:.35}to{scale:1;opacity:1}}.dorado-target.arcade-mode .dorado-squash.is-squashing img{animation:none}
+
+/* Dorado Gamer: tarjeta secreta compacta, sólida y oculta hasta desbloquear */
+#dorado-secret-card{width:100%;max-width:190px;min-height:0;padding:12px;margin:10px auto 0;grid-column:1/-1;justify-self:center;background:linear-gradient(145deg,#3b2b12,#21190e)!important;border:1px solid #d6a63c!important;box-shadow:0 8px 22px #0008,0 0 12px #d6a63c22!important;opacity:1!important;backdrop-filter:none!important}
+#dorado-secret-card .icon{width:34px;height:34px;margin:0 0 8px;border-radius:10px;font-size:18px;flex:0 0 34px}
+#dorado-secret-card h3{font-size:14px;margin:0 0 5px;color:#ffe5a0}
+#dorado-secret-card p{font-size:11px;line-height:1.35;margin:0 0 9px;color:#e2d1a8}
+#dorado-secret-card .btn{font-size:11px;padding:8px 11px;min-height:34px}
+#dorado-secret-card.hidden{display:none!important}
 </style>
 </head>
 <body class="beta-locked">
@@ -954,7 +962,7 @@ body.ldm-mode[data-theme="sonic"] #sonic-world:after{opacity:.72}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 2.9"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 2.9 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 3.0"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.0 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -979,7 +987,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 2.9 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 2.9 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.0 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.0 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -1040,9 +1048,8 @@ window.sigmaContinueBeta=function(){
   <article class="card"><div class="icon">🎤</div><h3>Generador de charts por Voices</h3><p>Detectá entradas vocales y generá un chart Psych Engine con cinco dificultades.</p><button class="btn" onclick="openTool('generate-chart',this)">Generar chart</button></article>
   <article class="card"><div class="icon">🎧</div><h3>Juntar canciones</h3><p>Mezclá Inst, Voice Player y Voice Enemy para que suenen al mismo tiempo. Ajustá volumen e inicio de cada pista.</p><button class="btn" onclick="openTool('audio',this)">Mezclar audio</button></article>
   <article class="card"><div class="icon">🧩</div><h3>Funkin to Funky</h3><p>Crea tus spritesheets aquí. Herramienta externa para preparar spritesheets para tus proyectos.</p><a class="btn" href="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:auto">Entra a Funkin to Funky ↗</a><span class="small" style="margin-top:10px;text-align:center">Mención honorífica: Abelitogamer</span></article>
+  <article class="card dorado-menu-card hidden" id="dorado-secret-card"><div class="icon" style="background:linear-gradient(135deg,#fff1a8,#c58b20);color:#4a2d00">🌟</div><h3>Dorado Gamer</h3><p>Un rincón secreto para el caos dorado. Entrá y probá el aplastón.</p><button class="btn" type="button" onclick="openTool('dorado-gamer',this)">Entrar</button></article>
  </div>
-
-  <article class="card dorado-menu-card"><div class="icon" style="background:linear-gradient(135deg,#fff1a8,#c58b20);color:#4a2d00">🌟</div><h3>Dorado Gamer</h3><p>Un rincón secreto para el caos dorado. Entrá y probá el aplastón.</p><button class="btn" type="button" onclick="openTool('dorado-gamer',this)">Entrar</button></article>
  <div class="panel hidden" id="among-easter"><h3>Easter egg secreto</h3><p class="hint">¡Tocá el peluche para activar los dos sonidos y la animación de aplastamiento!</p><div class="plush-easter"><button class="plush-trigger" id="among-btn" onclick="amongReport()" aria-label="Activar easter egg"><img src="easter-plush.png" alt="Peluche rojo de Among Us con gorra y uniforme"></button><div class="plush-copy"><strong>PELUCHE REPORTADOR</strong><p class="hint">Incluye el sonido del peluche y el efecto de revelación de rol. Cada toque reproduce ambos efectos.</p><span id="among-status" class="small" aria-live="polite">Esperando que lo toques…</span></div></div></div>
  <div class="panel"><h3>Antes de empezar</h3><p class="hint">Usá copias de seguridad. La fusión de charts necesita archivos del mismo formato y una sincronización compatible. La mezcla de audio exporta un WAV estéreo.</p></div>
 </section>
@@ -1206,7 +1213,7 @@ window.sigmaContinueBeta=function(){
  <div class="panel"><h3>2. Sello OptiJuegos</h3><p class="hint">Se intenta descargar una imagen pública del perfil de OptiJuegos e incorporarla al paquete como recurso y objeto de escena. La estructura de objetos puede variar entre versiones de Funky Maker; probá siempre la copia exportada.</p><p class="small">La imagen se incorpora desde una URL pública. Si el servidor impide la descarga desde el navegador, la optimización seguirá y te avisará.</p></div>
 </section>
 </main>
-<footer>SIGMA FMM TOOL · Beta 2.9 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
+<footer>SIGMA FMM TOOL · Beta 3.0 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
@@ -1523,6 +1530,7 @@ const plushSound=new Audio('plush-button.mp3');const roleSound=new Audio('among-
   if(taps>=5){
    taps=0;
    button.classList.add('unlocked');
+   const doradoSecret=$('dorado-secret-card');if(doradoSecret)doradoSecret.classList.remove('hidden');
    // Sonido de reporte al revelar el Among Us (gesto del usuario).
    try{roleSound.pause();roleSound.currentTime=0;const sound=roleSound.play();if(sound&&sound.catch)sound.catch(()=>{})}catch(_){}
    if(toast){toast.textContent='🚨 ¡SECRETO DESBLOQUEADO!';toast.classList.add('show');clearTimeout(window.sigmaAmongToastTimer);window.sigmaAmongToastTimer=setTimeout(()=>toast.classList.remove('show'),4200)}
