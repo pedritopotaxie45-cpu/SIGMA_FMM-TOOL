@@ -4645,7 +4645,7 @@ $('fmp-file').addEventListener('change',async e=>{
   else{fmpAudioFileName='';audioStatus.textContent='Este .fmp no incluye música'}
   fmpEditingAction=null;fmpEditingProps=null;if($('fmp-cancel-edit'))$('fmp-cancel-edit').hidden=true;$('fmp-add').textContent='＋ Agregar evento en el cursor';
   fmpPlayhead=0;fmpLoopStart=0;fmpLoopEnd=Math.max(10,...nextEvents.events.map(ev=>(Number(ev.time)||0)+2));fmpLoopEnabled=false;
-  fmpFilename=f.name.replace(/\.(fmp|zip)$/i,'')+'_SIGMA.fmp';$('fmp-editor').classList.remove('hidden');renderFmp();
+  fmpFilename=f.name.replace(/\.(fmp|zip)$/i,'')+'_SIGMA.fmp';$('fmp-editor').classList.remove('hidden');const eventSelect=$('fmp-event-type');if(eventSelect.options.length&&fmpEventCatalog.length)eventSelect.value=fmpEventCatalog[0].type;renderFmp();renderFmpEventFields();
   setProgress('fmp-progress','fmp-progress-label',100,'Nivel cargado');
   status('fmp-status','Nivel abierto: '+nextScene.objects.length+' objetos y '+nextEvents.events.length+' eventos. SIGMA no corrigió automáticamente ningún dato.','good');
  }catch(err){
@@ -4731,9 +4731,11 @@ $('fmp-loop-end').addEventListener('change',e=>{fmpLoopEnd=Math.max(fmpLoopStart
 $('fmp-loop-enabled').addEventListener('change',e=>{fmpLoopEnabled=e.target.checked;renderFmpTimeline()});
 function fmpResetActionEditor(){
  fmpEditingAction=null;fmpEditingProps=null;
- const add=$('fmp-add'),cancel=$('fmp-cancel-edit');
+ const add=$('fmp-add'),cancel=$('fmp-cancel-edit'),sel=$('fmp-event-type');
  if(add)add.textContent='＋ Agregar evento en el cursor';
  if(cancel)cancel.hidden=true;
+ if(sel&&fmpEventCatalog.length&&!fmpEventCatalog.some(x=>x.type===sel.value))sel.value=fmpEventCatalog[0].type;
+ renderFmpEventFields();
 }
 function fmpLoadAction(ev,index){
  const action=ev&&Array.isArray(ev.actions)?ev.actions[index]:null;if(!action||typeof action!=='object')return;
@@ -4799,15 +4801,21 @@ $('fmp-add').onclick=()=>{
  const props={};
  for(const input of $('fmp-event-fields').querySelectorAll('[data-fmp-prop]')){
   const key=input.dataset.fmpProp;let value;
-  if(input.type==='checkbox')value=input.checked;else if(input.type==='number')value=Number(input.value);else value=input.value;
+  if(input.type==='checkbox')value=input.checked;else if(input.type==='number'||key==='object')value=Number(input.value);else value=input.value;
   if(input.dataset.fmpJson==='1'){try{value=JSON.parse(input.value)}catch(_){status('fmp-status','El campo '+fmpFieldLabel(key)+' necesita JSON válido.','warn');return}}
   if(input.type==='number'&&!Number.isFinite(value)){status('fmp-status','Revisá el valor de '+fmpFieldLabel(key)+'.','warn');return}
   if(key==='object'&&(!Number.isInteger(value)||value<0||value>=fmpScene.objects.length)){
    const oldValue=fmpEditingAction&&fmpEditingAction.action.props?Number(fmpEditingAction.action.props.object):NaN;
    if(!Number.isFinite(oldValue)||oldValue!==value){status('fmp-status','Seleccioná un objeto válido.','warn');return}
   }
-  if(key.startsWith('color_')&&(value<0||value>255)){status('fmp-status','Los canales de color deben estar entre 0 y 255.','warn');return}
-  if(type==='ObjectOpacitySet'&&key==='value'&&(value<0||value>1)){status('fmp-status','La opacidad debe estar entre 0 y 1 (0% a 100%).','warn');return}
+  if(key.startsWith('color_')&&(value<0||value>255)){
+   const oldColor=fmpEditingAction&&fmpEditingAction.action.props?fmpEditingAction.action.props[key]:undefined;
+   if(oldColor!==value){status('fmp-status','Los canales de color deben estar entre 0 y 255.','warn');return}
+  }
+  if(type==='ObjectOpacitySet'&&key==='value'&&(value<0||value>1)){
+   const oldOpacity=fmpEditingAction&&fmpEditingAction.action.props?fmpEditingAction.action.props[key]:undefined;
+   if(oldOpacity!==value){status('fmp-status','La opacidad debe estar entre 0 y 1 (0% a 100%).','warn');return}
+  }
   props[key]=value;
  }
  if(fmpEditingAction){
@@ -5965,7 +5973,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   restoring=true;
   try{
    var state=JSON.parse(history[next]);
-   fmpScene=state.scene;fmpEvents=state.events;historyIndex=next;
+   fmpScene=state.scene;fmpEvents=state.events;historyIndex=next;fmpResetActionEditor();
    renderFmp();
    status('fmp-status',next===0?'Se restauró el estado inicial del nivel.':'Historial restaurado. Revisá los cambios antes de exportar.','good');
   }catch(e){status('fmp-status','No se pudo restaurar el historial: '+e.message,'warn')}
