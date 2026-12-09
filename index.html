@@ -3980,8 +3980,11 @@ window.sigmaContinueBeta=function(){
  </div>
  <div class="panel">
   <h3>Rendimiento</h3>
-  <p class="hint">Low Detail Mode reduce efectos visuales y animaciones para aligerar la interfaz. No comprime ni reduce la calidad de tus imágenes o archivos.</p>
-  <button class="btn secondary" id="ldm-toggle" type="button" aria-label="Activar Low Detail Mode" aria-pressed="false" title="Reduce efectos gráficos para mejorar el rendimiento">⚡ LDM: OFF</button>
+  <p class="hint">Elegí el límite de actualización de las partículas: 60 FPS para mayor fluidez o 30 FPS para ahorrar recursos. Low Detail Mode también reduce efectos visuales y animaciones.</p>
+  <div class="toolbar">
+   <button class="btn secondary" id="sigma-fps-toggle" type="button" aria-label="Cambiar límite de FPS de partículas" aria-pressed="false" title="Alternar entre 30 y 60 FPS">🎞️ FPS: 30</button>
+   <button class="btn secondary" id="ldm-toggle" type="button" aria-label="Activar Low Detail Mode" aria-pressed="false" title="Reduce efectos gráficos para mejorar el rendimiento">⚡ LDM: OFF</button>
+  </div>
  </div>
  <div class="panel">
   <h3>Diseño de pantalla</h3>
@@ -4238,8 +4241,22 @@ window.sigmaContinueBeta=function(){
  const canvas=document.getElementById('sigma-particle-canvas'),toggle=document.getElementById('sigma-particles-toggle');
  if(!canvas||!toggle)return;
  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
- const key='sigma-particles-enabled',reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const key='sigma-particles-enabled',fpsKey='sigma-particles-fps',reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fpsToggle=document.getElementById('sigma-fps-toggle');
+ let targetFPS=30;try{targetFPS=localStorage.getItem(fpsKey)==='60'?60:30}catch(e){}
  let enabled=false,raf=0,w=0,h=0,dpr=1,lastFrame=0,particles=[],bursts=[],pointer={x:-9999,y:-9999,active:false};
+ function updateFpsButton(){
+  if(!fpsToggle)return;
+  fpsToggle.textContent='🎞️ FPS: '+targetFPS;
+  fpsToggle.setAttribute('aria-pressed',String(targetFPS===60));
+  fpsToggle.setAttribute('aria-label','Cambiar límite de FPS de partículas. Actual: '+targetFPS);
+ }
+ if(fpsToggle)fpsToggle.addEventListener('click',()=>{
+  targetFPS=targetFPS===30?60:30;
+  try{localStorage.setItem(fpsKey,String(targetFPS))}catch(e){}
+  updateFpsButton();lastFrame=0;
+ });
+ updateFpsButton();
  function resize(){
   dpr=Math.min(window.devicePixelRatio||1,1.25);w=window.innerWidth;h=window.innerHeight;
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -4248,7 +4265,7 @@ window.sigmaContinueBeta=function(){
  }
  function draw(now){
   if(!enabled||document.hidden||document.body.classList.contains('ldm-mode')||reduced){raf=0;lastFrame=0;return}
-  if(now-lastFrame<1000/30){raf=requestAnimationFrame(draw);return}
+  if(now-lastFrame<1000/targetFPS){raf=requestAnimationFrame(draw);return}
   lastFrame=now;
   ctx.clearRect(0,0,w,h);const accent=getComputedStyle(document.body).getPropertyValue('--cyan').trim()||'#50d9ed';
   for(let i=0;i<particles.length;i++){
