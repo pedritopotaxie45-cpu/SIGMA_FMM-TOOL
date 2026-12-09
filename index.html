@@ -3351,7 +3351,7 @@ body.starved-dark-transition{overflow:hidden!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.31"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.31 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.32"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.32 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3376,7 +3376,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.31 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.31 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.32 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.32 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -3675,7 +3675,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool"><div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2></div><div class="panel"><div class="eyebrow">ANÁLISIS INTELIGENTE DE NIVELES</div><h3>Subí tu archivo y lo analizaremos</h3><p class="hint">Seleccioná un archivo .fmp. SIGMA revisará su estructura y te dará un diagnóstico con recomendaciones.</p><div class="field"><label for="sigma-ai-file">Archivo de nivel (.fmp)</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,application/zip"></div><button class="btn" id="sigma-ai-run" type="button">🔍 Analizar nivel</button><div class="status" id="sigma-ai-status" role="status" aria-live="polite">Esperando un archivo…</div><div id="sigma-ai-results" class="hidden" aria-live="polite"></div><p class="small">Privacidad: el archivo se analiza en este dispositivo y no se carga a un servidor. Diagnóstico automático, no garantía de compatibilidad.</p></div></section>
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
-<footer>SIGMA FMM TOOL · Beta 3.6 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
+<footer>SIGMA FMM TOOL · Beta 3.32 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
@@ -4331,11 +4331,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
    <div class="starved-dialogue-copy">
     <div class="starved-dialogue-kicker"><span>★ STARVED · TRANSMISIÓN DEL SECTOR 07</span><span class="starved-dialogue-count" id="starved-dialogue-count">ENTRADA</span></div>
     <p class="starved-dialogue-text" id="starved-dialogue-text" aria-live="polite">Vaya... alguien encontró la entrada. Qué curiosidad tan peligrosa.</p>
-    <div class="starved-dialogue-controls">
-     <button type="button" id="starved-dialogue-next">▶ SIGUIENTE</button>
-     <button type="button" id="starved-dialogue-mute" aria-pressed="false">🔊 TEXTO: ON</button>
-     <span class="starved-dialogue-note" id="starved-dialogue-note">TEXTO RETRO · SIN VOZ</span>
-    </div>
+    <div class="starved-dialogue-caption" aria-hidden="true">LECTURA AUTOMÁTICA · TRANSMISIÓN DEL SECTOR 07</div>
    </div>
    <div class="starved-lab-character" aria-label="Starved Eggman en la esquina del diálogo"><img src="2653371_dioxide350_starved-eggman.png" alt="Starved Eggman" loading="eager" decoding="async"><span class="starved-lab-character-tag">STARVED</span></div>
   </section>
@@ -4459,7 +4455,37 @@ const entryLines=[
 "¡Oh! ¡Un invitado! Quédate cerca. No quiero que te pierdas... todavía.",
 "Entrada confirmada. Puedes respirar tranquilo. El permiso para salir es otro asunto.",
 "Je, je... sabía que alguien encontraría este lugar. No sabía que sería tan curioso.",
-"★ SECTOR 07 ACTIVADO. Starved te da la bienvenida. Intenta no decepcionarme."
+"★ SECTOR 07 ACTIVADO. Starved te da la bienvenida. Intenta no decepcionarme.",
+"El sensor acaba de registrar tu presencia. Qué puntualidad tan sospechosa.",
+"Ah, la puerta volvió a abrirse. Empiezo a pensar que te gusta este sitio.",
+"Bienvenido otra vez... aunque no recuerdo haberte dado permiso para sentirte cómodo.",
+"El Sector 07 estaba demasiado silencioso. Gracias por corregirlo.",
+"Una nueva firma en el registro. Tu visita ya tiene su propia página.",
+"Adelante, no te quedes en el umbral. La curiosidad se disfruta desde dentro.",
+"Las luces se encendieron solas cuando llegaste. Qué detalle tan atento.",
+"Vaya, el sistema te reconoce. Yo todavía estoy decidiendo qué pensar de ti.",
+"Escuché tus pasos antes de que aparecieras. El suelo es un excelente chismoso.",
+"¡Qué alegría! Una visita que no viene en una caja de mantenimiento.",
+"El laboratorio te da la bienvenida. Yo también... por ahora.",
+"Acércate al panel. No muerde. Bueno, no debería.",
+"Tu llegada quedó guardada en tres registros distintos. Me gusta la organización.",
+"Justo estaba pensando en compañía. El universo tiene un sentido del humor curioso.",
+"No te preocupes por las alarmas. Son muy dramáticas.",
+"El generador está despierto, las cámaras también y ahora yo. ¡Qué día!",
+"Otro visitante para mi colección de conversaciones inesperadas.",
+"El pasillo está despejado. El ambiente, en cambio, sigue siendo cuestionable.",
+"Veo que encontraste la entrada secreta. No era tan secreta, al parecer.",
+"Tu credencial no existe, pero el sistema te dejó pasar. Tendré que hablar con él.",
+"Quédate un momento. Tengo demasiadas preguntas y muy poco público.",
+"El reloj se detuvo otra vez justo cuando llegaste. Casi parece una bienvenida.",
+"El Sector 07 registra actividad. Por fin una señal interesante.",
+"¡Ahí estás! El silencio empezaba a resultar bastante aburrido.",
+"Puedes explorar, pero no prometo que todas las respuestas te gusten.",
+"Qué curioso visitante. Hasta las cámaras parecen seguirte con atención.",
+"Una puerta abierta, una luz encendida y una visita inesperada. Mi combinación favorita.",
+"El laboratorio está listo para recibirte. Yo también estoy listo para hablar.",
+"Tu entrada fue discreta. Mi entusiasmo, lamentablemente, no.",
+"Bienvenido al lugar donde cada pasillo tiene una historia y ninguna termina en el folleto."
 ];
 const exitLines=[
 "¿Ya te marchas? Qué descortés. Ni siquiera terminamos nuestra pequeña charla.",
@@ -4470,10 +4496,40 @@ const exitLines=[
 "Adiós, visitante. No mires atrás. Bueno... puedes mirar una vez.",
 "El pasillo te espera. Yo también... cuando decidas regresar.",
 "★ DESPEDIDA CONFIRMADA. Tu expediente queda abierto. Qué conveniente.",
-"Vuelve cuando quieras. Prometo tener una bienvenida todavía más... memorable."
+"Vuelve cuando quieras. Prometo tener una bienvenida todavía más... memorable.",
+"¿Ya terminó el recorrido? Ni siquiera llegamos a la parte interesante.",
+"La puerta se cierra, pero el registro conserva tu visita. Qué memoria tan útil.",
+"Vuelve cuando quieras. El silencio se vuelve insoportable sin alguien que lo interrumpa.",
+"Una salida elegante. Casi me convences de que no tenías prisa.",
+"El Sector 07 te despide. Yo todavía tengo preguntas pendientes.",
+"Adiós por ahora. Dejaré una luz encendida por si cambias de idea.",
+"Tu expediente queda archivado... en la carpeta de visitas interesantes.",
+"El pasillo vuelve a quedarse vacío. Qué poco le dura la diversión a este lugar.",
+"¿Eso es todo? Bueno, no voy a perseguir una conversación que ya terminó.",
+"Gracias por la visita. El laboratorio agradece cualquier distracción.",
+"Salida confirmada. El sistema ya está preparando una bienvenida para tu regreso.",
+"Me habría gustado enseñarte otro sector. La próxima vez, quizá.",
+"Vete tranquilo. Las cámaras recordarán el camino por ti.",
+"Qué despedida tan rápida. Tendré que preparar mejores historias.",
+"El generador baja la intensidad. Parece que también notó tu ausencia.",
+"Tu visita termina aquí, pero el archivo no se cierra.",
+"Adiós, visitante. No olvides dónde encontraste esta puerta.",
+"El ascensor está listo. Intenta no perderte en el camino de vuelta.",
+"El laboratorio vuelve a su rutina. No es lo mismo sin tus pasos.",
+"Registro actualizado: visitante curioso, despedida prematura.",
+"Nos vemos pronto. Tengo la sospecha de que volverás a mirar este lugar.",
+"Las luces del pasillo te acompañan hasta la salida. Qué amables se han puesto.",
+"Te dejo marchar. Hoy estoy de buen humor; no lo conviertas en costumbre.",
+"El Sector 07 cierra tu sesión. La mía continúa, naturalmente.",
+"Tu sombra ya cruzó la puerta. La mía se queda vigilando el laboratorio.",
+"Adiós. La próxima vez quizá tenga una sorpresa preparada en la recepción.",
+"El sistema confirma que te has ido. Yo digo que esto fue solo una pausa.",
+"Qué lástima, justo estaba por contarte un secreto del generador.",
+"Puerta cerrada. Conversación archivada. Curiosidad todavía encendida.",
+"Vuelve pronto. Prometo que el laboratorio seguirá siendo igual de extraño."
 ];
 function shuffleDialogues(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-let dialogueDeck=shuffleDialogues(dialogueLines),dialogueIndex=0,dialogueMuted=false,dialogueClosing=false,typeTimer=null,closeFallback=null,voiceContext=null,droneNodes=[];
+let dialogueDeck=shuffleDialogues(dialogueLines),dialogueIndex=0,dialogueMuted=false,dialogueClosing=false,typeTimer=null,closeFallback=null,speechGuard=null,voiceContext=null,droneNodes=[];
 function clearTyping(){if(typeTimer){clearInterval(typeTimer);typeTimer=null;}}
 function typeLine(line){
  if(!dialogueText)return;
@@ -4496,8 +4552,8 @@ function playRetroBlip(){
   const osc=ctx.createOscillator(),gain=ctx.createGain();
   osc.type='square';osc.frequency.value=185+Math.random()*55;
   gain.gain.setValueAtTime(.0001,ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.038,ctx.currentTime+.004);
-  gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.038);
+  gain.gain.exponentialRampToValueAtTime(.072,ctx.currentTime+.004);
+  gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.045);
   osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.03);
  }catch(e){}
 }
@@ -4530,13 +4586,43 @@ function stopVoiceDrone(){
 }
 function stopDialogueSound(){
  clearTyping();
- 
+ if(speechGuard){clearTimeout(speechGuard);speechGuard=null;}
+ if('speechSynthesis' in window){try{window.speechSynthesis.cancel();}catch(e){}}
  stopVoiceDrone();
  if(closeFallback){clearTimeout(closeFallback);closeFallback=null;}
 }
 function speakLine(line,onDone){
-  // Solo texto escrito y sonido de tipeo; voz sintetizada desactivada.
-  if(onDone)setTimeout(onDone,850);
+  let finished=false;
+  const finish=()=>{
+   if(finished)return;finished=true;
+   if(speechGuard){clearTimeout(speechGuard);speechGuard=null;}
+   if(onDone)onDone();
+  };
+  if(!('speechSynthesis' in window)||typeof window.SpeechSynthesisUtterance!=='function'){
+   speechGuard=setTimeout(finish,Math.min(9000,Math.max(2600,line.length*62)));
+   return;
+  }
+  try{
+   window.speechSynthesis.cancel();
+   const utterance=new SpeechSynthesisUtterance(line);
+   utterance.lang='es-AR';
+   utterance.rate=.9;
+   utterance.pitch=.72;
+   utterance.volume=1;
+   const voices=window.speechSynthesis.getVoices();
+   const spanish=voices.find(v=>/^es-AR/i.test(v.lang))||voices.find(v=>/^es/i.test(v.lang));
+   if(spanish)utterance.voice=spanish;
+   utterance.onend=finish;
+   utterance.onerror=event=>{
+    if(event&&['canceled','interrupted'].includes(event.error))return;
+    finish();
+   };
+   window.speechSynthesis.speak(utterance);
+   /* Respaldo por si el motor de voz del navegador queda detenido. */
+   speechGuard=setTimeout(()=>{try{window.speechSynthesis.cancel();}catch(e){}finish();},13000);
+  }catch(e){
+   speechGuard=setTimeout(finish,Math.min(9000,Math.max(2600,line.length*62)));
+  }
  }
  function showDialogue(line,label,speak=true,onDone){
  if(dialogueCount)dialogueCount.textContent=label;
@@ -4544,9 +4630,17 @@ function speakLine(line,onDone){
  if(speak&&!dialogueMuted)speakLine(line,onDone);
  else if(onDone)setTimeout(onDone,850);
 }
+let lastEntryIndex=-1,lastExitIndex=-1;
+function pickRandomDialogue(pool,lastIndex){
+ if(pool.length<2)return {line:pool[0]||'',index:0};
+ let index=Math.floor(Math.random()*pool.length);
+ if(index===lastIndex)index=(index+1+Math.floor(Math.random()*(pool.length-1)))%pool.length;
+ return {line:pool[index],index};
+}
 function playEntryDialogue(){
- const line=entryLines[Math.floor(Math.random()*entryLines.length)];
- showDialogue(line,'★ ENTRADA',true);
+ const pool=entryLines.concat(dialogueLines);
+ const picked=pickRandomDialogue(pool,lastEntryIndex);lastEntryIndex=picked.index;
+ showDialogue(picked.line,'★ ENTRADA',true);
 }
 function playNextDialogue(){
  if(!dialogueText||dialogueClosing)return;
@@ -4564,9 +4658,9 @@ function farewellDialogue(){
  dialogueClosing=true;
  if(dialogueNext)dialogueNext.disabled=true;
  if(exit)exit.disabled=true;
- const line=exitLines[Math.floor(Math.random()*exitLines.length)];
- showDialogue(line,'★ DESPEDIDA',true,finishLeave);
- if(!dialogueMuted)closeFallback=setTimeout(finishLeave,6500);
+ const picked=pickRandomDialogue(exitLines,lastExitIndex);lastExitIndex=picked.index;
+ showDialogue(picked.line,'★ DESPEDIDA',true,finishLeave);
+ if(!dialogueMuted)closeFallback=setTimeout(finishLeave,14500);
 }
 let starvedFadeTimer=null;
 function fadeStarvedAudio(target,duration,onComplete){
@@ -4781,4 +4875,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  renameZip.addEventListener('click',async()=>{const rows=makeRenameRows();if(!rows.length)return;if(typeof JSZip==='undefined'){renameStatus.textContent='No se pudo cargar el creador ZIP.';return;}renameZip.disabled=true;renameStatus.textContent='Creando ZIP...';try{const zip=new JSZip();for(const row of rows)zip.file(row.out,row.file);const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:4}});downloadBlob(blob,'renamed-assets.zip');renameStatus.textContent='ZIP listo · '+rows.length+' archivos renombrados.';}catch(e){renameStatus.textContent='No se pudo crear ZIP: '+e.message;}finally{renameZip.disabled=false;}});
 })();
 </script>
+
+<style id="starved-auto-dialogue-style">
+#starved-lab-interior .starved-character-dialogue{min-height:158px!important;padding-bottom:12px!important}
+#starved-lab-interior .starved-dialogue-text{margin-bottom:0!important;min-height:76px}
+#starved-lab-interior .starved-dialogue-caption{position:relative;z-index:2;margin-top:10px;color:#b99b89;font:800 9px/1.35 ui-monospace,monospace;letter-spacing:1.25px;text-shadow:0 1px 4px #000}
+#starved-lab-interior .starved-dialogue-controls{display:none!important}
+@media(max-width:700px){
+ #starved-lab-interior .starved-character-dialogue{min-height:154px!important}
+ #starved-lab-interior .starved-dialogue-caption{font-size:8px;letter-spacing:.7px}
+}
+</style>
 </body></html>
