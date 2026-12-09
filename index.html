@@ -1591,6 +1591,48 @@ body[data-theme="roblox"] hr{border-color:rgba(105,153,205,.22)}
 @media(prefers-reduced-motion:reduce){
  #sigma-ai-dock .ai-prompt,body[data-theme="roblox"] .hero:after{animation:none!important}
 }
+
+/* SONIC VISUAL FIX · cascadas ancladas a la roca y césped sin bloques */
+body[data-theme="sonic"] #sonic-world .sonic-mountains{
+ height:var(--sigma-sonic-mountain,57%)!important;
+}
+/* Los porcentajes se calculan dentro de .sonic-mountains, por eso cada caída
+   empieza sobre la ladera y termina justo en la superficie del agua. */
+body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-a{
+ top:40%!important;bottom:3.5%!important;height:auto!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-b{
+ top:47%!important;bottom:3.5%!important;height:auto!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-c{
+ top:35%!important;bottom:3.5%!important;height:auto!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-water-plane{
+ z-index:3!important;
+}
+/* Césped continuo: se elimina la repetición vertical que formaba rectángulos. */
+body[data-theme="sonic"] #sonic-world .sonic-grass-surface{
+ background:
+  radial-gradient(ellipse at 14% 8%,#e2ff8a88 0 4%,transparent 38%),
+  radial-gradient(ellipse at 76% 12%,#d5ff7180 0 5%,transparent 42%),
+  linear-gradient(180deg,#caff68 0%,#91e442 24%,var(--sigma-sonic-grass,#48bd2e) 66%,#16812b 100%)!important;
+ box-shadow:0 -5px 12px #c7ff5b44,0 -2px 0 #e3ff87;
+}
+/* Pequeños matojos integrados en el borde, sin grandes manchas verdes. */
+body[data-theme="sonic"] #sonic-world .sonic-ground-soil:before{
+ top:-18%!important;height:25%!important;opacity:.82;
+ filter:blur(.7px) drop-shadow(0 3px 0 #174b17)!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-grass-blades{
+ opacity:.78!important;
+}
+@media(max-width:600px){
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-a{top:40%!important;bottom:3.5%!important}
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-b{top:47%!important;bottom:3.5%!important}
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-c{top:35%!important;bottom:3.5%!important}
+ body[data-theme="sonic"] #sonic-world .sonic-ground-soil:before{top:-18%!important;height:25%!important}
+}
+
 </style>
 </head>
 <body class="beta-locked">
