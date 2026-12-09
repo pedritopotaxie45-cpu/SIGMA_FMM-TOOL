@@ -3351,7 +3351,7 @@ body.starved-dark-transition{overflow:hidden!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.40"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.40 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.41"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.41 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3376,7 +3376,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.40 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.40 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.41 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.41 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -3502,6 +3502,7 @@ window.sigmaContinueBeta=function(){
     <span class="poster-ldm-hide poster-grit-specks" aria-hidden="true"></span>
   </article>
   <article class="card dorado-menu-card hidden" id="dorado-secret-card"><div class="icon" style="background:linear-gradient(135deg,#fff1a8,#c58b20);color:#4a2d00">🌟</div><h3>Dorado Gamer</h3><p>Un rincón secreto para el caos dorado. Entrá y probá el aplastón.</p><button class="btn" type="button" onclick="openTool('dorado-gamer',this)">Entrar</button></article>
+  <article class="card sigma-credits-menu-card"><div class="icon" style="background:linear-gradient(135deg,#8e7bff,#50d9ed)">🏆</div><h3>Créditos</h3><p>Conocé a quienes están detrás de SIGMA FMM TOOL y sus invitados especiales.</p><button class="btn" type="button" onclick="window.sigmaOpenCredits()">Ver créditos</button></article>
  </div>
  <div class="panel hidden" id="among-easter"><h3>Easter egg secreto</h3><p class="hint">¡Tocá el peluche para activar los dos sonidos y la animación de aplastamiento!</p><div class="plush-easter"><button class="plush-trigger" id="among-btn" onclick="amongReport()" aria-label="Activar easter egg"><img src="easter-plush.png" alt="Peluche rojo de Among Us con gorra y uniforme"></button><div class="plush-copy"><strong>PELUCHE REPORTADOR</strong><p class="hint">Incluye el sonido del peluche y el efecto de revelación de rol. Cada toque reproduce ambos efectos.</p><span id="among-status" class="small" aria-live="polite">Esperando que lo toques…</span></div></div></div>
  <div class="panel"><h3>Antes de empezar</h3><p class="hint">Usá copias de seguridad. La fusión de charts necesita archivos del mismo formato y una sincronización compatible. La mezcla de audio exporta un WAV estéreo.</p></div>
@@ -3674,8 +3675,9 @@ window.sigmaContinueBeta=function(){
 </section>
 <section id="tool-sigma-ai" class="tool"><div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2></div><div class="panel"><div class="eyebrow">ANÁLISIS INTELIGENTE DE NIVELES</div><h3>Subí tu archivo y lo analizaremos</h3><p class="hint">Seleccioná un archivo .fmp. SIGMA revisará su estructura y te dará un diagnóstico con recomendaciones.</p><div class="field"><label for="sigma-ai-file">Archivo de nivel (.fmp)</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,application/zip"></div><button class="btn" id="sigma-ai-run" type="button">🔍 Analizar nivel</button><div class="status" id="sigma-ai-status" role="status" aria-live="polite">Esperando un archivo…</div><div id="sigma-ai-results" class="hidden" aria-live="polite"></div><p class="small">Privacidad: el archivo se analiza en este dispositivo y no se carga a un servidor. Diagnóstico automático, no garantía de compatibilidad.</p></div></section>
 
-<section id="sigma-credits" aria-labelledby="sigma-credits-title">
- <div class="sigma-credits-panel">
+<section id="sigma-credits" aria-labelledby="sigma-credits-title" aria-hidden="true" onclick="if(event.target===this)window.sigmaCloseCredits()">
+ <div class="sigma-credits-panel" role="dialog" aria-modal="true" aria-labelledby="sigma-credits-title">
+  <button class="sigma-credits-close" type="button" onclick="window.sigmaCloseCredits()" aria-label="Cerrar créditos">✕</button>
   <div class="sigma-credits-heading">
    <div class="eyebrow">LAS PERSONAS Y MEMES DETRÁS DEL CAOS</div>
    <h2 id="sigma-credits-title">Créditos y agradecimientos</h2>
@@ -3716,7 +3718,7 @@ window.sigmaContinueBeta=function(){
 
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
-<footer>SIGMA FMM TOOL · Beta 3.40 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador</footer>
+<footer>SIGMA FMM TOOL · Beta 3.41 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
@@ -4809,5 +4811,36 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 #sigma-credits .sigma-credits-panel .sigma-credits-team{position:relative;z-index:1}
 @media(max-width:560px){#sigma-credits .sigma-credits-panel{padding:19px 13px;border-radius:17px}}
 </style>
+
+<style id="sigma-credits-modal-style">
+#sigma-credits{display:none;position:fixed;inset:0;z-index:1000005;margin:0;padding:18px;align-items:center;justify-content:center;background:#050713d9;backdrop-filter:blur(10px);border:0}
+#sigma-credits.is-open{display:flex}
+#sigma-credits .sigma-credits-panel{width:min(900px,100%);max-height:min(90vh,900px);overflow:auto;margin:0;padding:28px 22px 22px}
+#sigma-credits .sigma-credits-close{position:sticky;top:0;float:right;z-index:5;width:38px;height:38px;margin:-10px -8px 0 12px;border:1px solid #69749a;border-radius:11px;background:#252d4a;color:#fff;font-size:17px;font-weight:900;cursor:pointer}
+.sigma-credits-menu-card .icon{box-shadow:0 0 24px #8e7bff44}
+@media(max-width:560px){#sigma-credits{padding:10px}#sigma-credits .sigma-credits-panel{max-height:94vh;padding:22px 13px 18px}}
+</style>
+<script id="sigma-credits-modal-controller">
+(function(){
+ const panel=document.getElementById('sigma-credits');
+ if(!panel||panel.dataset.controllerReady)return;
+ panel.dataset.controllerReady='true';
+ window.sigmaOpenCredits=function(){
+  panel.classList.add('is-open');
+  panel.setAttribute('aria-hidden','false');
+  document.body.dataset.sigmaCreditsPreviousOverflow=document.body.style.overflow||'';
+  document.body.style.overflow='hidden';
+  const close=panel.querySelector('.sigma-credits-close');
+  if(close)close.focus();
+ };
+ window.sigmaCloseCredits=function(){
+  panel.classList.remove('is-open');
+  panel.setAttribute('aria-hidden','true');
+  document.body.style.overflow=document.body.dataset.sigmaCreditsPreviousOverflow||'';
+  delete document.body.dataset.sigmaCreditsPreviousOverflow;
+ };
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('is-open'))window.sigmaCloseCredits();});
+})();
+</script>
 
 </body></html>
