@@ -934,6 +934,43 @@ body.ldm-mode[data-theme="sonic"] #sonic-world:after{opacity:.72}
  body[data-theme="sonic"] .btn{transition:none!important}
 }
 
+
+/* Mundos animados exclusivos para los temas de alto consumo */
+#sigma-heavy-world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .7s ease;contain:strict}
+body[data-theme="matrix"] #sigma-heavy-world,body[data-theme="nebula"] #sigma-heavy-world,body[data-theme="gta"] #sigma-heavy-world,body[data-theme="sonic"] #sigma-heavy-world,body[data-theme="aurora"] #sigma-heavy-world,body[data-theme="volcanic"] #sigma-heavy-world,body[data-theme="cyberpunk"] #sigma-heavy-world,body[data-theme="galaxy"] #sigma-heavy-world,body[data-theme="inferno"] #sigma-heavy-world,body[data-theme="toxic"] #sigma-heavy-world,body[data-theme="dreamwave"] #sigma-heavy-world{opacity:1}
+#sigma-heavy-world span{position:absolute;display:block}
+.scene-clouds{left:-12%;top:12%;width:124%;height:34%;opacity:.42;background:radial-gradient(ellipse at 12% 55%,var(--scene-cloud) 0 7%,transparent 7.5%),radial-gradient(ellipse at 34% 35%,var(--scene-cloud) 0 10%,transparent 10.5%),radial-gradient(ellipse at 61% 60%,var(--scene-cloud) 0 8%,transparent 8.5%),radial-gradient(ellipse at 84% 30%,var(--scene-cloud) 0 11%,transparent 11.5%);filter:blur(5px);animation:sceneCloudDrift 48s linear infinite}
+@keyframes sceneCloudDrift{to{transform:translateX(9%)}}
+.scene-hills{left:-8%;right:-8%;bottom:-7%;height:34%;background:linear-gradient(165deg,transparent 0 18%,var(--scene-hill) 18.5% 100%);clip-path:polygon(0 48%,12% 22%,24% 46%,39% 12%,53% 48%,68% 18%,82% 44%,100% 10%,100% 100%,0 100%);opacity:.38;animation:sceneHillFloat 18s ease-in-out infinite alternate}
+@keyframes sceneHillFloat{to{transform:translateX(2%) translateY(-3%)}}
+.scene-trees{left:-2%;right:-2%;bottom:0;height:28%;opacity:.5;background:radial-gradient(ellipse at 5% 100%,var(--scene-tree) 0 7%,transparent 7.5%),radial-gradient(ellipse at 15% 100%,var(--scene-tree) 0 10%,transparent 10.5%),radial-gradient(ellipse at 28% 100%,var(--scene-tree) 0 8%,transparent 8.5%),radial-gradient(ellipse at 43% 100%,var(--scene-tree) 0 11%,transparent 11.5%),radial-gradient(ellipse at 59% 100%,var(--scene-tree) 0 9%,transparent 9.5%),radial-gradient(ellipse at 76% 100%,var(--scene-tree) 0 12%,transparent 12.5%),radial-gradient(ellipse at 94% 100%,var(--scene-tree) 0 10%,transparent 10.5%);filter:drop-shadow(0 -8px 15px var(--scene-glow));animation:sceneTreeSway 7s ease-in-out infinite alternate}
+@keyframes sceneTreeSway{to{transform:skewX(1.2deg) translateY(-5px)}}
+.scene-orbs{inset:0;background:radial-gradient(circle at 18% 28%,var(--scene-glow) 0 2px,transparent 4px),radial-gradient(circle at 72% 19%,var(--scene-glow) 0 3px,transparent 6px),radial-gradient(circle at 88% 58%,var(--scene-glow) 0 2px,transparent 5px),radial-gradient(circle at 42% 72%,var(--scene-glow) 0 2px,transparent 5px);background-size:220px 190px;animation:sceneSparkle 8s ease-in-out infinite alternate}
+@keyframes sceneSparkle{to{opacity:.35;transform:translateY(-16px)}}
+.scene-ribbons{inset:0;background:linear-gradient(115deg,transparent 25%,var(--scene-glow) 48%,transparent 68%);opacity:.12;transform:translateX(-100%);animation:sceneRibbon 16s ease-in-out infinite}
+@keyframes sceneRibbon{55%,100%{transform:translateX(100%)}}
+.scene-city{left:0;right:0;bottom:0;height:30%;opacity:.55;background:linear-gradient(to top,var(--scene-tree) 0 75%,transparent 76%);clip-path:polygon(0 42%,5% 42%,5% 18%,10% 18%,10% 55%,16% 55%,16% 5%,23% 5%,23% 48%,29% 48%,29% 26%,36% 26%,36% 60%,43% 60%,43% 12%,50% 12%,50% 52%,58% 52%,58% 20%,66% 20%,66% 62%,73% 62%,73% 0,81% 0,81% 48%,89% 48%,89% 16%,95% 16%,95% 55%,100% 55%,100% 100%,0 100%);animation:sceneCityGlow 5s ease-in-out infinite alternate}
+@keyframes sceneCityGlow{to{filter:brightness(1.5)}}
+.scene-rain{inset:0;opacity:.24;background:repeating-linear-gradient(105deg,transparent 0 44px,var(--scene-glow) 45px 47px,transparent 48px 90px);mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 85%,transparent);animation:sceneRain 1.4s linear infinite}
+@keyframes sceneRain{to{background-position:0 90px}}
+body[data-theme="matrix"]{--scene-cloud:transparent;--scene-hill:#073d20;--scene-tree:#0a351d;--scene-glow:#4cff8b}
+body[data-theme="nebula"]{--scene-cloud:#7d68ff;--scene-hill:#25205d;--scene-tree:#171b48;--scene-glow:#69eaff}
+body[data-theme="gta"]{--scene-cloud:#ffb1d4;--scene-hill:#24384c;--scene-tree:#101d31;--scene-glow:#ff72b7}
+body[data-theme="sonic"]{--scene-cloud:#e7f8ff;--scene-hill:#2674b7;--scene-tree:#187a38;--scene-glow:#ffe36a}
+body[data-theme="aurora"]{--scene-cloud:#9effd8;--scene-hill:#0c4948;--scene-tree:#062d31;--scene-glow:#7dffd8}
+body[data-theme="volcanic"]{--scene-cloud:#ff8b4d;--scene-hill:#501d20;--scene-tree:#260f19;--scene-glow:#ffad45}
+body[data-theme="cyberpunk"]{--scene-cloud:#ff53dc;--scene-hill:#241344;--scene-tree:#140d2d;--scene-glow:#00efff}
+body[data-theme="galaxy"]{--scene-cloud:#9b81ff;--scene-hill:#1a2458;--scene-tree:#10183d;--scene-glow:#a8a1ff}
+body[data-theme="inferno"]{--scene-cloud:#ff8a55;--scene-hill:#60201c;--scene-tree:#301017;--scene-glow:#ffd06c}
+body[data-theme="toxic"]{--scene-cloud:#baff55;--scene-hill:#174b2a;--scene-tree:#0a301b;--scene-glow:#b5ff46}
+body[data-theme="dreamwave"]{--scene-cloud:#ffb4e4;--scene-hill:#3c2869;--scene-tree:#241b4d;--scene-glow:#75eaff}
+body[data-theme="matrix"] .scene-rain,body[data-theme="cyberpunk"] .scene-rain{display:block}
+body:not([data-theme="matrix"]):not([data-theme="cyberpunk"]) .scene-rain{display:none}
+body[data-theme="gta"] .scene-city,body[data-theme="cyberpunk"] .scene-city{display:block}
+body:not([data-theme="gta"]):not([data-theme="cyberpunk"]) .scene-city{display:none}
+body[data-theme="sonic"] .scene-trees,body[data-theme="toxic"] .scene-trees,body[data-theme="aurora"] .scene-trees{opacity:.72}
+body.ldm-mode #sigma-heavy-world{display:none!important}
+@media(prefers-reduced-motion:reduce){#sigma-heavy-world span{animation:none!important;transform:none!important}}
 </style>
 
 <style>
@@ -972,6 +1009,7 @@ body.ldm-mode[data-theme="cyberpunk"],body.ldm-mode[data-theme="galaxy"],body.ld
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
+<div id="sigma-heavy-world" aria-hidden="true"><span class="scene-clouds"></span><span class="scene-hills"></span><span class="scene-trees"></span><span class="scene-orbs"></span><span class="scene-ribbons"></span><span class="scene-city"></span><span class="scene-rain"></span></div>
 
 <div id="nebula-atmosphere" aria-hidden="true"><span class="nebula-orb orb-a"></span><span class="nebula-orb orb-b"></span><span class="nebula-orb orb-c"></span><span class="nebula-orbit orbit-a"></span><span class="nebula-orbit orbit-b"></span></div>
 <div id="matrix-rain" aria-hidden="true"><span class="matrix-code">0101011010010110</span><span class="matrix-code">1011010011100101</span><span class="matrix-code">0010111010101101</span><span class="matrix-code">1100101011010011</span><span class="matrix-code">0110100111011010</span><span class="matrix-code">1001011010011101</span><span class="matrix-code">1010010110100110</span><span class="matrix-code">0101101001110101</span><span class="matrix-code">1101010010111010</span><span class="matrix-code">0011010110101101</span><span class="matrix-code">1011100101010011</span><span class="matrix-code">0110011010110101</span><span class="matrix-code">1001101011010010</span><span class="matrix-code">0100111010011011</span><span class="matrix-code">1110010101101001</span><span class="matrix-code">0011011010010110</span><span class="matrix-code">1010110011101001</span><span class="matrix-code">0111001011010010</span><span class="matrix-code">1100101101001011</span><span class="matrix-code">0010110101110010</span><span class="matrix-code">1011001010110101</span><span class="matrix-code">0101011100101101</span></div><div id="sonic-world" aria-hidden="true"><span class="sonic-cloud c1"></span><span class="sonic-cloud c2"></span><div class="sonic-mountains"><span class="sonic-mountain peak-a"></span><span class="sonic-mountain peak-b"></span><span class="sonic-mountain peak-c"></span><span class="sonic-waterfall fall-a"></span><span class="sonic-waterfall fall-b"></span><span class="sonic-waterfall fall-c"></span></div><div class="sonic-flowers" aria-hidden="true"><i class="flower f1"></i><i class="flower f2"></i><i class="flower f3"></i><i class="flower f4"></i><i class="flower f5"></i><i class="flower f6"></i><i class="flower f7"></i><i class="flower f8"></i><i class="flower f9"></i><i class="flower f10"></i><i class="flower f11"></i><i class="flower f12"></i></div><img class="sonic-character sonic-main" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-sonic.webp" alt=""><img class="sonic-character sonic-tails" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-tails.webp" alt=""></div><div id="gta6-atmosphere" aria-hidden="true"><div class="gta-city-haze"></div><div class="gta-skyline gta-skyline-back"></div><div class="gta-skyline gta-skyline-front"></div><div class="gta-road"><i></i><i></i><i></i></div><div class="gta-palm gta-palm-left"></div><div class="gta-palm gta-palm-right"></div></div><div id="sunset-clouds" aria-hidden="true"><span class="sunset-cloud cloud-a"></span><span class="sunset-cloud cloud-b"></span><span class="sunset-cloud cloud-c"></span></div><div id="gta6-sun" aria-hidden="true"></div><div id="aurora-atmosphere" aria-hidden="true"></div><div id="volcanic-atmosphere" aria-hidden="true">
@@ -982,7 +1020,7 @@ body.ldm-mode[data-theme="cyberpunk"],body.ldm-mode[data-theme="galaxy"],body.ld
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 3.1"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.1 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 3.2"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.2 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -1007,7 +1045,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.1 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.1 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.2 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.2 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -1235,7 +1273,7 @@ window.sigmaContinueBeta=function(){
  <div class="panel"><h3>2. Sello OptiJuegos</h3><p class="hint">Se intenta descargar una imagen pública del perfil de OptiJuegos e incorporarla al paquete como recurso y objeto de escena. La estructura de objetos puede variar entre versiones de Funky Maker; probá siempre la copia exportada.</p><p class="small">La imagen se incorpora desde una URL pública. Si el servidor impide la descarga desde el navegador, la optimización seguirá y te avisará.</p></div>
 </section>
 </main>
-<footer>SIGMA FMM TOOL · Beta 3.1 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
+<footer>SIGMA FMM TOOL · Beta 3.2 · Hecho por GPT y Sigma_boy · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
