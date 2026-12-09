@@ -29,6 +29,8 @@ body[data-theme="sunset"]{--bg:#1b1020;--panel:#2c1930;--panel2:#45223d;--line:#
 body[data-theme="matrix"]{--bg:#07140b;--panel:#102417;--panel2:#193522;--line:#2d6540;--accent:#39e66b;--cyan:#a5ffb5}
 body[data-theme="ice"]{--bg:#091725;--panel:#13283b;--panel2:#1c3a52;--line:#37627b;--accent:#69bfff;--cyan:#a8f0ff}
 body[data-theme="rose"]{--bg:#1b101b;--panel:#2b192d;--panel2:#40213f;--line:#70456d;--accent:#ff79c6;--cyan:#ffc1e5}
+body[data-theme="storm"]{--bg:#080e19;--panel:#101a2a;--panel2:#17263b;--line:#344b68;--text:#edf5ff;--muted:#aebed2;--accent:#8cb8e8;--cyan:#d3eaff;--good:#8de0cf;--warn:#e5c98a;background:linear-gradient(180deg,#080e19,#101d30 55%,#0a1422)}
+
 #theme-bar-picker{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:#050713d9;backdrop-filter:blur(12px)}#theme-bar-picker.open{display:flex}.theme-bar-card{width:min(560px,100%)}
 .picker-card{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 25px 80px #0009}
 .picker-card h2{margin:0 0 6px}.picker-card .hint{margin-bottom:14px}
@@ -45,6 +47,45 @@ body[data-theme="rose"]{--bg:#1b101b;--panel:#2b192d;--panel2:#40213f;--line:#70
 @keyframes sectionGlitch{0%{opacity:0;transform:translateX(-5px);filter:hue-rotate(80deg)}30%{transform:translateX(5px)}60%{transform:translateX(-2px);filter:hue-rotate(-50deg)}100%{opacity:1;transform:none;filter:none}}
 @media(max-width:560px){.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-card{padding:17px}}
 
+
+/* TORMENTA: lluvia intensa, nubes densas y relámpagos ocasionales */
+.world-storm{background:linear-gradient(180deg,#070d18 0%,#121f31 42%,#263a50 70%,#0a1421 100%)}
+.world-storm .storm-clouds{position:absolute;left:-12%;top:-17%;width:124%;height:69%;pointer-events:none;background:
+ radial-gradient(ellipse at 15% 56%,#17263b 0 18%,transparent 39%),
+ radial-gradient(ellipse at 32% 36%,#0a1425 0 22%,transparent 43%),
+ radial-gradient(ellipse at 54% 49%,#1d3047 0 20%,transparent 43%),
+ radial-gradient(ellipse at 77% 34%,#0a1425 0 22%,transparent 45%),
+ radial-gradient(ellipse at 91% 59%,#1b2c41 0 19%,transparent 39%);
+ filter:blur(13px);opacity:.98;animation:stormCloudDrift 25s ease-in-out infinite alternate}
+.world-storm .storm-clouds-back{top:-28%;left:-18%;opacity:.72;transform:scale(1.16);filter:blur(22px);animation:stormCloudDriftBack 36s ease-in-out infinite alternate}
+@keyframes stormCloudDrift{from{transform:translate3d(-1%,0,0)}to{transform:translate3d(3%,2%,0)}}
+@keyframes stormCloudDriftBack{from{transform:translate3d(2%,0,0) scale(1.16)}to{transform:translate3d(-3%,3%,0) scale(1.16)}}
+.world-storm .storm-horizon{position:absolute;left:-5%;right:-5%;bottom:-1%;height:29%;background:linear-gradient(180deg,#24384c 0%,#101c2b 35%,#070e18 100%);clip-path:polygon(0 34%,12% 18%,24% 30%,37% 4%,50% 28%,66% 13%,81% 34%,91% 16%,100% 29%,100% 100%,0 100%);opacity:.94}
+.world-storm .storm-horizon:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 8%,#a8c5df18 8.2% 8.5%,transparent 8.8% 12%);opacity:.65}
+.world-storm .storm-rain{position:absolute;z-index:4;inset:-28% -15%;pointer-events:none;opacity:.52;background:repeating-linear-gradient(106deg,transparent 0 8px,#d8eaffa8 9px,transparent 10px 24px);background-size:100% 100%;animation:stormRainFall .42s linear infinite}
+.world-storm .storm-rain:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(103deg,transparent 0 19px,#a8c9eb88 20px,transparent 21px 43px);opacity:.55;animation:stormRainFall .68s linear infinite}
+@keyframes stormRainFall{from{transform:translate3d(-9px,-22px,0)}to{transform:translate3d(15px,70px,0)}}
+.world-storm .storm-bolt{position:absolute;z-index:5;top:4%;left:28%;width:clamp(42px,7vw,92px);height:48%;opacity:0;pointer-events:none;background:linear-gradient(180deg,#f8fcff,#b8d9ff 68%,#fff);clip-path:polygon(53% 0,100% 0,66% 37%,91% 37%,22% 100%,39% 52%,8% 52%);filter:drop-shadow(0 0 10px #d8eaff) drop-shadow(0 0 28px #7fb8ff);animation:stormBoltFlash 16s linear infinite}
+.world-storm .storm-bolt-b{left:68%;top:1%;width:clamp(28px,5vw,65px);height:35%;transform:scaleX(-1) rotate(9deg);animation-delay:-8s}
+@keyframes stormBoltFlash{0%,31%,32.5%,33.4%,34%,100%{opacity:0}31.2%,31.7%,32.1%{opacity:.95}32.3%,33%,33.7%{opacity:.05}}
+.world-storm .storm-lightning-flash{position:absolute;z-index:6;inset:0;pointer-events:none;background:#f5f9ff;opacity:0;animation:stormWhiteFlash 16s linear infinite}
+@keyframes stormWhiteFlash{0%,31%,32.5%,33.4%,34%,100%{opacity:0}31.2%,31.7%,32.1%{opacity:.88}32.3%,33%,33.7%{opacity:.12}}
+.world-storm .storm-mist{position:absolute;z-index:3;left:-15%;right:-15%;bottom:17%;height:24%;pointer-events:none;background:radial-gradient(ellipse at 20% 60%,#b5d4ed25,transparent 43%),radial-gradient(ellipse at 72% 45%,#c6def025,transparent 48%);filter:blur(12px);animation:stormMistMove 17s ease-in-out infinite alternate}
+@keyframes stormMistMove{from{transform:translateX(-2%)}to{transform:translateX(3%)}}
+body[data-theme="storm"] .wrap,body[data-theme="storm"] footer{position:relative;z-index:2}
+body[data-theme="storm"] header{background:#0b1424dd;border-color:#43566d;box-shadow:0 6px 30px #0005}
+body[data-theme="storm"] .card{background:linear-gradient(145deg,#1b2a40f5,#101a29f5);border-color:#4a617b;box-shadow:0 16px 38px #02081299,inset 0 1px #d4e9ff14}
+body[data-theme="storm"] .panel{background:linear-gradient(145deg,#1b2b40f2,#0d1726f2);border-color:#425b76}
+body[data-theme="storm"] .btn{background:linear-gradient(110deg,#47698d,#789fc4);color:#f7fbff;box-shadow:0 7px 20px #86bce433}
+body[data-theme="storm"] .btn.secondary{background:#1c3048;border-color:#58718e;color:#e8f3ff}
+body[data-theme="storm"] .logo{border-color:#9dc9f2;box-shadow:0 0 20px #9dc9f255}
+body[data-theme="storm"] .hero h2{text-shadow:0 0 22px #8eb7df55}
+@media(max-width:600px){.world-storm .storm-rain{opacity:.34}.world-storm .storm-clouds{filter:blur(9px)}.world-storm .storm-horizon{height:24%}.world-storm .storm-bolt{height:38%}}
+@media(prefers-reduced-motion:reduce){
+ .world-storm .storm-clouds,.world-storm .storm-rain,.world-storm .storm-rain:after,
+ .world-storm .storm-bolt,.world-storm .storm-lightning-flash,.world-storm .storm-mist{animation:none!important}
+ .world-storm .storm-bolt,.world-storm .storm-lightning-flash{display:none!important}
+}
 
 /* GTA 6: ciudad nocturna optimizada para fluidez */
 body[data-theme="gta"]{--bg:#100d1d;--panel:#1b1830;--panel2:#29213d;--line:#69445f;--text:#fff8f0;--muted:#d0bfd0;--accent:#ff4fa3;--cyan:#42e8e5;--good:#8df59a;--warn:#ffd166;background:linear-gradient(135deg,#100d1d,#20102b 48%,#10283a)}
@@ -1000,10 +1041,10 @@ body.ldm-mode[data-theme="sonic"] #sonic-world:after{opacity:.72}
 
 /* Escenarios exclusivos: cada tema pesado tiene una composición propia */
 #sigma-heavy-world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .7s ease;contain:strict}
-body[data-theme="matrix"] #sigma-heavy-world,body[data-theme="nebula"] #sigma-heavy-world,body[data-theme="gta"] #sigma-heavy-world,body[data-theme="sonic"] #sigma-heavy-world,body[data-theme="aurora"] #sigma-heavy-world,body[data-theme="volcanic"] #sigma-heavy-world,body[data-theme="cyberpunk"] #sigma-heavy-world,body[data-theme="galaxy"] #sigma-heavy-world,body[data-theme="inferno"] #sigma-heavy-world,body[data-theme="toxic"] #sigma-heavy-world,body[data-theme="dreamwave"] #sigma-heavy-world{opacity:1}
+body[data-theme="matrix"] #sigma-heavy-world,body[data-theme="nebula"] #sigma-heavy-world,body[data-theme="gta"] #sigma-heavy-world,body[data-theme="sonic"] #sigma-heavy-world,body[data-theme="aurora"] #sigma-heavy-world,body[data-theme="volcanic"] #sigma-heavy-world,body[data-theme="cyberpunk"] #sigma-heavy-world,body[data-theme="galaxy"] #sigma-heavy-world,body[data-theme="inferno"] #sigma-heavy-world,body[data-theme="toxic"] #sigma-heavy-world,body[data-theme="dreamwave"] #sigma-heavy-world,body[data-theme="storm"] #sigma-heavy-world{opacity:1}
 #sigma-heavy-world .world-scene{display:none;position:absolute;inset:0;overflow:hidden}
 #sigma-heavy-world i{position:absolute;display:block;font-style:normal}
-body[data-theme="matrix"] .world-matrix,body[data-theme="nebula"] .world-nebula,body[data-theme="gta"] .world-gta,body[data-theme="sonic"] .world-sonic,body[data-theme="aurora"] .world-aurora,body[data-theme="volcanic"] .world-volcanic,body[data-theme="cyberpunk"] .world-cyberpunk,body[data-theme="galaxy"] .world-galaxy,body[data-theme="inferno"] .world-inferno,body[data-theme="toxic"] .world-toxic,body[data-theme="dreamwave"] .world-dreamwave{display:block}
+body[data-theme="matrix"] .world-matrix,body[data-theme="nebula"] .world-nebula,body[data-theme="gta"] .world-gta,body[data-theme="sonic"] .world-sonic,body[data-theme="aurora"] .world-aurora,body[data-theme="volcanic"] .world-volcanic,body[data-theme="cyberpunk"] .world-cyberpunk,body[data-theme="galaxy"] .world-galaxy,body[data-theme="inferno"] .world-inferno,body[data-theme="toxic"] .world-toxic,body[data-theme="dreamwave"] .world-dreamwave,body[data-theme="storm"] .world-storm{display:block}
 body.ldm-mode #sigma-heavy-world{display:none!important}
 
 /* MATRIX: terminal verde, columnas de datos y suelo digital */
@@ -3802,6 +3843,12 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
  <div class="world-scene world-inferno"><i class="inferno-cliff"></i><i class="inferno-cliff right"></i><i class="inferno-fissure"></i><i class="inferno-fissure two"></i><i class="inferno-river"></i></div>
  <div class="world-scene world-toxic"><i class="toxic-fog"></i><i class="toxic-pool"></i><i class="toxic-bubble b1"></i><i class="toxic-bubble b2"></i><i class="toxic-bubble b3"></i><i class="toxic-mushroom"></i><i class="toxic-mushroom two"></i></div>
  <div class="world-scene world-dreamwave"><i class="dream-sun"></i><i class="dream-rainbow"></i><i class="dream-cloud"></i><i class="dream-cloud two"></i><i class="dream-island"></i><i class="dream-island two"></i></div>
+ <div class="world-scene world-storm" aria-hidden="true">
+ <div class="storm-clouds"></div><div class="storm-clouds storm-clouds-back"></div>
+ <div class="storm-horizon"></div><div class="storm-rain"></div>
+ <div class="storm-bolt storm-bolt-a"></div><div class="storm-bolt storm-bolt-b"></div>
+ <div class="storm-lightning-flash"></div><div class="storm-mist"></div>
+</div>
 </div>
 
 <div id="nebula-atmosphere" aria-hidden="true"><span class="nebula-orb orb-a"></span><span class="nebula-orb orb-b"></span><span class="nebula-orb orb-c"></span><span class="nebula-orbit orbit-a"></span><span class="nebula-orbit orbit-b"></span></div>
@@ -3886,11 +3933,12 @@ window.sigmaContinueBeta=function(){
     </div>
    </section>
    <section class="theme-category">
-    <div class="theme-category-heading"><h3>⚡ Alto consumo</h3><p>11 escenarios con objetos, fondos y animaciones exclusivos para cada tema.</p></div>
+    <div class="theme-category-heading"><h3>⚡ Alto consumo</h3><p>12 escenarios con objetos, fondos y animaciones exclusivos para cada tema.</p></div>
     <div class="choice-grid theme-category-grid">
      <button class="choice" data-theme-value="matrix" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#39e66b,#102417)"></span>Matrix</button>
      <button class="choice" data-theme-value="nebula" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#8d5cff,#19d7e8 58%,#ffb86b)"></span>Nebula X</button>
      <button class="choice" data-theme-value="gta" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff4fa3,#42e8e5)"></span>GTA 6</button>
+     <button class="choice" data-theme-value="storm" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#101827 0 48%,#d9ebff 49%,#6e91b7 62%,#090f1a)"></span>⛈️ Tormenta</button>
      <button class="choice" data-theme-value="sonic" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#078de0 0 55%,#62d83b 56%,#ffd52e)"></span>Sonic 1 &amp; 2</button>
      <button class="choice" data-theme-value="aurora" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#75ffca,#1a9b9b 52%,#101b3b)"></span>🌌 Aurora</button>
      <button class="choice" data-theme-value="volcanic" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ffe08a,#ff572e 48%,#291020)"></span>🌋 Volcánico</button>
