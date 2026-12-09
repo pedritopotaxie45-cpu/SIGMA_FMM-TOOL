@@ -1077,26 +1077,21 @@ body.ldm-mode #sigma-heavy-world{display:none!important}
 @media(max-width:430px){#among-float-btn{bottom:92px!important}}
 
 
-/* STARVED LAB: cartel industrial inspirado en la referencia del usuario */
-.starved-poster-card{display:none!important;position:relative;min-height:300px;grid-column:1/-1;overflow:hidden;isolation:isolate;padding:15px;background-color:#777;background-image:repeating-linear-gradient(55deg,transparent 0 11px,#f2f2f2 12px 15px,transparent 16px 29px),repeating-linear-gradient(125deg,#555 0 2px,#a6a6a6 3px 5px,#696969 6px 9px);border:5px solid #171717;border-radius:28px 38px 24px 42px;box-shadow:0 12px 34px #000b,inset 0 0 0 3px #d8d8d8,inset 0 0 26px #111;color:#f5f5f5}
-body[data-theme="sonic"] .starved-poster-card,body.starved-all-themes .starved-poster-card{display:grid!important;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px}
-.starved-poster-card:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background:radial-gradient(ellipse at 50% 50%,transparent 15%,#2228 100%),repeating-linear-gradient(0deg,#fff2 0 1px,transparent 1px 4px)}
-.starved-poster-stamp{font:900 10px/1.2 ui-monospace,monospace;letter-spacing:3px;color:#171717;text-shadow:0 1px #fff;padding:4px 8px;border-bottom:2px solid #2228;grid-column:1/-1}
-.starved-poster-art{position:absolute;inset:42px 10px 10px;display:block;min-height:0;background:transparent;border:0;overflow:hidden}
-.starved-poster-art:before{content:"";position:absolute;inset:0 0 0 43%;opacity:.9;background:radial-gradient(ellipse at 53% 48%,#a8000c 0 2px,transparent 4px),radial-gradient(ellipse at 70% 24%,#a0000a 0 8px,transparent 11px),radial-gradient(ellipse at 79% 72%,#85000a 0 10px,transparent 14px),radial-gradient(ellipse at 48% 63%,#bb101a 0 4px,transparent 7px),radial-gradient(ellipse at 92% 42%,#9d000a 0 6px,transparent 10px),radial-gradient(ellipse at 64% 56%,#71000a 0 18px,transparent 22px),radial-gradient(ellipse at 35% 38%,#b0000d 0 3px,transparent 6px);filter:drop-shadow(0 0 5px #7d0009)}
-.starved-poster-art:after{content:"";position:absolute;inset:8% 8% 0 45%;opacity:.85;background:linear-gradient(116deg,transparent 0 27%,#6e0008 28% 29%,#c51b26 30% 31%,transparent 32% 44%,#7e000a 45% 46%,#bd111c 47% 48%,transparent 49%),radial-gradient(ellipse at 45% 34%,#a0000b 0 7px,transparent 10px),radial-gradient(ellipse at 76% 70%,#8c0009 0 9px,transparent 13px);transform:rotate(-8deg);pointer-events:none}
-.starved-poster-art svg{position:absolute;left:0;top:50%;width:min(42%,230px);height:96%;transform:translateY(-50%);image-rendering:pixelated;filter:drop-shadow(0 7px 5px #000b);animation:starvedPosterFloat 5s ease-in-out infinite}
-.starved-stain{position:absolute;z-index:2;width:42px;height:50px;background:radial-gradient(ellipse at 50% 35%,#7b0009 0 17%,transparent 21%),radial-gradient(ellipse at 25% 65%,#a20b16 0 13%,transparent 18%),radial-gradient(ellipse at 75% 72%,#710009 0 10%,transparent 14%);opacity:.8;pointer-events:none}
-.stain-a{top:5%;right:9%;transform:rotate(22deg)}.stain-b{bottom:3%;right:24%;transform:rotate(155deg) scale(1.3)}.stain-c{top:48%;right:3%;transform:rotate(70deg) scale(.8)}
-.starved-poster-side{position:absolute;right:7px;bottom:7px;color:#f1dede;background:#601018d9;border:1px solid #b65c61;padding:5px 7px;font:900 8px/1.25 ui-monospace,monospace;letter-spacing:1px;text-align:center;transform:rotate(-5deg);z-index:3}
-.starved-poster-copy{position:absolute;right:12px;bottom:14px;width:48%;display:flex;flex-direction:column;gap:7px;text-align:left;text-shadow:0 2px 5px #000}
-.starved-poster-copy span{font:900 9px ui-monospace,monospace;letter-spacing:2px;color:#5d0007;background:#eee9;padding:4px 6px;width:max-content}
-.starved-poster-copy strong{font:1000 clamp(17px,3.3vw,29px)/.98 ui-monospace,monospace;letter-spacing:-1px;color:#fff;text-shadow:2px 2px #72000a,-1px -1px #111}
+/* STARVED LAB: cartel fijo, independiente de cualquier tema */
+.starved-poster-card{display:grid!important;position:relative;grid-column:1/-1;min-height:390px;overflow:hidden;isolation:isolate;padding:14px;background-color:#777;background-image:repeating-linear-gradient(45deg,transparent 0 7px,#e4e4e4 8px 10px,transparent 11px 20px),repeating-linear-gradient(135deg,#5a5a5a 0 7px,#999 8px 10px,#686868 11px 20px);border:7px solid #171717;border-radius:12px;box-shadow:0 14px 35px #000b,inset 0 0 0 3px #d8d8d8,inset 0 0 30px #111;color:#f5f5f5}
+.starved-poster-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,#fff3,transparent 28% 70%,#0005),repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 4px);pointer-events:none}
+.starved-poster-stamp{position:relative;z-index:4;grid-column:1/-1;margin:0 0 4px;padding:4px 8px;border-bottom:2px solid #25252588;color:#171717;text-shadow:0 1px #fff;font:900 11px/1.2 ui-monospace,monospace;letter-spacing:3px}
+.starved-poster-art{position:absolute;inset:38px 10px 10px;display:block;min-height:0;background:transparent;border:0;overflow:hidden}
+.starved-poster-art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 45% 52%,#4442,transparent 60%);pointer-events:none}
+.starved-poster-art svg.face{position:absolute;z-index:2;left:1%;top:50%;width:min(40%,270px);height:94%;transform:translateY(-50%);image-rendering:pixelated;filter:drop-shadow(0 7px 5px #000b)}
+.starved-poster-art svg.splatter{position:absolute;z-index:1;right:0;top:0;width:65%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px #3b0005)}
+.starved-poster-copy{position:absolute;z-index:3;right:3%;bottom:4%;width:45%;display:flex;flex-direction:column;gap:7px;text-align:left;text-shadow:0 2px 5px #000}
+.starved-poster-copy span{font:900 9px ui-monospace,monospace;letter-spacing:2px;color:#590008;background:#eee;padding:4px 6px;width:max-content}
+.starved-poster-copy strong{font:1000 clamp(18px,3.4vw,30px)/.98 ui-monospace,monospace;color:#fff;text-shadow:2px 2px #72000a,-1px -1px #111}
 .starved-poster-copy small{max-width:330px;color:#fff;font:italic 11px/1.4 Georgia,serif}
-@keyframes starvedPosterFloat{0%,100%{translate:0 -50%}50%{translate:0 calc(-50% - 4px)}}
-@media(max-width:520px){.starved-poster-card{min-height:250px;padding:10px;border-radius:20px}.starved-poster-stamp{font-size:8px;letter-spacing:1.5px}.starved-poster-art{inset:37px 7px 7px}.starved-poster-art svg{width:44%;height:91%}.starved-poster-copy{right:8px;bottom:10px;width:48%;gap:5px}.starved-poster-copy span{font-size:7px;letter-spacing:1px}.starved-poster-copy strong{font-size:clamp(14px,4.2vw,20px)}.starved-poster-copy small{font-size:9px}.starved-poster-side{font-size:7px}}
+.starved-poster-side{position:absolute;z-index:4;right:8px;top:8px;color:#f1dede;background:#601018e8;border:1px solid #b65c61;padding:5px 7px;font:900 8px/1.25 ui-monospace,monospace;letter-spacing:1px;text-align:center;transform:rotate(4deg)}
+@media(max-width:520px){.starved-poster-card{min-height:300px;padding:9px;border-width:5px}.starved-poster-stamp{font-size:8px;letter-spacing:1.5px}.starved-poster-art{inset:34px 5px 5px}.starved-poster-art svg.face{width:43%;height:90%;left:-1%}.starved-poster-art svg.splatter{width:68%}.starved-poster-copy{right:2%;bottom:4%;width:48%;gap:5px}.starved-poster-copy span{font-size:7px;letter-spacing:1px}.starved-poster-copy strong{font-size:clamp(14px,4.2vw,20px)}.starved-poster-copy small{font-size:9px}.starved-poster-side{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.starved-poster-art svg{animation:none!important}}
-
 </style>
 
 <style>
@@ -1984,8 +1979,7 @@ window.sigmaContinueBeta=function(){
   <article class="card starved-poster-card" id="starved-lab-poster" aria-label="Cartel del laboratorio Starved">
    <div class="starved-poster-stamp">ARCHIVO CLASIFICADO · SIGMA LAB</div>
    <div class="starved-poster-art" aria-hidden="true">
-    <span class="starved-stain stain-a"></span><span class="starved-stain stain-b"></span><span class="starved-stain stain-c"></span>
-    <svg viewBox="0 0 180 220" shape-rendering="crispEdges">
+    <svg class="face" viewBox="0 0 180 220" shape-rendering="crispEdges">
      <path fill="#050505" stroke="#fff" stroke-width="5" d="M22 205V160H12V75H22V42H42V22H72V12H112V22H142V42H158V75H168V160H158V190H138V210H42V205Z"/>
      <path fill="#ed0710" d="M22 80V48H42V28H72V18H112V28H92V48H72V68H52V88H32V128H22V160H12V120H22Z"/>
      <path fill="#ed0710" d="M32 145H52V155H72V165H112V155H142V145H158V175H142V190H122V200H62V190H42V175H32Z"/>
@@ -1996,7 +1990,20 @@ window.sigmaContinueBeta=function(){
      <path fill="#ed0710" d="M52 152H72V162H82V172H112V162H132V152H142V172H122V182H62V172H42V162H52Z"/>
      <path fill="#050505" d="M62 162H72V172H82V182H112V172H122V162H132V182H112V192H82V182H62Z"/>
      <path fill="#ed0710" d="M82 182H112V192H82Z M42 42H62V52H42Z M62 32H82V42H62Z M122 42H142V52H122Z"/>
-     <path fill="#050505" d="M82 52H112V62H82Z M92 62H102V72H92Z"/>
+    </svg>
+    <svg class="splatter" viewBox="0 0 520 330" preserveAspectRatio="none">
+     <g fill="#690008" stroke="#a90d18" stroke-width="2">
+      <path d="M170 65C190 42 218 52 232 71c10 15 0 24-16 20-20-4-28 13-40 4-12-8-18-17-6-30Z"/>
+      <path d="M205 92c-20 32-5 46 8 65 12 19 9 36 22 52 11 17 3 36 20 54 10 16 8 35 22 48-2-30-9-47-16-66-8-24-9-41-22-62-12-20-14-35-34-91Z"/>
+      <path d="M280 90c-14 22-3 39 9 55 11 16 7 35 21 50 12 16 13 34 27 49-1-30-7-47-16-65-10-21-13-38-41-89Z"/>
+      <path d="M335 42c16-12 31-2 29 12-2 12-15 17-27 10-11-6-13-14-2-22Z"/>
+      <path d="M395 160c18-17 35-8 32 8-2 13-18 19-31 10-10-7-10-12-1-18Z"/>
+      <path d="M120 210c-17 10-14 25 1 29 14 3 23-10 17-22-4-9-10-12-18-7Z"/>
+     </g>
+     <g fill="#a90d18">
+      <circle cx="120" cy="34" r="5"/><circle cx="150" cy="18" r="3"/><circle cx="250" cy="28" r="4"/><circle cx="300" cy="20" r="6"/><circle cx="450" cy="55" r="7"/><circle cx="480" cy="115" r="4"/><circle cx="430" cy="250" r="8"/><circle cx="350" cy="285" r="5"/><circle cx="280" cy="300" r="3"/><circle cx="90" cy="130" r="6"/><circle cx="55" cy="185" r="4"/><circle cx="190" cy="280" r="5"/><circle cx="240" cy="245" r="3"/>
+     </g>
+     <g fill="none" stroke="#d32a35" stroke-width="3" opacity=".8"><path d="M212 90c-30 28-8 55 18 78 19 17 12 42 31 61"/><path d="M286 100c-15 31 12 48 26 76 11 21 8 44 31 65"/><path d="M360 180c-18 18-2 39 10 56"/></g>
     </svg>
     <span class="starved-poster-side">NO ALIMENTAR<br>EL EXPERIMENTO</span>
    </div>
@@ -2034,11 +2041,7 @@ window.sigmaContinueBeta=function(){
   <p class="hint">Personalizá el aspecto de SIGMA. Tus elecciones se guardan en este navegador.</p>
   <button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Abrir temas y animaciones">🎨 Temas y animaciones</button>
  </div>
- <div class="panel" id="starved-poster-settings">
-  <h3>🥚 Cartel de Starved Eggman</h3>
-  <p class="hint">Por defecto, el cartel del laboratorio aparece únicamente con el tema Sonic. Podés habilitarlo también en los demás temas.</p>
-  <label class="check"><input id="starved-all-themes" type="checkbox"> Mostrar el cartel en todos los temas</label>
- </div>
+
  <div class="panel" id="sonic-music-settings">
   <h3>🎵 Música de Sonic 1 &amp; 2</h3>
   <p class="hint">Las dos pistas ya vienen integradas en SIGMA. La principal suena por defecto; podés cambiar a la alternativa, silenciar o ajustar el volumen.</p>
@@ -2811,23 +2814,6 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 </script>
 <script>(function(){const $=id=>document.getElementById(id),dock=$('sigma-ai-dock'),file=$('sigma-ai-file'),run=$('sigma-ai-run'),results=$('sigma-ai-results'),status=$('sigma-ai-status');if(!dock||!file||!run||!results||!status)return;dock.addEventListener('click',()=>openTool('sigma-ai',dock));file.addEventListener('change',()=>{results.classList.add('hidden');results.innerHTML='';status.textContent=file.files[0]?'Archivo listo: '+file.files[0].name:'Esperando un archivo…';status.className='status'});function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}run.addEventListener('click',async()=>{const f=file.files[0];if(!f){status.textContent='Primero seleccioná un archivo .fmp.';status.className='status warn';return}if(typeof JSZip==='undefined'){status.textContent='No se pudo cargar el lector ZIP. Revisá tu conexión e intentá de nuevo.';status.className='status warn';return}run.disabled=true;run.textContent='Analizando…';status.textContent='Revisando estructura y recursos…';status.className='status';results.classList.add('hidden');results.innerHTML='';try{const zip=await JSZip.loadAsync(await f.arrayBuffer()),names=Object.keys(zip.files).filter(n=>!zip.files[n].dir),lower=names.map(n=>n.toLowerCase()),json={};for(const key of ['scene.json','events.json','data.json']){const idx=lower.indexOf(key);if(idx>=0){try{json[key]=JSON.parse(await zip.file(names[idx]).async('string'))}catch(e){json[key]={__parseError:true}}}}const scene=json['scene.json'],events=json['events.json'],data=json['data.json'],objects=scene&&Array.isArray(scene.objects)?scene.objects:[],eventCount=Array.isArray(events)?events.length:(events&&Array.isArray(events.events)?events.events.length:events&&typeof events==='object'?Object.keys(events).length:0),media=names.filter(n=>/\.(png|jpe?g|webp|gif|mp3|ogg|wav|m4a|mp4)$/i.test(n)),totalMB=f.size/1048576;let mediaBytes=0;for(const n of media)mediaBytes+=(await zip.file(n).async('uint8array')).byteLength;const mediaMB=mediaBytes/1048576,missing=['scene.json','events.json','data.json'].filter(k=>!json[k]),broken=Object.entries(json).filter(([k,v])=>v&&v.__parseError).map(([k])=>k),spriteDirs=new Set(objects.map(o=>o&&typeof o.spr==='string'?o.spr.replace(/^\/+|\/+$/g,''):'').filter(Boolean)),missingSprites=[];for(const dir of spriteDirs){const prefix=('sprites/'+dir+'/').toLowerCase();if(!lower.some(n=>n.startsWith(prefix))&&!lower.some(n=>n===dir.toLowerCase()||n.startsWith(dir.toLowerCase()+'.')))missingSprites.push(dir)}const warnings=[];if(missing.length)warnings.push('Faltan archivos principales: '+missing.join(', ')+'.');if(broken.length)warnings.push('No se pudo leer el JSON: '+broken.join(', ')+'.');if(!objects.length)warnings.push('No se encontraron objetos en scene.json o la escena está vacía.');if(missingSprites.length)warnings.push('No se localizaron carpetas de sprites para: '+missingSprites.slice(0,8).join(', ')+(missingSprites.length>8?' y otros.':'.'));if(totalMB>100)warnings.push('El nivel supera los 100 MB; puede tardar más en abrirse o procesarse.');if(!warnings.length)warnings.push('No se detectaron problemas estructurales básicos. Probá el nivel en Funky Maker para confirmar su funcionamiento.');const advice=[];if(mediaMB>totalMB*.75)advice.push('Los recursos multimedia ocupan gran parte del paquete. Revisá imágenes y audios grandes antes de comprimir.');if(objects.length>500)advice.push('La escena tiene muchos objetos. Revisá los elementos repetidos o innecesarios.');if(eventCount>1000)advice.push('Hay muchos eventos. Comprobá que no existan secuencias duplicadas.');if(!advice.length)advice.push('Mantené una copia original y probá cualquier optimización sobre una copia del nivel.');const metric=(label,value)=>'<div class="ai-metric"><span class="small">'+label+'</span><strong>'+value+'</strong></div>';results.innerHTML='<div class="ai-metrics">'+metric('Peso del archivo',totalMB.toFixed(2)+' MB')+metric('Objetos detectados',objects.length)+metric('Eventos detectados',eventCount)+metric('Recursos multimedia',media.length)+'</div><div class="ai-report"><h4>📋 Estructura del nivel</h4><p class="hint">'+(missing.length?'Archivos principales incompletos.':'Archivos principales encontrados:')+' '+['scene.json','events.json','data.json'].map(k=>esc(k)+(json[k]?' ✓':' —')).join(' · ')+'</p><p class="hint">Datos adicionales: '+(data?'data.json se pudo leer.':'No disponibles.')+'</p><p class="hint">Tamaño estimado de recursos multimedia: '+mediaMB.toFixed(2)+' MB</p></div><div class="ai-report"><h4>⚠️ Observaciones</h4><ul>'+warnings.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div class="ai-report"><h4>💡 Recomendaciones</h4><ul>'+advice.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><p class="small">Análisis automático local. No modifica el archivo y no garantiza que el nivel esté libre de errores.</p>';results.classList.remove('hidden');status.textContent='Análisis terminado. Revisá el diagnóstico de SIGMA IA.';status.className='status good'}catch(e){status.textContent='No se pudo analizar el archivo: '+e.message;status.className='status warn'}finally{run.disabled=false;run.textContent='🔍 Analizar nivel'}})})();</script>
 
-<script>
-/* Preferencia del cartel STARVED: Sonic por defecto, opcional en todos los temas. */
-(function(){
- const toggle=document.getElementById('starved-all-themes');
- if(!toggle)return;
- const key='sigma-starved-poster-all-themes';
- let enabled=false;
- try{enabled=localStorage.getItem(key)==='on'}catch(e){}
- function apply(on){
-  enabled=!!on;
-  document.body.classList.toggle('starved-all-themes',enabled);
-  toggle.checked=enabled;
-  try{localStorage.setItem(key,enabled?'on':'off')}catch(e){}
- }
- toggle.addEventListener('change',()=>apply(toggle.checked));
- apply(enabled);
-})();
-</script>
+
 
 </body></html>
