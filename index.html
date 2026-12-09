@@ -3351,7 +3351,7 @@ body.starved-dark-transition{overflow:hidden!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.33"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.32 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.34"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.32 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4333,7 +4333,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
     <p class="starved-dialogue-text" id="starved-dialogue-text" aria-live="polite">Vaya... alguien encontró la entrada. Qué curiosidad tan peligrosa.</p>
     <div class="starved-dialogue-caption" aria-hidden="true">LECTURA AUTOMÁTICA · TRANSMISIÓN DEL SECTOR 07</div>
    </div>
-   <div class="starved-lab-character" aria-label="Starved Eggman en la esquina del diálogo"><img src="2653371_dioxide350_starved-eggman.png" alt="Starved Eggman" loading="eager" decoding="async"><span class="starved-lab-character-tag">STARVED</span></div>
+   
   </section>
   <div class="starved-lab-room" aria-label="Interior de laboratorio industrial"><div class="starved-lab-chains"></div><div class="starved-room-wall-objects" aria-hidden="true">
  <span class="wall-rib rib-left"></span><span class="wall-rib rib-right"></span>
@@ -4854,5 +4854,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  #starved-lab-interior .starved-dialogue-copy{padding-right:69px!important}
  #starved-lab-interior .starved-lab-character{width:61px;height:86px}
 }
+</style>
+<style id="starved-dialogue-no-duplicate-fix">
+#starved-lab-interior .starved-dialogue-copy{padding-right:0!important}
+#starved-lab-interior .starved-dialogue-text{max-width:100%}
 </style>
 </body></html>
