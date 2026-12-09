@@ -3377,7 +3377,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 @media(max-width:620px){#starved-spritesheet-studio #fmm-character-builder .row{grid-template-columns:1fr}#starved-spritesheet-studio #fmm-character-builder .toolbar button{width:100%}}
 </style></style>
 <style id="starved-lab-visual-refresh-358">
-/* BETA 3.62 · STARVED LAB visual polish: industrial depth, clearer hierarchy, restrained motion */
+/* BETA 3.63 · STARVED LAB visual polish: industrial depth, clearer hierarchy, restrained motion */
 #starved-lab-interior{background:radial-gradient(ellipse at 50% 0%,#873d302b,transparent 42%),radial-gradient(ellipse at 88% 85%,#6d251b20,transparent 34%),linear-gradient(180deg,#171516 0%,#080809 100%)!important}
 #starved-lab-interior:before{opacity:.3;background:repeating-linear-gradient(0deg,transparent 0 4px,#e6c9a30a 5px,transparent 6px),linear-gradient(115deg,#fff0,transparent 38%,#a63d2910 72%,#0005)}
 #starved-lab-interior .starved-lab-head{position:relative;overflow:hidden;border:1px solid #8b5948!important;border-radius:9px;background:linear-gradient(105deg,#302522 0%,#171415 48%,#0c0c0d 100%)!important;box-shadow:0 10px 28px #000b,inset 0 1px #e4bda522}
@@ -3421,7 +3421,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 
 
 <style id="starved-card-entry-hitbox-362">
-/* BETA 3.62 · Asegurar que toda la tarjeta STARVED reciba el toque */
+/* BETA 3.63 · Asegurar que toda la tarjeta STARVED reciba el toque */
 #starved-lab-poster{
  position:relative!important;
  z-index:20!important;
@@ -3437,7 +3437,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 </style>
 
 <style id="starved-interior-polish-360">
-/* BETA 3.62 · Marco interior y tarjetas STARVED: acabado industrial más limpio */
+/* BETA 3.63 · Marco interior y tarjetas STARVED: acabado industrial más limpio */
 #starved-lab-interior{
  border:1px solid #9b7058;
  border-radius:18px;
@@ -3545,6 +3545,175 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 }
 </style>
 
+
+<style id="sigma-visual-identity-363">
+/* BETA 3.63 · Identidad visual SIGMA: mejoras estáticas y transiciones cortas */
+body[data-theme="sigma"]{
+ --bg:#0b0e1c;
+ --panel:#151a31;
+ --panel2:#1d2541;
+ --line:#424a75;
+ --text:#f5f5ff;
+ --muted:#b2bad6;
+ --accent:#9b87ff;
+ --cyan:#64e5f4;
+ background:
+  radial-gradient(ellipse at 48% -16%,#342a68 0,rgba(30,29,64,.72) 29%,transparent 67%),
+  radial-gradient(ellipse at 92% 30%,rgba(22,63,91,.25),transparent 38%),
+  linear-gradient(180deg,#0a0d1b 0%,#0d1223 58%,#090c18 100%)!important;
+}
+body[data-theme="sigma"] header{
+ background:linear-gradient(105deg,rgba(12,15,31,.98),rgba(17,20,42,.97))!important;
+ border-bottom:1px solid #514b82!important;
+ box-shadow:0 7px 22px rgba(2,4,16,.38),inset 0 -1px rgba(115,225,255,.08)!important;
+ backdrop-filter:none!important;
+}
+body[data-theme="sigma"] header:after{
+ content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+ background:linear-gradient(90deg,transparent,#8f7aff 22%,#5bd9ef 52%,#8f7aff 78%,transparent);
+ opacity:.72;pointer-events:none;
+}
+body[data-theme="sigma"] .logo{
+ border:1px solid #a99bff!important;border-radius:15px!important;
+ box-shadow:0 0 0 3px rgba(142,123,255,.11),0 5px 18px rgba(92,82,185,.28)!important;
+}
+body[data-theme="sigma"] .brand h1{
+ color:#fff!important;letter-spacing:.105em!important;
+ text-shadow:0 0 18px rgba(157,137,255,.22);
+}
+body[data-theme="sigma"] .brand small{
+ color:#9fa9d2!important;letter-spacing:.11em!important;
+}
+body[data-theme="sigma"] .headTag{
+ border:1px solid #656095!important;
+ background:linear-gradient(110deg,rgba(112,91,201,.18),rgba(62,174,199,.1))!important;
+ color:#d9d5ff!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.07);
+}
+body[data-theme="sigma"] .hero{position:relative;padding-top:29px}
+body[data-theme="sigma"] .eyebrow{
+ display:inline-flex;align-items:center;gap:7px;
+ padding:6px 10px;border:1px solid rgba(139,124,226,.38);
+ border-radius:999px;background:rgba(105,86,180,.12);
+ color:#a9f1ff!important;letter-spacing:.16em!important;
+}
+body[data-theme="sigma"] .hero h2{
+ letter-spacing:-.035em;
+ text-shadow:0 3px 24px rgba(126,105,222,.19);
+}
+body[data-theme="sigma"] .hero h2 strong,
+body[data-theme="sigma"] .hero h2 em{color:#b9aaff}
+body[data-theme="sigma"] .hero p{color:#b8c1df!important}
+body[data-theme="sigma"] .hero:after{
+ content:"";display:block;width:min(250px,58vw);height:2px;margin-top:19px;
+ background:linear-gradient(90deg,#9b87ff,#64e5f4,transparent);
+ opacity:.78;border-radius:99px;
+}
+body[data-theme="sigma"] .grid{gap:16px}
+body[data-theme="sigma"] .grid>.card:not(.starved-poster-card){
+ position:relative;overflow:hidden;
+ border:1px solid #414a76!important;border-radius:18px!important;
+ background:
+  linear-gradient(145deg,rgba(38,43,79,.96),rgba(19,24,45,.98) 68%,rgba(14,19,37,.99))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.075),0 10px 25px rgba(2,4,16,.31)!important;
+}
+body[data-theme="sigma"] .grid>.card:not(.starved-poster-card) .icon{
+ border:1px solid rgba(167,157,255,.38);
+ background:linear-gradient(145deg,#49447d,#252d50)!important;
+ color:#e7e4ff;
+ box-shadow:inset 0 1px rgba(255,255,255,.13),0 5px 13px rgba(2,4,16,.24);
+}
+body[data-theme="sigma"] .grid>.card:not(.starved-poster-card) h3{
+ color:#f2f0ff;letter-spacing:-.015em;
+}
+body[data-theme="sigma"] .grid>.card:not(.starved-poster-card) p{
+ color:#b5bfdc!important;
+}
+body[data-theme="sigma"] .btn{
+ border:1px solid rgba(190,184,255,.28)!important;
+ border-radius:11px!important;
+ background:linear-gradient(105deg,#7665df 0%,#786fe5 48%,#347f9d 100%)!important;
+ color:#fff!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.18),0 5px 14px rgba(49,43,113,.25)!important;
+ transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease!important;
+}
+body[data-theme="sigma"] .btn.secondary{
+ background:linear-gradient(145deg,#2a3152,#1c2540)!important;
+ border:1px solid #515d88!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.07)!important;
+}
+body[data-theme="sigma"] .btn.outline,
+body[data-theme="sigma"] .back{
+ background:rgba(26,32,57,.74)!important;
+ border:1px solid #56618b!important;color:#e1e6ff!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.06)!important;
+}
+body[data-theme="sigma"] .panel{
+ border:1px solid #3d476e!important;border-radius:15px!important;
+ background:linear-gradient(145deg,rgba(28,34,61,.97),rgba(17,22,41,.98))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.045),0 8px 22px rgba(2,4,16,.19);
+}
+body[data-theme="sigma"] .panel h3,
+body[data-theme="sigma"] .toolTop h2{color:#eeedff}
+body[data-theme="sigma"] .field label{color:#d6dcf4!important}
+body[data-theme="sigma"] .field input[type="file"],
+body[data-theme="sigma"] .field input[type="number"],
+body[data-theme="sigma"] .field select,
+body[data-theme="sigma"] .field textarea{
+ border:1px solid #414d76!important;border-radius:10px!important;
+ background:#0e1427!important;color:#f2f4ff!important;
+}
+body[data-theme="sigma"] .field input:focus-visible,
+body[data-theme="sigma"] .field select:focus-visible,
+body[data-theme="sigma"] .field textarea:focus-visible{
+ outline:2px solid #8d80ed!important;outline-offset:2px;
+}
+body[data-theme="sigma"] .obj,
+body[data-theme="sigma"] .track{
+ border:1px solid #394568!important;
+ background:linear-gradient(100deg,#141c33,#11182b)!important;
+}
+body[data-theme="sigma"] .pill{
+ border-color:#5c6390!important;background:rgba(119,105,198,.12);
+ color:#d9d6ff!important;
+}
+body[data-theme="sigma"] .status{color:#d1d9f8!important}
+body[data-theme="sigma"] progress{background:#0a1020!important}
+body[data-theme="sigma"] progress::-webkit-progress-bar{background:#0a1020!important}
+body[data-theme="sigma"] progress::-webkit-progress-value,
+body[data-theme="sigma"] progress::-moz-progress-bar{
+ background:linear-gradient(90deg,#8f7aff,#5bd9ef)!important;
+}
+body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-visible{
+ outline:2px solid #8e80f2;outline-offset:3px;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ body[data-theme="sigma"] .grid>.card:not(.starved-poster-card):hover{
+  transform:translateY(-3px);
+  border-color:#7770b8!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.09),0 14px 27px rgba(3,5,18,.38),0 0 0 1px rgba(122,111,217,.12)!important;
+ }
+ body[data-theme="sigma"] .btn:hover{
+  transform:translateY(-1px);
+  border-color:rgba(204,198,255,.55)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.22),0 7px 18px rgba(64,55,146,.31)!important;
+ }
+}
+@media(hover:none){
+ body[data-theme="sigma"] .grid>.card:not(.starved-poster-card):hover{transform:none}
+}
+@media(max-width:600px){
+ body[data-theme="sigma"] header{padding:13px 12px}
+ body[data-theme="sigma"] .brand h1{font-size:16px}
+ body[data-theme="sigma"] .headTag{font-size:9px;padding:5px 8px}
+ body[data-theme="sigma"] .hero{padding-top:22px}
+ body[data-theme="sigma"] .grid>.card:not(.starved-poster-card){padding:17px;border-radius:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-theme="sigma"] .btn{transition:none!important}
+}
+</style>
+
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -3580,7 +3749,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.62"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.62 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.63"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.63 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3605,7 +3774,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.62 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.62 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.63 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.63 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
