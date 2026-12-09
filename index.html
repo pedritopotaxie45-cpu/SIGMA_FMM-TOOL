@@ -4037,13 +4037,34 @@ window.sigmaContinueBeta=function(){
    <div id="fmp-event-list" class="list"></div>
   </div>
   
-  <div class="panel"><h3>4. Automatizaciones experimentales (configuración)</h3><p class="hint">Estas opciones describen el comportamiento que se quiere implementar. Todavía no generan acciones dentro del .fmp: falta validar los tipos de evento y el formato de cámara del motor.</p>
-  <h3>Movimiento automático de notas</h3><label class="check"><input id="auto-note" type="checkbox"> Activar movimiento según la cámara activa</label><label class="check"><input id="auto-enemy" type="checkbox"> Cambiar a cámara del enemigo automáticamente (opcional)</label>
+  <div class="panel"><h3>4. Automatizaciones del editor</h3>
+  <div class="sigma-v4-subpanel">
+   <h3>❤️ Heal Drain automático por nota enemiga</h3>
+   <p class="hint">SIGMA lee las notas del StrumLine que selecciones y crea una acción <code>PlayerHealth</code> por cada nota de esa línea. Las notas simultáneas generan varias acciones en el mismo instante.</p>
+   <div class="row three">
+    <div class="field"><label for="fmp-heal-strumline">StrumLine que usa el enemigo</label><select id="fmp-heal-strumline"><option value="">Elegí un StrumLine…</option></select></div>
+    <div class="field"><label for="fmp-heal-percent">Daño por nota (%)</label><input id="fmp-heal-percent" type="number" min="0.01" max="100" step="0.1" value="2"></div>
+    <div class="field"><label for="fmp-heal-min">Vida mínima</label><input id="fmp-heal-min" type="number" min="0" max="2" step="0.01" value="1"></div>
+   </div>
+   <label class="check"><input id="fmp-heal-dedupe" type="checkbox" checked> Evitar duplicar acciones iguales si ya existen</label>
+   <div class="toolbar"><button type="button" class="btn" id="fmp-heal-generate">⚡ Generar Heal Drain</button></div>
+   <div class="status" id="fmp-heal-status" role="status" aria-live="polite">Abrí un nivel y elegí el StrumLine correspondiente al enemigo.</div>
+   <p class="note">En los ports examinados, los StrumLines aparecen por índice, pero no indican cuál es del enemigo. Por eso SIGMA te deja elegirlo y no adivina. El índice se usa para filtrar las notas; no se agrega como propiedad inventada a <code>PlayerHealth</code>. Se usa <code>operation: "add"</code> con un valor negativo para restar vida. Probalo en una copia del nivel.</p>
+  </div>
+  <div class="divider"></div>
+  <h3>Otras automatizaciones experimentales</h3>
+  <p class="hint">Estas opciones todavía no escriben acciones dentro del .fmp: falta validar su estructura y comportamiento en el motor.</p>
+  <h4>Movimiento automático de notas</h4>
+  <label class="check"><input id="auto-note" type="checkbox"> Activar movimiento según la cámara activa</label>
+  <label class="check"><input id="auto-enemy" type="checkbox"> Cambiar a cámara del enemigo automáticamente (opcional)</label>
   <div class="row three"><div class="field"><label>Cámara de referencia</label><input type="number" value="0" min="0"></div><div class="field"><label>Centro X</label><input type="number" value="960"></div><div class="field"><label>Centro Y</label><input type="number" value="540"></div></div>
-  <p class="note">Puede tener errores. Probalo en una copia; el cambio automático a cámara enemiga es opcional.</p>
-  <div class="divider"></div><h3>Heal Drain</h3><label class="check"><input id="drain-on" type="checkbox"> Cuando cante el enemigo, bajar vida al jugador</label><div class="row three"><div class="field"><label>Cuánto quita (%)</label><input type="number" min="0" max="100" value="2"></div><div class="field"><label>Cámara central</label><input type="number" min="0" value="0"></div><div class="field"><label>Centro de referencia</label><select><option>Centro de cámara</option><option>Centro de pantalla</option></select></div></div>
-  <div class="divider"></div><h3>Efecto cine</h3><label class="check"><input id="cinema-on" type="checkbox"> Barras negras arriba y abajo, fijadas a cámara</label><div class="row"><div class="field"><label>Altura de barras (%)</label><input type="number" min="1" max="30" value="10"></div><div class="field"><label>Objeto de referencia</label><input value="Objeto 1" disabled></div></div>
-  <p class="hint">El efecto requiere crear objetos sólidos y fijar su posición respecto de la cámara. Esta beta muestra los ajustes previstos, pero todavía no los escribe en el nivel.</p></div>
+  <p class="note">Puede tener errores. El cambio automático a cámara enemiga es opcional.</p>
+  <div class="divider"></div>
+  <h4>Efecto cine</h4>
+  <label class="check"><input id="cinema-on" type="checkbox"> Barras negras arriba y abajo, fijadas a cámara</label>
+  <div class="row"><div class="field"><label>Altura de barras (%)</label><input type="number" min="1" max="30" value="10"></div><div class="field"><label>Objeto de referencia</label><input value="Objeto 1" disabled></div></div>
+  <p class="hint">El efecto requiere crear objetos sólidos y fijar su posición respecto de la cámara. Todavía no se exporta al nivel.</p>
+ </div>
 <div class="panel"><h3>4. Exportar</h3><p id="fmp-summary" class="hint"></p><button class="btn" id="fmp-export">Exportar nivel .fmp</button><div class="progress-wrap"><progress id="fmp-export-progress" max="100" value="0"></progress><div id="fmp-export-progress-label" class="small">Esperando exportación · 0%</div></div></div>
   <div class="panel fmp-guide" id="fmp-editor-guide">
    <h3>📘 Guía del editor de niveles FMM</h3>
@@ -4073,11 +4094,13 @@ window.sigmaContinueBeta=function(){
     <li><b>Cambiar sprite:</b> asigna otro sprite al objeto.</li>
     <li><b>Mostrar / ocultar objeto:</b> cambia su visibilidad.</li>
    </ul></details>
-   <details><summary>❤️ Vida y paquetes de acciones</summary><ul>
+   <details><summary>❤️ Vida, Heal Drain y paquetes de acciones</summary><ul>
     <li><b>Modificar vida:</b> selecciona la operación, el valor y la vida mínima.</li>
+    <li><b>Heal Drain automático:</b> elegí el StrumLine del enemigo y el porcentaje de daño por nota. SIGMA analiza sus carriles y agrega una acción PlayerHealth en el tiempo de cada nota; si hay varias notas simultáneas, genera varias acciones agrupadas en ese instante.</li>
+    <li><b>Evitar duplicados:</b> compara el tiempo y las propiedades de PlayerHealth para no volver a agregar acciones iguales al ejecutar el generador.</li>
     <li><b>Ejecutar paquete de acciones:</b> llama a un paquete por su índice.</li>
    </ul></details>
-   <details><summary>⚙️ Automatizaciones experimentales</summary><p>Movimiento automático de notas según la cámara, cambio automático a cámara enemiga, Heal Drain y efecto cine siguen siendo configuraciones de prueba. Todavía no generan acciones dentro del .fmp porque falta validar sus estructuras y su comportamiento en el motor. No las confundas con el catálogo de acciones existentes.</p></details>
+   <details><summary>⚙️ Automatizaciones experimentales</summary><p>El generador de Heal Drain sí escribe acciones PlayerHealth a partir de las notas del StrumLine seleccionado. Movimiento automático de notas, cambio automático a cámara enemiga y efecto cine siguen siendo ajustes experimentales y todavía no se exportan al .fmp.</p></details>
    <details><summary>📦 Exportar el nivel</summary><p>Exportar genera una copia del paquete original: guarda los cambios de escena en <code>scene.json</code> y las acciones en <code>events.json</code>, conservando los demás recursos del archivo. Los límites del bucle visual no se exportan como una acción FMM. Mantené una copia del nivel original y probá primero el resultado en Funky Maker: la vista previa y el chequeo de integridad de SIGMA no garantizan compatibilidad total con ports externos.</p></details>
   </div>
 </div>
@@ -4743,8 +4766,75 @@ function fmpLoadAction(ev,index){
  status('fmp-status','Editando '+type+'. Los campos no reconocidos se muestran como JSON y se conservan.','good');
 }
 $('fmp-cancel-edit').addEventListener('click',function(){fmpResetActionEditor();renderFmpEventFields();status('fmp-status','Edición cancelada; la acción original sigue intacta.','good')});
+function fmpRefreshHealStrumlines(){
+ const select=$('fmp-heal-strumline');if(!select)return;
+ const previous=select.value;select.innerHTML='';
+ const empty=document.createElement('option');empty.value='';empty.textContent='Elegí un StrumLine…';select.appendChild(empty);
+ const lines=fmpData&&Array.isArray(fmpData.strumLines)?fmpData.strumLines:[];
+ lines.forEach((line,index)=>{
+  let count=0,laneCount=0;
+  if(Array.isArray(line)){laneCount=line.length;line.forEach(lane=>{if(Array.isArray(lane))count+=lane.length})}
+  const option=document.createElement('option');option.value=String(index);
+  option.textContent='StrumLine #'+index+' · '+count.toLocaleString('es-AR')+' notas · '+laneCount+' carriles';
+  select.appendChild(option);
+ });
+ if(previous!==''&&lines[Number(previous)]!==undefined)select.value=previous;
+}
+function fmpGenerateHealDrain(){
+ const out=$('fmp-heal-status'),lines=fmpData&&fmpData.strumLines,raw=$('fmp-heal-strumline').value;
+ const say=(message,kind)=>{if(out){out.textContent=message;out.className='status '+(kind||'')}};
+ if(!fmpZip||!fmpEvents||!fmpData){say('Primero abrí un nivel FMP.','warn');return}
+ if(!Array.isArray(lines)){say('data.json no contiene una lista strumLines compatible. No se generaron cambios.','warn');return}
+ if(raw===''){say('Elegí el StrumLine que corresponde al enemigo. SIGMA no puede identificarlo automáticamente en estos ports.','warn');return}
+ const lineIndex=Number(raw),line=lines[lineIndex];
+ if(!Number.isInteger(lineIndex)||!Array.isArray(line)){say('El StrumLine seleccionado no tiene el formato esperado.','warn');return}
+ const percent=Number($('fmp-heal-percent').value),minHealth=Number($('fmp-heal-min').value);
+ if(!Number.isFinite(percent)||percent<=0||percent>100){say('El daño por nota debe estar entre 0,01% y 100%.','warn');return}
+ if(!Number.isFinite(minHealth)||minHealth<0||minHealth>2){say('La vida mínima debe estar entre 0 y 2.','warn');return}
+ const damage=percent/100,props={minHealth:minHealth,operation:'add',value:-damage};
+ const targets=new Map();let invalid=0,totalNotes=0;
+ line.forEach(lane=>{
+  if(!Array.isArray(lane)){invalid++;return}
+  lane.forEach(note=>{
+   if(!note||typeof note!=='object'||!Number.isFinite(Number(note.start))||Number(note.start)<0){invalid++;return}
+   const time=Number(note.start),key=time.toFixed(6);
+   if(!targets.has(key))targets.set(key,{time:time,count:0});
+   targets.get(key).count++;totalNotes++;
+  });
+ });
+ if(!totalNotes){say('El StrumLine #'+lineIndex+' no contiene notas con tiempos válidos. No se generaron cambios.','warn');return}
+ const dedupe=$('fmp-heal-dedupe').checked;
+ const eventMap=new Map();
+ fmpEvents.events.forEach(ev=>{
+  if(!ev||!Number.isFinite(Number(ev.time)))return;
+  const key=Number(ev.time).toFixed(6);
+  if(!eventMap.has(key))eventMap.set(key,[]);
+  eventMap.get(key).push(ev);
+ });
+ let added=0,skipped=0,createdEvents=0;
+ targets.forEach((target,key)=>{
+  const matchingEvents=eventMap.get(key)||[];let existing=0;
+  if(dedupe)matchingEvents.forEach(ev=>(Array.isArray(ev.actions)?ev.actions:[]).forEach(action=>{
+   const p=action&&action.props;
+   if(action&&action.type==='PlayerHealth'&&p&&Number(p.minHealth)===minHealth&&p.operation==='add'&&Number(p.value)===-damage)existing++;
+  }));
+  const needed=dedupe?Math.max(0,target.count-existing):target.count;
+  skipped+=target.count-needed;if(!needed)return;
+  let event=matchingEvents[0];
+  if(!event){event={time:target.time,actions:[]};fmpEvents.events.push(event);eventMap.set(key,[event]);createdEvents++}
+  if(!Array.isArray(event.actions))event.actions=[];
+  for(let k=0;k<needed;k++)event.actions.push({type:'PlayerHealth',props:{minHealth:minHealth,operation:'add',value:-damage}});
+  added+=needed;
+ });
+ fmpEvents.events.sort((a,b)=>Number(a.time)-Number(b.time));
+ fmpResetActionEditor();renderFmp();
+ const result='Heal Drain listo · StrumLine #'+lineIndex+' · '+totalNotes.toLocaleString('es-AR')+' notas analizadas · '+added.toLocaleString('es-AR')+' acciones creadas · '+skipped.toLocaleString('es-AR')+' ya existentes evitadas · '+createdEvents.toLocaleString('es-AR')+' nuevos instantes.';
+ say(result+(invalid?' Se omitieron '+invalid+' entradas inválidas.':'')+' Valor PlayerHealth: '+(-damage).toFixed(4)+'. Exportá el nivel para guardar los cambios.','good');
+}
+$('fmp-heal-generate').addEventListener('click',fmpGenerateHealDrain);
 function renderFmp(){
  const list=$('fmp-objects'),typeSel=$('fmp-event-type');list.innerHTML='';
+ fmpRefreshHealStrumlines();
  fmpScene.objects.forEach((source,i)=>{
   const o=source&&typeof source==='object'?source:{},nm=o.spr||'(sin sprite)',d=document.createElement('div');d.className='obj';
   const left=document.createElement('span'),b=document.createElement('b');b.textContent='#'+i+' · '+nm;left.appendChild(b);
@@ -5888,6 +5978,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  '.sigma-v4-duplicate{font-size:10px!important;padding:6px 8px!important;white-space:nowrap}'+
  '.sigma-v4-event-head{flex-wrap:wrap}'+
  '.sigma-v4-warning{color:#f5cb79!important}'+
+ '.sigma-v4-subpanel{padding:13px;border:1px solid rgba(145,160,210,.2);border-radius:12px;background:rgba(8,12,24,.28)}'+
+ '.sigma-v4-subpanel h3{margin-top:0}'+
  '.sigma-v4-diagnostics{margin-top:12px;padding:12px;border:1px solid rgba(145,160,210,.22);border-radius:12px;background:rgba(8,12,24,.35)}'+
  '.sigma-v4-diag-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}'+
  '.sigma-v4-diag-list{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}'+
