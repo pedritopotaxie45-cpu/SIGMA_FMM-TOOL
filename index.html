@@ -3388,7 +3388,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 #starved-spritesheet-studio #fmm-character-builder progress{width:100%;accent-color:#c68b5e}
 #starved-spritesheet-studio #fmm-character-builder .status{color:#e6c6a6}
 @media(max-width:620px){#starved-spritesheet-studio #fmm-character-builder .row{grid-template-columns:1fr}#starved-spritesheet-studio #fmm-character-builder .toolbar button{width:100%}}
-</style></style>
+</style>
 <style id="starved-lab-visual-refresh-358">
 /* BETA 4.0 · STARVED LAB visual polish: industrial depth, clearer hierarchy, restrained motion */
 #starved-lab-interior{background:radial-gradient(ellipse at 50% 0%,#873d302b,transparent 42%),radial-gradient(ellipse at 88% 85%,#6d251b20,transparent 34%),linear-gradient(180deg,#171516 0%,#080809 100%)!important}
@@ -3774,7 +3774,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 4.1"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 4.1 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 4.2"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 4.2 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3799,7 +3799,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 4.1 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 4.0 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 4.2 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 4.2 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4226,11 +4226,12 @@ window.sigmaContinueBeta=function(){
   </article>
  </div>
  <p class="sigma-credits-note">Los personajes y marcas mencionados pertenecen a sus respectivos creadores. Se incluyen como menciones de fan y agradecimiento.</p>
+  </div>
 </section>
 
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
-<footer>SIGMA FMM TOOL · Beta 4.1 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador</footer>
+<footer>SIGMA FMM TOOL · Beta 4.2 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
@@ -5199,6 +5200,10 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
     <div class="starved-dialogue-kicker"><span>★ STARVED · TRANSMISIÓN DEL SECTOR 07</span><span class="starved-dialogue-count" id="starved-dialogue-count">ENTRADA</span></div>
     <p class="starved-dialogue-text" id="starved-dialogue-text" aria-live="polite">Vaya... alguien encontró la entrada. Qué curiosidad tan peligrosa.</p>
     <div class="starved-dialogue-caption" aria-hidden="true">LECTURA AUTOMÁTICA · TRANSMISIÓN DEL SECTOR 07</div>
+    <div class="starved-dialogue-controls" role="group" aria-label="Controles de diálogo">
+     <button class="btn secondary" type="button" id="starved-dialogue-next" aria-controls="starved-dialogue-text">⏭ Siguiente diálogo</button>
+     <button class="btn secondary" type="button" id="starved-dialogue-mute" aria-pressed="false" aria-label="Silenciar sonido de los diálogos">🔊 SONIDO: ON</button>
+    </div>
    </div>
    
   </section>
@@ -5440,7 +5445,7 @@ window.sigmaSuspendStarvedVisuals=function(){stopDialogueSound();stopDialogueRot
 window.sigmaResumeStarvedVisuals=function(){if(lab.classList.contains('is-open')&&!dialogueClosing)startDialogueRotation();};
 function toggleDialogueMute(){
  dialogueMuted=!dialogueMuted;
- if(dialogueMute){dialogueMute.setAttribute('aria-pressed',String(dialogueMuted));dialogueMute.textContent=dialogueMuted?'🔇 TEXTO: OFF':'🔊 TEXTO: ON';}
+ if(dialogueMute){dialogueMute.setAttribute('aria-pressed',String(dialogueMuted));dialogueMute.textContent=dialogueMuted?'🔇 SONIDO: OFF':'🔊 SONIDO: ON';dialogueMute.setAttribute('aria-label',dialogueMuted?'Activar sonido de los diálogos':'Silenciar sonido de los diálogos');}
  if(dialogueMuted)stopDialogueSound();
 }
 function farewellDialogue(){
@@ -5944,7 +5949,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 })();
 </script>
 
-<script id="sigma-fmp-studio-40">
+<script id="sigma-fmp-studio-40-init">
 
 (function(){
  if(window.__sigmaFmpStudio40Installed)return;
@@ -6419,8 +6424,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 </style>
 
 
-<style id="sigma-starved-motion-lock-v41">
-/* BETA 4.1: fijar sangre y elementos del cartel para evitar desplazamientos laterales. */
+<style id="sigma-starved-motion-lock-v42">
+/* BETA 4.2: fijar sangre y elementos del cartel para evitar desplazamientos laterales. */
 #starved-lab-poster .starved-poster-art,
 #starved-lab-poster .starved-poster-art svg.splatter{
   position:absolute!important;
@@ -6445,4 +6450,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 }
 </style>
 
+
+<style id="sigma-beta42-dialogue-controls">
+#starved-lab-interior .starved-dialogue-controls{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+#starved-lab-interior .starved-dialogue-controls .btn{min-height:36px;padding:9px 12px;font-size:11px}
+@media(max-width:520px){#starved-lab-interior .starved-dialogue-controls{justify-content:stretch}#starved-lab-interior .starved-dialogue-controls .btn{flex:1 1 140px}}
+@media(prefers-reduced-motion:reduce){#starved-lab-interior .starved-dialogue-controls .btn{transition:none!important}}
+</style>
 </body></html>
