@@ -1442,6 +1442,41 @@ body[data-theme="sonic"] #sonic-world .sonic-flowers .flower:before{
 }
 body.ldm-mode[data-theme="sonic"] #sonic-world .sonic-water-plane:before{animation:none!important}
 
+
+/* Cascadas rectangulares: salen de la roca y terminan justo en el nivel del agua */
+body[data-theme="sonic"] #sonic-world .sonic-waterfall{
+ border-radius:0!important;
+ overflow:visible;
+ clip-path:inset(0 0 0 0);
+ background:
+  repeating-linear-gradient(180deg,#f2ffff 0 8px,#8ceaff 8px 17px,#c9f7ff 17px 22px,#55bfe9 22px 29px);
+ background-size:100% 58px;
+ filter:drop-shadow(0 0 5px #a8efff99);
+}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
+ content:"";
+ position:absolute;left:-2px;right:-2px;bottom:0;height:7px;
+ border-radius:0!important;
+ background:repeating-linear-gradient(90deg,#f5ffff 0 5px,#8eeaff 5px 10px);
+ box-shadow:0 3px 8px #b9f7ff88;
+}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-a,
+body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-c{
+ top:27%;bottom:21.4%;height:auto;
+}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-b{
+ top:16%;bottom:21.4%;height:auto;
+}
+@media(max-width:600px){
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-a,
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-c{
+  top:31%;bottom:15%;height:auto;
+ }
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-b{
+  top:22%;bottom:15%;height:auto;
+ }
+}
+
 </style>
 </head>
 <body class="beta-locked">
