@@ -3351,7 +3351,7 @@ body.starved-dark-transition{overflow:hidden!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.35"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.35 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.36"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.36 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3376,7 +3376,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.35 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.35 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.36 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.36 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4627,6 +4627,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  let renameFiles=[];
  function makeRenameRows(){const start= Math.max(0,Number(renameStart.value)||0),digits=Math.max(1,Math.min(8,Number(renameDigits.value)||3)),pattern=renamePattern.value||'{name}_{n}.{ext}',used=new Set();return renameFiles.map((file,i)=>{const dot=file.name.lastIndexOf('.'),hasExt=dot>0,ext=hasExt?file.name.slice(dot+1):'',base=hasExt?file.name.slice(0,dot):file.name;let out=pattern.replaceAll('{name}',base).replaceAll('{n}',String(start+i).padStart(digits,'0')).replaceAll('{ext}',ext);out=out.replace(/[^a-zA-Z0-9._-]/g,'_').replace(/^\.+/,'');if(!out||out==='.'||out==='..')out='archivo_'+(i+1)+(ext?'.'+ext:'');if(used.has(out.toLowerCase())){const d=out.lastIndexOf('.'),b=d>0?out.slice(0,d):out,x=d>0?out.slice(d):'';let n=2,candidate;do{candidate=b+'_'+n++ +x;}while(used.has(candidate.toLowerCase()));out=candidate;}used.add(out.toLowerCase());return{file,out};});}
  function renderRenamePreview(){renamePreview.innerHTML='';const rows=makeRenameRows();renameCount.textContent=rows.length+' archivos';if(!rows.length){renamePreview.innerHTML='<div class="utility-empty">La vista previa aparecerá al seleccionar archivos.</div>';renameZip.disabled=true;return;}rows.slice(0,250).forEach(r=>{const row=document.createElement('div');row.className='utility-file-row';const name=document.createElement('span');name.className='utility-file-name';name.textContent=r.file.name+' → '+r.out;const size=document.createElement('span');size.className='utility-file-meta';size.textContent=fmtBytes(r.file.size);row.append(name,size);renamePreview.appendChild(row);});if(rows.length>250){const note=document.createElement('div');note.className='utility-empty';note.textContent
+='Mostrando 250 de '+rows.length+' archivos.';renamePreview.appendChild(note);}renameZip.disabled=false;renameStatus.textContent='Vista previa lista. Los nombres originales no se modifican.';}
+ renameInput.addEventListener('change',()=>{renameFiles=[...renameInput.files];renderRenamePreview();});[renamePattern,renameStart,renameDigits].forEach(el=>el.addEventListener('input',renderRenamePreview));
+ renameZip.addEventListener('click',async()=>{const rows=makeRenameRows();if(!rows.length)return;if(typeof JSZip==='undefined'){renameStatus.textContent='No se pudo cargar el creador ZIP.';return;}renameZip.disabled=true;renameStatus.textContent='Creando ZIP...';try{const zip=new JSZip();for(const row of rows)zip.file(row.out,row.file);const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:4}});downloadBlob(blob,'renamed-assets.zip');renameStatus.textContent='ZIP listo · '+rows.length+' archivos renombrados.';}catch(e){renameStatus.textContent='No se pudo crear ZIP: '+e.message;}finally{renameZip.disabled=false;}});
+})();
+</script>
+
+
 <script id="starved-dark-entry-controller-v332">
 (function(){
  const toggle=document.getElementById('starved-dark-entry-toggle');
@@ -4741,11 +4748,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 })();
 </script>
 
-='Mostrando 250 de '+rows.length+' archivos.';renamePreview.appendChild(note);}renameZip.disabled=false;renameStatus.textContent='Vista previa lista. Los nombres originales no se modifican.';}
- renameInput.addEventListener('change',()=>{renameFiles=[...renameInput.files];renderRenamePreview();});[renamePattern,renameStart,renameDigits].forEach(el=>el.addEventListener('input',renderRenamePreview));
- renameZip.addEventListener('click',async()=>{const rows=makeRenameRows();if(!rows.length)return;if(typeof JSZip==='undefined'){renameStatus.textContent='No se pudo cargar el creador ZIP.';return;}renameZip.disabled=true;renameStatus.textContent='Creando ZIP...';try{const zip=new JSZip();for(const row of rows)zip.file(row.out,row.file);const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:4}});downloadBlob(blob,'renamed-assets.zip');renameStatus.textContent='ZIP listo · '+rows.length+' archivos renombrados.';}catch(e){renameStatus.textContent='No se pudo crear ZIP: '+e.message;}finally{renameZip.disabled=false;}});
-})();
-</script>
 
 <style id="starved-auto-dialogue-style">
 #starved-lab-interior .starved-character-dialogue{min-height:158px!important;padding-bottom:12px!important}
