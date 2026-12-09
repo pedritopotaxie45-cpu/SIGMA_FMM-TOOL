@@ -3396,7 +3396,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.53"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.53 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.54"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.54 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3421,7 +3421,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.53 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.53 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.54 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.54 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -3981,7 +3981,7 @@ function parseAtlasEntries(text,fileName){
   if(doc.querySelector('parsererror'))throw new Error('El XML tiene un formato inválido.');
   entries=Array.from(doc.querySelectorAll('SubTexture, subtexture, sprite, frame, TextureAtlas > *')).map((el,i)=>{
    const get=(...keys)=>{for(const k of keys){const v=el.getAttribute(k);if(v!==null)return v}return null};
-   return{name:get('name','n')||('frame_'+(i+1)),animation:get('animation','anim','group'),x:Number(get('x')),y:Number(get('y')),w:Number(get('width','w')),h:Number(get('height','h')),rotated:/^(true|1)$/i.test(get('rotated')||'false'),trim:null,source:null};
+   const fx=Number(get('frameX')),fy=Number(get('frameY')),fw=Number(get('frameWidth')),fh=Number(get('frameHeight'));const hasFrame=Number.isFinite(fx)&&Number.isFinite(fy)&&Number.isFinite(fw)&&Number.isFinite(fh)&&fw>0&&fh>0;return{name:get('name','n')||('frame_'+(i+1)),animation:get('animation','anim','group'),x:Number(get('x')),y:Number(get('y')),w:Number(get('width','w')),h:Number(get('height','h')),rotated:/^(true|1)$/i.test(get('rotated')||'false'),trim:hasFrame?{x:Math.max(0,-fx),y:Math.max(0,-fy),w:Number(get('width','w')),h:Number(get('height','h'))}:null,source:hasFrame?{w:fw,h:fh}:null};
   });
  }
  entries=entries.filter(e=>Number.isFinite(e.x)&&Number.isFinite(e.y)&&Number.isFinite(e.w)&&Number.isFinite(e.h)&&e.w>0&&e.h>0);
@@ -4984,14 +4984,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    const usedNames=new Set();let completed=0,previewDone=false,groupIndex=0;
    for(const [name,frames] of groups){
     frames.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));
-    const gap=Math.max(0,Math.min(8,Math.round(Math.min(...frames.map(f=>Math.min(f.canvas.width,f.canvas.height)))*.025)));
-    const width=frames.reduce((sum,f)=>sum+f.canvas.width,0)+gap*Math.max(0,frames.length-1);
-    const height=Math.max(...frames.map(f=>f.canvas.height));
+    /* Todas las celdas de una animación comparten tamaño y línea de apoyo. Esto evita que el personaje se desplace al cambiar de frame. */
+    const cellW=Math.max(...frames.map(f=>f.canvas.width)),cellH=Math.max(...frames.map(f=>f.canvas.height));
+    const width=cellW*frames.length,height=cellH;
     if(width>16384||height>8192||width*height>32000000)throw new Error('La animación '+name+' es demasiado grande para una sola imagen. Reducí el tamaño de origen o dividí esa animación.');
     const canvas=document.createElement('canvas');canvas.width=Math.max(1,width);canvas.height=Math.max(1,height);
     const ctx=canvas.getContext('2d');if(!ctx)throw new Error('No se pudo crear la imagen de '+name+'.');
     let x=0;
-    for(const f of frames){ctx.drawImage(f.canvas,x,0);x+=f.canvas.width+gap;}
+    for(const f of frames){const y=cellH-f.canvas.height;ctx.drawImage(f.canvas,x+Math.round((cellW-f.canvas.width)/2),y);x+=cellW;}
     let filename=safeFileName(name),candidate=filename,n=2;
     while(usedNames.has(candidate.toLowerCase()))candidate=filename+' ('+(n++)+')';
     usedNames.add(candidate.toLowerCase());
