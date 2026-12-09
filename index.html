@@ -6746,9 +6746,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
     el audio original sigue funcionando con el volumen reducido. */
  const sourceUrl=audio.getAttribute('src')||audio.src;
  if(sourceUrl){
-  fetch(sourceUrl,{method:'HEAD',mode:'cors',cache:'force-cache'})
+  fetch(sourceUrl,{headers:{Range:'bytes=0-1'},mode:'cors',cache:'force-cache'})
    .then(response=>{
     corsReady=response.ok;corsChecked=true;
+    if(response.body&&response.body.cancel)response.body.cancel().catch(()=>{});
     if(corsReady&&audio.paused)setupIndoorFilter();
    })
    .catch(()=>{corsReady=false;corsChecked=true});
