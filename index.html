@@ -2120,6 +2120,38 @@ body.ldm-mode[data-theme="sand"]::before{opacity:.45}
 }
 </style>
 
+
+<style id="starved-lab-interior-style">
+#starved-lab-poster{cursor:pointer!important;touch-action:manipulation}
+#starved-lab-poster:focus-visible{outline:3px solid #d9b66b!important;outline-offset:5px}
+#starved-lab-interior{position:fixed;inset:0;z-index:1000000;display:grid;grid-template-rows:auto 1fr;gap:14px;padding:clamp(12px,3vw,28px);background:radial-gradient(ellipse at 50% 5%,#5a2722 0,transparent 45%),linear-gradient(180deg,#171516,#090909 75%);color:#eee;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.94);transition:opacity .42s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility .42s}
+#starved-lab-interior.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1)}
+#starved-lab-interior:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0 5px,#fff1 6px,transparent 7px),radial-gradient(ellipse at 50% 100%,#a12b20,transparent 60%)}
+.starved-lab-head,.starved-lab-content{position:relative;z-index:1}
+.starved-lab-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #68413b;background:linear-gradient(100deg,#242021,#111);padding:12px 16px;box-shadow:0 8px 28px #0009}
+.starved-lab-head h2{margin:0;color:#d9c6b2;font:900 clamp(17px,3vw,25px) ui-monospace,monospace;letter-spacing:.12em}
+.starved-lab-head small{display:block;color:#b65c54;letter-spacing:.18em;font:700 9px ui-monospace,monospace}
+.starved-lab-content{min-height:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:14px}
+.starved-lab-room{position:relative;min-height:300px;overflow:hidden;border:2px solid #55413b;background:linear-gradient(180deg,#292323 0 10%,#171414 10% 72%,#302a27 72% 74%,#171717 74%);box-shadow:inset 0 0 70px #000,0 15px 40px #0009}
+.starved-lab-room:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 70px,#0005 71px 74px),linear-gradient(180deg,transparent 65%,#0008);pointer-events:none}
+.starved-lab-chains{position:absolute;top:0;left:18%;right:18%;height:42%;border-left:5px dotted #9b8d7a;border-right:5px dotted #9b8d7a;filter:drop-shadow(0 2px 2px #000)}
+.starved-lab-furnace{position:absolute;left:7%;bottom:13%;width:26%;height:44%;border:5px solid #55413b;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#191515,#4b2921 48%,#171313);box-shadow:inset 0 0 20px #000,0 0 24px #a42c1e55}
+.starved-lab-furnace:after{content:"";position:absolute;left:17%;right:17%;bottom:10%;height:42%;background:radial-gradient(ellipse,#ffb34c,#e3451e 42%,#4d120c 75%,transparent);filter:blur(5px);animation:starvedFire 1.8s ease-in-out infinite alternate}
+@keyframes starvedFire{to{opacity:.55;transform:scale(.92);filter:blur(8px)}}
+.starved-lab-table{position:absolute;left:38%;bottom:18%;width:48%;height:12%;background:linear-gradient(#8c7770,#352a28 48%,#100e0e);border:2px solid #79625a;box-shadow:0 16px 0 -7px #100e0e,0 0 18px #000}
+.starved-lab-sign{position:absolute;top:13%;left:50%;transform:translateX(-50%);padding:9px 16px;border:2px solid #873c35;background:#1b1111;color:#e3c8b4;font:900 clamp(12px,2vw,20px) ui-monospace,monospace;letter-spacing:.18em;box-shadow:0 0 22px #a32d2855}
+.starved-lab-stations{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+.starved-lab-station{min-height:100px;text-align:left;border:1px solid #68433c;background:linear-gradient(145deg,#302322,#151313);color:#eee;padding:14px;border-radius:8px;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.starved-lab-station:hover{transform:translateY(-3px);border-color:#d27a67;background:linear-gradient(145deg,#49302b,#211716)}
+.starved-lab-station strong{display:block;font:900 13px ui-monospace,monospace;color:#e0b7a4}
+.starved-lab-station span{display:block;margin-top:7px;color:#b9a9a1;font-size:11px;line-height:1.4}
+#starved-funky-frame{position:fixed;inset:0;z-index:1000001;background:#080808;display:none;grid-template-rows:auto 1fr}
+#starved-funky-frame.is-open{display:grid}
+#starved-funky-frame header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#171313;border-bottom:1px solid #70413a}
+#starved-funky-frame iframe{width:100%;height:100%;border:0;background:#111}
+@media(max-width:700px){.starved-lab-content{grid-template-columns:1fr;overflow:auto}.starved-lab-room{min-height:270px}.starved-lab-stations{grid-template-columns:1fr 1fr}.starved-lab-station{min-height:88px;padding:10px}}
+@media(prefers-reduced-motion:reduce){#starved-lab-interior{transition:none}#starved-lab-interior *{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -2155,7 +2187,7 @@ body.ldm-mode[data-theme="sand"]::before{opacity:.45}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión Beta 3.11"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.11 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.12"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.12 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -2180,7 +2212,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.11 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.11 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.12 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.12 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -3075,4 +3107,34 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 
 
 
+
+<div id="starved-lab-interior" aria-hidden="true">
+ <div class="starved-lab-head"><div><small>SIGMA FACILITY · SECTOR 07</small><h2>STARVED LAB</h2></div><button class="btn secondary" type="button" id="starved-lab-exit">✕ Salir</button></div>
+ <div class="starved-lab-content">
+  <div class="starved-lab-room" aria-label="Interior de laboratorio industrial"><div class="starved-lab-chains"></div><div class="starved-lab-sign">NO HAY SALIDA</div><div class="starved-lab-furnace"></div><div class="starved-lab-table"></div></div>
+  <div class="starved-lab-stations">
+   <button class="starved-lab-station" data-tool="fmp"><strong>🎮 MESA FMM</strong><span>Editor de niveles, objetos y eventos.</span></button>
+   <button class="starved-lab-station" data-tool="chart"><strong>🎼 CHART LAB</strong><span>Fusionar charts de Friday Night Funkin'.</span></button>
+   <button class="starved-lab-station" data-tool="generate-chart"><strong>🎤 VOICE SCANNER</strong><span>Generador de charts desde voces.</span></button>
+   <button class="starved-lab-station" data-tool="gif"><strong>🧩 SPRITE ROOM</strong><span>GIF, WEBP y recursos animados.</span></button>
+   <button class="starved-lab-station" data-tool="opt"><strong>⚙️ COMPRESSOR</strong><span>Optimización de niveles .fmp.</span></button>
+   <button class="starved-lab-station" data-tool="audio"><strong>🎧 AUDIO TABLE</strong><span>Mezcla y sincronización de pistas.</span></button>
+   <button class="starved-lab-station" id="starved-open-funky"><strong>🌐 FUNKIN TO FUNKY</strong><span>Abrir la herramienta original con sus funciones.</span></button>
+   <button class="starved-lab-station" data-tool="optimal"><strong>⚡ OPTI CORE</strong><span>Optimización avanzada experimental.</span></button>
+  </div>
+ </div>
+</div>
+<div id="starved-funky-frame" aria-hidden="true"><header><strong>🧩 FUNKIN TO FUNKY</strong><button class="btn secondary" type="button" id="starved-funky-back">← Volver al laboratorio</button><a class="btn" href="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a></header><iframe title="Funkin to Funky" src="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div>
+<script id="starved-lab-interactions">
+(()=>{const poster=document.getElementById('starved-lab-poster'),lab=document.getElementById('starved-lab-interior'),exit=document.getElementById('starved-lab-exit'),frame=document.getElementById('starved-funky-frame'),funky=document.getElementById('starved-open-funky');if(!poster||!lab||!exit||!frame)return;
+function enter(){poster.classList.add('starved-poster-launch');lab.classList.add('is-open');lab.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+function leave(){lab.classList.remove('is-open');lab.setAttribute('aria-hidden','true');frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');document.body.style.overflow='';poster.classList.remove('starved-poster-launch');}
+poster.setAttribute('role','button');poster.setAttribute('tabindex','0');poster.setAttribute('aria-label','Entrar al laboratorio STARVED');poster.addEventListener('click',enter);poster.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter();}});
+exit.addEventListener('click',leave);
+lab.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{const name=b.getAttribute('data-tool');leave();if(typeof window.openTool==='function')window.openTool(name,b);}));
+funky.addEventListener('click',()=>{frame.classList.add('is-open');frame.setAttribute('aria-hidden','false');});
+document.getElementById('starved-funky-back').addEventListener('click',()=>{frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(frame.classList.contains('is-open')){frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');}else if(lab.classList.contains('is-open'))leave();}});
+})();
+</script>
 </body></html>
