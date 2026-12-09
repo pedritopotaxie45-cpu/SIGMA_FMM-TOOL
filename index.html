@@ -1892,6 +1892,21 @@ body.ldm-mode[data-theme="sand"]::before{opacity:.45}
 }
 </style>
 
+
+<style id="starved-face-image-style">
+#starved-lab-poster .starved-poster-art img.face{
+ position:absolute;z-index:2;left:1%;top:50%;
+ width:min(40%,270px);height:94%;
+ transform:translateY(-50%);
+ object-fit:contain;object-position:center;
+ image-rendering:pixelated;
+ filter:drop-shadow(0 7px 5px #000b);
+}
+@media(max-width:520px){
+ #starved-lab-poster .starved-poster-art img.face{width:43%;height:90%;left:-1%}
+}
+</style>
+
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -2019,24 +2034,7 @@ window.sigmaContinueBeta=function(){
   <article class="card starved-poster-card" id="starved-lab-poster" aria-label="Cartel del laboratorio Starved">
    <div class="starved-poster-stamp">ARCHIVO CLASIFICADO · SIGMA LAB</div>
    <div class="starved-poster-art" aria-hidden="true">
-    <svg class="face" viewBox="0 0 220 250" role="img" aria-label="Retrato mecánico de Starved Eggman">
-     <defs>
-      <linearGradient id="eggMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0f1ef"/><stop offset=".28" stop-color="#727b80"/><stop offset=".55" stop-color="#d3d7d8"/><stop offset="1" stop-color="#252c31"/></linearGradient>
-      <linearGradient id="eggRed" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff4545"/><stop offset="1" stop-color="#650009"/></linearGradient>
-     </defs>
-     <path d="M42 226L27 204 18 165 25 116 40 78 58 46 84 26 111 17 139 25 163 47 181 80 194 122 198 168 184 207 165 229Z" fill="#11171b" stroke="#d9dfe2" stroke-width="6"/>
-     <path d="M48 142L39 105 54 66 82 39 111 29 143 39 169 67 184 108 175 147 155 170 66 170Z" fill="url(#eggMetal)" stroke="#171d21" stroke-width="5"/>
-     <path d="M65 87Q109 45 155 87L163 109 151 121 68 121 56 108Z" fill="#222a2f" stroke="#d9dfe2" stroke-width="4"/>
-     <path d="M69 94L99 87 104 108 72 113Z M119 87L151 94 148 113 116 108Z" fill="url(#eggRed)" stroke="#390006" stroke-width="4"/>
-     <path d="M108 101L122 101 131 139 112 151 96 139Z" fill="#858e93" stroke="#20272b" stroke-width="4"/>
-     <path d="M100 143L119 143 129 158 111 170 91 158Z" fill="#d7dcde" stroke="#20272b" stroke-width="4"/>
-     <path d="M54 150Q26 130 17 157L8 190 37 183 61 170 91 174 109 188 128 174 159 170 184 184 211 190 202 157Q193 130 168 150L145 158 129 151 111 160 91 151 75 158Z" fill="#30383d" stroke="#e2e5e6" stroke-width="5" stroke-linejoin="round"/>
-     <path d="M15 184L39 174 61 180 85 190 105 202 110 220 93 229 62 219 37 205Z M205 184L181 174 159 180 135 190 115 202 110 220 127 229 158 219 183 205Z" fill="#11171b" stroke="#b9c0c4" stroke-width="4"/>
-     <path d="M47 205L73 213 98 226 110 240 122 226 147 213 173 205 160 231 137 244 83 244 60 231Z" fill="url(#eggMetal)" stroke="#151b1f" stroke-width="4"/>
-     <path d="M83 244L83 229 110 220 137 229 137 244" fill="#181e22" stroke="#d0d5d7" stroke-width="3"/>
-     <path d="M33 77L48 58 58 69 47 96Z M172 77L158 58 148 69 159 96Z" fill="#8c969b" stroke="#20272b" stroke-width="4"/>
-     <path d="M78 51L95 42M126 42L144 51" stroke="#fff" stroke-width="4" opacity=".65"/>
-    </svg>
+    <img class="face" src="SonicShowdown_StarvedIcon.webp" alt="Cara pixelada roja y negra de STARVED" loading="lazy" decoding="async">
     <svg class="splatter" viewBox="0 0 520 330" preserveAspectRatio="none">
      <g fill="#690008" stroke="#a90d18" stroke-width="2">
       <path d="M170 65C190 42 218 52 232 71c10 15 0 24-16 20-20-4-28 13-40 4-12-8-18-17-6-30Z"/>
