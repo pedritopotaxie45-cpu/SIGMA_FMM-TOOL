@@ -4470,7 +4470,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rect=card.getBoundingClientRect();
   const original={position:card.style.position,top:card.style.top,left:card.style.left,width:card.style.width,height:card.style.height,margin:card.style.margin,zIndex:card.style.zIndex,transform:card.style.transform,transformOrigin:card.style.transformOrigin};
-  const restore=()=>{Object.keys(original).forEach(k=>card.style[k]=original[k]);};
+  const runningAnimations=[];
+  const restore=()=>{runningAnimations.forEach(animation=>{try{animation.cancel();}catch(e){}});runningAnimations.length=0;Object.keys(original).forEach(k=>card.style[k]=original[k]);};
   document.body.classList.add('starved-dark-transition');
   card.style.position='fixed';card.style.top=rect.top+'px';card.style.left=rect.left+'px';card.style.width=rect.width+'px';card.style.height=rect.height+'px';card.style.margin='0';card.style.zIndex='1000000';card.style.transformOrigin='top left';card.style.willChange='transform,filter';
   const targetWidth=Math.min(window.innerWidth*.88,620);
@@ -4490,6 +4491,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   };
   if(reduce){finish();return;}
   const zoom=card.animate([{transform:'translate(0,0) scale(1)',filter:'brightness(1)'},{transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')',filter:'brightness(.72)'}],{duration:720,easing:'cubic-bezier(.2,.75,.25,1)',fill:'forwards'});
+  runningAnimations.push(zoom);
   zoom.finished.then(()=>{
    const shake=card.animate([
     {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'},
@@ -4498,6 +4500,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
     {transform:'translate('+(dx-2)+'px,'+(dy+1)+'px) scale('+scale+')'},
     {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'}
    ],{duration:300,easing:'ease-in-out',fill:'forwards'});
+   runningAnimations.push(shake);
    return shake.finished;
   }).then(finish).catch(()=>{restore();document.body.classList.remove('starved-dark-transition');finish();});
  };
