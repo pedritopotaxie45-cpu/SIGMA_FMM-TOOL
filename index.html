@@ -5093,6 +5093,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
     groups.push({label,anim:String(a.anim||label),fps:Number(a.fps)||24,loop:!!a.loop,offsets:Array.isArray(a.offsets)?a.offsets:[0,0],entries:related});
    }
    if(!groups.length)throw Error('No se reconocieron animaciones en el JSON.');
+   /* Orden de animaciones compatible con los controles direccionales habituales de FMM. */
+   const order=['idle','left','down','up','right'];
+   groups.sort((a,b)=>{
+    const rank=g=>{const n=clean(g.anim+' '+g.label);for(let i=0;i<order.length;i++)if(n.includes(order[i]))return i;return 99;};
+    return rank(a)-rank(b);
+   });
    const total=groups.reduce((n,g)=>n+g.entries.length,0);
    if(total>2500)throw Error('El personaje supera el límite de 2500 cuadros.');
    const zip=await JSZip.loadAsync(project);
@@ -5125,7 +5131,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    zip.file('scene.json',JSON.stringify(scene));
    prog(82,'Empaquetando proyecto FMP');
    const out=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:3}},m=>prog(82+m.percent*.18,'Comprimiendo FMP'));
-   const url=URL.createObjectURL(out),a=document.createElement('a');a.href=url;a.download=(project.name.replace(/\.fmp$/i,'')+'_'+role+'_importado.fmp');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+   const url=URL.createObjectURL(out),a=document.createElement('a');a.href=url;a.download=(project.name.replace(/\.fmp$/i,'')+'_'+role+($('fmm-builder-mode').value==='new'?'_nuevo':'_importado')+'.fmp');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
    prog(100,'FMP exportado');
    status('¡Listo! Se exportó '+a.download+' con '+groups.length+' animaciones y '+total+' frames. Se conservaron los demás archivos del proyecto. Probalo primero en una copia del nivel.','good');
   }catch(e){if(atlas)atlas.close();frames.forEach(c=>{c.width=1;c.height=1;});prog(0,'Error');status('No se pudo generar el FMP: '+e.message,'warn');}
