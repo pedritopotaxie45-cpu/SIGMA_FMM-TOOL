@@ -110,22 +110,15 @@ body[data-theme="gta"] .card button:not(:disabled):nth-of-type(4n){animation:gta
 @media(prefers-reduced-motion:reduce){
  body[data-theme="gta"] #gta6-atmosphere,body[data-theme="gta"] #gta6-sun,body[data-theme="gta"] .card button:not(:disabled){animation:none!important}
 }
-/* Cada botón tiene un movimiento y ritmo ligeramente distinto */
-@keyframes sigmaFloatLeft{0%,100%{transform:translate(0,0)}50%{transform:translate(-2px,-4px)}}
-@keyframes sigmaFloatRight{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,-2px)}}
-@keyframes sigmaFloatWave{0%,100%{transform:translateY(0)}35%{transform:translateY(-5px)}70%{transform:translateY(1px)}}
-button:not(:disabled):nth-child(3n+1),a.btn:nth-child(3n+1){animation-name:sigmaFloatLeft;animation-duration:3.1s}
-button:not(:disabled):nth-child(3n+2),a.btn:nth-child(3n+2){animation-name:sigmaFloatRight;animation-duration:3.7s;animation-delay:-.8s}
-button:not(:disabled):nth-child(3n),a.btn:nth-child(3n){animation-name:sigmaFloatWave;animation-duration:2.8s;animation-delay:-1.3s}
-
-/* Flotación sutil para los botones */
+/* Movimiento decorativo limitado a las tarjetas del menú principal.
+   Evita animar controles de formularios, ajustes y herramientas. */
 @keyframes sigmaButtonFloat{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-3px)}
 }
-button:not(:disabled),a.btn{
-  animation:sigmaButtonFloat 3.2s ease-in-out infinite;
-  will-change:transform;
+#home-menu-grid .card button:not(:disabled),
+#home-menu-grid .card a.btn{
+  animation:sigmaButtonFloat 3.8s ease-in-out infinite;
 }
 button:not(:disabled),a.btn{transition:scale .16s ease,filter .16s ease}
 button:not(:disabled):hover,a.btn:hover{animation-duration:1.5s;scale:1.06;filter:brightness(1.12)}
@@ -136,7 +129,8 @@ button:focus-visible,a.btn:focus-visible{
   outline-offset:3px;
 }
 @media(prefers-reduced-motion:reduce){
-  button:not(:disabled),a.btn{animation:none;will-change:auto}
+  #home-menu-grid .card button:not(:disabled),
+  #home-menu-grid .card a.btn{animation:none!important}
 }
 
 
@@ -4245,15 +4239,17 @@ window.sigmaContinueBeta=function(){
  if(!canvas||!toggle)return;
  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
  const key='sigma-particles-enabled',reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let enabled=false,raf=0,w=0,h=0,dpr=1,particles=[],bursts=[],pointer={x:-9999,y:-9999,active:false};
+ let enabled=false,raf=0,w=0,h=0,dpr=1,lastFrame=0,particles=[],bursts=[],pointer={x:-9999,y:-9999,active:false};
  function resize(){
-  dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;
+  dpr=Math.min(window.devicePixelRatio||1,1.25);w=window.innerWidth;h=window.innerHeight;
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=Math.min(w<600?34:58,Math.max(18,Math.round(w*h/19000)));
+  const count=Math.min(w<600?24:42,Math.max(14,Math.round(w*h/26000)));
   particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.34,vy:(Math.random()-.5)*.34,r:1+Math.random()*2,a:.25+Math.random()*.48,phase:Math.random()*6.28}));
  }
- function draw(){
-  if(!enabled||document.hidden||document.body.classList.contains('ldm-mode')||reduced){raf=0;return}
+ function draw(now){
+  if(!enabled||document.hidden||document.body.classList.contains('ldm-mode')||reduced){raf=0;lastFrame=0;return}
+  if(now-lastFrame<1000/30){raf=requestAnimationFrame(draw);return}
+  lastFrame=now;
   ctx.clearRect(0,0,w,h);const accent=getComputedStyle(document.body).getPropertyValue('--cyan').trim()||'#50d9ed';
   for(let i=0;i<particles.length;i++){
    const p=particles[i];p.phase+=.012;p.x+=p.vx+Math.sin(p.phase)*.12;p.y+=p.vy;
@@ -4266,7 +4262,7 @@ window.sigmaContinueBeta=function(){
   ctx.globalAlpha=1;raf=requestAnimationFrame(draw);
  }
  function start(){if(enabled&&!reduced&&!document.body.classList.contains('ldm-mode')&&!document.hidden&&!raf)raf=requestAnimationFrame(draw)}
- function stop(){if(raf){cancelAnimationFrame(raf);raf=0}ctx.clearRect(0,0,w,h)}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0}lastFrame=0;ctx.clearRect(0,0,w,h)}
  function apply(value){
   enabled=Boolean(value)&&!reduced;document.body.classList.toggle('sigma-particles-on',enabled);
   toggle.textContent=enabled?'✨ Partículas: ON':'✨ Partículas: OFF';toggle.setAttribute('aria-pressed',String(enabled));
