@@ -1490,6 +1490,19 @@ body[data-theme="sonic"] #sonic-world .sonic-mountains{height:var(--sigma-sonic-
 body[data-theme="sonic"] #sonic-world .sonic-mountain:before{background:repeating-linear-gradient(0deg,transparent 0 13px,#26100855 13px 16px,transparent 16px 24px),repeating-linear-gradient(90deg,transparent 0 17px,#f5a13b30 17px 20px,transparent 20px 29px),linear-gradient(110deg,var(--sigma-sonic-rock,#a94e17),#28150e 52%,var(--sigma-sonic-rock,#713311))!important}
 body[data-theme="sonic"] #sonic-world .sonic-grass-surface{background:repeating-linear-gradient(90deg,transparent 0 9px,#7ce33b 9px 13px,transparent 13px 19px),linear-gradient(180deg,#c9ff57,var(--sigma-sonic-grass,#48bd2e) 62%,#16812b)!important}
 
+
+/* Roblox (Adopt Me) */
+body[data-theme="roblox"]{--bg:#a8ddff;--panel:rgba(255,255,255,.84);--panel2:rgba(245,250,255,.9);--line:rgba(93,139,202,.28);--text:#33415f;--muted:#667b9b;--accent:#ff8fc8;--cyan:#54bfe8;background-color:#a8ddff!important;background-image:linear-gradient(180deg,rgba(176,225,255,.28),rgba(255,207,231,.36)),url("images%20(1).jpeg")!important;background-size:cover!important;background-position:center center!important;background-attachment:fixed!important}
+body[data-theme="roblox"] .panel,body[data-theme="roblox"] .card,body[data-theme="roblox"] .hero,body[data-theme="roblox"] .toolTop,body[data-theme="roblox"] .picker-card{background:rgba(255,255,255,.82)!important;border-color:rgba(104,159,218,.34)!important;backdrop-filter:blur(12px)}
+body[data-theme="roblox"] h1,body[data-theme="roblox"] h2,body[data-theme="roblox"] h3{color:#42577d}
+body[data-theme="roblox"] .btn:not(.secondary){background:linear-gradient(135deg,#ff91c8,#9a91ff)!important;color:#fff!important;box-shadow:0 7px 20px #9d8ce955}
+body[data-theme="roblox"] .btn.secondary,body[data-theme="roblox"] .choice{background:rgba(255,255,255,.82)!important;color:#536b91!important}
+body[data-theme="roblox"] .btn,body[data-theme="roblox"] .choice{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+body[data-theme="roblox"] .btn:hover,body[data-theme="roblox"] .choice:hover{transform:translateY(-3px) scale(1.025);box-shadow:0 9px 22px #7aaee955}
+body[data-theme="roblox"] .btn:active,body[data-theme="roblox"] .choice:active{transform:scale(.96)}
+body[data-theme="roblox"] .hero:after{content:"☁️  ✦  ♡  ✧  ☁️";display:block;margin-top:12px;color:#8b8cda;letter-spacing:12px;animation:roblox-cloud-drift 8s ease-in-out infinite alternate}
+@keyframes roblox-cloud-drift{from{transform:translateX(-8px);opacity:.65}to{transform:translateX(8px);opacity:1}}
+@media(prefers-reduced-motion:reduce){body[data-theme="roblox"] .hero:after{animation:none}}
 </style>
 </head>
 <body class="beta-locked">
@@ -1578,7 +1591,7 @@ window.sigmaContinueBeta=function(){
      <button class="choice" data-theme-value="sonic" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#078de0 0 55%,#62d83b 56%,#ffd52e)"></span>Sonic 1 &amp; 2</button>
      <button class="choice" data-theme-value="aurora" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#75ffca,#1a9b9b 52%,#101b3b)"></span>🌌 Aurora</button>
      <button class="choice" data-theme-value="volcanic" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ffe08a,#ff572e 48%,#291020)"></span>🌋 Volcánico</button>
-     <button class="choice" data-theme-value="cyberpunk" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff35d3,#00eaff,#16112d)"></span>Cyberpunk</button><button class="choice" data-theme-value="galaxy" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#a66bff,#182d70,#071024)"></span>Galaxy</button><button class="choice" data-theme-value="inferno" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ffcf62,#f04b32,#350d1c)"></span>Inferno</button><button class="choice" data-theme-value="toxic" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#d5ff38,#16c56d,#08231c)"></span>Toxic</button><button class="choice" data-theme-value="dreamwave" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff9ed8,#8a7cff,#36d9e8)"></span>Dreamwave</button>
+     <button class="choice" data-theme-value="cyberpunk" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff35d3,#00eaff,#16112d)"></span>Cyberpunk</button><button class="choice" data-theme-value="galaxy" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#a66bff,#182d70,#071024)"></span>Galaxy</button><button class="choice" data-theme-value="inferno" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ffcf62,#f04b32,#350d1c)"></span>Inferno</button><button class="choice" data-theme-value="toxic" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#d5ff38,#16c56d,#08231c)"></span>Toxic</button><button class="choice" data-theme-value="dreamwave" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#ff9ed8,#8a7cff,#36d9e8)"></span>Dreamwave</button><button class="choice" data-theme-value="roblox" aria-pressed="false"><span class="swatch" style="background:linear-gradient(135deg,#b7e9ff,#f7b9dc,#9b8bf4)"></span>Roblox (Adopt Me)</button>
     </div>
    </section>
   </div>
@@ -1874,6 +1887,7 @@ let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
   chosenTheme=theme;
   document.body.dataset.theme=theme;
   if(window.sigmaMusicOnThemeChange)window.sigmaMusicOnThemeChange(theme);
+  if(window.sigmaRobloxThemeChange)window.sigmaRobloxThemeChange(theme);
   try{localStorage.setItem('sigma-theme',theme)}catch(e){}
   choices.querySelectorAll('[data-theme-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeValue===theme)));
   const entryChoices=$('theme-choices');
@@ -1881,7 +1895,7 @@ let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
  }
  let saved='sigma';
  try{saved=localStorage.getItem('sigma-theme')||'sigma'}catch(e){}
- if(!['sigma','cyber','sunset','matrix','ice','nebula','gta','sonic','optijuegos','aurora','volcanic','mint','lavender','graphite','sakura','ocean','sand','cyberpunk','galaxy','inferno','toxic','dreamwave'].includes(saved))saved='sigma';
+ if(!['sigma','cyber','sunset','matrix','ice','nebula','gta','sonic','optijuegos','aurora','volcanic','mint','lavender','graphite','sakura','ocean','sand','cyberpunk','galaxy','inferno','toxic','dreamwave','roblox'].includes(saved))saved='sigma';
  applyTheme(saved);
  toggle.addEventListener('click',()=>modal.classList.add('open'));
  close.addEventListener('click',()=>modal.classList.remove('open'));
@@ -1930,7 +1944,7 @@ function showSigmaToast(msg,kind='good'){
  const box=$('sigma-toast'),title=$('sigma-toast-title'),body=$('sigma-toast-message'),ico=box&&box.querySelector('.sigma-toast-icon');if(!box)return;
  box.dataset.kind=kind;title.textContent=kind==='warn'?'Atención SIGMA':'¡Listo, SIGMA!';ico.textContent=kind==='warn'?'⚠️':'✓';body.textContent=String(msg).replace(/\\s+/g,' ').slice(0,190);box.classList.add('show');clearTimeout(sigmaToastTimer);sigmaToastTimer=setTimeout(()=>box.classList.remove('show'),3800);
 }
-function status(id,msg,kind=''){const el=$(id);el.className='status '+kind;el.textContent=msg;if(kind==='good'||kind==='warn')showSigmaToast(msg,kind)}
+function status(id,msg,kind=''){const el=$(id);el.className='status '+kind;el.textContent=msg;if(kind==='good'||kind==='warn')showSigmaToast(msg,kind);if(kind==='good'&&document.body.dataset.theme==='roblox'&&window.sigmaRobloxCompleteSound)window.sigmaRobloxCompleteSound()}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function setProgress(id,labelId,value,label){const p=Math.max(0,Math.min(100,value));$(id).value=p;$(labelId).textContent=label+' · '+Math.round(p)+'%'}
@@ -2379,4 +2393,21 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 
 
 
+<script>
+(function(){
+ const root='https://pedritopotaxie45-cpu.github.io/SIGMA_FMM-TOOL/';
+ const music=new Audio(root+'09.%20Nighttime%20Theme.mp3'),tap=new Audio(root+'roblox-button-sfx%20_%20memetap.pk.mp3'),win=new Audio(root+'roblox-old-winning-sound-effect.mp3');
+ music.loop=true;music.preload='auto';music.volume=.32;tap.preload='auto';tap.volume=.55;win.preload='auto';win.volume=.7;
+ let active=false;
+ function play(a){try{a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}}
+ function theme(t){active=t==='roblox';if(active){if(music.paused)play(music)}else{music.pause();music.currentTime=0}}
+ window.sigmaRobloxThemeChange=theme;
+ window.sigmaRobloxCompleteSound=()=>{if(active)play(win)};
+ document.addEventListener('click',e=>{if(!active||document.body.dataset.theme!=='roblox')return;const b=e.target&&e.target.closest?e.target.closest('button,[role="button"],.choice'):null;if(b)play(tap)},true);
+ document.addEventListener('pointerdown',()=>{if(active&&music.paused)play(music)},{passive:true});
+ document.addEventListener('keydown',()=>{if(active&&music.paused)play(music)});
+ const prior=window.sigmaMusicOnThemeChange;if(typeof prior==='function')window.sigmaMusicOnThemeChange=t=>{prior(t);theme(t)};
+ if(document.body.dataset.theme==='roblox')theme('roblox');
+})();
+</script>
 </body></html>
