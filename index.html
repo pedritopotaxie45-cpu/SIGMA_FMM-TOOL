@@ -3377,7 +3377,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 @media(max-width:620px){#starved-spritesheet-studio #fmm-character-builder .row{grid-template-columns:1fr}#starved-spritesheet-studio #fmm-character-builder .toolbar button{width:100%}}
 </style></style>
 <style id="starved-lab-visual-refresh-358">
-/* BETA 3.61 · STARVED LAB visual polish: industrial depth, clearer hierarchy, restrained motion */
+/* BETA 3.62 · STARVED LAB visual polish: industrial depth, clearer hierarchy, restrained motion */
 #starved-lab-interior{background:radial-gradient(ellipse at 50% 0%,#873d302b,transparent 42%),radial-gradient(ellipse at 88% 85%,#6d251b20,transparent 34%),linear-gradient(180deg,#171516 0%,#080809 100%)!important}
 #starved-lab-interior:before{opacity:.3;background:repeating-linear-gradient(0deg,transparent 0 4px,#e6c9a30a 5px,transparent 6px),linear-gradient(115deg,#fff0,transparent 38%,#a63d2910 72%,#0005)}
 #starved-lab-interior .starved-lab-head{position:relative;overflow:hidden;border:1px solid #8b5948!important;border-radius:9px;background:linear-gradient(105deg,#302522 0%,#171415 48%,#0c0c0d 100%)!important;box-shadow:0 10px 28px #000b,inset 0 1px #e4bda522}
@@ -3420,8 +3420,24 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 </style>
 
 
+<style id="starved-card-entry-hitbox-362">
+/* BETA 3.62 · Asegurar que toda la tarjeta STARVED reciba el toque */
+#starved-lab-poster{
+ position:relative!important;
+ z-index:20!important;
+ pointer-events:auto!important;
+ cursor:pointer!important;
+ touch-action:manipulation;
+}
+#starved-lab-poster>*{pointer-events:none!important}
+#starved-lab-poster:focus-visible{
+ outline:3px solid #e6b18d!important;
+ outline-offset:5px;
+}
+</style>
+
 <style id="starved-interior-polish-360">
-/* BETA 3.61 · Marco interior y tarjetas STARVED: acabado industrial más limpio */
+/* BETA 3.62 · Marco interior y tarjetas STARVED: acabado industrial más limpio */
 #starved-lab-interior{
  border:1px solid #9b7058;
  border-radius:18px;
@@ -3564,7 +3580,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.61"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.61 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.62"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.62 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3589,7 +3605,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.61 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.61 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.62 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.62 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4900,7 +4916,7 @@ function leave(playFarewell=true){
  if(playFarewell&&lab.classList.contains('is-open')){farewellDialogue();return;}
  finishLeave();
 }
-poster.setAttribute('role','button');poster.setAttribute('tabindex','0');poster.setAttribute('aria-label','Entrar al laboratorio STARVED');poster.addEventListener('click',startStarvedEntry);poster.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startStarvedEntry();}});
+poster.setAttribute('role','button');poster.setAttribute('tabindex','0');poster.setAttribute('aria-label','Entrar al laboratorio STARVED');poster.addEventListener('click',e=>{if(e.detail===0||e.isTrusted)startStarvedEntry();});poster.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startStarvedEntry();}});
 exit.addEventListener('click',()=>leave(true));
 lab.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{const name=b.getAttribute('data-tool');leave(false);if(typeof window.openTool==='function')window.openTool(name,b);}));
 const stationSearch=document.getElementById('starved-station-search'),stationEmpty=document.getElementById('starved-station-empty'),stationCards=[...lab.querySelectorAll('.starved-lab-station')];
