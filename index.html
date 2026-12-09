@@ -1213,6 +1213,54 @@ body[data-theme="sonic"] #sonic-world .mist-spray{
   100%{transform:translateY(-10px);opacity:.1}
 }
 
+
+/* Cascadas extendidas hasta el agua + vapor de impacto dinámico */
+body[data-theme="sonic"] #sonic-world .sonic-waterfall{top:27%;height:73%;border-radius:0 0 38% 38%}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-a{top:27%;height:73%}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-b{top:16%;height:84%}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-c{top:28%;height:72%}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall-mist{top:calc(62% - 34px);height:82px}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall-mist.mist-a,
+body[data-theme="sonic"] #sonic-world .sonic-waterfall-mist.mist-b,
+body[data-theme="sonic"] #sonic-world .sonic-waterfall-mist.mist-c{top:calc(62% - 34px)}
+body[data-theme="sonic"] #sonic-world .mist-plume{top:-18px;height:78px;filter:blur(10px);animation:sonicImpactVapor 3.4s ease-in-out infinite}
+body[data-theme="sonic"] #sonic-world .mist-plume:before,
+body[data-theme="sonic"] #sonic-world .mist-plume:after{filter:blur(9px)}
+@keyframes sonicImpactVapor{
+ 0%,100%{transform:translate3d(-3px,9px,0) scale(.72);opacity:0}
+ 18%{opacity:.78}
+ 48%{transform:translate3d(5px,-8px,0) scale(1.12);opacity:.92}
+ 76%{transform:translate3d(12px,-18px,0) scale(1.28);opacity:.28}
+}
+body[data-theme="sonic"] #sonic-world .mist-pool{bottom:4px;height:29px;animation:sonicImpactRipple 2.2s ease-out infinite}
+@keyframes sonicImpactRipple{
+ 0%{transform:scaleX(.72) scaleY(.8);opacity:.35}
+ 45%{transform:scaleX(1.18) scaleY(1.08);opacity:.95}
+ 100%{transform:scaleX(1.34) scaleY(.7);opacity:.3}
+}
+body[data-theme="sonic"] #sonic-world .mist-spray{animation:sonicImpactSpray 2.4s ease-out infinite}
+@keyframes sonicImpactSpray{
+ 0%,100%{transform:translateY(8px) scale(.8);opacity:0}
+ 28%{opacity:.95}
+ 72%{transform:translateY(-14px) scale(1.08);opacity:.5}
+}
+@media(max-width:600px){
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall{top:31%;height:69%}
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-a{top:31%;height:69%}
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-b{top:22%;height:78%}
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-c{top:31%;height:69%}
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall-mist,
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall-mist.mist-a,
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall-mist.mist-b,
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall-mist.mist-c{top:calc(53% - 32px);width:clamp(105px,31vw,145px);height:68px}
+ body[data-theme="sonic"] #sonic-world .mist-plume{height:64px}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-theme="sonic"] #sonic-world .mist-plume,
+ body[data-theme="sonic"] #sonic-world .mist-pool,
+ body[data-theme="sonic"] #sonic-world .mist-spray{animation:none!important;opacity:.45}
+}
+
 /* Suelo de Green Hill: capa de tierra separada del césped para evitar el patrón que invadía la hierba */
 body[data-theme="sonic"] #sonic-world .sonic-ground-soil{
  position:absolute;z-index:3;left:-3%;right:-3%;bottom:-2%;height:31%;
