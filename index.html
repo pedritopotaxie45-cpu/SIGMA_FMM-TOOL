@@ -2034,9 +2034,9 @@ function goHome(){document.querySelectorAll('.tool').forEach(x=>x.classList.remo
 let sigmaToastTimer=null;
 /* Sonidos de interfaz del tema Sonic: error, finalización y pulsación */
 const sigmaSonicUiSounds={
- error:'assets/sonic-error-sound.mp3',
- done:'assets/sonic-ring-use-pls.mp3',
- click:'assets/sonic-click-sound.wav'
+ error:'sonic-error-sound.mp3',
+ done:'sonic-ring-use-pls.mp3',
+ click:'sonic-click-sound.wav'
 };
 function playSonicUiSound(type){
  if(document.body.dataset.theme!=='sonic')return;
