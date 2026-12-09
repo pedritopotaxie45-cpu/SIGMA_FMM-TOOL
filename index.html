@@ -5849,7 +5849,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  var host=studio.querySelector('#sigma-v4-object-host');
  if(host)host.appendChild(objectList);
  var history=[],historyIndex=-1,historyZip=null,restoring=false;
- var selectedObject=0,activeCamera=0,showHidden=false,renderToken=0,previewBoxes=[],spriteCache=new Map(),spriteErrors=new Map(),statsZip=null;
+ var selectedObject=0,activeCamera=0,showHidden=false,renderToken=0,previewBoxes=[],spriteCache=new Map(),spriteErrors=new Map(),statsZip=null,statsCache=null;
  var canvas=$('sigma-v4-stage'),ctx=canvas?canvas.getContext('2d'):null;
  function clone(v){return JSON.parse(JSON.stringify(v))}
  function snapshot(){return JSON.stringify({scene:fmpScene,events:fmpEvents})}
@@ -6013,7 +6013,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   var events=fmpEvents.events||[],actionCount=events.reduce(function(n,e){return n+((e.actions||[]).length)},0);
   var spriteDirs=new Set(Object.keys(fmpZip.files).filter(function(n){return n.indexOf('sprites/')===0}).map(function(n){return n.split('/')[1]}));
   var file=$('fmp-file').files&&$('fmp-file').files[0],mb=file?(file.size/1048576).toFixed(1)+' MB':'—';
-  var values=[['BPM','…'],['Notas','…'],['Objetos',fmpScene.objects.length],['Cámaras',(fmpScene.cameras||[]).length],['Eventos',events.length+' · '+actionCount+' acc.']];
+  var values=[['BPM',statsCache?statsCache.bpm:'…'],['Notas',statsCache?statsCache.notes:'…'],['Objetos',fmpScene.objects.length],['Cámaras',(fmpScene.cameras||[]).length],['Eventos',events.length+' · '+actionCount+' acc.']];
   box.innerHTML='';
   values.forEach(function(v){var card=document.createElement('div');card.className='sigma-v4-stat';var l=document.createElement('span');l.textContent=v[0];var val=document.createElement('strong');val.textContent=String(v[1]);card.append(l,val);box.appendChild(card)});
   if(statsZip===fmpZip)return;
@@ -6023,9 +6023,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   entry.async('string').then(function(raw){
    if(currentZip!==fmpZip)return;
    var data=JSON.parse(raw),bpm=Number(data.bpm)||0,notes=countNotes(data.strumLines||[]);
-   var vals=box.querySelectorAll('.sigma-v4-stat strong');
-   if(vals[0])vals[0].textContent=String(bpm);
-   if(vals[1])vals[1].textContent=notes.toLocaleString('es-AR');
+   statsCache={bpm:String(bpm),notes:notes.toLocaleString('es-AR')};updateStats();
   }).catch(function(){var vals=box.querySelectorAll('.sigma-v4-stat strong');if(vals[0])vals[0].textContent='Error'});
  }
  function decorateEvents(){
@@ -6063,7 +6061,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  var originalRender=renderFmp;
  renderFmp=function(){
   if(fmpZip&&fmpZip!==historyZip){
-   historyZip=fmpZip;history=[];historyIndex=-1;selectedObject=0;activeCamera=0;statsZip=null;
+   historyZip=fmpZip;history=[];historyIndex=-1;selectedObject=0;activeCamera=0;statsZip=null;statsCache=null;
    spriteCache.forEach(function(v){try{v.bitmap.close()}catch(e){}});spriteCache.clear();spriteErrors.clear();renderToken++;
   }
   originalRender();
