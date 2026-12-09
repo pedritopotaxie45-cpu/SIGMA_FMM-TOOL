@@ -2835,6 +2835,144 @@ body.starved-lab-mode #starved-lab-interior{isolation:isolate}
 }
 .starved-poster-card{box-shadow:0 14px 35px #000c,inset 0 0 0 2px #d2d9de,inset 0 0 28px #050708,inset 0 1px 9px #fff5,0 0 0 1px #69747b!important}
 </style>
+
+<style id="starved-dossier-expansion-v328">
+/* STARVED DOSSIER: placas, instrumentación y herrajes de contención */
+#starved-lab-poster .poster-ldm-hide{pointer-events:none!important;user-select:none!important}
+#starved-lab-poster .poster-armor-corner{
+ position:absolute;z-index:22;width:34px;height:25px;pointer-events:none;
+ background:linear-gradient(145deg,#d5dcde 0%,#667178 23%,#252d31 55%,#9ca7aa 78%,#30383c 100%);
+ border:1px solid #d3dadd;box-shadow:inset 0 1px 2px #fff8,0 2px 5px #000b;
+ clip-path:polygon(0 0,100% 0,100% 100%,21% 100%,0 76%);
+}
+#starved-lab-poster .poster-armor-corner:before{
+ content:"";position:absolute;inset:4px 6px;
+ border-top:1px solid #f3f5f588;border-bottom:1px solid #101518aa;
+ background:repeating-linear-gradient(135deg,transparent 0 4px,#0d121588 5px 7px);
+}
+#starved-lab-poster .armor-tl{left:7px;top:7px;transform:rotate(0)}
+#starved-lab-poster .armor-tr{right:7px;top:7px;transform:scaleX(-1)}
+#starved-lab-poster .armor-bl{left:7px;bottom:7px;transform:scaleY(-1)}
+#starved-lab-poster .armor-br{right:7px;bottom:7px;transform:scale(-1)}
+#starved-lab-poster .poster-top-stencil{
+ position:absolute;z-index:18;left:51%;top:46px;max-width:39%;
+ padding:4px 7px;border-left:3px solid #a52d35;border-top:1px solid #b9c1c4;
+ background:linear-gradient(90deg,#13191dcc,#293136b8);color:#e2d6c8;
+ font:800 7px/1.3 ui-monospace,monospace;letter-spacing:1.1px;
+ text-shadow:0 1px #000;
+}
+#starved-lab-poster .poster-inspection-seal{
+ position:absolute;z-index:20;left:51%;top:40%;width:43px;height:43px;
+ display:flex;align-items:center;justify-content:center;gap:3px;
+ border:2px solid #b8a18c;border-radius:50%;
+ background:radial-gradient(circle,#5a1b20 0 39%,#1a2023 42% 67%,#9c8a79 70% 74%,#202629 77%);
+ color:#f0d4b9;box-shadow:inset 0 0 7px #000c,0 2px 5px #0009;
+ transform:rotate(-12deg);
+}
+#starved-lab-poster .poster-inspection-seal b{font:1000 12px ui-monospace,monospace;color:#ffb0a0}
+#starved-lab-poster .poster-inspection-seal small{font:800 4px/1.2 ui-monospace,monospace;letter-spacing:.2px}
+#starved-lab-poster .poster-edge-ruler{
+ position:absolute;z-index:18;right:2.5%;top:36%;bottom:25%;width:9px;
+ border-left:1px solid #c7b5a0;border-right:1px solid #121719;
+ background:repeating-linear-gradient(180deg,#e4d2bb 0 1px,transparent 1px 7px),linear-gradient(90deg,#151b1e,#8d989b 50%,#202629);
+ opacity:.82;
+}
+#starved-lab-poster .poster-edge-ruler:after{
+ content:"07 / 09";position:absolute;top:100%;right:-4px;margin-top:5px;
+ color:#d6c2ac;font:800 5px ui-monospace,monospace;letter-spacing:1px;
+ writing-mode:vertical-rl;
+}
+#starved-lab-poster .poster-micro-label{
+ position:absolute;z-index:18;left:53%;top:51%;
+ color:#d3bba5;font:800 5px ui-monospace,monospace;letter-spacing:1px;
+ padding:3px 5px;border:1px solid #aa8065;background:#14191cdb;
+}
+#starved-lab-poster .poster-data-plate{
+ position:absolute;z-index:19;left:53%;top:58%;width:38%;min-height:58px;
+ padding:6px 8px;border:1px solid #a9947f;
+ background:linear-gradient(145deg,#171c1ff2,#090d0ff2 68%,#3b1719e8);
+ color:#ead9c7;box-shadow:inset 0 1px #fff3,inset 0 0 12px #000,0 4px 9px #0009;
+}
+#starved-lab-poster .poster-data-head,#starved-lab-poster .poster-data-foot{
+ display:flex;justify-content:space-between;gap:5px;align-items:center;
+ font:800 5px ui-monospace,monospace;letter-spacing:.7px;color:#bca38e;
+}
+#starved-lab-poster .poster-data-head b{
+ color:#ffb1a0;border:1px solid #9b3c37;padding:1px 4px;font-size:5px;
+}
+#starved-lab-poster .poster-data-plate>strong{
+ display:block;margin:3px 0 2px;color:#f3ded0;
+ font:1000 17px/.95 ui-monospace,monospace;letter-spacing:1px;
+}
+#starved-lab-poster .poster-data-plate>strong small{font-size:7px;color:#bb9b83}
+#starved-lab-poster .poster-pressure-bar{
+ display:block;height:4px;margin:3px 0;background:#302b28;border:1px solid #766051;overflow:hidden;
+}
+#starved-lab-poster .poster-pressure-bar em{
+ display:block;width:76%;height:100%;
+ background:repeating-linear-gradient(90deg,#d4423b 0 9px,#e6a06a 10px 12px);
+}
+#starved-lab-poster .poster-data-foot{font-size:4px;color:#c69a82}
+#starved-lab-poster .poster-wire-run{
+ position:absolute;z-index:17;left:53%;right:8%;bottom:7%;height:7px;
+ border-top:1px solid #a58c74;border-bottom:1px solid #242a2d;
+ background:repeating-linear-gradient(90deg,transparent 0 13px,#b78e6c 14px 16px,transparent 17px 27px);
+ opacity:.8;
+}
+#starved-lab-poster .poster-wire-run i{
+ position:absolute;top:-3px;width:5px;height:5px;border:1px solid #d6b997;border-radius:50%;
+ background:#3c1819;
+}
+#starved-lab-poster .poster-wire-run i:nth-child(1){left:12%}
+#starved-lab-poster .poster-wire-run i:nth-child(2){left:51%}
+#starved-lab-poster .poster-wire-run i:nth-child(3){right:8%}
+#starved-lab-poster .poster-hazard-tabs{
+ position:absolute;z-index:16;left:48%;top:34%;width:34px;height:6px;
+ border:1px solid #d3bb91;
+ background:repeating-linear-gradient(135deg,#d2ac62 0 4px,#25201b 4px 8px);
+ transform:rotate(-7deg);
+}
+@media(max-width:600px){
+ #starved-lab-poster .poster-armor-corner{width:25px;height:18px}
+ #starved-lab-poster .poster-top-stencil{left:49%;top:39px;font-size:5px;letter-spacing:.5px;padding:3px 4px}
+ #starved-lab-poster .poster-inspection-seal{left:49%;top:43%;width:34px;height:34px}
+ #starved-lab-poster .poster-inspection-seal b{font-size:9px}
+ #starved-lab-poster .poster-inspection-seal small{font-size:3px}
+ #starved-lab-poster .poster-edge-ruler{right:2%;top:39%;bottom:27%;width:7px}
+ #starved-lab-poster .poster-micro-label{left:52%;top:53%;font-size:4px}
+ #starved-lab-poster .poster-data-plate{left:52%;top:60%;width:39%;min-height:49px;padding:5px}
+ #starved-lab-poster .poster-data-plate>strong{font-size:13px}
+ #starved-lab-poster .poster-data-head,#starved-lab-poster .poster-data-foot{font-size:4px}
+ #starved-lab-poster .poster-data-foot{font-size:3px}
+ #starved-lab-poster .poster-wire-run{left:52%;right:8%;bottom:6%}
+ #starved-lab-poster .poster-hazard-tabs{left:47%;top:36%;width:26px;height:5px}
+}
+/* LDM: conservar STARVED y su cartel, pero apagar los adornos más costosos. */
+html body.ldm-mode #starved-lab-poster{
+ background-image:linear-gradient(135deg,#566168 0%,#30383d 48%,#171d21 100%)!important;
+}
+html body.ldm-mode #starved-lab-poster:before{
+ opacity:.16!important;
+ background:linear-gradient(110deg,#ffffff10,transparent 48%,#0005)!important;
+}
+html body.ldm-mode #starved-lab-poster:after{display:none!important}
+html body.ldm-mode #starved-lab-poster .poster-ldm-hide,
+html body.ldm-mode #starved-lab-poster .starved-chain,
+html body.ldm-mode #starved-lab-poster .poster-atmo-glow,
+html body.ldm-mode #starved-lab-poster .poster-scan-beam,
+html body.ldm-mode #starved-lab-poster .poster-alert-ring,
+html body.ldm-mode #starved-lab-poster .poster-beacon,
+html body.ldm-mode #starved-lab-poster .poster-circuit-lines,
+html body.ldm-mode #starved-lab-poster .poster-spark,
+html body.ldm-mode #starved-lab-poster .poster-scan,
+html body.ldm-mode #starved-lab-poster .poster-readout,
+html body.ldm-mode #starved-lab-poster .poster-serial,
+html body.ldm-mode #starved-lab-poster .poster-caution,
+html body.ldm-mode #starved-lab-poster .starved-poster-art svg.splatter{
+ display:none!important;
+}
+</style>
+
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -2870,7 +3008,7 @@ body.starved-lab-mode #starved-lab-interior{isolation:isolate}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.27"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.27 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.28"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.28 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -2895,7 +3033,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.27 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.27 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.28 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.28 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -2995,6 +3133,22 @@ window.sigmaContinueBeta=function(){
     <span class="poster-spark spark-c" aria-hidden="true"></span>
     <span class="poster-spark spark-d" aria-hidden="true"></span>
     <span class="poster-spark spark-e" aria-hidden="true"></span>
+    <span class="poster-ldm-hide poster-armor-corner armor-tl" aria-hidden="true"></span>
+    <span class="poster-ldm-hide poster-armor-corner armor-tr" aria-hidden="true"></span>
+    <span class="poster-ldm-hide poster-armor-corner armor-bl" aria-hidden="true"></span>
+    <span class="poster-ldm-hide poster-armor-corner armor-br" aria-hidden="true"></span>
+    <span class="poster-ldm-hide poster-top-stencil" aria-hidden="true">SIGMA FACILITY // S-07 // CLASSIFIED</span>
+    <span class="poster-ldm-hide poster-inspection-seal" aria-hidden="true"><b>QC</b><small>VERIFIED<br>07 · 09</small></span>
+    <span class="poster-ldm-hide poster-edge-ruler" aria-hidden="true"></span>
+    <span class="poster-ldm-hide poster-micro-label" aria-hidden="true">BIO-SIGNAL / CHANNEL 07</span>
+    <div class="poster-ldm-hide poster-data-plate" aria-hidden="true">
+      <div class="poster-data-head"><span>CONTAINMENT SYSTEM</span><b>LIVE</b></div>
+      <strong>07.09 <small>MPa</small></strong>
+      <i class="poster-pressure-bar"><em></em></i>
+      <div class="poster-data-foot"><span>PRESSURE: UNSTABLE</span><span>SECTOR 07</span></div>
+    </div>
+    <span class="poster-ldm-hide poster-wire-run" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="poster-ldm-hide poster-hazard-tabs" aria-hidden="true"></span>
   </article>
   <article class="card dorado-menu-card hidden" id="dorado-secret-card"><div class="icon" style="background:linear-gradient(135deg,#fff1a8,#c58b20);color:#4a2d00">🌟</div><h3>Dorado Gamer</h3><p>Un rincón secreto para el caos dorado. Entrá y probá el aplastón.</p><button class="btn" type="button" onclick="openTool('dorado-gamer',this)">Entrar</button></article>
  </div>
