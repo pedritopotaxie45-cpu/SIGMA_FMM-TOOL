@@ -2608,7 +2608,7 @@ body.starved-lab-mode #starved-lab-interior{isolation:isolate}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.21"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.21 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.22"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.22 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -2633,7 +2633,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.21 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.21 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.22 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.22 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -2684,20 +2684,38 @@ window.sigmaContinueBeta=function(){
 
 
 <main class="wrap">
-<section id="home">
- <div class="hero"><div class="eyebrow">Centro de herramientas</div><h2>¿Qué querés hacer hoy?</h2><p>Elegí una herramienta antes de cargar tus archivos. Todo se procesa en tu navegador: tus niveles y audios no se suben a un servidor.</p></div>
- <div class="grid" id="home-menu-grid">
 
-  <article class="card"><div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px"><div class="icon" style="flex:0 0 96px;width:96px;height:96px;margin:0;border-radius:24px;font-size:42px">📘</div><img src="guia-sigma.jpg" alt="Imagen de la guía de SIGMA" loading="lazy" decoding="async" style="display:block;flex:1;min-width:0;width:0;height:116px;object-fit:cover;object-position:center;border-radius:0 14px 14px 0"></div><h3>Guía para principiantes</h3><p>Aprendé a usar SIGMA desde cero: herramientas, ajustes, exportaciones y consejos.</p><button class="btn" onclick="openTool('guide',this)">Abrir guía</button></article>
-  <article class="card"><div class="icon">🎞️</div><h3>GIF / WEBP</h3><p>Convertí videos MP4 en GIF animados o cuadros WEBP numerados.</p><button class="btn" onclick="openTool('gif',this)">Convertir video</button></article>
-  <article class="card"><div class="icon">🧰</div><h3>Optimizar nivel</h3><p>Reempaquetá y comprimí el archivo .fmp sin eliminar recursos.</p><button class="btn" onclick="openTool('opt',this)">Optimizar .fmp</button></article>
-<article class="card" id="optijuegos-optimal-card"><div class="icon">⚡</div><h3>Optimización Óptima</h3><p>Compresión inteligente, limpieza prudente de recursos y sello OptiJuegos dentro del nivel.</p><button class="btn" onclick="openTool('optimal',this)">Optimizar al máximo</button></article>
-  <article class="card"><div class="icon">🎮</div><h3>Editor de niveles FMM</h3><p>Abrí un nivel .fmp, revisá sus objetos y agregá eventos de opacidad antes de exportarlo.</p><button class="btn" onclick="openTool('fmp',this)">Abrir editor</button></article>
-  <article class="card"><div class="icon">🎼</div><h3>Fusionar charts de FNF</h3><p>Uní dos charts compatibles en uno. Conservá las notas y eventos y ajustá el desfase del segundo chart.</p><button class="btn" onclick="openTool('chart',this)">Fusionar charts</button></article>
-  <article class="card"><div class="icon">🎤</div><h3>Generador de charts por Voices</h3><p>Detectá entradas vocales y generá un chart Psych Engine con cinco dificultades.</p><button class="btn" onclick="openTool('generate-chart',this)">Generar chart</button></article>
-  <article class="card"><div class="icon">🎧</div><h3>Juntar canciones</h3><p>Mezclá Inst, Voice Player y Voice Enemy para que suenen al mismo tiempo. Ajustá volumen e inicio de cada pista.</p><button class="btn" onclick="openTool('audio',this)">Mezclar audio</button></article>
-  <article class="card"><div class="icon">🧩</div><h3>Funkin to Funky</h3><p>Crea tus spritesheets aquí. Herramienta externa para preparar spritesheets para tus proyectos.</p><a class="btn" href="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:auto">Entra a Funkin to Funky ↗</a><span class="small" style="margin-top:10px;text-align:center">Mención honorífica: Abelitogamer</span></article>
-  <article class="card starved-poster-card" id="starved-lab-poster" aria-label="Cartel del laboratorio Starved">
+<section id="home" class="spritebeat-home">
+ <div class="spritebeat-home-heading">
+  <div class="spritebeat-home-brand">
+   <span class="spritebeat-home-mark">👀</span>
+   <div><div class="eyebrow">SIGMA FMM TOOL · SPRITEBEAT EDITION</div><h2>SpriteBeat</h2><p>El taller principal para crear, editar, alinear y optimizar recursos de FNMM.</p></div>
+  </div>
+  <div class="spritebeat-home-credit">HTML base y proyecto original: <strong>Tinky Wiki</strong> · Créditos completos para su autor.</div>
+  <div class="spritebeat-home-actions">
+   <button class="btn secondary" type="button" id="sigma-home-starved">🩸 STARVED LAB</button>
+   <button class="btn secondary" type="button" id="sigma-spritebeat-fullscreen">⛶ Pantalla completa</button>
+   <a class="btn secondary" href="spritebeat-tools.html" target="_blank" rel="noopener noreferrer">↗ Abrir aparte</a>
+  </div>
+ </div>
+ <div class="spritebeat-quickbar">
+  <label class="spritebeat-search"><span>⌕</span><input id="sigma-spritebeat-search" type="search" placeholder="Buscar una herramienta de SpriteBeat…" autocomplete="off" aria-label="Buscar herramienta en SpriteBeat"></label>
+  <div class="spritebeat-shortcuts" aria-label="Accesos rápidos">
+   <button type="button" data-spritebeat-tab="atlas">📖 Sprite Studio</button>
+   <button type="button" data-spritebeat-tab="mp4">🎞️ Vídeo a frames</button>
+   <button type="button" data-spritebeat-tab="xedit">📝 Editor XML</button>
+   <button type="button" data-spritebeat-tab="opt">📉 Optimizador</button>
+  </div>
+ </div>
+ <div class="spritebeat-home-frame" id="home-menu-grid">
+  <iframe id="sigma-spritebeat-main" title="SpriteBeat · Herramientas basadas en el HTML original de Tinky Wiki" src="spritebeat-tools.html" loading="eager" allow="clipboard-read; clipboard-write"></iframe>
+ </div>
+ <div class="spritebeat-home-foot">
+  <div><strong>🔒 Procesamiento local</strong><span>Tus archivos se trabajan en el navegador. Conservá siempre una copia original antes de editar o comprimir.</span></div>
+  <details><summary>Consejos rápidos</summary><p>Para proyectos grandes, cerrá otras pestañas y trabajá con copias. En el teléfono, evitá exportar hojas de sprites demasiado grandes si te queda poca memoria disponible.</p></details>
+ </div>
+ <div id="dorado-secret-card" class="hidden spritebeat-dorado-unlock"><span>🌟 SECRETO DESBLOQUEADO · DORADO GAMER</span><button class="btn" type="button" onclick="openTool('dorado-gamer',this)">Abrir modo arcade</button></div>
+ <div class="spritebeat-hidden-anchor" aria-hidden="true"><article class="card starved-poster-card" id="starved-lab-poster" aria-label="Cartel del laboratorio Starved">
    <div class="starved-poster-stamp">ARCHIVO CLASIFICADO · SIGMA LAB</div>
     <span class="starved-chain starved-chain-left" aria-hidden="true"></span><span class="starved-chain starved-chain-right" aria-hidden="true"></span>
    <div class="starved-poster-art" aria-hidden="true">
@@ -2721,14 +2739,72 @@ window.sigmaContinueBeta=function(){
    <div class="starved-poster-copy"><span>SUJETO: STARVED</span><strong>EL LABORATORIO<br>TE ESTÁ OBSERVANDO</strong><small>Si escuchás la maquinaria, ya es demasiado tarde.</small></div>
     <img class="starved-poster-face-display" src="SonicShowdown_StarvedIcon.webp?v=3.9" alt="Cara pixelada roja y negra de STARVED" loading="eager" decoding="async">
     <span class="poster-hardware hardware-tl" aria-hidden="true"></span><span class="poster-hardware hardware-tr" aria-hidden="true"></span><span class="poster-hardware hardware-bl" aria-hidden="true"></span><span class="poster-hardware hardware-br" aria-hidden="true"></span><span class="poster-scan" aria-hidden="true"></span><span class="poster-serial">S-07 · 04/NULL</span><span class="poster-caution">NO ABRIR · CONTENCIÓN ACTIVA</span>
-  </article>
-  <article class="card dorado-menu-card hidden" id="dorado-secret-card"><div class="icon" style="background:linear-gradient(135deg,#fff1a8,#c58b20);color:#4a2d00">🌟</div><h3>Dorado Gamer</h3><p>Un rincón secreto para el caos dorado. Entrá y probá el aplastón.</p><button class="btn" type="button" onclick="openTool('dorado-gamer',this)">Entrar</button></article>
- </div>
- <div class="panel hidden" id="among-easter"><h3>Easter egg secreto</h3><p class="hint">¡Tocá el peluche para activar los dos sonidos y la animación de aplastamiento!</p><div class="plush-easter"><button class="plush-trigger" id="among-btn" onclick="amongReport()" aria-label="Activar easter egg"><img src="easter-plush.png" alt="Peluche rojo de Among Us con gorra y uniforme"></button><div class="plush-copy"><strong>PELUCHE REPORTADOR</strong><p class="hint">Incluye el sonido del peluche y el efecto de revelación de rol. Cada toque reproduce ambos efectos.</p><span id="among-status" class="small" aria-live="polite">Esperando que lo toques…</span></div></div></div>
- <div class="panel"><h3>Antes de empezar</h3><p class="hint">Usá copias de seguridad. La fusión de charts necesita archivos del mismo formato y una sincronización compatible. La mezcla de audio exporta un WAV estéreo.</p></div>
+  </article></div>
 </section>
-
-
+<script id="spritebeat-home-controls">
+(()=> {
+ const frame=document.getElementById('sigma-spritebeat-main');
+ const search=document.getElementById('sigma-spritebeat-search');
+ const starved=document.getElementById('sigma-home-starved');
+ const poster=document.getElementById('starved-lab-poster');
+ const full=document.getElementById('sigma-spritebeat-fullscreen');
+ if(!frame)return;
+ function inside(fn){try{const doc=frame.contentDocument;if(doc&&doc.readyState!=='loading')fn(doc);else frame.addEventListener('load',()=>{try{fn(frame.contentDocument)}catch(e){}},{once:true});}catch(e){}}
+ frame.addEventListener('load',()=>{
+  if(search&&search.value)inside(doc=>{const input=doc.getElementById('tk-hq');if(input){input.value=search.value;input.dispatchEvent(new Event('input',{bubbles:true}));}});
+ });
+ if(search)search.addEventListener('input',()=>inside(doc=>{const input=doc.getElementById('tk-hq');if(input){input.value=search.value;input.dispatchEvent(new Event('input',{bubbles:true}));}}));
+ document.querySelectorAll('[data-spritebeat-tab]').forEach(btn=>btn.addEventListener('click',()=>inside(doc=>{const tab=doc.querySelector('nav button[data-t="'+btn.getAttribute('data-spritebeat-tab')+'"]');if(tab)tab.click();})));
+ if(starved)starved.addEventListener('click',()=>{if(poster)poster.click();});
+ if(full)full.addEventListener('click',async()=>{try{if(frame.requestFullscreen)await frame.requestFullscreen();else window.open('spritebeat-tools.html','_blank','noopener');}catch(e){window.open('spritebeat-tools.html','_blank','noopener');}});
+})();
+</script>
+<style id="spritebeat-main-home-style">
+.spritebeat-home{max-width:none!important}
+.spritebeat-home-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;
+ padding:clamp(16px,3vw,25px);margin-bottom:13px;border:1px solid #46635f;border-radius:18px;
+ background:radial-gradient(ellipse at 12% 0%,#55d6be20,transparent 45%),linear-gradient(135deg,#152b2c,#111b22 70%,#1e182c);
+ box-shadow:0 12px 30px #0005,inset 0 1px #ffffff18;color:#f0f3f2;
+}
+.spritebeat-home-brand{display:flex;align-items:center;gap:14px;min-width:min(100%,340px);flex:1}
+.spritebeat-home-mark{display:grid;place-items:center;width:62px;height:62px;border-radius:17px;background:linear-gradient(145deg,#5eead4,#8b5cf6);font-size:31px;box-shadow:0 0 25px #5eead455}
+.spritebeat-home-brand h2{font:900 clamp(26px,4vw,37px)/1 'Outfit',system-ui,sans-serif;margin:2px 0 7px;color:#f7fffc}
+.spritebeat-home-brand p{margin:0;color:#b9cdc9;font-size:13px}
+.spritebeat-home-credit{width:100%;font-size:11px;color:#b7c6c3;letter-spacing:.2px}
+.spritebeat-home-credit strong{color:#71e4ce}
+.spritebeat-home-actions{display:flex;gap:8px;flex-wrap:wrap}
+.spritebeat-quickbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0 13px}
+.spritebeat-search{flex:1;min-width:min(100%,230px);display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid #42625d;border-radius:11px;background:#121c20;color:#8de5d2}
+.spritebeat-search span{font-size:23px}
+.spritebeat-search input{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:#eefaf6!important;padding:12px 2px!important}
+.spritebeat-search input::placeholder{color:#829793}
+.spritebeat-shortcuts{display:flex;gap:6px;flex-wrap:wrap}
+.spritebeat-shortcuts button{border:1px solid #45615a;border-radius:9px;background:linear-gradient(145deg,#243c3a,#182328);color:#e7f5f0;padding:9px 11px;font:700 11px system-ui;cursor:pointer}
+.spritebeat-shortcuts button:hover{border-color:#67dcc8;background:#2b4b46}
+.spritebeat-home-frame{display:block;width:100%;height:clamp(690px,86vh,1040px);min-height:690px;overflow:hidden;border:1px solid #344b4b;border-radius:15px;background:#140e1f;box-shadow:0 16px 36px #0007}
+.spritebeat-home-frame iframe{display:block;width:100%;height:100%;min-height:0;border:0;background:#140e1f}
+.spritebeat-home-foot{display:grid;grid-template-columns:1fr minmax(220px,.7fr);gap:12px;margin-top:12px}
+.spritebeat-home-foot>div,.spritebeat-home-foot details{padding:13px 15px;border:1px solid #394d4d;border-radius:11px;background:linear-gradient(145deg,#1a292b,#141a20);color:#d7e5e1}
+.spritebeat-home-foot>div strong,.spritebeat-home-foot>div span{display:block}
+.spritebeat-home-foot>div strong{font-size:12px;color:#8de6d2;margin-bottom:4px}
+.spritebeat-home-foot>div span,.spritebeat-home-foot details p{font-size:11px;line-height:1.5;color:#b7c6c3;margin:0}
+.spritebeat-home-foot summary{font-size:12px;font-weight:800;cursor:pointer;color:#d9e8e3}
+.spritebeat-dorado-unlock{margin:12px 0;padding:12px;border:1px solid #c3973d;border-radius:10px;background:linear-gradient(120deg,#332511,#1b1710);color:#ffe5a0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.spritebeat-dorado-unlock.hidden{display:none!important}
+.spritebeat-hidden-anchor{display:none!important}
+.spritebeat-hidden-anchor #starved-lab-poster{display:none!important}
+@media(max-width:700px){
+ .spritebeat-home-heading{align-items:flex-start}
+ .spritebeat-home-actions{width:100%}
+ .spritebeat-home-actions .btn{flex:1;min-width:0;padding:9px 8px;font-size:11px}
+ .spritebeat-shortcuts{width:100%}
+ .spritebeat-shortcuts button{flex:1}
+ .spritebeat-home-frame{height:82vh;min-height:650px}
+ .spritebeat-home-foot{grid-template-columns:1fr}
+ .spritebeat-dorado-unlock{align-items:flex-start;flex-direction:column}
+}
+</style>
 <section id="tool-dorado-gamer" class="tool dorado-gamer-tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🌟 Dorado Gamer</h2></div>
  <div class="panel dorado-stage"><p class="hint" id="dorado-help">Tocá la imagen para activar el aplastón.</p><button type="button" id="dorado-mode-toggle" class="btn dorado-mode-toggle" aria-pressed="false">🔫 Activar modo arcade</button><div class="dorado-target" id="dorado-target"><button type="button" id="dorado-squash" class="dorado-squash" aria-label="Interactuar con Dorado Gamer"><img src="dorado-gamer.webp" alt="Personaje rosa sobre una figura dorada" loading="lazy" decoding="async"></button></div><strong class="dorado-caption">DORADO GAMER</strong><span class="small" id="dorado-mode-status">Modo aplastón activado</span><audio id="dorado-shot-audio" src="disparo-unico.mp3" preload="none"></audio></div>
