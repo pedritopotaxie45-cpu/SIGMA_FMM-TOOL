@@ -3396,7 +3396,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.52"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.52 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.53"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.53 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3421,7 +3421,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.52 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.52 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.53 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.53 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4488,13 +4488,13 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
     <label class="starved-sheet-upload"><span>01 · IMAGEN DEL SPRITESHEET</span><input id="starved-sheet-image" type="file" accept="image/png,image/jpeg,image/webp"></label>
     <label class="starved-sheet-upload"><span>02 · DATOS XML / JSON</span><input id="starved-sheet-data" type="file" accept=".xml,.json,.txt,application/json,text/xml"></label>
    </div>
-   <div class="starved-sheet-info"><b>Modo automático activado:</b> SIGMA detecta si cargaste XML o JSON, reconoce las animaciones y calcula la separación y los márgenes según el tamaño de los cuadros. El archivo de salida conserva el formato de entrada.</div>
+   <div class="starved-sheet-info"><b>Modo automático activado:</b> SIGMA detecta si cargaste XML o JSON, reconoce las animaciones y calcula la separación y los márgenes según el tamaño de los cuadros. El XML/JSON solo se usa para reconocer y ordenar los cuadros. Se descargará un PNG independiente por animación, sin archivos de coordenadas.</div>
    <label class="starved-sheet-opt-toggle" for="starved-sheet-optimize"><input id="starved-sheet-optimize" type="checkbox"><span><b>Optimizar imágenes del resultado</b><small>Desactivado por defecto. Recorta los bordes transparentes de cada cuadro y conserva sus desplazamientos en los datos XML/JSON. Puede reducir el tamaño del atlas sin cambiar la escala de los sprites.</small></span></label>
    <div class="starved-sheet-info" id="starved-sheet-info">Esperando imagen y archivo XML/JSON. Los nombres como <b>idle_0001</b>, <b>idle_0002</b> se agrupan en la fila <b>idle</b>.</div>
-   <div class="starved-sheet-actions"><button class="btn" type="button" id="starved-sheet-build">⚙️ Crear spritesheet ordenado</button><button class="btn secondary" type="button" id="starved-sheet-download" disabled>⬇ Descargar PNG + datos (.zip)</button></div>
+   <div class="starved-sheet-actions"><button class="btn" type="button" id="starved-sheet-build">⚙️ Separar animaciones en PNG</button><button class="btn secondary" type="button" id="starved-sheet-download" disabled>⬇ Descargar animaciones PNG (.zip)</button></div>
    <div class="progress-wrap"><progress id="starved-sheet-progress" max="100" value="0"></progress><div class="small" id="starved-sheet-progress-label">Esperando archivos · 0%</div></div>
    <div class="status" id="starved-sheet-status" role="status" aria-live="polite"></div>
-   <div class="starved-sheet-preview" id="starved-sheet-preview" hidden><div><strong>VISTA PREVIA DEL NUEVO ATLAS</strong><span id="starved-sheet-summary"></span></div><canvas id="starved-sheet-canvas"></canvas><div class="small">Cada fila representa una animación. El orden se obtiene de los nombres de los frames.</div></div>
+   <div class="starved-sheet-preview" id="starved-sheet-preview" hidden><div><strong>VISTA PREVIA DEL NUEVO ATLAS</strong><span id="starved-sheet-summary"></span></div><canvas id="starved-sheet-canvas"></canvas><div class="small">La vista previa muestra la primera animación. Cada animación se exporta como un PNG independiente.</div></div>
    <p class="small">Procesamiento local: los archivos no se envían a ningún servidor. Conservá el atlas original; el resultado es un nuevo spritesheet y su archivo de coordenadas.</p>
   </div>
  </div>
@@ -4981,7 +4981,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    }
    atlas.close();atlas=null;
    const groups=[...byName.entries()].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true,sensitivity:'base'}));
-   const usedNames=new Set();let completed=0,previewDone=false;
+   const usedNames=new Set();let completed=0,previewDone=false,groupIndex=0;
    for(const [name,frames] of groups){
     frames.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));
     const gap=Math.max(0,Math.min(8,Math.round(Math.min(...frames.map(f=>Math.min(f.canvas.width,f.canvas.height)))*.025)));
@@ -5004,7 +5004,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
      $('starved-sheet-summary').textContent='Vista previa: '+candidate+'.png · '+frames.length+' cuadros · '+canvas.width+' × '+canvas.height+' px. Se exportarán '+groups.length+' PNG independientes.';
      $('starved-sheet-preview').hidden=false;previewDone=true;
     }
-    completed+=frames.length;progress(50+groups.indexOf([name,frames])/groups.length*45,'Creando PNG '+outputFiles.length+'/'+groups.length);
+    completed+=frames.length;groupIndex++;progress(50+groupIndex/groups.length*45,'Creando PNG '+outputFiles.length+'/'+groups.length);
     canvas.width=1;canvas.height=1;
     await new Promise(requestAnimationFrame);
    }
