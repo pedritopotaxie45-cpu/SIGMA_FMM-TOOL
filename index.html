@@ -3377,7 +3377,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 @media(max-width:620px){#starved-spritesheet-studio #fmm-character-builder .row{grid-template-columns:1fr}#starved-spritesheet-studio #fmm-character-builder .toolbar button{width:100%}}
 </style></style>
 <style id="starved-lab-visual-refresh-358">
-/* BETA 3.59 · STARVED LAB visual polish: industrial depth, clearer hierarchy, restrained motion */
+/* BETA 3.60 · STARVED LAB visual polish: industrial depth, clearer hierarchy, restrained motion */
 #starved-lab-interior{background:radial-gradient(ellipse at 50% 0%,#873d302b,transparent 42%),radial-gradient(ellipse at 88% 85%,#6d251b20,transparent 34%),linear-gradient(180deg,#171516 0%,#080809 100%)!important}
 #starved-lab-interior:before{opacity:.3;background:repeating-linear-gradient(0deg,transparent 0 4px,#e6c9a30a 5px,transparent 6px),linear-gradient(115deg,#fff0,transparent 38%,#a63d2910 72%,#0005)}
 #starved-lab-interior .starved-lab-head{position:relative;overflow:hidden;border:1px solid #8b5948!important;border-radius:9px;background:linear-gradient(105deg,#302522 0%,#171415 48%,#0c0c0d 100%)!important;box-shadow:0 10px 28px #000b,inset 0 1px #e4bda522}
@@ -3419,6 +3419,116 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 @media(prefers-reduced-motion:reduce){.card.audio-join-card .audio-join-card-image{transition:none}}
 </style>
 
+
+<style id="starved-interior-polish-360">
+/* BETA 3.60 · Marco interior y tarjetas STARVED: acabado industrial más limpio */
+#starved-lab-interior{
+ border:1px solid #9b7058;
+ border-radius:18px;
+ background:
+  radial-gradient(ellipse at 50% 0%,#a5483430,transparent 46%),
+  radial-gradient(ellipse at 100% 100%,#6e302322,transparent 38%),
+  linear-gradient(180deg,#171516 0%,#080809 100%)!important;
+ box-shadow:inset 0 0 0 5px #08090a,inset 0 0 0 6px #5b4235,inset 0 0 44px #000d,0 20px 70px #000c;
+}
+#starved-lab-interior:after{
+ content:"";position:absolute;z-index:0;inset:8px;border:1px solid #c18c6a35;
+ border-radius:11px;pointer-events:none;box-shadow:inset 0 0 24px #0008;
+}
+#starved-lab-interior .starved-lab-head{
+ border:1px solid #a4775c!important;border-radius:11px!important;
+ background:linear-gradient(105deg,#392923 0%,#201817 48%,#0e0e0f 100%)!important;
+ box-shadow:inset 0 1px #ffe0c01c,inset 0 -2px #0008,0 9px 24px #000b,0 0 0 2px #160f0d!important;
+}
+#starved-lab-interior .starved-lab-head h2{color:#f1d7c0!important;text-shadow:0 0 18px #d56b473b}
+#starved-lab-interior .starved-lab-head small{color:#dc9070!important}
+#starved-lab-interior .starved-lab-content{
+ padding:clamp(9px,1.5vw,16px);
+ border:1px solid #674b3d;border-radius:15px;
+ background:linear-gradient(150deg,#241d1ab8,#0b0b0de8 72%);
+ box-shadow:inset 0 1px #ffffff0d,inset 0 0 28px #0009,0 12px 32px #0008;
+}
+#starved-lab-interior .starved-character-dialogue{
+ border:3px double #b58a6c!important;border-radius:12px!important;
+ background:linear-gradient(135deg,#100d0e 0%,#211516 68%,#160e0f 100%)!important;
+ box-shadow:0 0 0 2px #080707,0 12px 28px #000c,inset 0 0 25px #000!important;
+}
+#starved-lab-interior .starved-character-dialogue:before{inset:6px;border-color:#c49a7955}
+#starved-lab-interior .starved-dialogue-text{
+ border:1px solid #b99576!important;border-radius:10px 10px 10px 3px!important;
+ background:linear-gradient(145deg,#302321,#100e10 78%)!important;
+ box-shadow:inset 0 1px #fff2,0 5px 15px #000b!important;
+}
+#starved-lab-interior .starved-lab-room{
+ border:3px solid #8a6852!important;border-radius:12px!important;
+ box-shadow:inset 0 0 0 2px #171110,inset 0 0 85px #000d,0 0 0 2px #1b1110,0 17px 36px #000c,0 0 22px #b34b2920!important;
+}
+#starved-lab-interior .starved-lab-stations-heading{
+ border:1px solid #795542!important;border-left:4px solid #c16d4e!important;
+ border-radius:10px!important;
+ background:linear-gradient(100deg,#30221d,#171313 72%,#101010)!important;
+ box-shadow:inset 0 1px #fff2,0 8px 18px #0009!important;
+}
+#starved-lab-interior .starved-station-count{
+ border:1px solid #966b50!important;border-radius:6px!important;
+ background:linear-gradient(145deg,#2d1d18,#130f0e)!important;
+}
+#starved-lab-interior .starved-lab-station{
+ border:1px solid #987058!important;border-radius:11px!important;
+ background:linear-gradient(145deg,#423027 0%,#211918 58%,#111 100%)!important;
+ box-shadow:inset 0 1px #ffffff20,inset 0 -2px #0008,0 8px 18px #000a,0 0 0 1px #130e0c!important;
+ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+#starved-lab-interior .starved-lab-station .station-icon{
+ border:1px solid #a98568!important;border-radius:8px!important;
+ box-shadow:inset 0 1px #fff3,0 4px 9px #0009!important;
+}
+#starved-lab-interior .starved-lab-station:hover{
+ transform:translateY(-2px);border-color:#e0ae81!important;
+ box-shadow:inset 0 1px #ffffff2a,0 0 0 2px #bd805344,0 12px 23px #000c!important;
+ filter:brightness(1.08);
+}
+#starved-lab-interior .starved-lab-station:focus-visible{
+ outline:2px solid #f0bd8a!important;outline-offset:3px;
+}
+/* SpriteBeat queda como estación compacta, del mismo tamaño que su compañera */
+#starved-lab-interior .starved-spritebeat-station{
+ grid-column:auto!important;min-height:112px!important;
+ padding:12px 12px 12px 51px!important;
+ border:1px solid #78aa98!important;border-radius:11px!important;
+ background:radial-gradient(ellipse at 12% 50%,#51d1b925,transparent 55%),linear-gradient(145deg,#31554e,#1b2926 72%,#101313)!important;
+ box-shadow:inset 0 1px #ffffff20,inset 0 -2px #0008,0 8px 18px #000b!important;
+}
+#starved-lab-interior .starved-spritebeat-station .station-icon{
+ left:10px!important;width:30px!important;height:30px!important;font-size:17px!important;
+ border-color:#83cbb6!important;background:linear-gradient(145deg,#3c8171,#18312f)!important;
+ box-shadow:0 0 13px #54d4bb33!important;
+}
+#starved-lab-interior .starved-spritebeat-station strong{
+ font-size:10px!important;letter-spacing:.8px!important;color:#e3fff6!important;
+}
+#starved-lab-interior .starved-spritebeat-station span:not(.station-icon):not(.spritebeat-station-glow){
+ max-width:none!important;font-size:9px!important;line-height:1.3!important;color:#c2ded6!important;
+}
+#starved-lab-interior .starved-spritebeat-station i{font-size:7px!important;color:#83e6cf!important}
+#starved-lab-interior .starved-spritebeat-station:after{background:#61e4bc;box-shadow:0 0 10px #61e4bc}
+@media(max-width:700px){
+ #starved-lab-interior{padding:9px!important;border-radius:13px}
+ #starved-lab-interior .starved-lab-content{padding:9px;border-radius:12px}
+ #starved-lab-interior .starved-spritebeat-station{
+  min-height:100px!important;padding:10px 9px 10px 43px!important;
+ }
+ #starved-lab-interior .starved-spritebeat-station .station-icon{left:7px!important;width:27px!important;height:27px!important;font-size:15px!important}
+ #starved-lab-interior .starved-spritebeat-station strong{font-size:9px!important;letter-spacing:.5px!important}
+ #starved-lab-interior .starved-spritebeat-station span:not(.station-icon):not(.spritebeat-station-glow){font-size:8px!important}
+ #starved-lab-interior .starved-spritebeat-station i{font-size:6px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #starved-lab-interior .starved-lab-station{transition:none!important}
+ #starved-lab-interior .starved-lab-station:hover{transform:none!important}
+}
+</style>
+
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -3454,7 +3564,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.59"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.59 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.60"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.60 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3479,7 +3589,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.59 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.59 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.60 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.60 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
