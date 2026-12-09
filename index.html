@@ -1107,6 +1107,9 @@ body.ldm-mode #sigma-heavy-world{display:none!important}
 .fmp-playhead-line{position:absolute;top:0;bottom:0;width:2px;background:#ffcf5a;box-shadow:0 0 8px #ffcf5a;pointer-events:none;z-index:2}
 .fmp-timebar{display:grid;grid-template-columns:auto minmax(80px,1fr) auto;align-items:center;gap:10px}.fmp-timebar input{width:100%;accent-color:#ffcf5a}.fmp-loop-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fmp-loop-controls .field{min-width:0}.fmp-loop-controls input{width:100%;box-sizing:border-box}.fmp-loop-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.fmp-loop-actions .btn{flex:1 1 130px}.fmp-loop-toggle{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06)}
 @media(max-width:600px){.fmp-timeline{padding:10px}.fmp-timebar{grid-template-columns:1fr auto}.fmp-timebar input{grid-column:1/-1;grid-row:2}.fmp-loop-controls{grid-template-columns:1fr 1fr}}
+
+/* FMP audio guide player */
+.fmp-audio-panel{display:grid;gap:9px;margin:14px 0;padding:13px;border:1px solid rgba(105,190,220,.28);border-radius:14px;background:linear-gradient(120deg,rgba(45,125,160,.13),rgba(25,30,52,.3))}.fmp-audio-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.fmp-audio-panel audio{width:100%;height:42px;margin:0}.fmp-audio-note{font-size:11px;color:var(--muted);line-height:1.45}.fmp-guide{margin-top:18px;border:1px solid rgba(142,123,255,.35);background:linear-gradient(145deg,rgba(70,60,120,.13),rgba(20,25,42,.35))}.fmp-guide details{border-top:1px solid rgba(150,160,200,.16);padding:10px 0}.fmp-guide details:first-of-type{border-top:0}.fmp-guide summary{cursor:pointer;font-weight:800;color:#dcd8ff}.fmp-guide p,.fmp-guide li{font-size:12px;line-height:1.55;color:var(--muted)}.fmp-guide ul{padding-left:20px;margin:7px 0}
 </style>
 
 <style>
@@ -3387,7 +3390,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 @media(max-width:620px){#starved-spritesheet-studio #fmm-character-builder .row{grid-template-columns:1fr}#starved-spritesheet-studio #fmm-character-builder .toolbar button{width:100%}}
 </style></style>
 <style id="starved-lab-visual-refresh-358">
-/* BETA 3.67 · STARVED LAB visual polish: industrial depth, clearer hierarchy, restrained motion */
+/* BETA 3.68 · STARVED LAB visual polish: industrial depth, clearer hierarchy, restrained motion */
 #starved-lab-interior{background:radial-gradient(ellipse at 50% 0%,#873d302b,transparent 42%),radial-gradient(ellipse at 88% 85%,#6d251b20,transparent 34%),linear-gradient(180deg,#171516 0%,#080809 100%)!important}
 #starved-lab-interior:before{opacity:.3;background:repeating-linear-gradient(0deg,transparent 0 4px,#e6c9a30a 5px,transparent 6px),linear-gradient(115deg,#fff0,transparent 38%,#a63d2910 72%,#0005)}
 #starved-lab-interior .starved-lab-head{position:relative;overflow:hidden;border:1px solid #8b5948!important;border-radius:9px;background:linear-gradient(105deg,#302522 0%,#171415 48%,#0c0c0d 100%)!important;box-shadow:0 10px 28px #000b,inset 0 1px #e4bda522}
@@ -3431,7 +3434,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 
 
 <style id="starved-card-entry-hitbox-362">
-/* BETA 3.67 · Asegurar que toda la tarjeta STARVED reciba el toque */
+/* BETA 3.68 · Asegurar que toda la tarjeta STARVED reciba el toque */
 #starved-lab-poster{
  position:relative!important;
  z-index:20!important;
@@ -3447,7 +3450,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 </style>
 
 <style id="starved-interior-polish-360">
-/* BETA 3.67 · Marco interior y tarjetas STARVED: acabado industrial más limpio */
+/* BETA 3.68 · Marco interior y tarjetas STARVED: acabado industrial más limpio */
 #starved-lab-interior{
  border:1px solid #9b7058;
  border-radius:18px;
@@ -3557,7 +3560,7 @@ body.sigma-spritesheet-focus #gta6-sun{display:none!important}
 
 
 <style id="sigma-visual-identity-363">
-/* BETA 3.67 · Identidad visual SIGMA: mejoras estáticas y transiciones cortas */
+/* BETA 3.68 · Identidad visual SIGMA: mejoras estáticas y transiciones cortas */
 body[data-theme="sigma"]{
  --bg:#0b0e1c;
  --panel:#151a31;
@@ -3771,7 +3774,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.67"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.67 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.68"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.68 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -3796,7 +3799,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.67 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.67 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.68 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.68 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4011,6 +4014,11 @@ window.sigmaContinueBeta=function(){
     <div class="field"><label>Acciones en este instante</label><div id="fmp-event-count" class="status">0 acciones</div></div>
    </div>
    <div id="fmp-event-fields" class="row three"></div>
+   <div class="fmp-audio-panel">
+    <div class="fmp-audio-head"><b>🎵 Música del nivel · reproductor guía</b><span class="pill" id="fmp-audio-status">Buscando audio…</span></div>
+    <audio id="fmp-audio-player" controls preload="metadata"></audio>
+    <div class="fmp-audio-note">Reproducí la música para ubicar golpes y cambios. El cursor de la línea de tiempo seguirá la canción; si movés el cursor manualmente, el audio saltará a ese segundo.</div>
+   </div>
    <div class="toolbar"><button class="btn" id="fmp-add">＋ Agregar evento en el cursor</button></div>
    <div class="fmp-timeline" id="fmp-timeline-panel">
     <div class="fmp-timeline-head"><b>⏱ Línea de tiempo FMM</b><strong id="fmp-playhead-label">0.00 s</strong></div>
@@ -4037,7 +4045,43 @@ window.sigmaContinueBeta=function(){
   <div class="divider"></div><h3>Efecto cine</h3><label class="check"><input id="cinema-on" type="checkbox"> Barras negras arriba y abajo, fijadas a cámara</label><div class="row"><div class="field"><label>Altura de barras (%)</label><input type="number" min="1" max="30" value="10"></div><div class="field"><label>Objeto de referencia</label><input value="Objeto 1" disabled></div></div>
   <p class="hint">El efecto requiere crear objetos sólidos y fijar su posición respecto de la cámara. Esta beta muestra los ajustes previstos, pero todavía no los escribe en el nivel.</p></div>
 <div class="panel"><h3>4. Exportar</h3><p id="fmp-summary" class="hint"></p><button class="btn" id="fmp-export">Exportar nivel .fmp</button><div class="progress-wrap"><progress id="fmp-export-progress" max="100" value="0"></progress><div id="fmp-export-progress-label" class="small">Esperando exportación · 0%</div></div></div>
- </div>
+  </div>
+  <div class="panel fmp-guide" id="fmp-editor-guide">
+   <h3>📘 Guía del editor de niveles FMM</h3>
+   <p class="hint">Referencia rápida de cada control. Los nombres de acciones y sus propiedades se basan en los tipos encontrados en tu archivo .fmp de ejemplo.</p>
+   <details open><summary>🎵 Reproductor de música y línea de tiempo</summary><ul>
+    <li><b>Reproductor:</b> escucha la música incluida en el .fmp. Al reproducir, el cursor avanza junto con la canción.</li>
+    <li><b>Barra de tiempo / cursor:</b> elegí el segundo exacto que querés editar. También podés tocar la pista para moverlo.</li>
+    <li><b>Marcadores violetas:</b> indican instantes que ya contienen una o más acciones. Tocá uno para saltar hasta allí.</li>
+    <li><b>Agregar evento en el cursor:</b> crea la acción seleccionada en el segundo actual.</li>
+    <li><b>Inicio y final del bucle:</b> delimitan una zona verde para organizar visualmente una sección musical. En esta versión son referencias de edición y no crean un bucle reproducible dentro del .fmp.</li>
+   </ul></details>
+   <details><summary>🧩 Objetos y propiedades comunes</summary><p>La lista de objetos muestra el índice, el sprite, la opacidad, la visibilidad y si el objeto está fijo. En los eventos que piden <b>Objeto</b>, seleccioná el índice correspondiente. Los tiempos pueden expresarse en segundos o beats cuando el evento ofrece esa opción.</p></details>
+   <details><summary>🎬 Cámara, zoom y pantalla</summary><ul>
+    <li><b>Cambiar cámara / enfoque:</b> selecciona el objetivo o modo de enfoque, el easing y la duración de transición.</li>
+    <li><b>Sacudida de cámara:</b> ajusta retraso, cantidad de sacudidas, intensidad y unidad de tiempo.</li>
+    <li><b>Zoom de cámara:</b> establece el valor del zoom y la duración de la transición.</li>
+    <li><b>Mostrar / ocultar interfaz:</b> activa o desactiva la GUI.</li>
+    <li><b>Flash de pantalla:</b> define color, alpha y duración del destello.</li>
+   </ul></details>
+   <details><summary>🎨 Acciones sobre objetos</summary><ul>
+    <li><b>Cambiar icono de barra:</b> usa un sprite y un objetivo para el icono de la barra.</li>
+    <li><b>Cambiar animación:</b> elige el objeto y el índice de animación.</li>
+    <li><b>Cambiar color:</b> modifica los canales rojo, verde y azul del objeto (0 a 255).</li>
+    <li><b>Cambiar chart:</b> asocia el objeto con una strum line.</li>
+    <li><b>Cambiar opacidad:</b> establece opacidad entre 0 (transparente) y 1 (opaco), con duración y unidad.</li>
+    <li><b>Cambiar posición / transformación:</b> aplica un índice de transformación con easing y duración.</li>
+    <li><b>Cambiar sprite:</b> asigna otro sprite al objeto.</li>
+    <li><b>Mostrar / ocultar objeto:</b> cambia su visibilidad.</li>
+   </ul></details>
+   <details><summary>❤️ Vida y paquetes de acciones</summary><ul>
+    <li><b>Modificar vida:</b> selecciona la operación, el valor y la vida mínima.</li>
+    <li><b>Ejecutar paquete de acciones:</b> llama a un paquete por su índice.</li>
+   </ul></details>
+   <details><summary>⚙️ Automatizaciones experimentales</summary><p>Movimiento automático de notas, cambio automático a cámara enemiga, Heal Drain y efecto cine son ajustes experimentales de la interfaz. Los controles actuales no escriben esas automatizaciones en el .fmp. No las confundas con las 15 acciones de la lista de eventos.</p></details>
+   <details><summary>📦 Exportar el nivel</summary><p>Exportar reemplaza el <code>events.json</code> dentro de una copia del paquete y conserva los demás recursos originales. Probá el archivo exportado en Funky Maker y guardá siempre el .fmp original como respaldo. Los límites del bucle visual no se guardan como acciones porque el archivo de referencia no define una acción de bucle.</p></details>
+  </div>
+</div>
 </section>
 
 <section id="tool-chart" class="tool">
@@ -4169,7 +4213,7 @@ window.sigmaContinueBeta=function(){
 
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
-<footer>SIGMA FMM TOOL · Beta 3.67 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador</footer>
+<footer>SIGMA FMM TOOL · Beta 3.68 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
@@ -4570,8 +4614,8 @@ function amongReport(){
 }
 
 // FMM level editor
-let fmpZip=null,fmpScene=null,fmpEvents=null,fmpFilename='nivel_SIGMA.fmp';
-$('fmp-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;status('fmp-status','Leyendo nivel…');setProgress('fmp-progress','fmp-progress-label',0,'Leyendo archivo');try{const bytes=await readFileWithProgress(f,p=>setProgress('fmp-progress','fmp-progress-label',p*.35,'Leyendo archivo'));setProgress('fmp-progress','fmp-progress-label',35,'Abriendo paquete');fmpZip=await JSZip.loadAsync(bytes);for(const n of ['scene.json','events.json','data.json'])if(!fmpZip.file(n))throw new Error('Falta '+n);setProgress('fmp-progress','fmp-progress-label',55,'Leyendo escena y eventos');fmpScene=JSON.parse(await fmpZip.file('scene.json').async('string'));setProgress('fmp-progress','fmp-progress-label',78,'Leyendo eventos');fmpEvents=JSON.parse(await fmpZip.file('events.json').async('string'));fmpPlayhead=0;fmpLoopStart=0;fmpLoopEnd=Math.max(10,...(fmpEvents.events||[]).map(ev=>(Number(ev.time)||0)+2));fmpLoopEnabled=false;if(!Array.isArray(fmpScene.objects)||!Array.isArray(fmpEvents.events))throw new Error('Estructura de proyecto no reconocida');fmpFilename=f.name.replace(/\.fmp$/i,'')+'_SIGMA.fmp';$('fmp-editor').classList.remove('hidden');renderFmp();setProgress('fmp-progress','fmp-progress-label',100,'Nivel cargado');status('fmp-status','Nivel cargado: '+fmpScene.objects.length+' objetos y '+fmpEvents.events.length+' eventos.','good')}catch(err){fmpZip=null;fmpScene=null;fmpEvents=null;$('fmp-editor').classList.add('hidden');setProgress('fmp-progress','fmp-progress-label',0,'Error');status('fmp-status','No pude abrir el nivel: '+err.message,'warn')}});
+let fmpZip=null,fmpScene=null,fmpEvents=null,fmpFilename='nivel_SIGMA.fmp';let fmpAudioUrl=null,fmpAudioFileName='';
+$('fmp-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;status('fmp-status','Leyendo nivel…');setProgress('fmp-progress','fmp-progress-label',0,'Leyendo archivo');try{const bytes=await readFileWithProgress(f,p=>setProgress('fmp-progress','fmp-progress-label',p*.35,'Leyendo archivo'));setProgress('fmp-progress','fmp-progress-label',35,'Abriendo paquete');fmpZip=await JSZip.loadAsync(bytes);for(const n of ['scene.json','events.json','data.json'])if(!fmpZip.file(n))throw new Error('Falta '+n);setProgress('fmp-progress','fmp-progress-label',55,'Leyendo escena y eventos');fmpScene=JSON.parse(await fmpZip.file('scene.json').async('string'));setProgress('fmp-progress','fmp-progress-label',78,'Leyendo eventos');fmpEvents=JSON.parse(await fmpZip.file('events.json').async('string'));if(fmpAudioUrl){URL.revokeObjectURL(fmpAudioUrl);fmpAudioUrl=null}const audioEntry=Object.values(fmpZip.files).find(entry=>!entry.dir&&/\.(ogg|mp3|wav|m4a|aac|flac)$/i.test(entry.name));const audioPlayer=$('fmp-audio-player'),audioStatus=$('fmp-audio-status');audioPlayer.pause();audioPlayer.removeAttribute('src');audioPlayer.load();if(audioEntry){const audioBlob=await audioEntry.async('blob');fmpAudioUrl=URL.createObjectURL(audioBlob);fmpAudioFileName=audioEntry.name;audioPlayer.src=fmpAudioUrl;audioStatus.textContent='Audio: '+audioEntry.name.split('/').pop();}else{fmpAudioFileName='';audioStatus.textContent='Este .fmp no incluye música'}fmpPlayhead=0;fmpLoopStart=0;fmpLoopEnd=Math.max(10,...(fmpEvents.events||[]).map(ev=>(Number(ev.time)||0)+2));fmpLoopEnabled=false;if(!Array.isArray(fmpScene.objects)||!Array.isArray(fmpEvents.events))throw new Error('Estructura de proyecto no reconocida');fmpFilename=f.name.replace(/\.fmp$/i,'')+'_SIGMA.fmp';$('fmp-editor').classList.remove('hidden');renderFmp();setProgress('fmp-progress','fmp-progress-label',100,'Nivel cargado');status('fmp-status','Nivel cargado: '+fmpScene.objects.length+' objetos y '+fmpEvents.events.length+' eventos.','good')}catch(err){fmpZip=null;fmpScene=null;fmpEvents=null;$('fmp-editor').classList.add('hidden');setProgress('fmp-progress','fmp-progress-label',0,'Error');status('fmp-status','No pude abrir el nivel: '+err.message,'warn')}});
 // Catálogo de acciones tomado del FMP de referencia proporcionado por el usuario.
 // Los nombres y propiedades se mantienen tal como aparecen en events.json.
 const fmpEventCatalog=[
@@ -4627,9 +4671,12 @@ function renderFmpEventFields(){
  Object.entries(def.props).forEach(([k,v])=>box.appendChild(fmpBuildField(k,v)));
 }
 let fmpPlayhead=0,fmpLoopStart=0,fmpLoopEnd=10,fmpLoopEnabled=false;
-function fmpTimelineMax(){const last=Math.max(0,...(fmpEvents?.events||[]).map(e=>Number(e.time)||0));return Math.max(60,last+10,fmpLoopEnd+5)}
-function fmpSetPlayhead(value){const max=fmpTimelineMax();fmpPlayhead=Math.max(0,Math.min(max,Number(value)||0));const slider=$('fmp-playhead');if(slider){slider.max=String(max);slider.value=String(fmpPlayhead)}const label=$('fmp-playhead-label');if(label)label.textContent=fmpPlayhead.toFixed(2)+' s';const time=$('fmp-time');if(time)time.value=fmpPlayhead.toFixed(2);const line=$('fmp-playhead-line');if(line)line.style.left=(fmpPlayhead/max*100)+'%'}
+function fmpTimelineMax(){const last=Math.max(0,...(fmpEvents?.events||[]).map(e=>Number(e.time)||0));const player=$('fmp-audio-player'),duration=player&&Number.isFinite(player.duration)?player.duration:0;return Math.max(60,last+10,fmpLoopEnd+5,duration)}
+function fmpSetPlayhead(value,syncAudio=true){const max=fmpTimelineMax();fmpPlayhead=Math.max(0,Math.min(max,Number(value)||0));if(syncAudio){const player=$('fmp-audio-player');if(player&&player.src&&Number.isFinite(player.duration)&&Math.abs(player.currentTime-fmpPlayhead)>.12){try{player.currentTime=Math.min(fmpPlayhead,player.duration||fmpPlayhead)}catch(_){}}}const slider=$('fmp-playhead');if(slider){slider.max=String(max);slider.value=String(fmpPlayhead)}const label=$('fmp-playhead-label');if(label)label.textContent=fmpPlayhead.toFixed(2)+' s';const time=$('fmp-time');if(time)time.value=fmpPlayhead.toFixed(2);const line=$('fmp-playhead-line');if(line)line.style.left=(fmpPlayhead/max*100)+'%'}
 function renderFmpTimeline(){if(!$('fmp-timeline-track'))return;const max=fmpTimelineMax(),track=$('fmp-timeline-track'),markers=$('fmp-event-markers'),band=$('fmp-loop-band');markers.innerHTML='';const start=Math.max(0,Math.min(max,fmpLoopStart)),end=Math.max(start,Math.min(max,fmpLoopEnd));band.style.left=(start/max*100)+'%';band.style.width=((end-start)/max*100)+'%';band.style.opacity=fmpLoopEnabled?'1':'.45';(fmpEvents?.events||[]).forEach((ev,index)=>{const t=Math.max(0,Number(ev.time)||0),marker=document.createElement('button');marker.type='button';marker.className='fmp-event-marker';marker.style.left=(t/max*100)+'%';marker.title=t.toFixed(2)+' s · '+(ev.actions||[]).length+' acciones';marker.setAttribute('aria-label','Ir al evento en '+t.toFixed(2)+' segundos');marker.addEventListener('click',e=>{e.stopPropagation();fmpSetPlayhead(t)});markers.appendChild(marker)});$('fmp-loop-start').value=String(fmpLoopStart);$('fmp-loop-end').value=String(fmpLoopEnd);$('fmp-loop-enabled').checked=fmpLoopEnabled;fmpSetPlayhead(fmpPlayhead)}
+$('fmp-audio-player').addEventListener('timeupdate',e=>{const p=e.currentTarget;if(!p.paused)fmpSetPlayhead(p.currentTime,false)});
+$('fmp-audio-player').addEventListener('loadedmetadata',()=>renderFmpTimeline());
+$('fmp-audio-player').addEventListener('error',()=>{if($('fmp-audio-status'))$('fmp-audio-status').textContent='No se pudo leer el audio'});
 $('fmp-playhead').addEventListener('input',e=>fmpSetPlayhead(e.target.value));
 $('fmp-time').addEventListener('change',e=>fmpSetPlayhead(e.target.value));
 $('fmp-timeline-track').addEventListener('click',e=>{if(e.target.closest('.fmp-event-marker'))return;const r=e.currentTarget.getBoundingClientRect();fmpSetPlayhead((e.clientX-r.left)/r.width*fmpTimelineMax())});
