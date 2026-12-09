@@ -4661,7 +4661,7 @@ $('fmp-file').addEventListener('change',async e=>{
   fmpZip=nextZip;fmpScene=nextScene;fmpEvents=nextEvents;fmpData=nextData;
   if(nextAudioBlob){fmpAudioUrl=URL.createObjectURL(nextAudioBlob);fmpAudioFileName=nextAudioName;audioPlayer.src=fmpAudioUrl;audioStatus.textContent='Audio: '+nextAudioName.split('/').pop()}
   else{fmpAudioFileName='';audioStatus.textContent='Este .fmp no incluye música'}
-  fmpEditingAction=null;fmpEditingProps=null;if($('fmp-cancel-edit'))$('fmp-cancel-edit').hidden=true;$('fmp-add').textContent='＋ Agregar evento en el cursor';
+  fmpEditingAction=null;fmpEditingProps=null;if($('fmp-cancel-edit'))$('fmp-cancel-edit').hidden=true;$('fmp-add').textContent='＋ Agregar evento en el cursor';if($('fmp-heal-strumline'))$('fmp-heal-strumline').value='';
   fmpPlayhead=0;fmpLoopStart=0;fmpLoopEnd=Math.max(10,...nextEvents.events.map(ev=>(Number(ev.time)||0)+2));fmpLoopEnabled=false;
   fmpFilename=f.name.replace(/\.(fmp|zip)$/i,'')+'_SIGMA.fmp';$('fmp-editor').classList.remove('hidden');const eventSelect=$('fmp-event-type');if(eventSelect.options.length&&fmpEventCatalog.length)eventSelect.value=fmpEventCatalog[0].type;renderFmp();renderFmpEventFields();
   setProgress('fmp-progress','fmp-progress-label',100,'Nivel cargado');
