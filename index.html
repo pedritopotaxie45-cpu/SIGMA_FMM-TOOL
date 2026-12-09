@@ -4402,131 +4402,59 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 </div><div id="starved-funky-frame" aria-hidden="true"><header><strong>🧩 FUNKIN TO FUNKY</strong><button class="btn secondary" type="button" id="starved-funky-back">← Volver al laboratorio</button><a class="btn" href="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a></header><iframe title="Funkin to Funky" src="https://funkyatlas.abelitogamer.com/FunkinToFunky/FunkinToFunky.html" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div>
 <div id="starved-spritebeat-frame" aria-hidden="true"><header><strong>👀 SPRITEBEAT · TALLER DE HERRAMIENTAS</strong><div><a class="btn" href="spritebeat-tools.html" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a><button class="btn secondary" type="button" id="starved-spritebeat-back">← Volver al laboratorio</button></div></header><iframe title="SpriteBeat · Herramientas FNMM" src="spritebeat-tools.html" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div>
 <script id="starved-lab-interactions">
-(()=>{const poster=document.getElementById('starved-lab-poster'),lab=document.getElementById('starved-lab-interior'),exit=document.getElementById('starved-lab-exit'),frame=document.getElementById('starved-funky-frame'),funky=document.getElementById('starved-open-funky'),spritebeatFrame=document.getElementById('starved-spritebeat-frame'),spritebeatOpen=document.getElementById('starved-open-spritebeat'),spritebeatBack=document.getElementById('starved-spritebeat-back');if(!poster||!lab||!exit||!frame||!spritebeatFrame||!spritebeatOpen||!spritebeatBack)return;
+(()=>{const poster=document.getElementById('starved-lab-poster'),lab=document.getElementById('starved-lab-interior'),exit=document.getElementById('starved-lab-exit'),frame=document.getElementById('starved-funky-frame'),spritebeatFrame=document.getElementById('starved-spritebeat-frame'),spritebeatOpen=document.getElementById('starved-open-spritebeat'),spritebeatBack=document.getElementById('starved-spritebeat-back');if(!poster||!lab||!exit||!frame||!spritebeatFrame||!spritebeatOpen||!spritebeatBack)return;
 const dialogueText=document.getElementById('starved-dialogue-text'),dialogueCount=document.getElementById('starved-dialogue-count'),dialogueNext=document.getElementById('starved-dialogue-next'),dialogueMute=document.getElementById('starved-dialogue-mute'),starvedAmbient=document.getElementById('starved-ambient-audio');
 const dialogueLines=[
-"Ah... otro invitado. Y yo que creía que el menú de hoy sería aburrido.",
-"¿Te quedaste mirando? Lo entiendo. Mi presencia es difícil de ignorar.",
-"Este lugar huele a metal caliente... y a decisiones bastante pobres.",
-"Ja. Ja. Ja. No pongas esa cara. Todavía no empezó lo interesante.",
-"¿Viniste a salvar a alguien? Qué costumbre tan adorable.",
-"El horno está encendido. Por fin, algo aquí entiende mis necesidades.",
-"Tu expediente está vacío. No importa. Me gustan las sorpresas con pulso.",
-"Qué modales. Entras sin llamar y encima inspeccionas mis herramientas.",
-"Las cámaras no parpadean. Yo tampoco. ¿Ves? Ya tenemos algo en común.",
-"No temas al ruido. Teme al momento en que deje de escucharse.",
-"¿Eso fue un paso atrás? No te culpo. Yo también me evitaría.",
-"Mi paciencia es enorme. Mi apetito, todavía más.",
-"El laboratorio no está abandonado. Está esperando a que alguien haga algo interesante.",
-"Puedes tocar los botones. Me encanta ver cómo la curiosidad toma malas decisiones.",
-"¡Oh, una mente inquieta! Espero que también tengas buenos reflejos... para pensar.",
-"No confundas mi cortesía con amistad. La cortesía es gratis; la confianza no.",
-"El metal cruje, las luces tiemblan y tú sigues aquí. Qué invitado tan persistente.",
-"¿Escuchaste eso? No fui yo. Esta vez.",
-"Tu sombra parece nerviosa. Dile que no voy a perseguirla... todavía.",
-"Mi nombre aparece en los registros como una advertencia. Qué título tan elegante.",
-"Hay cosas que se arreglan con herramientas. Otras necesitan una conversación muy larga.",
-"¿Tienes hambre? Qué pregunta tan graciosa. Yo siempre tengo.",
-"Este horno produce un calor precioso. Casi tan precioso como mi colección de secretos.",
-"El sistema dice que eres una visita autorizada. El sistema tiene un sentido del humor terrible.",
-"Me encanta cuando alguien cree que encontró una salida. Esa expresión es inolvidable.",
-"Una regla del laboratorio: jamás alimentes las máquinas. Se ponen exigentes.",
-"¿Quieres ver el interior del sector? Primero tendrás que dejar de mirar la puerta.",
-"¡Qué entusiasmo! Hace mucho que no recibía una visita con tantas preguntas.",
-"Los interruptores rojos son decorativos. Bueno... algunos.",
-"Mi paciencia se está agotando. Por suerte, el generador no.",
-"Si el reloj vuelve a funcionar, avísame. Me gustaría saber cuánto tiempo llevo esperando.",
-"¿Un héroe? No, no, no. Aquí solo tenemos técnicos, visitantes y problemas.",
-"Las paredes guardan secretos. Yo guardo los mejores.",
-"Tu curiosidad hace ruido. Es un ruido delicioso para los sistemas de vigilancia.",
-"No te acerques demasiado al horno. Ni siquiera yo confío en él.",
-"¿Ya terminaste de inspeccionar? Tengo una reputación de anfitrión que mantener.",
-"Qué extraño... el laboratorio parece más animado desde que llegaste.",
-"No sonrías todavía. Aún no te conté la parte divertida.",
-"Podría dejarte una pista. Pero entonces tendría que admitir que quiero que vuelvas.",
-"Bueno, visitante... has conseguido entretenerme. Eso no ocurre todos los días."
+"Je, je, je... ¿Todavía estás ahí? Empiezo a pensar que te agrada mi compañía.",
+"Vaya... qué mirada. ¿Esperabas encontrar al viejo Eggman? Ja. Las cosas cambian.",
+"Este laboratorio es mi pequeño reino. Las máquinas obedecen, las luces parpadean... y yo decido quién merece una explicación.",
+"¡JA, JA, JA! No te pongas nervioso. Si quisiera asustarte, no te avisaría primero.",
+"¿Has venido por respuestas? Qué adorable. Las respuestas suelen traer preguntas mucho peores.",
+"El sonido del generador... magnífico. Casi consigue tapar tus pasos.",
+"Me encanta esa curiosidad tuya. Es tan insistente... tan fácil de provocar.",
+"¿Ves ese horno? No, no hace falta que te acerques. Prefiero que conserves tus preguntas.",
+"Jejeje... el sistema dice que todo está bajo control. El sistema siempre ha sido muy optimista.",
+"No confundas esta sonrisa con amabilidad. Es simplemente mi expresión favorita.",
+"¿Buscas a alguien? Qué mala memoria la mía... quizá recuerde algo si me lo pides con educación.",
+"¡Ohhh! ¡Un visitante que no sale corriendo! Esto sí que mejora la jornada.",
+"Las cámaras te siguen porque yo se lo pedí. No te sientas especial... aunque admito que eres entretenido.",
+"Ja... ja... ja... Qué silencio tan incómodo. Vamos, di algo. Me gusta escuchar cómo intentas entender este lugar.",
+"¿Un héroe? ¡JA! Aquí no hay héroes. Solo experimentos, mecanismos y gente demasiado curiosa.",
+"Me preguntas qué quiero... Qué pregunta tan sencilla para una respuesta tan complicada.",
+"El Sector 07 no está abandonado. Está perfectamente atendido. Por mí, naturalmente.",
+"Puedes revisar los terminales. Me divierte ver qué conclusiones sacas con tan poca información.",
+"Qué modales tan encantadores. Entras, miras todo y ni siquiera preguntas quién manda aquí.",
+"Je, je... no temas al crujido de las paredes. Algunas solo están saludando.",
+"Si escuchas una risa en los pasillos, no te preocupes. Probablemente sea yo.",
+"Tu visita está registrada. Tu curiosidad también. Esa última categoría suele darme más trabajo."
 ];
 const entryLines=[
-"Ah... ¡una visita! Entra, entra. No todos los días aparece alguien por aquí.",
-"★ REGISTRO NUEVO. Tu llegada mejora mi tarde... y quizá mi apetito.",
-"¡Bienvenido al Sector 07! No mires tanto el horno. Se pone tímido.",
-"Vaya, vaya... cruzaste la puerta. Ya me caes mejor que los últimos visitantes.",
-"Por fin alguien llamó la atención del laboratorio. Pasa, tengo preguntas.",
-"¡Oh! ¡Un invitado! Quédate cerca. No quiero que te pierdas... todavía.",
-"Entrada confirmada. Puedes respirar tranquilo. El permiso para salir es otro asunto.",
-"Je, je... sabía que alguien encontraría este lugar. No sabía que sería tan curioso.",
-"★ SECTOR 07 ACTIVADO. Starved te da la bienvenida. Intenta no decepcionarme.",
-"El sensor acaba de registrar tu presencia. Qué puntualidad tan sospechosa.",
-"Ah, la puerta volvió a abrirse. Empiezo a pensar que te gusta este sitio.",
-"Bienvenido otra vez... aunque no recuerdo haberte dado permiso para sentirte cómodo.",
-"El Sector 07 estaba demasiado silencioso. Gracias por corregirlo.",
-"Una nueva firma en el registro. Tu visita ya tiene su propia página.",
-"Adelante, no te quedes en el umbral. La curiosidad se disfruta desde dentro.",
-"Las luces se encendieron solas cuando llegaste. Qué detalle tan atento.",
-"Vaya, el sistema te reconoce. Yo todavía estoy decidiendo qué pensar de ti.",
-"Escuché tus pasos antes de que aparecieras. El suelo es un excelente chismoso.",
-"¡Qué alegría! Una visita que no viene en una caja de mantenimiento.",
-"El laboratorio te da la bienvenida. Yo también... por ahora.",
-"Acércate al panel. No muerde. Bueno, no debería.",
-"Tu llegada quedó guardada en tres registros distintos. Me gusta la organización.",
-"Justo estaba pensando en compañía. El universo tiene un sentido del humor curioso.",
-"No te preocupes por las alarmas. Son muy dramáticas.",
-"El generador está despierto, las cámaras también y ahora yo. ¡Qué día!",
-"Otro visitante para mi colección de conversaciones inesperadas.",
-"El pasillo está despejado. El ambiente, en cambio, sigue siendo cuestionable.",
-"Veo que encontraste la entrada secreta. No era tan secreta, al parecer.",
-"Tu credencial no existe, pero el sistema te dejó pasar. Tendré que hablar con él.",
-"Quédate un momento. Tengo demasiadas preguntas y muy poco público.",
-"El reloj se detuvo otra vez justo cuando llegaste. Casi parece una bienvenida.",
-"El Sector 07 registra actividad. Por fin una señal interesante.",
-"¡Ahí estás! El silencio empezaba a resultar bastante aburrido.",
-"Puedes explorar, pero no prometo que todas las respuestas te gusten.",
-"Qué curioso visitante. Hasta las cámaras parecen seguirte con atención.",
-"Una puerta abierta, una luz encendida y una visita inesperada. Mi combinación favorita.",
-"El laboratorio está listo para recibirte. Yo también estoy listo para hablar.",
-"Tu entrada fue discreta. Mi entusiasmo, lamentablemente, no.",
-"Bienvenido al lugar donde cada pasillo tiene una historia y ninguna termina en el folleto."
+"Ahhh... una visita. ¡Qué sorpresa tan deliciosa para una tarde tan aburrida! Je, je.",
+"¡Bienvenido al Sector 07! Puedes mirar todo lo que quieras... casi todo.",
+"Vaya, vaya... alguien encontró mi laboratorio. ¡JA, JA, JA! Qué observador.",
+"Adelante, no te quedes en la puerta. No todos los días recibo compañía nueva.",
+"El sistema acaba de anunciarte. Yo ya te había oído llegar, por supuesto.",
+"Jejeje... tranquilo. Hoy estoy de excelente humor. Creo.",
+"¡Oh! ¡Un visitante! Espero que tengas preguntas interesantes. Detesto las conversaciones aburridas.",
+"Entra, entra. Las luces se encendieron especialmente para ti. Qué detalle el mío.",
+"Tu llegada acaba de mejorar el ambiente. Aunque eso tampoco era muy difícil.",
+"Ah, qué bien... otra mente curiosa en mi pequeño rincón del mundo. ¡JA, JA!",
+"El Sector 07 te da la bienvenida. Yo decidiré si te doy algo más que eso.",
+"Quédate un rato. Tengo mucho que mostrarte y una paciencia sorprendentemente limitada."
 ];
 const exitLines=[
-"¿Ya te marchas? Qué descortés. Ni siquiera terminamos nuestra pequeña charla.",
-"★ SALIDA REGISTRADA. Vuelve pronto. El laboratorio ya se acostumbró a ti.",
-"Qué pena... justo estaba por ofrecerte el recorrido completo.",
-"Está bien, vete. Pero no olvides quién te abrió la puerta.",
-"¿Tan rápido? Ja. La próxima vez intentaré ser un anfitrión menos encantador.",
-"Adiós, visitante. No mires atrás. Bueno... puedes mirar una vez.",
-"El pasillo te espera. Yo también... cuando decidas regresar.",
-"★ DESPEDIDA CONFIRMADA. Tu expediente queda abierto. Qué conveniente.",
-"Vuelve cuando quieras. Prometo tener una bienvenida todavía más... memorable.",
-"¿Ya terminó el recorrido? Ni siquiera llegamos a la parte interesante.",
-"La puerta se cierra, pero el registro conserva tu visita. Qué memoria tan útil.",
-"Vuelve cuando quieras. El silencio se vuelve insoportable sin alguien que lo interrumpa.",
-"Una salida elegante. Casi me convences de que no tenías prisa.",
-"El Sector 07 te despide. Yo todavía tengo preguntas pendientes.",
-"Adiós por ahora. Dejaré una luz encendida por si cambias de idea.",
-"Tu expediente queda archivado... en la carpeta de visitas interesantes.",
-"El pasillo vuelve a quedarse vacío. Qué poco le dura la diversión a este lugar.",
-"¿Eso es todo? Bueno, no voy a perseguir una conversación que ya terminó.",
-"Gracias por la visita. El laboratorio agradece cualquier distracción.",
-"Salida confirmada. El sistema ya está preparando una bienvenida para tu regreso.",
-"Me habría gustado enseñarte otro sector. La próxima vez, quizá.",
-"Vete tranquilo. Las cámaras recordarán el camino por ti.",
-"Qué despedida tan rápida. Tendré que preparar mejores historias.",
-"El generador baja la intensidad. Parece que también notó tu ausencia.",
-"Tu visita termina aquí, pero el archivo no se cierra.",
-"Adiós, visitante. No olvides dónde encontraste esta puerta.",
-"El ascensor está listo. Intenta no perderte en el camino de vuelta.",
-"El laboratorio vuelve a su rutina. No es lo mismo sin tus pasos.",
-"Registro actualizado: visitante curioso, despedida prematura.",
-"Nos vemos pronto. Tengo la sospecha de que volverás a mirar este lugar.",
-"Las luces del pasillo te acompañan hasta la salida. Qué amables se han puesto.",
-"Te dejo marchar. Hoy estoy de buen humor; no lo conviertas en costumbre.",
-"El Sector 07 cierra tu sesión. La mía continúa, naturalmente.",
-"Tu sombra ya cruzó la puerta. La mía se queda vigilando el laboratorio.",
-"Adiós. La próxima vez quizá tenga una sorpresa preparada en la recepción.",
-"El sistema confirma que te has ido. Yo digo que esto fue solo una pausa.",
-"Qué lástima, justo estaba por contarte un secreto del generador.",
-"Puerta cerrada. Conversación archivada. Curiosidad todavía encendida.",
-"Vuelve pronto. Prometo que el laboratorio seguirá siendo igual de extraño."
+"¿Ya te vas? Je, je... apenas estaba empezando a disfrutar de la conversación.",
+"¡JA, JA, JA! Está bien, visitante. No todos soportan una visita tan interesante.",
+"Qué salida tan apresurada. La próxima vez intenta disimular un poco mejor.",
+"El registro conserva tu visita. Yo también tengo buena memoria... cuando algo me interesa.",
+"Adiós, por ahora. Dejaré las luces encendidas. Sería una pena que no encontraras el camino de regreso.",
+"¿Eso es todo? Qué decepción tan pequeña... y tan divertida.",
+"Vuelve cuando quieras. ¡Prometo intentar comportarme! Jejeje... no prometo demasiado.",
+"El Sector 07 vuelve al silencio. Supongo que tendré que entretenerme con mis máquinas.",
+"Ja... ja... nos veremos otra vez. Tengo esa sensación.",
+"Salida confirmada. Tu expediente queda abierto. Me gusta dejar las cosas interesantes sin terminar.",
+"¡Hasta pronto! Y recuerda: si escuchas una risa, quizá solo esté saludándote.",
+"Qué pena... justo iba a contarte algo. Bueno, guardaré el secreto para tu regreso."
 ];
 function shuffleDialogues(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 let dialogueDeck=shuffleDialogues(dialogueLines),dialogueIndex=0,dialogueMuted=false,dialogueClosing=false,typeTimer=null,closeFallback=null,voiceContext=null,dialogueRotationTimer=null;
@@ -4654,11 +4582,9 @@ lab.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{c
 const stationSearch=document.getElementById('starved-station-search'),stationEmpty=document.getElementById('starved-station-empty'),stationCards=[...lab.querySelectorAll('.starved-lab-station')];
 if(stationSearch)stationSearch.addEventListener('input',()=>{const q=stationSearch.value.trim().toLocaleLowerCase();let shown=0;stationCards.forEach(card=>{const hay=(card.getAttribute('data-station-name')||card.textContent).toLocaleLowerCase();const match=!q||hay.includes(q);card.hidden=!match;if(match)shown++;});if(stationEmpty)stationEmpty.hidden=shown>0;});
 
-funky.addEventListener('click',()=>{frame.classList.add('is-open');frame.setAttribute('aria-hidden','false');});
-document.getElementById('starved-funky-back').addEventListener('click',()=>{frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');});
 spritebeatOpen.addEventListener('click',()=>{stopDialogueSound();spritebeatFrame.classList.add('is-open');spritebeatFrame.setAttribute('aria-hidden','false');});
 spritebeatBack.addEventListener('click',()=>{spritebeatFrame.classList.remove('is-open');spritebeatFrame.setAttribute('aria-hidden','true');});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('starved-utility-deck')?.classList.contains('is-open')){document.getElementById('starved-utility-deck').classList.remove('is-open');document.getElementById('starved-utility-deck').setAttribute('aria-hidden','true');}else if(spritebeatFrame.classList.contains('is-open')){spritebeatFrame.classList.remove('is-open');spritebeatFrame.setAttribute('aria-hidden','true');}else if(frame.classList.contains('is-open')){frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');}else if(lab.classList.contains('is-open'))leave(true);}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('starved-utility-deck')?.classList.contains('is-open')){document.getElementById('starved-utility-deck').classList.remove('is-open');document.getElementById('starved-utility-deck').setAttribute('aria-hidden','true');}else if(spritebeatFrame.classList.contains('is-open')){spritebeatFrame.classList.remove('is-open');spritebeatFrame.setAttribute('aria-hidden','true');}else if(frame&&frame.classList.contains('is-open')){frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');}else if(lab.classList.contains('is-open'))leave(true);}});
 })();
 </script>
 <script id="starved-new-tools-script">
@@ -4859,4 +4785,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 #starved-lab-interior .starved-dialogue-copy{padding-right:0!important}
 #starved-lab-interior .starved-dialogue-text{max-width:100%}
 </style>
+
+<style id="starved-interaction-hitbox-fix">
+#starved-lab-interior .starved-lab-stations{position:relative!important;z-index:8!important;pointer-events:auto!important}
+#starved-lab-interior .starved-lab-station{position:relative!important;z-index:9!important;pointer-events:auto!important;touch-action:manipulation}
+#starved-utility-deck{pointer-events:auto!important;z-index:1000003!important}
+#starved-utility-deck button,#starved-utility-deck input,#starved-utility-deck select,#starved-utility-deck label{pointer-events:auto!important;touch-action:manipulation}
+#starved-lab-interior .starved-lab-room:before,#starved-lab-interior .starved-lab-chains,#starved-lab-interior .starved-room-wall-objects{pointer-events:none!important}
+</style>
+
 </body></html>
