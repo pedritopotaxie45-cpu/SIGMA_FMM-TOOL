@@ -2185,7 +2185,67 @@ body.starved-lab-mode #starved-lab-interior{isolation:isolate}
 .starved-lab-room:after{content:"";position:absolute;z-index:0;left:5%;bottom:8%;width:30%;height:4%;background:#f35b2c66;filter:blur(16px);pointer-events:none;animation:starvedFloorGlow 2s ease-in-out infinite alternate}
 @keyframes starvedFloorGlow{to{opacity:.3;transform:scaleX(.8)}}
 @media(prefers-reduced-motion:reduce){.starved-lab-furnace:after,.starved-lab-furnace .furnace-heat,.starved-lab-room:after{animation:none!important}}
-</style>
+
+/* STARVED FURNACE MK-II · detalles industriales en capas */
+#starved-lab-interior .starved-lab-furnace{position:absolute!important;overflow:visible!important;border-width:8px!important;border-color:#51433d #958174 #2b2421 #6c5a50!important;border-radius:9px 9px 4px 4px!important;background:linear-gradient(90deg,#0a0909 0%,#3e332e 5%,#171313 12%,#685347 16%,#211917 25%,#514239 48%,#1a1412 72%,#58483e 88%,#211a17 96%,#090808 100%)!important;box-shadow:inset 0 0 0 2px #c1a99766,inset 0 0 30px #000,0 4px 0 #080707,0 14px 22px #000b,0 0 25px #e54b2433!important}
+#starved-lab-interior .starved-lab-furnace:before{z-index:7!important;left:8%!important;right:8%!important;top:6%!important;height:10%!important;border:2px solid #c2a58d!important;background:repeating-linear-gradient(90deg,#110e0d 0 4px,#b09a86 5px 7px,#3d3029 8px 10px)!important;box-shadow:0 2px 6px #000,inset 0 1px 2px #fff7!important}
+#starved-lab-interior .starved-lab-furnace:after{z-index:2!important;left:17%!important;right:17%!important;bottom:15%!important;height:48%!important;border:5px solid #95614a!important;border-radius:7px 7px 3px 3px!important;background:radial-gradient(ellipse at 50% 92%,#fff7bd 0 3%,#ffd16a 8%,#ff8a28 19%,#e6431d 38%,#7c2117 66%,#1b0d0b 90%)!important;box-shadow:0 0 8px #ff7b31,0 0 24px #ef431c99,inset 0 0 18px #ffb35b!important;animation:starvedFurnaceGlow 1.8s ease-in-out infinite alternate!important}
+#starved-lab-interior .starved-lab-furnace .furnace-stack{position:absolute;z-index:-2;right:8%;top:-34%;width:22%;height:42%;border:7px solid #57483f;border-bottom:0;border-radius:7px 7px 0 0;background:linear-gradient(90deg,#171312,#8c7463 32%,#302521 58%,#110e0d);box-shadow:inset 0 0 8px #000,0 0 4px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-stack:before{content:"";position:absolute;top:-5px;left:-8px;right:-8px;height:9px;border:2px solid #ad9682;border-radius:3px;background:linear-gradient(#bca48e,#493a32 55%,#171211);box-shadow:0 3px 5px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-stack-cap{position:absolute;z-index:6;right:5%;top:-37%;width:28%;height:5%;border:2px solid #aa927f;border-radius:3px;background:repeating-linear-gradient(90deg,#211a17 0 4px,#9c8471 5px 7px);box-shadow:0 2px 4px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-pipe-clamp{position:absolute;z-index:3;right:10%;top:-20%;width:18%;height:5px;border:1px solid #d0b49a;background:linear-gradient(#d8c3aa,#514138);box-shadow:0 2px 4px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-side-pipe{position:absolute;z-index:0;left:-15%;bottom:16%;width:19%;height:42%;border:6px solid #6b574b;border-right-width:4px;border-radius:8px 0 0 8px;background:linear-gradient(90deg,#171211,#ae8e73 42%,#30231e 75%);box-shadow:inset 0 0 6px #000,0 2px 6px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-side-valve{position:absolute;z-index:6;left:-22%;bottom:38%;width:18px;height:18px;border:4px solid #a99077;border-radius:50%;background:radial-gradient(circle,#3a2923 0 25%,#b1977d 30% 43%,#27201c 48%);box-shadow:0 2px 4px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-side-valve:before,#starved-lab-interior .starved-lab-furnace .furnace-side-valve:after{content:"";position:absolute;left:50%;top:-7px;width:3px;height:24px;background:#b49a7e;transform:translateX(-50%);box-shadow:0 0 2px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-side-valve:after{transform:translateX(-50%) rotate(90deg)}
+#starved-lab-interior .starved-lab-furnace .furnace-chamber-rim{position:absolute;z-index:3;left:13%;right:13%;bottom:12%;height:55%;border:5px solid #9b725b;border-radius:8px 8px 4px 4px;box-shadow:inset 0 0 0 2px #2c211d,0 0 0 2px #0b0908,0 0 12px #ff5b2c66;pointer-events:none}
+#starved-lab-interior .starved-lab-furnace .furnace-flame-core{position:absolute;z-index:3;left:27%;right:27%;bottom:22%;height:28%;border-radius:50% 50% 20% 20%;background:radial-gradient(ellipse at 50% 100%,#fff5bb 0 8%,#ffb545 24%,#f14d1c 52%,transparent 74%);filter:blur(4px);animation:starvedCorePulse 1.1s ease-in-out infinite alternate;pointer-events:none}
+#starved-lab-interior .starved-lab-furnace .furnace-flame-tongue{position:absolute;z-index:3;left:43%;bottom:34%;width:18%;height:27%;border-radius:60% 20% 55% 35%;background:linear-gradient(160deg,#fff3a6,#ffad37 42%,#eb3d19 78%,transparent);filter:blur(2px);transform-origin:bottom center;animation:starvedFlameTongue .8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes starvedCorePulse{to{transform:scale(1.12,.88);filter:blur(6px);opacity:.78}}
+@keyframes starvedFlameTongue{0%{transform:skew(-7deg) scaleY(.8)}100%{transform:skew(8deg) scaleY(1.14);filter:blur(3px) brightness(1.3)}}
+#starved-lab-interior .starved-lab-furnace .furnace-glass-reflection{position:absolute;z-index:5;left:20%;right:20%;bottom:19%;height:43%;border-radius:5px;background:linear-gradient(115deg,#fff5 0 5%,transparent 16% 70%,#fff2 78%,transparent 84%);mix-blend-mode:screen;pointer-events:none}
+#starved-lab-interior .starved-lab-furnace .furnace-door-panel{position:absolute;z-index:5;left:4%;top:22%;width:28%;height:36%;border:3px solid #8c7462;border-radius:4px;background:linear-gradient(135deg,#706052,#302520 35%,#181312 68%,#826b58);box-shadow:inset 0 0 0 2px #17110f,inset 2px 2px 8px #fff2,2px 5px 8px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-door-seam{position:absolute;z-index:6;left:8%;top:26%;width:20%;height:28%;border:1px dashed #c1a68c88;pointer-events:none}
+#starved-lab-interior .starved-lab-furnace .furnace-door-handle{position:absolute;z-index:7;left:26%;top:35%;width:7%;height:16%;border:3px solid #c3aa8d;border-radius:4px;background:linear-gradient(90deg,#231916,#ac8d71,#30231d);box-shadow:1px 2px 4px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-door-lock{position:absolute;z-index:7;left:8%;top:37%;width:10px;height:13px;border:2px solid #bda68d;border-radius:3px;background:radial-gradient(circle at 50% 35%,#111 0 25%,#927b68 32%);box-shadow:0 1px 3px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-vent-bank{position:absolute;z-index:5;right:3%;top:24%;width:10%;height:34%;border:2px solid #9c826c;background:repeating-linear-gradient(180deg,#100d0c 0 4px,#b3987d 5px 7px,#29201c 8px 10px);box-shadow:inset 0 0 5px #000,0 2px 4px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-grate{z-index:6!important;left:16%!important;right:16%!important;bottom:22%!important;height:18%!important;border:3px solid #c0a68d!important;background:repeating-linear-gradient(0deg,transparent 0 4px,#c2ad98 5px 7px,transparent 8px 10px),repeating-linear-gradient(90deg,#16110f 0 6px,#a68d76 7px 9px,#2e211c 10px 13px)!important;box-shadow:0 2px 9px #000,inset 0 0 6px #fff4!important}
+#starved-lab-interior .starved-lab-furnace .furnace-ash-drawer{position:absolute;z-index:6;left:34%;bottom:-7%;width:34%;height:10%;border:2px solid #917966;border-radius:2px;background:linear-gradient(#a78e78,#30241f 50%,#15100e);box-shadow:0 4px 4px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-ash-handle{position:absolute;z-index:7;left:47%;bottom:-5%;width:9%;height:3px;border:1px solid #d5b89a;border-radius:3px;background:#5b483b}
+#starved-lab-interior .starved-lab-furnace .furnace-gauge{position:absolute;z-index:8;right:5%;top:18%;width:23px;height:23px;border:3px solid #b69b80;border-radius:50%;background:radial-gradient(circle,#e7d5ad 0 45%,#46342a 49% 58%,#17100d 61%);box-shadow:0 2px 5px #000,0 0 7px #ff8a4433}
+#starved-lab-interior .starved-lab-furnace .furnace-gauge:before{content:"";position:absolute;left:50%;top:3px;width:2px;height:9px;background:#6c1713;transform:translateX(-50%) rotate(38deg);transform-origin:bottom}
+#starved-lab-interior .starved-lab-furnace .furnace-gauge i{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#302019;transform:translate(-50%,-50%)}
+#starved-lab-interior .starved-lab-furnace .furnace-control-box{position:absolute;z-index:7;left:4%;bottom:7%;width:25%;height:14%;border:2px solid #917963;background:linear-gradient(110deg,#1a1411,#715947 45%,#1d1511);box-shadow:0 2px 6px #000,inset 0 0 8px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-control-box i,.starved-lab-furnace .furnace-control-box b,.starved-lab-furnace .furnace-control-box em{position:absolute;top:30%;width:5px;height:5px;border-radius:50%;background:#8cff83;box-shadow:0 0 6px #62ff5b}
+#starved-lab-interior .starved-lab-furnace .furnace-control-box b{left:34%;background:#ff4236;box-shadow:0 0 6px #f22}
+#starved-lab-interior .starved-lab-furnace .furnace-control-box em{left:63%;background:#ffbb42;box-shadow:0 0 6px #ff9d27}
+#starved-lab-interior .starved-lab-furnace .furnace-warning{position:absolute;z-index:8;left:5%;top:7%;padding:2px 4px;border:1px solid #d2ae66;background:repeating-linear-gradient(135deg,#292019 0 5px,#e5b64a 6px 8px);color:#27180f;font:1000 7px ui-monospace,monospace;letter-spacing:1px;text-shadow:0 1px #fff4}
+#starved-lab-interior .starved-lab-furnace .furnace-rivet{position:absolute;z-index:8;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#b49c87 42%,#30231e 80%);box-shadow:0 1px 3px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-rivet.r1{left:11%;top:20%}.starved-lab-furnace .furnace-rivet.r2{left:31%;top:20%}.starved-lab-furnace .furnace-rivet.r3{right:31%;top:20%}.starved-lab-furnace .furnace-rivet.r4{right:11%;top:20%}
+#starved-lab-interior .starved-lab-furnace .furnace-bolt{z-index:9!important;width:8px!important;height:8px!important;background:radial-gradient(circle at 30% 25%,#fff,#c2ac94 33%,#504034 76%,#17100d)!important;box-shadow:0 1px 4px #000!important}
+#starved-lab-interior .starved-lab-furnace .furnace-bolt:nth-of-type(1){left:4%;top:4%}
+#starved-lab-interior .starved-lab-furnace .furnace-bolt:nth-of-type(2){right:4%;top:4%}
+#starved-lab-interior .starved-lab-furnace .furnace-bolt:nth-of-type(3){left:4%;bottom:4%}
+#starved-lab-interior .starved-lab-furnace .furnace-bolt:nth-of-type(4){right:4%;bottom:4%}
+#starved-lab-interior .starved-lab-furnace .furnace-foot{position:absolute;z-index:0;bottom:-8%;width:18%;height:10%;border:2px solid #665448;border-top:0;background:linear-gradient(90deg,#111,#8e7968,#17100d);box-shadow:0 4px 5px #000}
+#starved-lab-interior .starved-lab-furnace .furnace-foot.foot-left{left:13%}.starved-lab-interior .starved-lab-furnace .furnace-foot.foot-right{right:13%}
+#starved-lab-interior .starved-lab-furnace .furnace-soot{position:absolute;z-index:6;inset:0;border-radius:3px;background:linear-gradient(180deg,#0008,transparent 20% 70%,#0008),radial-gradient(ellipse at 4% 85%,#000b,transparent 32%);mix-blend-mode:multiply;pointer-events:none}
+#starved-lab-interior .starved-lab-furnace .furnace-heat-shimmer{position:absolute;z-index:8;left:8%;right:8%;top:-18%;height:20%;background:repeating-radial-gradient(ellipse at 50% 100%,#ffad4b22 0 3px,transparent 4px 12px);filter:blur(4px);animation:starvedHeatWave 1.8s ease-in-out infinite alternate;pointer-events:none}
+#starved-lab-interior .starved-lab-furnace .furnace-ember{position:absolute;z-index:9;bottom:31%;width:3px;height:3px;border-radius:50%;background:#ffd08a;box-shadow:0 0 6px 2px #ff682a;animation:starvedEmberRise 2s ease-out infinite}
+#starved-lab-interior .starved-lab-furnace .ember-a{left:33%;animation-delay:-.4s}.starved-lab-interior .starved-lab-furnace .ember-b{left:54%;animation-delay:-1.1s}.starved-lab-interior .starved-lab-furnace .ember-c{left:69%;animation-delay:-1.6s}
+@keyframes starvedEmberRise{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:1}100%{transform:translateY(-45px) translateX(7px) scale(0);opacity:0}}
+#starved-lab-interior .starved-lab-room .starved-lab-character-room{right:1.5%;bottom:3%;width:14%;height:46%;max-width:112px;min-width:54px;z-index:10;filter:drop-shadow(0 0 13px #d4433580);animation:starvedRoomGuard 3.8s ease-in-out infinite alternate}
+#starved-lab-interior .starved-lab-room .starved-lab-character-room img{object-fit:contain;object-position:center bottom}
+@keyframes starvedRoomGuard{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+@media(max-width:700px){
+ #starved-lab-interior .starved-lab-furnace .furnace-gauge{width:18px;height:18px;right:3%}
+ #starved-lab-interior .starved-lab-furnace .furnace-side-valve{width:15px;height:15px;left:-18%}
+ #starved-lab-interior .starved-lab-room .starved-lab-character-room{width:16%;min-width:52px;height:42%;right:1%;bottom:4%}
+ #starved-lab-interior .starved-lab-furnace .furnace-warning{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ #starved-lab-interior .starved-lab-furnace:after,#starved-lab-interior .starved-lab-furnace .furnace-heat,#starved-lab-interior .starved-lab-furnace .furnace-flame-core,#starved-lab-interior .starved-lab-furnace .furnace-flame-tongue,#starved-lab-interior .starved-lab-furnace .furnace-heat-shimmer,#starved-lab-interior .starved-lab-furnace .furnace-ember,#starved-lab-interior .starved-lab-room .starved-lab-character-room{animation:none!important}
+}</style>
 <style id="starved-character-dialogue-style">
 #starved-lab-interior .starved-lab-content{align-content:start}
 #starved-lab-interior .starved-character-dialogue{grid-column:1/-1;position:relative;z-index:2;min-height:188px;padding:15px 17px 13px;border:3px double #d8c9b6;background:linear-gradient(135deg,#09090b 0%,#171114 72%,#250f12 100%);box-shadow:0 0 0 2px #000,0 10px 28px #000a,inset 0 0 25px #000;overflow:hidden;isolation:isolate}
@@ -2255,7 +2315,7 @@ body.starved-lab-mode #starved-lab-interior{isolation:isolate}
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.17"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.17 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 3.18"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 3.18 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -2280,7 +2340,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.17 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.17 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 3.18 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 3.18 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -3191,7 +3251,20 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
    </div>
    <div class="starved-lab-character" aria-label="Starved Eggman en la esquina del diálogo"><img src="2653371_dioxide350_starved-eggman.png" alt="Starved Eggman" loading="eager" decoding="async"><span class="starved-lab-character-tag">STARVED</span></div>
   </section>
-  <div class="starved-lab-room" aria-label="Interior de laboratorio industrial"><div class="starved-lab-chains"></div><div class="starved-lab-sign">NO HAY SALIDA</div><div class="starved-lab-furnace" aria-label="Horno industrial con fuego y rejillas"><span class="furnace-pipe"></span><span class="furnace-heat"></span><span class="furnace-vent left"></span><span class="furnace-vent right"></span><span class="furnace-bolt"></span><span class="furnace-bolt"></span><span class="furnace-bolt"></span><span class="furnace-bolt"></span><span class="furnace-grate"></span></div><div class="starved-lab-table"></div></div>
+  <div class="starved-lab-room" aria-label="Interior de laboratorio industrial"><div class="starved-lab-chains"></div><div class="starved-lab-sign">NO HAY SALIDA</div><div class="starved-lab-furnace" aria-label="Horno industrial antiguo con cámara incandescente, medidores y tuberías">
+   <span class="furnace-pipe"></span><span class="furnace-stack"></span><span class="furnace-stack-cap"></span><span class="furnace-pipe-clamp"></span>
+   <span class="furnace-side-pipe"></span><span class="furnace-side-valve"></span><span class="furnace-heat"></span>
+   <span class="furnace-chamber-rim"></span><span class="furnace-flame-core"></span><span class="furnace-flame-tongue"></span><span class="furnace-glass-reflection"></span>
+   <span class="furnace-door-panel"></span><span class="furnace-door-seam"></span><span class="furnace-door-handle"></span><span class="furnace-door-lock"></span>
+   <span class="furnace-vent left"></span><span class="furnace-vent right"></span><span class="furnace-vent-bank"></span>
+   <span class="furnace-grate"></span><span class="furnace-ash-drawer"></span><span class="furnace-ash-handle"></span>
+   <span class="furnace-gauge"><i></i></span><span class="furnace-control-box"><i></i><b></b><em></em></span>
+   <span class="furnace-warning">HOT</span><span class="furnace-rivet r1"></span><span class="furnace-rivet r2"></span><span class="furnace-rivet r3"></span><span class="furnace-rivet r4"></span>
+   <span class="furnace-bolt"></span><span class="furnace-bolt"></span><span class="furnace-bolt"></span><span class="furnace-bolt"></span>
+   <span class="furnace-foot foot-left"></span><span class="furnace-foot foot-right"></span>
+   <span class="furnace-soot"></span><span class="furnace-heat-shimmer"></span>
+   <span class="furnace-ember ember-a"></span><span class="furnace-ember ember-b"></span><span class="furnace-ember ember-c"></span>
+  </div><div class="starved-lab-table"></div><div class="starved-lab-character starved-lab-character-room" aria-label="Segunda aparición de Starved junto a la mesa"><img src="2653371_dioxide350_starved-eggman.png" alt="Starved Eggman junto a la mesa" loading="eager" decoding="async"><span class="starved-lab-character-tag">STARVED</span></div></div>
   <div class="starved-lab-stations">
    <button class="starved-lab-station" data-tool="fmp"><strong>🎮 MESA FMM</strong><span>Editor de niveles, objetos y eventos.</span></button>
    <button class="starved-lab-station" data-tool="chart"><strong>🎼 CHART LAB</strong><span>Fusionar charts de Friday Night Funkin'.</span></button>
