@@ -3946,6 +3946,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
  <div class="volcanic-crater"></div><div class="volcanic-lava-flow"></div>
  <div class="volcanic-ridge volcanic-ridge-front"></div><div class="volcanic-ground"></div>
 </div><audio id="sonic-theme-audio" preload="none" loop></audio>
+<audio id="sigma-storm-audio" preload="none" loop src="https://slapalert.com/assets/sounds/thunderstorm.9acdd54c.mp3"></audio>
 
 <style id="sigma-universal-music-style-366">
 #sigma-music-controls{display:grid;gap:15px}
@@ -4160,6 +4161,11 @@ window.sigmaContinueBeta=function(){
    <span class="small">Reproducción universal</span>
    <button id="sigma-universal-music" type="button" aria-label="Activar o pausar música" aria-pressed="true" title="Pausar música">🔊 Música ON</button>
   </div>
+  <div class="music-toggle-row" style="margin-top:12px">
+   <span class="small">⛈️ Ambiente del tema Tormenta</span>
+   <button id="sigma-storm-audio-toggle" class="btn secondary" type="button" aria-pressed="true">🌧️ Lluvia ON</button>
+  </div>
+  <p class="hint" style="margin:6px 0 0">Sonido ambiental en bucle; usa el mismo control de volumen de esta tarjeta.</p>
   <div class="field">
    <div class="music-volume-head"><label for="sigma-music-volume">Volumen de música</label><output class="music-volume-value" id="sigma-music-volume-value" for="sigma-music-volume">35%</output></div>
    <input id="sigma-music-volume" type="range" min="0" max="100" step="1" value="35">
@@ -6669,4 +6675,58 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 @media(max-width:520px){#starved-lab-interior .starved-dialogue-controls{justify-content:stretch}#starved-lab-interior .starved-dialogue-controls .btn{flex:1 1 140px}}
 @media(prefers-reduced-motion:reduce){#starved-lab-interior .starved-dialogue-controls .btn{transition:none!important}}
 </style>
+
+<script id="sigma-storm-audio-controller">
+/* Ambiente Tormenta: audio CC0 externo, activado solo al elegir el tema. */
+(function(){
+ const audio=document.getElementById('sigma-storm-audio');
+ const toggle=document.getElementById('sigma-storm-audio-toggle');
+ const volumeSlider=document.getElementById('sigma-music-volume');
+ if(!audio||!toggle)return;
+ const storageKey='sigma-storm-audio-enabled';
+ let enabled=true;
+ try{enabled=localStorage.getItem(storageKey)!=='false'}catch(e){}
+ function paint(){
+  toggle.textContent=enabled?'🌧️ Lluvia ON':'🔇 Lluvia OFF';
+  toggle.setAttribute('aria-pressed',String(enabled));
+  toggle.title=enabled?'Desactivar sonido de lluvia':'Activar sonido de lluvia';
+ }
+ function setVolume(value){
+  const n=Number(value);
+  audio.volume=Math.max(0,Math.min(1,Number.isFinite(n)?n:.35));
+ }
+ let initialVolume=35;
+ try{initialVolume=Number(localStorage.getItem('sigma-universal-music-volume')||35)}catch(e){}
+ setVolume(initialVolume/100);
+ if(volumeSlider)volumeSlider.addEventListener('input',()=>setVolume(Number(volumeSlider.value)/100));
+ document.addEventListener('sigma-music-volume-change',e=>setVolume(e.detail&&e.detail.volume));
+ async function playIfAllowed(){
+  if(!enabled||document.body.dataset.theme!=='storm'){audio.pause();return}
+  try{await audio.play();toggle.dataset.state='playing'}
+  catch(e){toggle.dataset.state='blocked'}
+ }
+ toggle.addEventListener('click',()=>{
+  enabled=!enabled;
+  try{localStorage.setItem(storageKey,String(enabled))}catch(e){}
+  paint();
+  if(enabled)playIfAllowed();else{audio.pause();audio.currentTime=0}
+ });
+ const previousThemeHandler=window.sigmaMusicOnThemeChange;
+ window.sigmaMusicOnThemeChange=function(theme){
+  if(typeof previousThemeHandler==='function')previousThemeHandler(theme);
+  if(theme==='storm')playIfAllowed();
+  else audio.pause();
+ };
+ document.addEventListener('pointerdown',()=>{
+  if(enabled&&document.body.dataset.theme==='storm'&&audio.paused)playIfAllowed();
+ },{passive:true});
+ document.addEventListener('keydown',()=>{
+  if(enabled&&document.body.dataset.theme==='storm'&&audio.paused)playIfAllowed();
+ });
+ audio.addEventListener('error',()=>{toggle.title='No se pudo cargar el audio externo. Revisá tu conexión.'});
+ paint();
+ if(document.body.dataset.theme==='storm')playIfAllowed();
+})();
+</script>
+
 </body></html>
