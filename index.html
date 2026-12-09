@@ -2433,7 +2433,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
   b.style.setProperty('--sigma-sonic-fall-top',draft.fallTop+'%');b.style.setProperty('--sigma-sonic-waterline',draft.waterline+'%');b.style.setProperty('--sigma-sonic-fall-width',draft.width+'px');b.style.setProperty('--sigma-sonic-mountain',draft.mountain+'%');
   status.textContent='Vista previa activa para '+(themeNames[current]||current)+'. Guardá para conservarla en este navegador.';
  }
- function loadTheme(k){current=k;select.value=k;draft=read(k);paintInputs();apply()}
+ function loadTheme(k){current=k;select.value=k;if(document.body.dataset.theme!==k){document.body.dataset.theme=k;if(window.sigmaMusicOnThemeChange)window.sigmaMusicOnThemeChange(k);try{localStorage.setItem('sigma-theme',k)}catch(e){}document.querySelectorAll('[data-theme-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeValue===k)))}draft=read(k);paintInputs();apply()}
  select.addEventListener('change',()=>loadTheme(select.value));
  keys.forEach(k=>{const el=$(ids[k]);el.addEventListener('input',()=>{draft[k]=el.type==='range'?Number(el.value):el.value;const out=$('theme-editor-'+(k==='fallTop'?'fall-top':k)+'-value');if(out)out.textContent=draft[k]+(k==='width'?' px':(el.type==='range'?'%':''));apply()})});
  open.addEventListener('click',()=>{const theme=document.body.dataset.theme||'sonic';loadTheme(theme);modal.classList.add('open');modal.setAttribute('aria-hidden','false')});
