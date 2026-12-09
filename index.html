@@ -5,9 +5,9 @@
 <meta name="theme-color" content="#111321">
 <title>SIGMA FMM TOOL</title>
 <style>
-.sigma-visit-counter{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 auto 12px;padding:9px 13px;width:max-content;max-width:100%;border:1px solid #394365;border-radius:12px;background:#171b30;color:#dfe4ff;font-size:12px}
+.sigma-visit-counter{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:10px 14px;width:max-content;max-width:100%;border:1px solid #394365;border-radius:12px;background:linear-gradient(145deg,#171b30,#202744);color:#dfe4ff;font-size:12px;box-shadow:0 8px 24px #05071333}
 .sigma-visit-label{font-weight:800;letter-spacing:.06em;color:#bfc7ff}
-.sigma-visit-counter .counterapi{min-height:24px;color:#8e7bff;font-size:15px;font-weight:900}
+#sigma-visit-count{min-width:24px;color:var(--cyan);font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){.sigma-visit-counter{transition:none}}
 /* Partículas SIGMA: capa ligera, interactiva y detrás del contenido */
 #sigma-particle-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none;opacity:.82;contain:strict}
@@ -3851,6 +3851,10 @@ window.sigmaContinueBeta=function(){
 
 <section id="home">
  <div class="hero"><div class="eyebrow">Centro de herramientas</div><h2>¿Qué querés hacer hoy?</h2><p>Elegí una herramienta antes de cargar tus archivos. Todo se procesa en tu navegador: tus niveles y audios no se suben a un servidor.</p></div>
+ <div class="sigma-visit-counter" aria-label="Contador de visitas">
+  <span class="sigma-visit-label">👥 VISITAS TOTALES</span>
+  <strong id="sigma-visit-count" aria-live="polite">Cargando...</strong>
+ </div>
  <div class="grid" id="home-menu-grid">
 
   <article class="card"><div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px"><div class="icon" style="flex:0 0 96px;width:96px;height:96px;margin:0;border-radius:24px;font-size:42px">📘</div><img src="guia-sigma.jpg" alt="Imagen de la guía de SIGMA" loading="lazy" decoding="async" style="display:block;flex:1;min-width:0;width:0;height:116px;object-fit:cover;object-position:center;border-radius:0 14px 14px 0"></div><h3>Guía para principiantes</h3><p>Aprendé a usar SIGMA desde cero: herramientas, ajustes, exportaciones y consejos.</p><button class="btn" onclick="openTool('guide',this)">Abrir guía</button></article>
@@ -4233,13 +4237,8 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- <div class="sigma-visit-counter" aria-label="Contador de visitas">
-  <span class="sigma-visit-label">👥 VISITAS TOTALES</span>
-  <div class="counterapi" key="visitas" style="min-height:24px">Cargando visitas...</div>
- </div>
  SIGMA FMM TOOL · Beta 4.3 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador
 </footer>
-<script src="https://counterapi.com/c.js?ns=pedritopotaxie45-cpu.github.io" async></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
 
@@ -6481,4 +6480,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 @media(max-width:520px){#starved-lab-interior .starved-dialogue-controls{justify-content:stretch}#starved-lab-interior .starved-dialogue-controls .btn{flex:1 1 140px}}
 @media(prefers-reduced-motion:reduce){#starved-lab-interior .starved-dialogue-controls .btn{transition:none!important}}
 </style>
+<script>
+/* Contador compartido SIGMA: JSONP evita depender de librerías externas adicionales. */
+(function(){
+ const output=document.getElementById('sigma-visit-count');
+ if(!output)return;
+ let finished=false;
+ function finish(message){if(finished)return;finished=true;output.textContent=message;}
+ window.sigmaVisitCounterCallback=function(data){
+  if(data&&typeof data.value==='number'&&Number.isFinite(data.value))finish(data.value.toLocaleString('es-AR'));
+  else finish('No disponible');
+ };
+ const script=document.createElement('script');
+ script.src='https://counterapi.com/api/pedritopotaxie45-cpu.github.io/view/visitas?callback=sigmaVisitCounterCallback';
+ script.async=true;
+ script.onerror=function(){finish('No disponible');};
+ document.head.appendChild(script);
+ window.setTimeout(function(){finish('No disponible');},10000);
+})();
+</script>
 </body></html>
