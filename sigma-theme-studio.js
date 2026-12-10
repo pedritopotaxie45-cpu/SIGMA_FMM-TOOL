@@ -112,14 +112,14 @@
   const theme=state.baseTheme||originalTheme;
   const atmosphere=['storm-overlay','gta6-atmosphere','sunset-clouds','gta6-sun','aurora-atmosphere','volcanic-atmosphere']
    .map(id=>document.getElementById(id)).filter(Boolean).map(el=>cleanClone(el).outerHTML).join('');
-  const editCss=\`
+  const editCss=`
    html,body{min-width:0!important;overflow-x:hidden!important}
    .sigma-theme-editable{cursor:crosshair!important;transition:outline-color .12s ease}
    .sigma-theme-editable:hover{outline:1px dashed #50d9ed!important;outline-offset:2px}
    .sigma-theme-selected{outline:2px dashed #a18fff!important;outline-offset:3px;box-shadow:0 0 0 3px #8e7bff26!important}
    .sigma-theme-custom-overlay{cursor:move!important;outline:1px dashed #a18fff!important;outline-offset:2px;user-select:none}
    body.sigma-theme-preview-mode{padding-bottom:18px}
-  \`;
+  `;
   return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+String(document.baseURI).replace(/"/g,'&quot;')+'">'+styles+'<style>'+editCss+'</style></head><body class="'+bodyClass+'" data-theme="'+String(theme).replace(/"/g,'')+'">'+atmosphere+h.outerHTML+page.outerHTML+f.outerHTML+'</body></html>';
  }
  function targetNode(key){
