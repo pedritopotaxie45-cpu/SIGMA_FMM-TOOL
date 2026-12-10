@@ -6961,7 +6961,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  window.__sigmaStarvedMusicReactiveV3=true;
  const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
- let context=null,source=null,analyser=null,data=null,raf=0,lastFrame=0,lastBeat=0;
+ let context=null,source=null,analyser=null,frequencyData=null,waveData=null,raf=0,lastFrame=0,lastBeat=0;
  let fastEnergy=0,slowEnergy=0,bassFloor=0,previousBass=0;
  let beatPulse=0,flashPulse=0,dropEnvelope=0,epic=0;
  let wasShaking=false,lastEpicState=false;
@@ -6981,7 +6981,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
     source=context.createMediaElementSource(audio);
     source.connect(analyser);
     analyser.connect(context.destination);
-    data=new Uint8Array(analyser.frequencyBinCount);
+    frequencyData=new Uint8Array(analyser.frequencyBinCount);
+    waveData=new Uint8Array(analyser.fftSize);
    }
    if(context.state==='suspended')await context.resume();
    return context.state==='running';
@@ -7001,11 +7002,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  }
  function bandRms(lowHz,highHz){
   const binHz=context.sampleRate/analyser.fftSize;
-  const first=clamp(Math.floor(lowHz/binHz),0,data.length-1);
-  const last=clamp(Math.ceil(highHz/binHz),first+1,data.length);
+  const first=clamp(Math.floor(lowHz/binHz),0,frequencyData.length-1);
+  const last=clamp(Math.ceil(highHz/binHz),first+1,frequencyData.length);
   let sum=0,count=0;
-  for(let i=first;i<last;i++){const v=data[i]/255;sum+=v*v;count++;}
+  for(let i=first;i<last;i++){const v=frequencyData[i]/255;sum+=v*v;count++;}
   return count?Math.sqrt(sum/count):0;
+ }
+ function waveformRms(){
+  analyser.getByteTimeDomainData(waveData);
+  let sum=0;
+  for(let i=0;i<waveData.length;i++){const sample=(waveData[i]-128)/128;sum+=sample*sample;}
+  return Math.sqrt(sum/waveData.length);
  }
  function resetVisuals(){
   overlay.style.setProperty('--starved-audio-flash','0');
@@ -7032,36 +7039,36 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   if(lastFrame&&now-lastFrame<32){raf=requestAnimationFrame(tick);return;}
   const dt=lastFrame?clamp(now-lastFrame,20,70):33;
   lastFrame=now;
-  analyser.getByteFrequencyData(data);
+  analyser.getByteFrequencyData(frequencyData);
 
   const sub=bandRms(35,110);
   const bass=bandRms(110,260);
   const mids=bandRms(260,1800);
   const highs=bandRms(1800,6500);
-  const energy=sub*.42+bass*.28+mids*.22+highs*.08;
   const kick=sub*.72+bass*.28;
+  const energy=waveformRms();
 
-  /* Ventana rápida contra una base lenta: el salto repentino del drop destaca. */
+  /* RMS real de la onda: no confunde decibelios del espectro con volumen lineal. */
   fastEnergy+=(energy-fastEnergy)*(1-Math.exp(-dt/105));
   slowEnergy+=(energy-slowEnergy)*(1-Math.exp(-dt/2700));
   bassFloor+=(kick-bassFloor)*(1-Math.exp(-dt/900));
   const onset=Math.max(0,fastEnergy-slowEnergy);
-  const loudness=clamp((fastEnergy-.018)/.12,0,1);
-  const dropThreshold=Math.max(.012,slowEnergy*.34);
-  const dropCandidate=clamp((onset-dropThreshold)/.105,0,1)*loudness;
+  const loudness=clamp((fastEnergy-.022)/.11,0,1);
+  const dropThreshold=Math.max(.007,slowEnergy*.30);
+  const dropCandidate=clamp((onset-dropThreshold)/.10,0,1)*loudness;
   dropEnvelope=Math.max(dropEnvelope,dropCandidate);
   dropEnvelope*=Math.exp(-dt/1900);
 
   const kickRise=kick-bassFloor;
-  const kickThreshold=Math.max(.010,bassFloor*.34);
-  const bassImpact=clamp((kickRise-kickThreshold)/.075,0,1);
+  const kickThreshold=Math.max(.018,bassFloor*.04);
+  const bassImpact=clamp((kickRise-kickThreshold)/.085,0,1);
   const bassDelta=kick-previousBass;
-  const transient=bassImpact>.10&&bassDelta>Math.max(.0035,bassFloor*.08);
-  const dropHit=dropCandidate>.22&&onset>.018;
+  const transient=bassImpact>.13&&bassDelta>Math.max(.012,bassFloor*.02);
+  const dropHit=dropCandidate>.20&&onset>.014;
   beatPulse*=Math.exp(-dt/205);
   flashPulse*=Math.exp(-dt/115);
 
-  if(now-lastBeat>215&&(transient||dropHit)&&fastEnergy>.021){
+  if(now-lastBeat>215&&(transient||dropHit)&&fastEnergy>.024){
    lastBeat=now;
    const impact=Math.max(bassImpact,dropCandidate*.98);
    beatPulse=Math.max(beatPulse,.22+impact*1.18);
@@ -7070,13 +7077,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   previousBass=kick;
 
   const sectionRatio=fastEnergy/Math.max(.018,slowEnergy);
-  const ratioEpic=clamp((sectionRatio-1.22)/1.05,0,.82)*loudness;
+  const ratioEpic=clamp((sectionRatio-1.25)/1.3,0,.82)*loudness;
   const epicTarget=Math.max(dropEnvelope,ratioEpic);
   epic+=(epicTarget-epic)*(1-Math.exp(-dt/(epicTarget>epic?95:620)));
 
   const desktop=window.matchMedia&&window.matchMedia('(min-width:1000px)').matches;
   const maxShake=desktop?9.5:7.5;
-  const movementGain=clamp((fastEnergy-.018)/.085,.06,1);
+  const movementGain=clamp((fastEnergy-.022)/.10,.06,1);
   const shake=clamp(beatPulse*(.22+epic*2.35)*movementGain*maxShake,0,maxShake);
   if(shake>.045){
    const phase=(now-lastBeat)/17;
