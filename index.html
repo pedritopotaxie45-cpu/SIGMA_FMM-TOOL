@@ -3914,7 +3914,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 }
 </style>
 
-<link rel="stylesheet" href="sigma-control-center.css?v=5.9">\n<style id="sigma-feedback-styles">
+<link rel="stylesheet" href="sigma-control-center.css?v=6.0">\n<style id="sigma-feedback-styles">
 .sigma-feedback-tool .sigma-feedback-form{display:grid;gap:13px}
 .sigma-feedback-tool textarea,.sigma-feedback-tool select{width:100%;background:#101528;border:1px solid #465071;color:var(--text);border-radius:10px;padding:12px;resize:vertical;min-height:46px}
 .sigma-feedback-tool textarea{min-height:112px;line-height:1.5}
@@ -4064,7 +4064,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 5.9"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 5.9 · SPRITESHEET FRAME EDITOR</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 6.0"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 5.9 · SPRITESHEET EDITOR · ZOOM + BORRADOR 64 PX</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4077,7 +4077,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
    <ul>
     <li><strong>SIGMA FEEDBACK:</strong> tablero público y anónimo para publicar sugerencias y reportar bugs. Incluye filtros, conexión con Supabase y eliminación automática de publicaciones después de 48 horas.</li>
     <li><strong>Spritesheet Creator:</strong> nueva opción para eliminar cuadros duplicados y reducir el peso. Incluye advertencia de posibles bugs visuales porque FMM ya realiza esta optimización automáticamente.</li>
-    <li><strong>Editor de frames:</strong> permite seleccionar cada cuadro, borrar píxeles, deshacer y restaurar el frame antes de exportar.</li>
+    <li><strong>Editor de frames:</strong> borrador ampliado hasta 64 px, guía circular de tamaño activable, previsualización al tocar y controles de zoom para editar con más precisión.</li><li><strong>Editor de frames:</strong> permite seleccionar cada cuadro, borrar píxeles, deshacer y restaurar el frame antes de exportar.</li>
     <li><strong>Espaciado:</strong> se eliminó la separación artificial entre frames para conservar el espaciado original y evitar desajustes al importar.</li>
    </ul>
   </div>
@@ -5903,7 +5903,17 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
     <p class="hint">Elegí un cuadro y borrá píxeles de partes que no quieras conservar. El fondo cuadriculado representa la transparencia; la vista es estática y no reproduce animaciones.</p>
     <div class="row">
      <label class="field"><span>FRAME PARA EDITAR</span><select id="starved-frame-select"></select></label>
-     <label class="field"><span>TAMAÑO DEL BORRADOR · <b id="starved-eraser-size-label">4 px</b></span><input id="starved-eraser-size" type="range" min="1" max="32" value="4"></label>
+     <label class="field"><span>TAMAÑO DEL BORRADOR · <b id="starved-eraser-size-label">4 px</b></span><input id="starved-eraser-size" type="range" min="1" max="64" value="4"></label>
+    </div>
+    <div class="toolbar">
+     <label class="check"><input id="starved-eraser-guide" type="checkbox" checked> Mostrar guía circular del borrador</label>
+     <span class="small">La guía muestra el diámetro real en píxeles.</span>
+    </div>
+    <div class="toolbar">
+     <button class="btn secondary" type="button" id="starved-frame-zoom-out">− Zoom</button>
+     <button class="btn secondary" type="button" id="starved-frame-zoom-in">+ Zoom</button>
+     <button class="btn secondary" type="button" id="starved-frame-zoom-fit">Ajustar</button>
+     <span class="pill" id="starved-frame-zoom-label">100%</span>
     </div>
     <div class="starved-frame-canvas-wrap"><canvas id="starved-frame-canvas" width="1" height="1" aria-label="Frame seleccionado para borrar partes"></canvas></div>
     <div class="toolbar">
@@ -5915,8 +5925,11 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
    </section>
    <p class="small">Procesamiento local: los archivos no se envían a ningún servidor. Conservá el atlas original; el resultado es un nuevo spritesheet y su archivo de coordenadas.</p>
    <style id="starved-frame-editor-styles">
-.starved-frame-canvas-wrap{display:flex;align-items:center;justify-content:center;min-height:190px;max-height:520px;overflow:auto;padding:16px;margin:12px 0;border:1px solid #526080;border-radius:12px;background-color:#f1f1f1;background-image:linear-gradient(45deg,#c9c9c9 25%,transparent 25%),linear-gradient(-45deg,#c9c9c9 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#c9c9c9 75%),linear-gradient(-45deg,transparent 75%,#c9c9c9 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
-#starved-frame-canvas{display:block;max-width:100%;max-height:480px;width:auto;height:auto;image-rendering:pixelated;touch-action:none;cursor:crosshair;box-shadow:0 3px 18px #0005}
+.starved-frame-canvas-wrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:190px;max-height:520px;overflow:auto;padding:16px;margin:12px 0;border:1px solid #526080;border-radius:12px;background-color:#f1f1f1;background-image:linear-gradient(45deg,#c9c9c9 25%,transparent 25%),linear-gradient(-45deg,#c9c9c9 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#c9c9c9 75%),linear-gradient(-45deg,transparent 75%,#c9c9c9 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;overscroll-behavior:contain}
+#starved-frame-canvas{display:block;max-width:none;max-height:none;width:auto;height:auto;image-rendering:pixelated;touch-action:none;cursor:crosshair;box-shadow:0 3px 18px #0005}
+#starved-eraser-cursor{position:fixed;z-index:9999;display:none;pointer-events:none;border:1.5px solid #050505;border-radius:50%;background:#0002;box-shadow:0 0 0 1px #fff,0 2px 8px #0008;transform:translate(-50%,-50%);contain:strict}
+#starved-frame-zoom-label{font-variant-numeric:tabular-nums;min-width:58px;text-align:center}
+@media(prefers-reduced-motion:reduce){#starved-eraser-cursor{transition:none}}
 </style>
    <div class="starved-sheet-info" style="margin-top:8px"><b>TERMINAL EXTRA · FMM CHARACTER BUILDER</b><br>Herramienta adicional del laboratorio Starved para preparar personajes FMM.</div>
    <section class="panel" id="fmm-character-builder" style="margin-top:22px;border-color:#557d65">
@@ -6618,12 +6631,37 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   all.forEach(item=>{const option=document.createElement('option');option.value=item.key;option.textContent=item.group.name+' · '+item.frame.name;select.appendChild(option);});
   activeFrameKey=all.some(x=>x.key===old)?old:all[0].key;select.value=activeFrameKey;editor.hidden=false;drawSelectedFrame();
  }
+ let frameZoom=1,frameFitScale=1,eraserCursorTimer=0;
+ const frameWrap=$('starved-frame-canvas')?.parentElement;
+ let eraserCursor=$('starved-eraser-cursor');
+ if(!eraserCursor){eraserCursor=document.createElement('div');eraserCursor.id='starved-eraser-cursor';document.body.appendChild(eraserCursor);}
+ function hideEraserCursor(){eraserCursor.style.display='none';if(eraserCursorTimer)clearTimeout(eraserCursorTimer);eraserCursorTimer=0;}
+ function showEraserCursor(clientX,clientY,autoHide=false){
+  const view=$('starved-frame-canvas'),guide=$('starved-eraser-guide');
+  if(!view||!guide?.checked){hideEraserCursor();return;}
+  const rect=view.getBoundingClientRect(),size=Number($('starved-eraser-size')?.value||4);
+  const diameter=Math.max(2,size*(rect.width/Math.max(1,view.width)));
+  eraserCursor.style.width=diameter+'px';eraserCursor.style.height=diameter+'px';
+  eraserCursor.style.left=clientX+'px';eraserCursor.style.top=clientY+'px';eraserCursor.style.display='block';
+  if(eraserCursorTimer)clearTimeout(eraserCursorTimer);
+  if(autoHide)eraserCursorTimer=setTimeout(hideEraserCursor,650);
+ }
+ function updateFrameZoom(){
+  const view=$('starved-frame-canvas'),item=selectedFrame();if(!view||!item||!frameWrap)return;
+  const available=Math.max(120,frameWrap.clientWidth-34);
+  frameFitScale=Math.min(1,available/view.width,460/view.height);
+  const scale=frameFitScale*frameZoom;
+  view.style.width=Math.max(1,Math.round(view.width*scale))+'px';
+  view.style.height=Math.max(1,Math.round(view.height*scale))+'px';
+  $('starved-frame-zoom-label').textContent=Math.round(frameZoom*100)+'%';
+ }
  function drawSelectedFrame(){
   const item=selectedFrame(),view=$('starved-frame-canvas');if(!item||!view)return;
   view.width=item.frame.canvas.width;view.height=item.frame.canvas.height;
   const ctx=view.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,view.width,view.height);ctx.drawImage(item.frame.canvas,0,0);
   $('starved-frame-position').textContent='Frame '+(item.fi+1)+' de '+item.group.frames.length+' · '+view.width+' × '+view.height+' px';
   $('starved-frame-undo').disabled=!undoStack.length;
+  updateFrameZoom();
  }
  function snapshotFrame(){
   const item=selectedFrame();if(!item)return;
@@ -6639,13 +6677,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  const frameCanvas=$('starved-frame-canvas');
  if(frameCanvas){
   let erasing=false;
-  frameCanvas.addEventListener('pointerdown',event=>{if(!selectedFrame())return;erasing=true;snapshotFrame();frameCanvas.setPointerCapture(event.pointerId);eraseAt(event);});
-  frameCanvas.addEventListener('pointermove',event=>{if(erasing)eraseAt(event);});
-  const stopErase=()=>{erasing=false;};
+  frameCanvas.addEventListener('pointerdown',event=>{if(!selectedFrame())return;showEraserCursor(event.clientX,event.clientY,true);erasing=true;snapshotFrame();frameCanvas.setPointerCapture(event.pointerId);eraseAt(event);});
+  frameCanvas.addEventListener('pointermove',event=>{if(erasing){showEraserCursor(event.clientX,event.clientY);eraseAt(event);}else showEraserCursor(event.clientX,event.clientY);});
+  const stopErase=()=>{erasing=false;hideEraserCursor();};
   frameCanvas.addEventListener('pointerup',stopErase);frameCanvas.addEventListener('pointercancel',stopErase);frameCanvas.addEventListener('lostpointercapture',stopErase);
+  frameCanvas.addEventListener('pointerleave',()=>{if(!erasing)hideEraserCursor();});
  }
- $('starved-frame-select').addEventListener('change',event=>{activeFrameKey=event.target.value;undoStack=[];drawSelectedFrame();});
- $('starved-eraser-size').addEventListener('input',event=>{$('starved-eraser-size-label').textContent=event.target.value+' px';});
+ $('starved-frame-select').addEventListener('change',event=>{activeFrameKey=event.target.value;undoStack=[];frameZoom=1;hideEraserCursor();drawSelectedFrame();});
+ $('starved-eraser-size').addEventListener('input',event=>{$('starved-eraser-size-label').textContent=event.target.value+' px';const r=$('starved-frame-canvas').getBoundingClientRect();showEraserCursor(r.left+r.width/2,r.top+r.height/2,true);});
+ $('starved-eraser-guide').addEventListener('change',event=>{if(!event.target.checked)hideEraserCursor();});
+ $('starved-frame-zoom-in').addEventListener('click',()=>{frameZoom=Math.min(8,+(frameZoom*1.25).toFixed(2));updateFrameZoom();});
+ $('starved-frame-zoom-out').addEventListener('click',()=>{frameZoom=Math.max(0.25,+(frameZoom/1.25).toFixed(2));updateFrameZoom();});
+ $('starved-frame-zoom-fit').addEventListener('click',()=>{frameZoom=1;updateFrameZoom();if(frameWrap){frameWrap.scrollTop=0;frameWrap.scrollLeft=0;}});
+ window.addEventListener('resize',()=>{if(selectedFrame())updateFrameZoom();});
  $('starved-frame-undo').addEventListener('click',()=>{const item=selectedFrame(),entry=undoStack.pop();if(!item||!entry||entry.key!==item.key)return;item.frame.canvas.getContext('2d').putImageData(entry.image,0,0);drawSelectedFrame();});
  $('starved-frame-reset').addEventListener('click',()=>{const item=selectedFrame();if(!item||!item.frame.originalCanvas)return;const src=item.frame.originalCanvas,dst=item.frame.canvas;dst.width=src.width;dst.height=src.height;dst.getContext('2d').drawImage(src,0,0);undoStack=[];drawSelectedFrame();});
  function rebuildEditedPNGs(){
