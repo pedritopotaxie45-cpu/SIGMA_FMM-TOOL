@@ -3994,7 +3994,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 4.5"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 4.5 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 4.6"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 4.6 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4019,7 +4019,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 4.5 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 4.5 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 4.6 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 4.6 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4465,7 +4465,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · Beta 4.5 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador
+ SIGMA FMM TOOL · Beta 4.6 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -6951,20 +6951,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 <script id="starved-music-reactive-atmosphere">
 (()=>{
  'use strict';
- if(window.__sigmaStarvedMusicReactiveV3)return;
+ if(window.__sigmaStarvedMusicReactiveV4)return;
  const lab=document.getElementById('starved-lab-interior');
  const audio=document.getElementById('starved-ambient-audio');
  const poster=document.getElementById('starved-lab-poster');
  const overlay=lab&&lab.querySelector('.starved-horror-overlay');
  const content=lab&&lab.querySelector('.starved-lab-content');
  if(!lab||!audio||!overlay||!content)return;
- window.__sigmaStarvedMusicReactiveV3=true;
+ window.__sigmaStarvedMusicReactiveV4=true;
  const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
- let context=null,source=null,analyser=null,frequencyData=null,waveData=null,raf=0,lastFrame=0,lastBeat=0;
- let fastEnergy=0,slowEnergy=0,bassFloor=0,previousBass=0;
- let beatPulse=0,flashPulse=0,dropEnvelope=0,epic=0;
- let wasShaking=false,lastEpicState=false;
+ let context=null,source=null,analyser=null,frequencyData=null,waveData=null,previousSpectrum=null;
+ let raf=0,lastFrame=0,lastBeat=0;
+ let rmsFast=0,quietFloor=.018,intensity=0,kickFast=0,kickFloor=0,previousKick=0;
+ let beatPulse=0,flashPulse=0,dropHold=0,epic=0,wasShaking=false,lastEpicState=false;
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  function active(){
   return lab.classList.contains('is-open')&&!audio.paused&&!document.hidden&&
@@ -6977,12 +6977,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
     context=new AudioContextClass();
     analyser=context.createAnalyser();
     analyser.fftSize=2048;
-    analyser.smoothingTimeConstant=.08;
+    analyser.smoothingTimeConstant=.035;
     source=context.createMediaElementSource(audio);
     source.connect(analyser);
     analyser.connect(context.destination);
     frequencyData=new Uint8Array(analyser.frequencyBinCount);
-    waveData=new Uint8Array(analyser.fftSize);
+    waveData=new Float32Array(analyser.fftSize);
+    previousSpectrum=new Uint8Array(analyser.frequencyBinCount);
    }
    if(context.state==='suspended')await context.resume();
    return context.state==='running';
@@ -6995,7 +6996,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   if(event&&event.isTrusted===false)return;
   prepareAudioGraph();
  }
- /* Desbloquea el audio durante el toque real, antes de que termine la transición. */
+ /* Se inicializa el contexto en el toque real para evitar bloqueos del navegador. */
  if(poster){
   poster.addEventListener('pointerdown',primeFromGesture,{capture:true,passive:true});
   poster.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')primeFromGesture(e)},{capture:true});
@@ -7009,10 +7010,22 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   return count?Math.sqrt(sum/count):0;
  }
  function waveformRms(){
-  analyser.getByteTimeDomainData(waveData);
+  analyser.getFloatTimeDomainData(waveData);
   let sum=0;
-  for(let i=0;i<waveData.length;i++){const sample=(waveData[i]-128)/128;sum+=sample*sample;}
+  for(let i=0;i<waveData.length;i++){const sample=waveData[i];sum+=sample*sample;}
   return Math.sqrt(sum/waveData.length);
+ }
+ function spectralFlux(){
+  let flux=0,count=0;
+  const end=Math.min(100,frequencyData.length);
+  for(let i=2;i<end;i++){
+   const current=frequencyData[i]/255;
+   const previous=previousSpectrum[i]/255;
+   if(current>previous)flux+=current-previous;
+   previousSpectrum[i]=frequencyData[i];
+   count++;
+  }
+  return count?flux/count:0;
  }
  function resetVisuals(){
   overlay.style.setProperty('--starved-audio-flash','0');
@@ -7023,8 +7036,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   content.style.setProperty('--starved-shake-y','0px');
   content.style.setProperty('--starved-shake-rotation','0deg');
   lab.classList.remove('is-epic');
-  fastEnergy=0;slowEnergy=0;bassFloor=0;previousBass=0;
-  beatPulse=0;flashPulse=0;dropEnvelope=0;epic=0;
+  rmsFast=0;quietFloor=.018;intensity=0;kickFast=0;kickFloor=0;previousKick=0;
+  beatPulse=0;flashPulse=0;dropHold=0;epic=0;
+  if(previousSpectrum)previousSpectrum.fill(0);
   wasShaking=false;lastEpicState=false;lastBeat=0;
  }
  function stop(){
@@ -7035,61 +7049,64 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  function tick(now){
   raf=0;
   if(!active()){stop();return;}
-  /* 30 Hz: suficiente para los golpes musicales sin cargar el hilo principal. */
-  if(lastFrame&&now-lastFrame<32){raf=requestAnimationFrame(tick);return;}
-  const dt=lastFrame?clamp(now-lastFrame,20,70):33;
+  /* 60 Hz reduce el retraso entre el golpe detectado y el efecto visible. */
+  if(lastFrame&&now-lastFrame<16){raf=requestAnimationFrame(tick);return;}
+  const dt=lastFrame?clamp(now-lastFrame,12,42):16;
   lastFrame=now;
   analyser.getByteFrequencyData(frequencyData);
 
-  const sub=bandRms(35,110);
-  const bass=bandRms(110,260);
-  const mids=bandRms(260,1800);
-  const highs=bandRms(1800,6500);
+  const rms=waveformRms();
+  const sub=bandRms(32,115);
+  const bass=bandRms(115,260);
   const kick=sub*.72+bass*.28;
-  const energy=waveformRms();
 
-  /* RMS real de la onda: no confunde decibelios del espectro con volumen lineal. */
-  fastEnergy+=(energy-fastEnergy)*(1-Math.exp(-dt/105));
-  slowEnergy+=(energy-slowEnergy)*(1-Math.exp(-dt/2700));
-  bassFloor+=(kick-bassFloor)*(1-Math.exp(-dt/900));
-  const onset=Math.max(0,fastEnergy-slowEnergy);
-  const loudness=clamp((fastEnergy-.022)/.11,0,1);
-  const dropThreshold=Math.max(.007,slowEnergy*.30);
-  const dropCandidate=clamp((onset-dropThreshold)/.10,0,1)*loudness;
-  dropEnvelope=Math.max(dropEnvelope,dropCandidate);
-  dropEnvelope*=Math.exp(-dt/1900);
-
-  const kickRise=kick-bassFloor;
-  const kickThreshold=Math.max(.018,bassFloor*.04);
-  const bassImpact=clamp((kickRise-kickThreshold)/.085,0,1);
-  const bassDelta=kick-previousBass;
-  const transient=bassImpact>.13&&bassDelta>Math.max(.012,bassFloor*.02);
-  const dropHit=dropCandidate>.20&&onset>.014;
-  beatPulse*=Math.exp(-dt/205);
-  flashPulse*=Math.exp(-dt/115);
-
-  if(now-lastBeat>215&&(transient||dropHit)&&fastEnergy>.024){
-   lastBeat=now;
-   const impact=Math.max(bassImpact,dropCandidate*.98);
-   beatPulse=Math.max(beatPulse,.22+impact*1.18);
-   flashPulse=Math.max(flashPulse,.10+impact*.36+dropEnvelope*.12);
+  /* Envolvente rápida para sincronía; la referencia solo sube en tramos suaves.
+     Así no persigue el drop ni apaga los efectos durante una sección fuerte. */
+  const rmsTau=rms>rmsFast?42:210;
+  rmsFast+=(rms-rmsFast)*(1-Math.exp(-dt/rmsTau));
+  if(rmsFast<quietFloor+.035){
+   const floorTau=rmsFast<quietFloor?850:4600;
+   quietFloor+=(rmsFast-quietFloor)*(1-Math.exp(-dt/floorTau));
   }
-  previousBass=kick;
+  const absoluteLevel=clamp((rmsFast-.026)/.125,0,1);
+  const relativeLevel=clamp((rmsFast-quietFloor-.012)/.105,0,1);
+  const intensityTarget=Math.max(absoluteLevel*.78,relativeLevel);
+  intensity+=(intensityTarget-intensity)*(1-Math.exp(-dt/(intensityTarget>intensity?65:520)));
 
-  const sectionRatio=fastEnergy/Math.max(.018,slowEnergy);
-  const ratioEpic=clamp((sectionRatio-1.25)/1.3,0,.82)*loudness;
-  const epicTarget=Math.max(dropEnvelope,ratioEpic);
-  epic+=(epicTarget-epic)*(1-Math.exp(-dt/(epicTarget>epic?95:620)));
+  if(relativeLevel>.16)dropHold=Math.max(dropHold,relativeLevel);
+  dropHold*=Math.exp(-dt/3600);
+
+  const kickTau=kick>kickFast?26:155;
+  kickFast+=(kick-kickFast)*(1-Math.exp(-dt/kickTau));
+  const floorTau=kickFast<kickFloor?950:8200;
+  kickFloor+=(kickFast-kickFloor)*(1-Math.exp(-dt/floorTau));
+  const kickRise=kickFast-kickFloor;
+  const kickImpact=clamp((kickRise-Math.max(.012,kickFloor*.16))/.075,0,1);
+  const flux=spectralFlux();
+  const fluxImpact=clamp((flux-.0015)/.018,0,1);
+  const impact=Math.max(kickImpact,fluxImpact*.86);
+
+  beatPulse*=Math.exp(-dt/350);
+  flashPulse*=Math.exp(-dt/230);
+  if(now-lastBeat>170&&impact>.14&&intensity>.10){
+   lastBeat=now;
+   beatPulse=Math.max(beatPulse,.30+impact*1.05);
+   flashPulse=Math.max(flashPulse,.12+impact*.36+intensity*.08);
+  }
+  previousKick=kick;
+
+  /* La intensidad global mantiene el ambiente vivo; los golpes añaden impactos. */
+  const epicTarget=Math.max(intensity*.66,dropHold*.92);
+  epic+=(epicTarget-epic)*(1-Math.exp(-dt/(epicTarget>epic?80:470)));
 
   const desktop=window.matchMedia&&window.matchMedia('(min-width:1000px)').matches;
-  const maxShake=desktop?9.5:7.5;
-  const movementGain=clamp((fastEnergy-.022)/.10,.06,1);
-  const shake=clamp(beatPulse*(.22+epic*2.35)*movementGain*maxShake,0,maxShake);
+  const maxShake=desktop?10:8;
+  const shake=clamp(beatPulse*(1.1+epic*3.1)*(.42+intensity*.58)*maxShake,0,maxShake);
   if(shake>.045){
-   const phase=(now-lastBeat)/17;
+   const phase=(now-lastBeat)/27;
    content.style.setProperty('--starved-shake-x',(Math.sin(phase)*shake).toFixed(2)+'px');
-   content.style.setProperty('--starved-shake-y',(Math.cos(phase*1.31)*shake*.58).toFixed(2)+'px');
-   content.style.setProperty('--starved-shake-rotation',(Math.sin(phase*.83)*shake*.075).toFixed(3)+'deg');
+   content.style.setProperty('--starved-shake-y',(Math.cos(phase*1.24)*shake*.58).toFixed(2)+'px');
+   content.style.setProperty('--starved-shake-rotation',(Math.sin(phase*.81)*shake*.072).toFixed(3)+'deg');
    wasShaking=true;
   }else if(wasShaking){
    content.style.setProperty('--starved-shake-x','0px');
@@ -7099,11 +7116,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   }
 
   overlay.style.setProperty('--starved-audio-flash',clamp(flashPulse,0,.58).toFixed(3));
-  overlay.style.setProperty('--starved-audio-epic-glow',clamp(epic*.42,0,.42).toFixed(3));
-  const fire=clamp(loudness*.38+epic*.82,0,1);
+  overlay.style.setProperty('--starved-audio-epic-glow',clamp(epic*.38+intensity*.10,0,.48).toFixed(3));
+  const fire=clamp(intensity*.58+epic*.58,0,1);
   lab.style.setProperty('--starved-audio-fire-opacity',(.46+fire*.42).toFixed(3));
-  lab.style.setProperty('--starved-audio-fire-scale',(.96+fire*.19).toFixed(3));
-  const epicState=epic>.31;
+  lab.style.setProperty('--starved-audio-fire-scale',(.96+fire*.16).toFixed(3));
+  const epicState=epic>.28;
   if(epicState!==lastEpicState){lab.classList.toggle('is-epic',epicState);lastEpicState=epicState;}
   raf=requestAnimationFrame(tick);
  }
