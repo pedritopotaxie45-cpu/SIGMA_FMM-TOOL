@@ -3914,7 +3914,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 }
 </style>
 
-</head>
+<link rel="stylesheet" href="sigma-control-center.css?v=5.1">\n</head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
 <div id="sigma-heavy-world" aria-hidden="true">
@@ -4045,7 +4045,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 5.0"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 5.0 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 5.1"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 5.1 · MINI ACTUALIZACIÓN</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4054,13 +4054,14 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 5.0</strong><small>Resumen de cambios y añadidos</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 5.1</strong><small>Resumen de cambios y añadidos</small></div></div>
    <ul>
     <li><strong>SIGMA IA 2.0:</strong> análisis de niveles FMM y charts JSON de Psych Engine.</li>
     <li><strong>Diagnóstico avanzado:</strong> notas, BPM, eventos, objetos, sprites y recursos pesados.</li>
     <li><strong>Tema Sonic:</strong> cascadas integradas a las montañas y paisaje visual mejorado.</li>
     <li><strong>Clima dinámico:</strong> tormentas con lluvia sobre la interfaz, relámpagos y audio ambiental.</li>
     <li><strong>Mejoras generales:</strong> ajustes visuales, rendimiento y correcciones de estabilidad.</li>
+    <li><strong>SIGMA CONTROL CENTER:</strong> nueva configuración holográfica independiente, con ambiente de computadora y sonidos de interfaz opcionales.</li>
    </ul>
   </div>
   <button class="btn" id="beta-notice-accept" type="button" onclick="window.sigmaContinueBeta()">Entendido, continuar</button>
@@ -4080,7 +4081,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 5.0 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 5.0 · ACTUALIZACIÓN GENERAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 5.1 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 5.1 · MINI ACTUALIZACIÓN</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4234,67 +4235,120 @@ window.sigmaContinueBeta=function(){
  <div class="panel"><h3>🧩 Funkin to Funky</h3><p class="hint">Abre una herramienta externa para preparar spritesheets. Sus opciones y descargas pertenecen a ese sitio, no a SIGMA.</p></div>
  <div class="panel"><h3>🤖 SIGMA IA 2.0 — diagnóstico FMM y Psych Engine</h3><p class="hint">Abrí SIGMA IA desde la barra inferior y seleccioná un paquete .fmp/.zip/.fnfc o un chart .json. El analizador detecta el formato y revisa los archivos principales de FMM, objetos, eventos, referencias de sprites, recursos multimedia y archivos pesados; para Psych Engine inspecciona BPM, secciones, notas, carriles, tiempos, duplicados y eventos cuando el formato los incluye. El análisis se realiza en tu navegador, no modifica los archivos y no los envía a un servidor.</p><ol><li>Tocá SIGMA IA en la barra inferior.</li><li>Seleccioná un nivel o chart compatible.</li><li>Presioná Analizar archivo y esperá el progreso.</li><li>Revisá el estado general, las métricas, los avisos y las recomendaciones.</li></ol><p class="small">Las comprobaciones son heurísticas: una advertencia no siempre significa que el archivo esté roto y un resultado limpio no garantiza compatibilidad total. Conservá una copia y probá el resultado en FMM o Psych Engine.</p></div>
 <div class="panel"><h3>📋 Registro de cambios · Beta 5.0</h3><ul><li><strong>SIGMA IA 2.0:</strong> análisis multiformato para paquetes FMM y charts JSON de Psych Engine.</li><li><strong>Diagnóstico avanzado:</strong> BPM, secciones, notas, carriles, duplicados, eventos, objetos y recursos.</li><li><strong>Tema Sonic:</strong> cascadas con nacimiento rocoso y mejoras en montañas, agua y paisaje.</li><li><strong>Clima dinámico:</strong> tormentas, lluvia sobre la interfaz, relámpagos y audio ambiental.</li><li><strong>Calidad general:</strong> ajustes visuales, rendimiento y correcciones de estabilidad.</li><li><strong>Privacidad:</strong> SIGMA IA conserva el análisis local y de solo lectura.</li></ul><p class="small">Este resumen también aparece al iniciar la página, dentro del aviso de versión.</p></div>
+<div class="panel"><h3>📋 Registro de cambios · Beta 5.1</h3><ul><li><strong>SIGMA CONTROL CENTER:</strong> rediseño holográfico independiente para la sección de configuración.</li><li><strong>Audio ambiental:</strong> ambiente de computadora sintetizado localmente, con volumen propio y apagado por defecto.</li><li><strong>Sonidos de interfaz:</strong> efectos breves opcionales para interactuar con los controles.</li><li><strong>Compatibilidad:</strong> se conservaron los controles existentes de temas, STARVED, música, lluvia, partículas, FPS, LDM y diseño móvil/PC.</li></ul><p class="small">El audio ambiental requiere activación manual y se guarda como preferencia local.</p></div>
  <div class="panel"><h3>⚙️ Configuración y apariencia</h3><ul><li><strong>Temas:</strong> cambian el aspecto visual desde Temas y animaciones.</li><li><strong>Animaciones:</strong> Fade, Slide, Zoom, Bounce, Glitch, Orbit y Elastic se aplican al entrar a las herramientas.</li><li><strong>Modo PC / móvil:</strong> cambia la distribución de la interfaz.</li><li><strong>LDM:</strong> Low Detail Mode reduce efectos y animaciones; no reduce la calidad de tus archivos.</li><li><strong>Versión:</strong> revisá el número Beta en el encabezado o pie.</li></ul></div>
  <div class="panel"><h3>🛡️ Consejos importantes</h3><ul><li>Conservá el archivo original y trabajá con copias.</li><li>No cierres la pestaña mientras procesa.</li><li>En el teléfono, usá videos cortos y resoluciones moderadas si la memoria es limitada.</li><li>Si falla, recargá la página y probá con un archivo más pequeño o compatible.</li><li>Los resultados experimentales deben probarse en el programa de destino.</li><li>No cargues contraseñas ni datos privados.</li></ul><p class="hint">SIGMA está en desarrollo. Algunas funciones pueden cambiar entre versiones y no todos los formatos son compatibles.</p><button class="btn" onclick="goHome()">¡Entendido, ir al menú!</button></div>
 </section>
 
-<section id="tool-settings" class="tool">
- <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>Configuración</h2></div>
- <div class="panel">
-  <h3>Apariencia</h3>
-  <p class="hint">Personalizá el aspecto de SIGMA. Tus elecciones se guardan en este navegador.</p>
-  <button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Abrir temas y animaciones">🎨 Temas y animaciones</button>
- </div>
-  <div class="panel">
-   <h3>🌑 Entrada STARVED</h3>
-   <p class="hint">Al entrar al laboratorio, la pantalla se oscurece hasta quedar negra y después revela el laboratorio. Podés activar o desactivar esta transición.</p>
-   <label class="check"><input id="starved-dark-entry-toggle" type="checkbox" checked> Activar oscurecimiento de entrada</label>
-  </div>
 
- <div class="panel" id="sigma-music-controls">
-  <h3>🎵 Control de música</h3>
-  <p class="hint">Controlá la reproducción general y ajustá el volumen de la música de los temas compatibles.</p>
-  <div class="music-toggle-row">
-   <span class="small">Reproducción universal</span>
-   <button id="sigma-universal-music" type="button" aria-label="Activar o pausar música" aria-pressed="true" title="Pausar música">🔊 Música ON</button>
+<section id="tool-settings" class="tool">
+ <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>Control Center</h2><span class="pill">SIGMA SYSTEMS</span></div>
+ <div class="sigma-settings-shell">
+  <div class="sigma-settings-kicker">SIGMA CONTROL CENTER · INTERFAZ INDEPENDIENTE</div>
+  <h1 class="sigma-settings-title">SYSTEM CONFIG</h1>
+  <p class="sigma-settings-subtitle">Centro de control holográfico. Personalizá la experiencia, el audio y el rendimiento de SIGMA desde un único lugar.</p>
+  <div class="sigma-settings-status"><span><b></b> SISTEMA DISPONIBLE</span><span>BUILD 5.1</span><span>CONFIGURACIÓN LOCAL</span></div>
+ </div>
+ <nav class="sigma-settings-nav" aria-label="Categorías de configuración">
+  <button type="button" data-settings-jump="settings-appearance"><span class="nav-icon">◈</span><strong>APARIENCIA</strong><small>Temas y STARVED</small></button>
+  <button type="button" data-settings-jump="settings-audio"><span class="nav-icon">♫</span><strong>AUDIO</strong><small>Música y ambiente</small></button>
+  <button type="button" data-settings-jump="settings-motion"><span class="nav-icon">✧</span><strong>EFECTOS</strong><small>Partículas y movimiento</small></button>
+  <button type="button" data-settings-jump="settings-performance"><span class="nav-icon">⌁</span><strong>RENDIMIENTO</strong><small>FPS y modo ligero</small></button>
+  <button type="button" data-settings-jump="settings-interface"><span class="nav-icon">▣</span><strong>INTERFAZ</strong><small>Diseño y preferencias</small></button>
+ </nav>
+
+ <section class="sigma-settings-group" id="settings-appearance">
+  <div class="sigma-settings-group-head"><div><h3>◈ APARIENCIA Y AMBIENTE</h3><p>Personalizá cómo se ve y cómo se presenta SIGMA.</p></div><span class="group-code">VISUAL / 01</span></div>
+  <div class="sigma-settings-grid">
+   <div class="panel sigma-setting-card">
+    <h3>🎨 Apariencia global</h3>
+    <p class="hint">Elegí entre los temas disponibles y sus animaciones. Los cambios se aplican a la página principal; este Control Center conserva su identidad holográfica.</p>
+    <button class="btn secondary" id="theme-bar-toggle" type="button" aria-label="Abrir temas y animaciones">◈ ABRIR TEMAS Y ANIMACIONES</button>
+   </div>
+   <div class="panel sigma-setting-card">
+    <h3>🌑 Entrada STARVED</h3>
+    <p class="hint">Controlá la transición de oscurecimiento al entrar al laboratorio STARVED.</p>
+    <label class="check"><input id="starved-dark-entry-toggle" type="checkbox" checked> Activar oscurecimiento de entrada</label>
+   </div>
   </div>
-  <div class="music-toggle-row" style="margin-top:12px">
-   <span class="small">⛈️ Ambiente del tema Tormenta</span>
-   <button id="sigma-storm-audio-toggle" class="btn secondary" type="button" aria-pressed="true">🌧️ Lluvia ON</button>
+ </section>
+
+ <section class="sigma-settings-group" id="settings-audio">
+  <div class="sigma-settings-group-head"><div><h3>♫ AUDIO SYSTEM</h3><p>Sonidos de computadora, efectos de interfaz y música del sitio.</p></div><span class="group-code">AUDIO / 02</span></div>
+  <div class="sigma-settings-grid">
+   <div class="panel sigma-setting-card">
+    <h3>▣ Ambiente de computadora</h3>
+    <p class="hint">Un zumbido tecnológico suave, sintetizado localmente en el navegador. Se mantiene apagado hasta que lo actives.</p>
+    <div class="sigma-audio-toggle-row"><span class="small">Sonido ambiental</span><button class="btn secondary" id="sigma-settings-ambience-toggle" type="button" aria-pressed="false">▢ AMBIENTE OFF</button></div>
+    <div class="sigma-audio-volume"><label for="sigma-settings-ambience-volume">Volumen ambiental</label><output id="sigma-settings-ambience-value" for="sigma-settings-ambience-volume">22%</output><input id="sigma-settings-ambience-volume" type="range" min="0" max="100" step="1" value="22"></div>
+    <div class="divider"></div>
+    <div class="sigma-audio-toggle-row"><span class="small">Sonidos al tocar controles</span><button class="btn secondary" id="sigma-settings-sfx-toggle" type="button" aria-pressed="false">▢ SONIDOS UI OFF</button></div>
+    <div class="sigma-settings-note">Los sonidos son independientes de la música del menú y del ambiente de lluvia. No se reproducen automáticamente sin activación.</div>
+   </div>
+   <div class="panel sigma-setting-card" id="sigma-music-controls">
+    <h3>🎵 Música del sitio</h3>
+    <p class="hint">Control universal para la música de los temas compatibles y el audio ambiental de Tormenta.</p>
+    <div class="sigma-audio-toggle-row"><span class="small">Reproducción universal</span><button id="sigma-universal-music" type="button" aria-label="Activar o pausar música" aria-pressed="true" title="Pausar música">🔊 Música ON</button></div>
+    <div class="sigma-audio-toggle-row"><span class="small">⛈️ Ambiente del tema Tormenta</span><button id="sigma-storm-audio-toggle" class="btn secondary" type="button" aria-pressed="true">🌧️ Lluvia ON</button></div>
+    <p class="hint">El ambiente de lluvia comparte el volumen universal de música.</p>
+    <div class="sigma-audio-volume"><label for="sigma-music-volume">Volumen de música</label><output class="music-volume-value" id="sigma-music-volume-value" for="sigma-music-volume">35%</output><input id="sigma-music-volume" type="range" min="0" max="100" step="1" value="35"></div>
+    <div class="divider"></div>
+    <h3>🎮 Música de Sonic 1 &amp; 2</h3>
+    <p class="hint">Elegí qué versión del tema musical de Sonic querés escuchar.</p>
+    <div class="field"><label for="sonic-track-choice">Cambiar música de Sonic</label><select id="sonic-track-choice"><option value="main">🎮 Sonic the Hedgehog 2013</option><option value="alt">💿 Sonic Origins</option></select></div>
+    <p class="hint" id="sonic-music-status" role="status" aria-live="polite">La música se controla desde esta tarjeta.</p>
+   </div>
   </div>
-  <p class="hint" style="margin:6px 0 0">Sonido ambiental en bucle; usa el mismo control de volumen de esta tarjeta.</p>
-  <div class="field">
-   <div class="music-volume-head"><label for="sigma-music-volume">Volumen de música</label><output class="music-volume-value" id="sigma-music-volume-value" for="sigma-music-volume">35%</output></div>
-   <input id="sigma-music-volume" type="range" min="0" max="100" step="1" value="35">
+ </section>
+
+ <section class="sigma-settings-group" id="settings-motion">
+  <div class="sigma-settings-group-head"><div><h3>✧ EFECTOS Y MOVIMIENTO</h3><p>Activá solo los efectos que quieras conservar.</p></div><span class="group-code">MOTION / 03</span></div>
+  <div class="sigma-settings-grid">
+   <div class="panel sigma-setting-card">
+    <h3>✨ Partículas interactivas</h3>
+    <p class="hint">Partículas flotantes que reaccionan suavemente al movimiento del dedo o del mouse.</p>
+    <button class="btn secondary" id="sigma-particles-toggle" type="button" aria-pressed="false">✨ Partículas: OFF</button>
+   </div>
+   <div class="panel sigma-setting-card">
+    <h3>◌ Movimiento responsable</h3>
+    <p class="hint">El Control Center evita animaciones intensas y respeta la preferencia de movimiento reducido del dispositivo.</p>
+    <div class="sigma-settings-note">Los efectos de esta sección son decorativos. Desactivarlos ayuda a mantener una interfaz más fluida.</div>
+   </div>
   </div>
-  <div class="divider"></div>
-  <h3>🎮 Música de Sonic 1 &amp; 2</h3>
-  <p class="hint">Elegí qué versión del tema musical de Sonic querés escuchar.</p>
-  <div class="field"><label for="sonic-track-choice">Cambiar música de Sonic</label><select id="sonic-track-choice"><option value="main">🎮 Sonic the Hedgehog 2013</option><option value="alt">💿 Sonic Origins</option></select></div>
-  <p class="hint" id="sonic-music-status" role="status" aria-live="polite">La música se controla desde esta tarjeta.</p>
- </div>
- <div class="panel">
-  <h3>Partículas interactivas</h3>
-  <p class="hint">Activá partículas flotantes que reaccionan suavemente al movimiento del dedo o del mouse. Se guarda tu preferencia en este dispositivo.</p>
-  <button class="btn secondary" id="sigma-particles-toggle" type="button" aria-pressed="false">✨ Partículas: OFF</button>
- </div>
- <div class="panel">
-  <h3>Rendimiento</h3>
-  <p class="hint">Elegí el límite de actualización de las partículas: 60 FPS para mayor fluidez o 30 FPS para ahorrar recursos. Low Detail Mode también reduce efectos visuales y animaciones.</p>
-  <div class="toolbar">
-   <button class="btn secondary" id="sigma-fps-toggle" type="button" aria-label="Cambiar límite de FPS de partículas" aria-pressed="false" title="Alternar entre 30 y 60 FPS">🎞️ FPS: 30</button>
-   <button class="btn secondary" id="ldm-toggle" type="button" aria-label="Activar Low Detail Mode" aria-pressed="false" title="Reduce efectos gráficos para mejorar el rendimiento">⚡ LDM: OFF</button>
+ </section>
+
+ <section class="sigma-settings-group" id="settings-performance">
+  <div class="sigma-settings-group-head"><div><h3>⌁ SYSTEM PERFORMANCE</h3><p>Ajustá el equilibrio entre fluidez y consumo de recursos.</p></div><span class="group-code">SYSTEM / 04</span></div>
+  <div class="sigma-settings-grid">
+   <div class="panel sigma-setting-card">
+    <h3>🎞️ Límite de partículas</h3>
+    <p class="hint">Elegí 30 FPS para ahorrar recursos o 60 FPS para una actualización más fluida.</p>
+    <button class="btn secondary" id="sigma-fps-toggle" type="button" aria-label="Cambiar límite de FPS de partículas" aria-pressed="false" title="Alternar entre 30 y 60 FPS">🎞️ FPS: 30</button>
+   </div>
+   <div class="panel sigma-setting-card">
+    <h3>⚡ Low Detail Mode</h3>
+    <p class="hint">Reduce efectos gráficos y animaciones para priorizar el rendimiento.</p>
+    <button class="btn secondary" id="ldm-toggle" type="button" aria-label="Activar Low Detail Mode" aria-pressed="false" title="Reduce efectos gráficos para mejorar el rendimiento">⚡ LDM: OFF</button>
+   </div>
   </div>
- </div>
- <div class="panel">
-  <h3>Diseño de pantalla</h3>
-  <p class="hint">Cambiá entre la distribución móvil y la distribución de PC. En pantallas pequeñas, el diseño sigue adaptándose para evitar desbordamientos.</p>
-  <button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button>
- </div>
- <div class="panel">
-  <h3>Preferencias guardadas</h3>
-  <p class="hint">El tema, la animación de entrada, el modo LDM y la distribución de pantalla se recuerdan en este dispositivo. Borrar los datos del navegador puede restablecerlos.</p>
- </div>
+ </section>
+
+ <section class="sigma-settings-group" id="settings-interface">
+  <div class="sigma-settings-group-head"><div><h3>▣ INTERFAZ Y PREFERENCIAS</h3><p>Elegí la distribución y revisá dónde se guardan tus opciones.</p></div><span class="group-code">INTERFACE / 05</span></div>
+  <div class="sigma-settings-grid">
+   <div class="panel sigma-setting-card">
+    <h3>📱 Diseño de pantalla</h3>
+    <p class="hint">Cambiá entre la distribución móvil y la distribución de PC. En pantallas pequeñas, la interfaz sigue adaptándose para evitar desbordamientos.</p>
+    <button class="btn secondary" id="layout-toggle" type="button" aria-label="Cambiar interfaz">🖥️ Modo PC</button>
+   </div>
+   <div class="panel sigma-setting-card">
+    <h3>💾 Preferencias guardadas</h3>
+    <p class="hint">Los temas, animaciones, modo LDM, distribución y controles de audio se guardan localmente en este navegador. Borrar sus datos puede restablecerlos.</p>
+    <div class="sigma-settings-note">SIGMA no necesita una cuenta para conservar estas preferencias en este dispositivo.</div>
+   </div>
+  </div>
+ </section>
+ <div class="sigma-settings-footer"><span><strong>SIGMA CONTROL CENTER</strong> · INTERFAZ INDEPENDIENTE</span><span>LOCAL SETTINGS · BUILD 5.1</span></div>
 </section>
 
 <section id="tool-fmp" class="tool">
@@ -4490,7 +4544,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 5.0</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 5.1</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -4560,7 +4614,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · Beta 5.0 · SIGMA IA 2.0 · Créditos: Sigma_boy y ChatGPT · Procesamiento local
+ SIGMA FMM TOOL · Beta 5.1 · SIGMA IA 2.0 · Créditos: Sigma_boy y ChatGPT · Procesamiento local
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -8630,4 +8684,4 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
 })();
 </script>
 
-</body></html>
+<script src="sigma-control-center.js?v=5.1" defer></script>\n</body></html>
