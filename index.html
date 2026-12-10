@@ -4140,6 +4140,7 @@ window.sigmaContinueBeta=function(){
   <article class="card"><div class="icon">🎼</div><h3>Fusionar charts de FNF</h3><p>Uní dos charts compatibles en uno. Conservá las notas y eventos y ajustá el desfase del segundo chart.</p><button class="btn" onclick="openTool('chart',this)">Fusionar charts</button></article>
   <article class="card"><div class="icon">🎤</div><h3>Generador de charts por Voices</h3><p>Detectá entradas vocales y generá un chart Psych Engine con cinco dificultades.</p><button class="btn" onclick="openTool('generate-chart',this)">Generar chart</button></article>
   <article class="card audio-join-card"><img class="audio-join-card-image" src="Screenshot_20261209-0147042.jpg" alt="Imagen de la herramienta Juntar canciones" loading="lazy" decoding="async"><div class="icon">🎧</div><h3>Juntar canciones</h3><p>Mezclá Inst, Voice Player y Voice Enemy para que suenen al mismo tiempo. Ajustá volumen e inicio de cada pista.</p><button class="btn" onclick="openTool('audio',this)">Mezclar audio</button></article>
+  <article class="card sigma-resource-card"><div class="icon" style="background:linear-gradient(135deg,#155e75,#5b5bd6)">🧩</div><h3>SIGMA Resource Extractor</h3><p>Subí un ZIP de un mod y organizá charts, personajes, XML, escenarios, música, imágenes y sonidos automáticamente.</p><button class="btn" onclick="openTool('resource-extractor',this)">Extraer recursos</button></article>
   <article class="card starved-poster-card" id="starved-lab-poster" aria-label="Cartel del laboratorio Starved">
    <div class="starved-poster-stamp">ARCHIVO CLASIFICADO · SIGMA LAB</div>
     <span class="starved-chain starved-chain-left" aria-hidden="true"></span><span class="starved-chain starved-chain-right" aria-hidden="true"></span>
@@ -4476,6 +4477,24 @@ window.sigmaContinueBeta=function(){
  <div class="panel"><h3>2. Sello OptiJuegos</h3><p class="hint">Se intenta descargar una imagen pública del perfil de OptiJuegos e incorporarla al paquete como recurso y objeto de escena. La estructura de objetos puede variar entre versiones de Funky Maker; probá siempre la copia exportada.</p><p class="small">La imagen se incorpora desde una URL pública. Si el servidor impide la descarga desde el navegador, la optimización seguirá y te avisará.</p></div>
 </section>
 <section id="tool-sigma-ai" class="tool"><div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2></div><div class="panel"><div class="eyebrow">ANÁLISIS INTELIGENTE DE NIVELES</div><h3>Subí tu archivo y lo analizaremos</h3><p class="hint">Seleccioná un archivo .fmp. SIGMA revisará su estructura y te dará un diagnóstico con recomendaciones.</p><div class="field"><label for="sigma-ai-file">Archivo de nivel (.fmp)</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,application/zip"></div><button class="btn" id="sigma-ai-run" type="button">🔍 Analizar nivel</button><div class="status" id="sigma-ai-status" role="status" aria-live="polite">Esperando un archivo…</div><div id="sigma-ai-results" class="hidden" aria-live="polite"></div><p class="small">Privacidad: el archivo se analiza en este dispositivo y no se carga a un servidor. Diagnóstico automático, no garantía de compatibilidad.</p></div></section>
+
+<section id="tool-resource-extractor" class="tool sigma-resource-tool">
+ <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🧩 SIGMA Resource Extractor</h2></div>
+ <div class="panel">
+  <div class="eyebrow">EXTRACCIÓN Y ORGANIZACIÓN LOCAL</div><h3>1. Cargá el ZIP del mod</h3>
+  <p class="hint">SIGMA revisa el contenido y prepara una copia organizada. No modifica ni reemplaza el ZIP original, y todo se procesa en este dispositivo.</p>
+  <div class="field"><label for="sigma-resource-file">Archivo ZIP</label><input id="sigma-resource-file" type="file" accept=".zip,application/zip"></div>
+  <div class="note" style="margin-top:12px">Se conservan los archivos originales. La clasificación se basa en nombres, carpetas y contenido reconocible; si una relación no es clara, SIGMA la deja en “Otros” en lugar de inventarla. Para ZIP muy grandes puede hacer falta más memoria.</div>
+  <div class="toolbar"><button class="btn" id="sigma-resource-scan" type="button">🔍 Analizar y organizar</button><button class="btn secondary" id="sigma-resource-reset" type="button">Limpiar</button></div>
+  <div class="progress-wrap"><progress id="sigma-resource-progress" max="100" value="0"></progress><div id="sigma-resource-progress-label" class="small">Esperando ZIP · 0%</div></div>
+  <div id="sigma-resource-status" class="status" role="status" aria-live="polite"></div>
+ </div>
+ <div id="sigma-resource-results" class="hidden">
+  <div class="panel"><h3>2. Resumen del contenido</h3><div class="sigma-resource-stats" id="sigma-resource-stats"></div><div id="sigma-resource-warnings" class="status"></div></div>
+  <div class="panel"><h3>3. Recursos encontrados</h3><p class="hint">Las asociaciones XML/PNG se marcan cuando coinciden sus nombres base. Los XML no son obligatorios para todos los sprites.</p><div id="sigma-resource-list" class="sigma-resource-list"></div></div>
+  <div class="panel"><h3>4. Exportar paquete organizado</h3><p class="hint">Descargá un ZIP con carpetas separadas: Charts, Characters, Stages, Music, Spritesheets, Images, Sounds, Config y Others. Se mantienen las rutas originales dentro de cada categoría.</p><div class="toolbar"><button class="btn" id="sigma-resource-export" type="button">📦 Descargar ZIP organizado</button></div><div class="progress-wrap"><progress id="sigma-resource-export-progress" max="100" value="0"></progress><div id="sigma-resource-export-label" class="small">Listo para exportar · 0%</div></div><div id="sigma-resource-export-status" class="status"></div></div>
+ </div>
+</section>
 
 <section id="sigma-credits" aria-labelledby="sigma-credits-title" aria-hidden="true" onclick="if(event.target===this)window.sigmaCloseCredits()">
  <div class="sigma-credits-panel" role="dialog" aria-modal="true" aria-labelledby="sigma-credits-title">
@@ -8132,6 +8151,23 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-b{top:31%!important}
  body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-c{top:33%!important}
 }
+
+/* SIGMA RESOURCE EXTRACTOR */
+.sigma-resource-card .icon{background:linear-gradient(135deg,#155e75,#5b5bd6)!important}
+.sigma-resource-tool .sigma-resource-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px;margin-top:14px}
+.sigma-resource-stat{padding:12px;background:#101528;border:1px solid #2c3554;border-radius:11px;min-width:0}
+.sigma-resource-stat strong{display:block;font-size:21px;color:var(--cyan);overflow-wrap:anywhere}
+.sigma-resource-stat span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.sigma-resource-list{display:grid;gap:8px;margin-top:12px}
+.sigma-resource-item{display:flex;align-items:center;gap:10px;padding:10px;background:#101528;border:1px solid #2c3554;border-radius:10px;min-width:0}
+.sigma-resource-item img{width:48px;height:48px;object-fit:contain;border-radius:7px;background:#080d19;flex:0 0 48px}
+.sigma-resource-item-main{min-width:0;flex:1}
+.sigma-resource-item-name{font-size:12px;font-weight:750;overflow-wrap:anywhere}
+.sigma-resource-item-meta{font-size:10px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.sigma-resource-tag{font-size:10px;color:#d7dcff;border:1px solid #495477;border-radius:99px;padding:4px 7px;white-space:nowrap}
+.sigma-resource-audio{width:min(180px,35%);height:32px}
+@media(max-width:560px){.sigma-resource-item{align-items:flex-start;flex-wrap:wrap}.sigma-resource-item-main{min-width:calc(100% - 65px)}.sigma-resource-audio{width:100%;margin-left:58px}.sigma-resource-tag{margin-left:58px}}
+
 </style>
 
 
@@ -8235,6 +8271,108 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   }
  });
  if(body.dataset.theme==='sonic')scheduleCheck(true);
+})();
+</script>
+
+
+<script id="sigma-resource-extractor-v1">
+(function(){
+ const $=id=>document.getElementById(id);
+ const input=$('sigma-resource-file'),scan=$('sigma-resource-scan'),reset=$('sigma-resource-reset');
+ const status=$('sigma-resource-status'),progress=$('sigma-resource-progress'),progressLabel=$('sigma-resource-progress-label');
+ const results=$('sigma-resource-results'),stats=$('sigma-resource-stats'),list=$('sigma-resource-list'),warnings=$('sigma-resource-warnings');
+ const exportBtn=$('sigma-resource-export'),exportProgress=$('sigma-resource-export-progress'),exportLabel=$('sigma-resource-export-label'),exportStatus=$('sigma-resource-export-status');
+ if(!input||!scan||!window.JSZip)return;
+ let organized=[],objectUrls=[],sourceName='mod',busy=false;
+ const categories={charts:'Charts',characters:'Characters',stages:'Stages',music:'Music',sprites:'Spritesheets',images:'Images',sounds:'Sounds',config:'Config',other:'Others'};
+ const cleanPath=p=>String(p||'').replace(/\\/g,'/').replace(/^\/+/, '').split('/').filter(x=>x&&x!=='.'&&x!=='..').join('/');
+ const base=p=>p.split('/').pop().replace(/\.[^.]+$/,'').toLowerCase().replace(/[_\-\s]+/g,'');
+ const ext=p=>(p.split('.').pop()||'').toLowerCase();
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fmt=n=>n<1024? n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+ function categoryFor(path,text){
+  const p=path.toLowerCase(),name=p.split('/').pop(),e=ext(path);
+  if(/(^|\/)(charts?|songs?\/charts?)(\/|$)|chart|\bdifficulty\b/.test(p))return 'charts';
+  if(e==='json'&&text){try{const j=JSON.parse(text);if(j&&((Array.isArray(j.notes))||(j.song&&typeof j.song==='object')||(Array.isArray(j.events))||(Array.isArray(j.song?.notes))))return 'charts';}catch(_){}}
+  if(/(^|\/)(characters?|chars?|playables?)(\/|$)|(^|[_\- ])(bf|boyfriend|gf|girlfriend|dad|opponent)([_\-. ]|$)/i.test(path))return 'characters';
+  if(/(^|\/)(stages?|backgrounds?|weeks?)(\/|$)|stage|background|\bbg[_\-]/.test(p))return 'stages';
+  if(/(^|\/)(music|audio|songs?)(\/|$)|(^|[_\-. ])(inst|voices?|voice-player|voice-enemy)([_\-. ]|$)/.test(p)||['ogg','mp3','wav','m4a','flac'].includes(e))return 'music';
+  if(['xml','json','txt','atlas'].includes(e)&&/(sprite|sheet|atlas|character|anim)/.test(p))return 'sprites';
+  if(['png','jpg','jpeg','webp','gif','bmp'].includes(e))return 'images';
+  if(['wav','ogg','mp3','m4a'].includes(e)&&/(sound|sfx|effect)/.test(p))return 'sounds';
+  if(['xml','json','txt','ini','cfg','lua','hscript'].includes(e))return 'config';
+  return 'other';
+ }
+ function setStatus(msg,kind){status.textContent=msg;status.className='status'+(kind?' '+kind:'')}
+ function revokeUrls(){objectUrls.forEach(u=>URL.revokeObjectURL(u));objectUrls=[]}
+ function resetAll(){
+  if(busy)return;revokeUrls();organized=[];input.value='';results.classList.add('hidden');progress.value=0;progressLabel.textContent='Esperando ZIP · 0%';setStatus('');exportProgress.value=0;exportLabel.textContent='Listo para exportar · 0%';exportStatus.textContent='';
+ }
+ function render(){
+  const counts={};Object.keys(categories).forEach(k=>counts[k]=0);organized.forEach(x=>counts[x.category]++);
+  const total=organized.length,totalSize=organized.reduce((n,x)=>n+x.size,0);
+  const cards=[['Archivos',total],['Tamaño descomprimido',fmt(totalSize)],['Charts',counts.charts],['Personajes',counts.characters],['Escenarios',counts.stages],['Música',counts.music],['Spritesheets / XML',counts.sprites],['Imágenes',counts.images],['Sonidos',counts.sounds],['Otros',counts.other+counts.config]];
+  stats.innerHTML=cards.map(([a,b])=>'<div class="sigma-resource-stat"><strong>'+esc(b)+'</strong><span>'+esc(a)+'</span></div>').join('');
+  const paired=new Set(organized.filter(x=>x.ext==='xml'&&organized.some(y=>y.ext==='png'&&base(y.path)===base(x.path))).map(x=>x.path));
+  const xmlOrphans=organized.filter(x=>x.ext==='xml'&&!paired.has(x.path)).length;
+  const jsonCharts=organized.filter(x=>x.category==='charts').length;
+  const warningParts=[];
+  if(!jsonCharts)warningParts.push('No se identificaron charts con certeza; revisá la carpeta Others/Config.');
+  if(xmlOrphans)warningParts.push(xmlOrphans+' XML sin PNG con el mismo nombre base detectado. Puede ser normal si usa otro atlas o formato.');
+  if(!counts.music)warningParts.push('No se detectaron pistas de audio.');
+  warnings.textContent=warningParts.length?'Avisos: '+warningParts.join(' '):'Análisis completado. Las relaciones detectadas son orientativas; comprobá los recursos dentro del motor.';
+  const sorted=organized.slice().sort((a,b)=>categories[a.category].localeCompare(categories[b.category])||a.path.localeCompare(b.path));
+  list.innerHTML=sorted.slice(0,500).map(x=>{
+   let thumb='';
+   if(['png','jpg','jpeg','webp','gif','bmp'].includes(x.ext)&&x.blob.size<18*1024*1024){const u=URL.createObjectURL(x.blob);objectUrls.push(u);thumb='<img src="'+u+'" alt="" loading="lazy">';}
+   let audio='';
+   if(['ogg','mp3','wav','m4a'].includes(x.ext)&&x.blob.size<35*1024*1024&&sorted.filter(y=>['ogg','mp3','wav','m4a'].includes(y.ext)).indexOf(x)<3){const u=URL.createObjectURL(x.blob);objectUrls.push(u);audio='<audio class="sigma-resource-audio" controls preload="none" src="'+u+'"></audio>';}
+   const pairedXml=x.ext==='png'&&organized.some(y=>y.ext==='xml'&&base(y.path)===base(x.path));
+   const tag=pairedXml?'PNG + XML':categories[x.category];
+   return '<div class="sigma-resource-item">'+thumb+'<div class="sigma-resource-item-main"><div class="sigma-resource-item-name">'+esc(x.path)+'</div><div class="sigma-resource-item-meta">'+esc(fmt(x.size))+' · '+esc(x.ext.toUpperCase()||'ARCHIVO')+'</div></div><span class="sigma-resource-tag">'+esc(tag)+'</span>'+audio+'</div>';
+  }).join('')+(sorted.length>500?'<p class="small">Se muestran 500 de '+sorted.length+' archivos. La exportación incluye todos.</p>':'');
+  results.classList.remove('hidden');
+ }
+ async function analyze(){
+  if(busy)return;
+  const file=input.files&&input.files[0];if(!file){setStatus('Primero seleccioná un archivo ZIP.','warn');return;}
+  if(!/\.zip$/i.test(file.name)){setStatus('El archivo debe tener extensión .zip.','warn');return;}
+  if(file.size>350*1024*1024){setStatus('El ZIP supera 350 MB. Para evitar que el navegador se quede sin memoria, probá con un paquete más pequeño.','warn');return;}
+  busy=true;scan.disabled=true;reset.disabled=true;exportBtn.disabled=true;revokeUrls();organized=[];results.classList.add('hidden');progress.value=3;progressLabel.textContent='Abriendo ZIP · 3%';setStatus('Leyendo el paquete localmente…');
+  try{
+   const zip=await JSZip.loadAsync(file,{checkCRC32:false});const entries=Object.values(zip.files).filter(x=>!x.dir);const seen=new Set();let done=0;
+   if(!entries.length)throw new Error('El ZIP está vacío.');
+   sourceName=file.name.replace(/\.zip$/i,'').replace(/[^\w.-]+/g,'_')||'mod';
+   for(const entry of entries){
+    const path=cleanPath(entry.name);if(!path)continue;
+    const key=path.toLowerCase();if(seen.has(key))continue;seen.add(key);
+    const e=ext(path);let textContent='';
+    if(['json','xml','txt','ini','cfg'].includes(e)&&entry._data&&entry._data.uncompressedSize<2*1024*1024){try{textContent=await entry.async('string')}catch(_){}}
+    const category=categoryFor(path,textContent);
+    const blob=await entry.async('blob');
+    organized.push({path,category,ext:e,size:blob.size,blob});
+    done++;if(done%12===0||done===entries.length){const pct=5+Math.round(done/entries.length*85);progress.value=pct;progressLabel.textContent='Clasificando archivos · '+pct+'%';await new Promise(resolve=>setTimeout(resolve,0));}
+   }
+   progress.value=100;progressLabel.textContent='Análisis completado · 100%';setStatus('Se analizaron '+organized.length+' archivos. El ZIP original permanece intacto.','good');render();exportBtn.disabled=false;
+  }catch(err){organized=[];setStatus('No se pudo analizar el ZIP: '+(err&&err.message?err.message:'error desconocido')+'. Comprobá que no esté dañado o protegido con contraseña.','warn');progressLabel.textContent='Análisis interrumpido';}
+  finally{busy=false;scan.disabled=false;reset.disabled=false;}
+ }
+ async function exportZip(){
+  if(busy||!organized.length)return;busy=true;exportBtn.disabled=true;exportStatus.textContent='Preparando carpetas…';exportProgress.value=0;
+  try{
+   const out=new JSZip();
+   for(let i=0;i<organized.length;i++){
+    const item=organized[i],folder=categories[item.category]||'Others';
+    out.file(folder+'/'+item.path,item.blob,{createFolders:true});
+    if(i%20===0){const pct=Math.round(i/organized.length*45);exportProgress.value=pct;exportLabel.textContent='Preparando '+(i+1)+'/'+organized.length+' · '+pct+'%';await new Promise(resolve=>setTimeout(resolve,0));}
+   }
+   const blob=await out.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:3}},meta=>{const pct=45+Math.round(meta.percent*.55);exportProgress.value=pct;exportLabel.textContent='Creando ZIP · '+pct+'%';});
+   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=sourceName+'-SIGMA-Organizado.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+   exportProgress.value=100;exportLabel.textContent='Exportación completada · 100%';exportStatus.textContent='ZIP organizado descargado. Se conservaron '+organized.length+' archivos sin alterar sus contenidos.';exportStatus.className='status good';
+  }catch(err){exportStatus.textContent='No se pudo crear el ZIP: '+(err&&err.message?err.message:'error desconocido');exportStatus.className='status warn';}
+  finally{busy=false;exportBtn.disabled=false;}
+ }
+ scan.addEventListener('click',analyze);reset.addEventListener('click',resetAll);exportBtn.addEventListener('click',exportZip);
 })();
 </script>
 
