@@ -6907,10 +6907,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   if(theme==='storm')activateStorm();
   else fadeTo(0,()=>{if(!shouldPlayStormAudio())audio.pause()});
  };
- window.sigmaSetStormAudioActive=function(active){
+ window.sigmaSetStormAudioActive=function(active,forcePause){
   /* No silenciar el tema Tormenta cuando Sonic termina o se cambia de tema. */
   if(document.body.dataset.theme==='storm'){if(enabled)activateStorm();return}
   if(active&&shouldPlayStormAudio()){activateStorm();return}
+  if(forcePause){fadeTo(0,()=>audio.pause());return}
   fadeTo(0,()=>{if(!shouldPlayStormAudio())audio.pause()});
  };
  document.addEventListener('pointerdown',()=>{
@@ -8099,7 +8100,6 @@ body.ldm-mode #sonic-storm-weather .rain-front{display:none}
  const STORM_MS=15*60*1000;
  let checkTimer=0,endTimer=0,lightningTimer=0,flashTimer=0,secondFlashTimer=0,gustTimer=0,gustEndTimer=0,active=false;
  const reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
- function clearTimer(name){if(name&&window[name]){clearTimeout(window[name]);window[name]=0}}
  function eligible(){return body.dataset.theme==='sonic'&&!body.classList.contains('starved-lab-mode')}
  function scheduleCheck(initial){
   if(!eligible()||active||checkTimer)return;
@@ -8107,7 +8107,7 @@ body.ldm-mode #sonic-storm-weather .rain-front{display:none}
   checkTimer=setTimeout(()=>{
    checkTimer=0;
    if(!eligible())return;
-   const chance=initial?.27:.21;
+   const chance=initial ? 0.27 : 0.21;
    if(Math.random()<chance)startStorm();
    else scheduleCheck(false);
   },delay);
@@ -8181,8 +8181,14 @@ body.ldm-mode #sonic-storm-weather .rain-front{display:none}
   if(!active)return;
   if(document.hidden){
    if(lightningTimer){clearTimeout(lightningTimer);lightningTimer=0}
-   if(typeof window.sigmaSetStormAudioActive==='function')window.sigmaSetStormAudioActive(false);
-  }else if(eligible()&&typeof window.sigmaSetStormAudioActive==='function')window.sigmaSetStormAudioActive(true);
+   if(flashTimer){clearTimeout(flashTimer);flashTimer=0}
+   if(secondFlashTimer){clearTimeout(secondFlashTimer);secondFlashTimer=0}
+   layer.classList.remove('sonic-weather-flash');
+   if(typeof window.sigmaSetStormAudioActive==='function')window.sigmaSetStormAudioActive(false,true);
+  }else if(eligible()){
+   if(!lightningTimer)scheduleLightning();
+   if(typeof window.sigmaSetStormAudioActive==='function')window.sigmaSetStormAudioActive(true);
+  }
  });
  if(body.dataset.theme==='sonic')scheduleCheck(true);
 })();
