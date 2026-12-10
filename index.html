@@ -4074,9 +4074,10 @@ window.sigmaContinueBeta=function(){
 
 <section id="home">
  <div class="hero"><div class="eyebrow">Centro de herramientas</div><h2>¿Qué querés hacer hoy?</h2><p>Elegí una herramienta antes de cargar tus archivos. Todo se procesa en tu navegador: tus niveles y audios no se suben a un servidor.</p></div>
- <div class="sigma-visit-counter" id="sigma-visit-counter" aria-label="Contador de visitas">
+ <div class="sigma-visit-counter" id="sigma-visit-counter" aria-label="Contador compartido de visitas">
   <span class="sigma-visit-label">👥 VISITAS TOTALES</span>
-  <img data-src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fpedritopotaxie45-cpu.github.io%2FSIGMA_FMM-TOOL%2F&label=SIGMA_FMM_TOOL&icon=github&color=%23198754&message=&style=plastic&tz=UTC" alt="Contador de visitas de SIGMA FMM TOOL" loading="eager" decoding="async">
+  <strong id="sigma-visit-total" class="sigma-visit-total" aria-live="polite">Consultando…</strong>
+  <span id="sigma-visit-state" class="sigma-visit-state">Contador compartido</span>
  </div>
  <div class="grid" id="home-menu-grid">
 
@@ -6908,34 +6909,57 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 
 
 
+<style id="sigma-visit-counter-live-style">
+.sigma-visit-total{display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:4px 9px;border-radius:7px;background:#198754;color:#fff;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px #ffffff35}
+.sigma-visit-state{color:#aeb7d5;font-size:10px;font-weight:650}
+</style>
 <script id="sigma-daily-visit-guard">
-/* Evita enviar más de una visita por dispositivo y día local. */
+/* Registra como máximo una visita diaria por dispositivo y consulta el total global sin incrementarlo. */
 (function(){
- const box=document.getElementById('sigma-visit-counter');
- const img=box&&box.querySelector('img[data-src]');
- if(!box||!img)return;
+ const totalEl=document.getElementById('sigma-visit-total');
+ const stateEl=document.getElementById('sigma-visit-state');
+ if(!totalEl||!stateEl)return;
+ const pageUrl='https://pedritopotaxie45-cpu.github.io/SIGMA_FMM-TOOL/';
  const storageKey='sigma-fmm-tool-visit-day-v1';
- const now=new Date();
- const day=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
- let storageAvailable=true;
- try{
-  if(localStorage.getItem(storageKey)===day){
-   img.remove();
-   const note=document.createElement('span');
-   note.className='sigma-visit-label';
-   note.textContent='✓ Esta visita ya fue contabilizada hoy en este dispositivo';
-   note.setAttribute('role','status');
-   box.appendChild(note);
-   return;
+ const date=new Date();
+ const day=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+ const encodedUrl=encodeURIComponent(pageUrl);
+ const readUrl='https://hitscounter.dev/api/history?url='+encodedUrl;
+ const hitUrl='https://hitscounter.dev/api/hit?url='+encodedUrl+'&label=SIGMA_FMM_TOOL&icon=github&color=%23198754&message=&style=plastic&tz=America%2FArgentina%2FBuenos_Aires&output=json';
+ function showCount(value,state){
+  const count=Number(value);
+  if(!Number.isFinite(count)||count<0)throw new Error('Respuesta de contador no válida');
+  totalEl.textContent=Math.trunc(count).toLocaleString('es-AR');
+  stateEl.textContent=state;
+ }
+ async function readSharedTotal(){
+  const response=await fetch(readUrl,{method:'GET',cache:'no-store'});
+  if(!response.ok)throw new Error('No se pudo consultar el total');
+  const data=await response.json();
+  showCount(data.total_hits,'Total global actualizado');
+ }
+ async function registerDailyVisit(){
+  try{
+   const response=await fetch(hitUrl,{method:'GET',cache:'no-store'});
+   if(!response.ok)throw new Error('No se pudo registrar la visita');
+   const data=await response.json();
+   showCount(data.total_hits,'Visita de hoy registrada');
+   try{localStorage.setItem(storageKey,day)}catch(e){}
+  }catch(error){
+   try{await readSharedTotal();stateEl.textContent='Total global · registro pendiente'}catch(readError){
+    totalEl.textContent='—';stateEl.textContent='Contador no disponible';
+   }
   }
-  localStorage.setItem(storageKey,day);
- }catch(e){storageAvailable=false}
- img.addEventListener('error',function(){
-  if(!storageAvailable)return;
-  try{if(localStorage.getItem(storageKey)===day)localStorage.removeItem(storageKey)}catch(e){}
- },{once:true});
- img.src=img.dataset.src;
- img.removeAttribute('data-src');
+ }
+ let countedToday=false;
+ try{countedToday=localStorage.getItem(storageKey)===day}catch(e){}
+ if(countedToday){
+  readSharedTotal().catch(function(){
+   totalEl.textContent='—';stateEl.textContent='No se pudo actualizar el total';
+  });
+ }else{
+  registerDailyVisit();
+ }
 })();
 </script>
 
