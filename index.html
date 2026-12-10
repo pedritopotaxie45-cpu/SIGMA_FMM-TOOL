@@ -4074,9 +4074,9 @@ window.sigmaContinueBeta=function(){
 
 <section id="home">
  <div class="hero"><div class="eyebrow">Centro de herramientas</div><h2>¿Qué querés hacer hoy?</h2><p>Elegí una herramienta antes de cargar tus archivos. Todo se procesa en tu navegador: tus niveles y audios no se suben a un servidor.</p></div>
- <div class="sigma-visit-counter" aria-label="Contador de visitas">
+ <div class="sigma-visit-counter" id="sigma-visit-counter" aria-label="Contador de visitas">
   <span class="sigma-visit-label">👥 VISITAS TOTALES</span>
-  <img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fpedritopotaxie45-cpu.github.io%2FSIGMA_FMM-TOOL%2F&label=SIGMA_FMM_TOOL&icon=github&color=%23198754&message=&style=plastic&tz=UTC" alt="Contador de visitas de SIGMA FMM TOOL" loading="eager" decoding="async">
+  <img data-src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fpedritopotaxie45-cpu.github.io%2FSIGMA_FMM-TOOL%2F&label=SIGMA_FMM_TOOL&icon=github&color=%23198754&message=&style=plastic&tz=UTC" alt="Contador de visitas de SIGMA FMM TOOL" loading="eager" decoding="async">
  </div>
  <div class="grid" id="home-menu-grid">
 
@@ -6906,5 +6906,37 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 }
 </style>
 
+
+
+<script id="sigma-daily-visit-guard">
+/* Evita enviar más de una visita por dispositivo y día local. */
+(function(){
+ const box=document.getElementById('sigma-visit-counter');
+ const img=box&&box.querySelector('img[data-src]');
+ if(!box||!img)return;
+ const storageKey='sigma-fmm-tool-visit-day-v1';
+ const now=new Date();
+ const day=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ let storageAvailable=true;
+ try{
+  if(localStorage.getItem(storageKey)===day){
+   img.remove();
+   const note=document.createElement('span');
+   note.className='sigma-visit-label';
+   note.textContent='✓ Esta visita ya fue contabilizada hoy en este dispositivo';
+   note.setAttribute('role','status');
+   box.appendChild(note);
+   return;
+  }
+  localStorage.setItem(storageKey,day);
+ }catch(e){storageAvailable=false}
+ img.addEventListener('error',function(){
+  if(!storageAvailable)return;
+  try{if(localStorage.getItem(storageKey)===day)localStorage.removeItem(storageKey)}catch(e){}
+ },{once:true});
+ img.src=img.dataset.src;
+ img.removeAttribute('data-src');
+})();
+</script>
 
 </body></html>
