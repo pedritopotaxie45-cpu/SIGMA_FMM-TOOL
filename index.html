@@ -3994,7 +3994,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 4.6"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 4.6 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 4.7"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 4.7 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4019,7 +4019,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 4.6 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 4.6 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 4.7 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 4.7 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4465,7 +4465,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · Beta 4.6 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador
+ SIGMA FMM TOOL · Beta 4.7 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -5763,10 +5763,8 @@ function farewellDialogue(){
  if(dialogueClosing)return;
  dialogueClosing=true;
  if(dialogueNext)dialogueNext.disabled=true;
- if(exit)exit.disabled=true;
  const picked=pickRandomDialogue(exitLines,lastExitIndex);lastExitIndex=picked.index;
  showDialogue(picked.line,'★ DESPEDIDA',false,finishLeave);
- closeFallback=setTimeout(()=>{closeFallback=null;finishLeave();},14500);
 }
 let starvedFadeTimer=null;
 function fadeStarvedAudio(target,duration,onComplete){
@@ -5785,12 +5783,27 @@ function fadeStarvedAudio(target,duration,onComplete){
 }
 function finishLeave(){
  if(!lab.classList.contains('is-open'))return;
- animateStarvedMuffle(0,700);
+ /* Cerrar primero la escena y detener su detector; el fade de audio no bloquea el menú. */
+ if(typeof window.sigmaStopStarvedReactiveAudio==='function')window.sigmaStopStarvedReactiveAudio();
+ if(closeFallback){clearTimeout(closeFallback);closeFallback=null;}
+ if(starvedFadeTimer){clearInterval(starvedFadeTimer);starvedFadeTimer=null;}
+ if(starvedMuffleFrame){cancelAnimationFrame(starvedMuffleFrame);starvedMuffleFrame=0;}
+ starvedMuffleToken++;
+ setStarvedMuffle(0);
  if(sonicMuffleFallbackBase!==null&&menuMusicAudio){menuMusicAudio.volume=sonicMuffleFallbackBase;sonicMuffleFallbackBase=null;}
- stopDialogueRotation();stopDialogueSound();fadeStarvedAudio(0,750,()=>{starvedAmbient.pause();starvedAmbient.currentTime=0;});document.getElementById('starved-utility-deck')?.classList.remove('is-open');document.getElementById('starved-utility-deck')?.setAttribute('aria-hidden','true');spritebeatFrame.classList.remove('is-open');spritebeatFrame.setAttribute('aria-hidden','true');lab.classList.remove('is-open');lab.setAttribute('aria-hidden','true');frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');
- document.body.classList.remove('starved-lab-mode');document.body.style.overflow='';poster.classList.remove('starved-poster-launch');
+ stopDialogueRotation();stopDialogueSound();
+ if(starvedAmbient){starvedAmbient.pause();starvedAmbient.volume=0;try{starvedAmbient.currentTime=0;}catch(e){}}
+ document.getElementById('starved-utility-deck')?.classList.remove('is-open');
+ document.getElementById('starved-utility-deck')?.setAttribute('aria-hidden','true');
+ spritebeatFrame.classList.remove('is-open');spritebeatFrame.setAttribute('aria-hidden','true');
+ frame.classList.remove('is-open');frame.setAttribute('aria-hidden','true');
+ lab.classList.remove('is-open');lab.setAttribute('aria-hidden','true');
+ document.body.classList.remove('starved-lab-mode');
+ document.body.style.overflow='';
+ poster.classList.remove('starved-poster-launch');
  window.sigmaLabModeActive=false;dialogueClosing=false;
- if(exit)exit.disabled=false;if(dialogueNext)dialogueNext.disabled=false;
+ if(exit)exit.disabled=false;
+ if(dialogueNext)dialogueNext.disabled=false;
  if((document.body.dataset.theme==='sonic'||document.body.dataset.theme==='storm')&&typeof window.sigmaMusicOnThemeChange==='function')window.sigmaMusicOnThemeChange(document.body.dataset.theme);
 }
 if(dialogueNext)dialogueNext.addEventListener('click',playNextDialogue);
@@ -5824,7 +5837,7 @@ function leave(playFarewell=true){
  finishLeave();
 }
 poster.setAttribute('role','button');poster.setAttribute('tabindex','0');poster.setAttribute('aria-label','Entrar al laboratorio STARVED');poster.addEventListener('click',e=>{if(e.detail===0||e.isTrusted)startStarvedEntry();});poster.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startStarvedEntry();}});
-exit.addEventListener('click',()=>leave(true));
+exit.addEventListener('click',()=>finishLeave());
 lab.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{const name=b.getAttribute('data-tool');leave(false);if(typeof window.openTool==='function')window.openTool(name,b);}));
 const stationSearch=document.getElementById('starved-station-search'),stationEmpty=document.getElementById('starved-station-empty'),stationCards=[...lab.querySelectorAll('.starved-lab-station')];
 if(stationSearch)stationSearch.addEventListener('input',()=>{const q=stationSearch.value.trim().toLocaleLowerCase();let shown=0;stationCards.forEach(card=>{const hay=(card.getAttribute('data-station-name')||card.textContent).toLocaleLowerCase();const match=!q||hay.includes(q);card.hidden=!match;if(match)shown++;});if(stationEmpty)stationEmpty.hidden=shown>0;});
@@ -6951,20 +6964,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 <script id="starved-music-reactive-atmosphere">
 (()=>{
  'use strict';
- if(window.__sigmaStarvedMusicReactiveV4)return;
+ if(window.__sigmaStarvedMusicReactiveV5)return;
  const lab=document.getElementById('starved-lab-interior');
  const audio=document.getElementById('starved-ambient-audio');
  const poster=document.getElementById('starved-lab-poster');
  const overlay=lab&&lab.querySelector('.starved-horror-overlay');
  const content=lab&&lab.querySelector('.starved-lab-content');
  if(!lab||!audio||!overlay||!content)return;
- window.__sigmaStarvedMusicReactiveV4=true;
+ window.__sigmaStarvedMusicReactiveV5=true;
  const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
- let context=null,source=null,analyser=null,frequencyData=null,waveData=null,previousSpectrum=null;
- let raf=0,lastFrame=0,lastBeat=0;
- let rmsFast=0,quietFloor=.018,intensity=0,kickFast=0,kickFloor=0,previousKick=0;
- let beatPulse=0,flashPulse=0,dropHold=0,epic=0,wasShaking=false,lastEpicState=false;
+ let context=null,source=null,analyser=null,frequencyData=null,waveData=null;
+ let raf=0,starting=false,lastFrame=0,startedAt=0,lastBeat=0;
+ let level=0,kickFast=0,kickFloor=0,beatStrength=0,flashStrength=0;
+ let kickArmed=true,lastEpicState=false;
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  function active(){
   return lab.classList.contains('is-open')&&!audio.paused&&!document.hidden&&
@@ -6977,13 +6990,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
     context=new AudioContextClass();
     analyser=context.createAnalyser();
     analyser.fftSize=2048;
-    analyser.smoothingTimeConstant=.035;
+    analyser.smoothingTimeConstant=.04;
     source=context.createMediaElementSource(audio);
     source.connect(analyser);
     analyser.connect(context.destination);
     frequencyData=new Uint8Array(analyser.frequencyBinCount);
     waveData=new Float32Array(analyser.fftSize);
-    previousSpectrum=new Uint8Array(analyser.frequencyBinCount);
    }
    if(context.state==='suspended')await context.resume();
    return context.state==='running';
@@ -6996,17 +7008,22 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   if(event&&event.isTrusted===false)return;
   prepareAudioGraph();
  }
- /* Se inicializa el contexto en el toque real para evitar bloqueos del navegador. */
+ /* Prepara el contexto en el toque real, antes de iniciar la música del laboratorio. */
  if(poster){
   poster.addEventListener('pointerdown',primeFromGesture,{capture:true,passive:true});
   poster.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')primeFromGesture(e)},{capture:true});
  }
- function bandRms(lowHz,highHz){
+ function bandAmplitude(lowHz,highHz){
   const binHz=context.sampleRate/analyser.fftSize;
   const first=clamp(Math.floor(lowHz/binHz),0,frequencyData.length-1);
   const last=clamp(Math.ceil(highHz/binHz),first+1,frequencyData.length);
   let sum=0,count=0;
-  for(let i=first;i<last;i++){const v=frequencyData[i]/255;sum+=v*v;count++;}
+  const minDb=analyser.minDecibels,maxDb=analyser.maxDecibels;
+  for(let i=first;i<last;i++){
+   const db=minDb+(frequencyData[i]/255)*(maxDb-minDb);
+   const amp=Math.pow(10,db/20);
+   sum+=amp*amp;count++;
+  }
   return count?Math.sqrt(sum/count):0;
  }
  function waveformRms(){
@@ -7014,18 +7031,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   let sum=0;
   for(let i=0;i<waveData.length;i++){const sample=waveData[i];sum+=sample*sample;}
   return Math.sqrt(sum/waveData.length);
- }
- function spectralFlux(){
-  let flux=0,count=0;
-  const end=Math.min(100,frequencyData.length);
-  for(let i=2;i<end;i++){
-   const current=frequencyData[i]/255;
-   const previous=previousSpectrum[i]/255;
-   if(current>previous)flux+=current-previous;
-   previousSpectrum[i]=frequencyData[i];
-   count++;
-  }
-  return count?flux/count:0;
  }
  function resetVisuals(){
   overlay.style.setProperty('--starved-audio-flash','0');
@@ -7036,100 +7041,87 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   content.style.setProperty('--starved-shake-y','0px');
   content.style.setProperty('--starved-shake-rotation','0deg');
   lab.classList.remove('is-epic');
-  rmsFast=0;quietFloor=.018;intensity=0;kickFast=0;kickFloor=0;previousKick=0;
-  beatPulse=0;flashPulse=0;dropHold=0;epic=0;
-  if(previousSpectrum)previousSpectrum.fill(0);
-  wasShaking=false;lastEpicState=false;lastBeat=0;
+  level=0;kickFast=0;kickFloor=0;beatStrength=0;flashStrength=0;
+  kickArmed=true;lastEpicState=false;lastBeat=0;
  }
  function stop(){
   if(raf){cancelAnimationFrame(raf);raf=0;}
   lastFrame=0;
   resetVisuals();
  }
+ window.sigmaStopStarvedReactiveAudio=stop;
  function tick(now){
   raf=0;
   if(!active()){stop();return;}
-  /* 60 Hz reduce el retraso entre el golpe detectado y el efecto visible. */
+  /* 60 Hz con detector ligero y sin acumulación de impactos espectrales falsos. */
   if(lastFrame&&now-lastFrame<16){raf=requestAnimationFrame(tick);return;}
   const dt=lastFrame?clamp(now-lastFrame,12,42):16;
   lastFrame=now;
   analyser.getByteFrequencyData(frequencyData);
+  const gain=Math.max(.14,audio.volume||0);
+  const rms=clamp(waveformRms()/gain,0,1);
+  const kick=clamp(bandAmplitude(38,155)/gain,0,1);
 
-  const rms=waveformRms();
-  const sub=bandRms(32,115);
-  const bass=bandRms(115,260);
-  const kick=sub*.72+bass*.28;
+  /* La normalización compensa el fade-in de 1.2 s del audio: no genera un drop falso. */
+  const levelTarget=clamp((rms-.014)/.115,0,1);
+  level+=(levelTarget-level)*(1-Math.exp(-dt/(levelTarget>level?95:360)));
 
-  /* Envolvente rápida para sincronía; la referencia solo sube en tramos suaves.
-     Así no persigue el drop ni apaga los efectos durante una sección fuerte. */
-  const rmsTau=rms>rmsFast?42:210;
-  rmsFast+=(rms-rmsFast)*(1-Math.exp(-dt/rmsTau));
-  if(rmsFast<quietFloor+.035){
-   const floorTau=rmsFast<quietFloor?850:4600;
-   quietFloor+=(rmsFast-quietFloor)*(1-Math.exp(-dt/floorTau));
-  }
-  const absoluteLevel=clamp((rmsFast-.026)/.125,0,1);
-  const relativeLevel=clamp((rmsFast-quietFloor-.012)/.105,0,1);
-  const intensityTarget=Math.max(absoluteLevel*.78,relativeLevel);
-  intensity+=(intensityTarget-intensity)*(1-Math.exp(-dt/(intensityTarget>intensity?65:520)));
-
-  if(relativeLevel>.16)dropHold=Math.max(dropHold,relativeLevel);
-  dropHold*=Math.exp(-dt/3600);
-
-  const kickTau=kick>kickFast?26:155;
+  const kickTau=kick>kickFast?38:185;
   kickFast+=(kick-kickFast)*(1-Math.exp(-dt/kickTau));
-  const floorTau=kickFast<kickFloor?950:8200;
+  const floorTau=kickFast>kickFloor?1850:720;
   kickFloor+=(kickFast-kickFloor)*(1-Math.exp(-dt/floorTau));
+
   const kickRise=kickFast-kickFloor;
-  const kickImpact=clamp((kickRise-Math.max(.012,kickFloor*.16))/.075,0,1);
-  const flux=spectralFlux();
-  const fluxImpact=clamp((flux-.0015)/.018,0,1);
-  const impact=Math.max(kickImpact,fluxImpact*.86);
+  const kickThreshold=Math.max(.0032,kickFloor*1.42);
+  const isStrongKick=kickFast>kickThreshold&&kickRise>Math.max(.0022,kickFloor*.34);
+  const warmedUp=now-startedAt>1050;
 
-  beatPulse*=Math.exp(-dt/350);
-  flashPulse*=Math.exp(-dt/230);
-  if(now-lastBeat>170&&impact>.14&&intensity>.10){
+  /* Un solo impacto por golpe: debe caer bajo el umbral antes de rearmarse. */
+  if(!kickArmed&&kickFast<Math.max(.0024,kickFloor*1.12))kickArmed=true;
+  if(warmedUp&&kickArmed&&isStrongKick&&level>.07&&now-lastBeat>285){
    lastBeat=now;
-   beatPulse=Math.max(beatPulse,.30+impact*1.05);
-   flashPulse=Math.max(flashPulse,.12+impact*.36+intensity*.08);
+   const impact=clamp(kickRise/Math.max(.012,kickFloor*1.55),.18,1);
+   beatStrength=Math.max(beatStrength,.42+impact*.58);
+   flashStrength=Math.max(flashStrength,.075+impact*.15);
+   kickArmed=false;
   }
-  previousKick=kick;
 
-  /* La intensidad global mantiene el ambiente vivo; los golpes añaden impactos. */
-  const epicTarget=Math.max(intensity*.66,dropHold*.92);
-  epic+=(epicTarget-epic)*(1-Math.exp(-dt/(epicTarget>epic?80:470)));
-
+  const age=lastBeat?now-lastBeat:9999;
+  beatStrength*=Math.exp(-dt/205);
+  flashStrength*=Math.exp(-dt/175);
   const desktop=window.matchMedia&&window.matchMedia('(min-width:1000px)').matches;
-  const maxShake=desktop?10:8;
-  const shake=clamp(beatPulse*(1.1+epic*3.1)*(.42+intensity*.58)*maxShake,0,maxShake);
-  if(shake>.045){
-   const phase=(now-lastBeat)/27;
-   content.style.setProperty('--starved-shake-x',(Math.sin(phase)*shake).toFixed(2)+'px');
-   content.style.setProperty('--starved-shake-y',(Math.cos(phase*1.24)*shake*.58).toFixed(2)+'px');
-   content.style.setProperty('--starved-shake-rotation',(Math.sin(phase*.81)*shake*.072).toFixed(3)+'deg');
-   wasShaking=true;
-  }else if(wasShaking){
+  const maxShake=desktop?6.2:4.8;
+  const shake=clamp(beatStrength*level*maxShake,0,maxShake);
+  if(shake>.035&&age<720){
+   const phase=age/17;
+   content.style.setProperty('--starved-shake-x',(Math.cos(phase)*shake).toFixed(2)+'px');
+   content.style.setProperty('--starved-shake-y',(Math.sin(phase*1.18)*shake*.42).toFixed(2)+'px');
+   content.style.setProperty('--starved-shake-rotation',(Math.sin(phase*.76)*shake*.045).toFixed(3)+'deg');
+  }else{
    content.style.setProperty('--starved-shake-x','0px');
    content.style.setProperty('--starved-shake-y','0px');
    content.style.setProperty('--starved-shake-rotation','0deg');
-   wasShaking=false;
   }
 
-  overlay.style.setProperty('--starved-audio-flash',clamp(flashPulse,0,.58).toFixed(3));
-  overlay.style.setProperty('--starved-audio-epic-glow',clamp(epic*.38+intensity*.10,0,.48).toFixed(3));
-  const fire=clamp(intensity*.58+epic*.58,0,1);
-  lab.style.setProperty('--starved-audio-fire-opacity',(.46+fire*.42).toFixed(3));
-  lab.style.setProperty('--starved-audio-fire-scale',(.96+fire*.16).toFixed(3));
-  const epicState=epic>.28;
+  /* Brillo de fondo suave y estable; el flash queda reservado para golpes detectados. */
+  const ambience=clamp((level-.10)/.72,0,1);
+  overlay.style.setProperty('--starved-audio-flash',clamp(flashStrength,0,.24).toFixed(3));
+  overlay.style.setProperty('--starved-audio-epic-glow',(ambience*.19).toFixed(3));
+  lab.style.setProperty('--starved-audio-fire-opacity',(.46+ambience*.23).toFixed(3));
+  lab.style.setProperty('--starved-audio-fire-scale',(.96+ambience*.065).toFixed(3));
+  const epicState=ambience>.55;
   if(epicState!==lastEpicState){lab.classList.toggle('is-epic',epicState);lastEpicState=epicState;}
   raf=requestAnimationFrame(tick);
  }
  async function start(){
-  if(raf||!active())return;
-  if(!await prepareAudioGraph())return;
-  if(!active()||raf)return;
-  lastFrame=0;
-  raf=requestAnimationFrame(tick);
+  if(raf||starting||!active())return;
+  starting=true;
+  try{
+   if(!await prepareAudioGraph())return;
+   if(!active()||raf)return;
+   lastFrame=0;startedAt=performance.now();kickArmed=true;
+   raf=requestAnimationFrame(tick);
+  }finally{starting=false;}
  }
  audio.addEventListener('playing',start);
  audio.addEventListener('pause',stop);
