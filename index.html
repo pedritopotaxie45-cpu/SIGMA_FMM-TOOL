@@ -5444,6 +5444,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
 
 <div id="starved-lab-interior" aria-hidden="true">
  <audio id="starved-ambient-audio" src="Inst.ogg" preload="auto" loop playsinline></audio>
+ <div class="starved-horror-overlay" aria-hidden="true"></div>
  <div class="starved-lab-head"><div><small>SIGMA FACILITY · SECTOR 07</small><h2>STARVED LAB</h2></div><button class="btn secondary" type="button" id="starved-lab-exit">✕ Salir</button></div>
  <div class="starved-lab-content">
   <section class="starved-character-dialogue" aria-label="Diálogos de Starved">
@@ -6850,5 +6851,109 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  if(document.body.dataset.theme==='storm')activateStorm();
 })();
 </script>
+
+<style id="starved-horror-atmosphere-pc">
+/* STARVED LAB — micro-sacudidas de cámara y destellos rojos contenidos */
+#starved-lab-interior .starved-horror-overlay{
+ position:absolute;inset:0;z-index:80;overflow:hidden;pointer-events:none;
+ isolation:isolate;contain:strict;
+}
+#starved-lab-interior .starved-horror-overlay:before,
+#starved-lab-interior .starved-horror-overlay:after{
+ content:"";position:absolute;inset:-1px;pointer-events:none;opacity:0;
+}
+#starved-lab-interior .starved-horror-overlay:before{
+ background:rgba(138,5,16,.22);
+ mix-blend-mode:screen;
+}
+#starved-lab-interior .starved-horror-overlay:after{
+ background:
+  radial-gradient(ellipse at 50% 48%,transparent 25%,rgba(112,0,9,.18) 100%),
+  linear-gradient(110deg,rgba(150,0,12,.09),transparent 35% 68%,rgba(150,0,12,.09));
+ mix-blend-mode:screen;
+}
+#starved-lab-interior.is-open .starved-horror-overlay:before{
+ animation:starvedRedFlashPrimary 13.4s linear infinite;
+}
+#starved-lab-interior.is-open .starved-horror-overlay:after{
+ animation:starvedRedFlashAmbient 17.8s linear -5.6s infinite;
+}
+@keyframes starvedRedFlashPrimary{
+ 0%,44%,45.5%,100%{opacity:0}
+ 44.15%{opacity:.04}
+ 44.35%{opacity:.14}
+ 44.65%{opacity:.035}
+ 44.95%{opacity:.105}
+ 45.15%{opacity:.015}
+}
+@keyframes starvedRedFlashAmbient{
+ 0%,30%,31.1%,100%{opacity:0}
+ 30.12%{opacity:.025}
+ 30.38%{opacity:.09}
+ 30.62%{opacity:.018}
+ 30.85%{opacity:.065}
+ 31.02%{opacity:0}
+}
+/* Dos pequeños impulsos de cámara por ciclo; el resto del tiempo queda estable. */
+#starved-lab-interior.is-open .starved-lab-content{
+ transform-origin:50% 50%;
+ animation:starvedZombieMicroShake 11.8s ease-in-out infinite;
+}
+@keyframes starvedZombieMicroShake{
+ 0%,63%,100%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+ 63.12%{transform:translate3d(-1px,.5px,0) rotate(-.035deg) scale(1.001)}
+ 63.28%{transform:translate3d(1.2px,-.7px,0) rotate(.045deg) scale(1.001)}
+ 63.45%{transform:translate3d(-.7px,.4px,0) rotate(-.025deg) scale(1)}
+ 63.62%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+ 87.1%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+ 87.22%{transform:translate3d(.8px,.4px,0) rotate(.03deg) scale(1.001)}
+ 87.38%{transform:translate3d(-1px,-.5px,0) rotate(-.035deg) scale(1)}
+ 87.56%{transform:translate3d(0,0,0) rotate(0) scale(1)}
+}
+/* Distribución dedicada a PC: escenario amplio y estaciones ordenadas. */
+@media(min-width:1000px){
+ body.layout-pc #starved-lab-interior{
+  padding:clamp(20px,2vw,34px);
+  gap:18px;
+ }
+ body.layout-pc #starved-lab-interior .starved-lab-head{
+  min-height:66px;padding:14px 22px;
+ }
+ body.layout-pc #starved-lab-interior .starved-lab-content{
+  grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);
+  gap:18px;align-items:stretch;overflow:hidden;
+ }
+ body.layout-pc #starved-lab-interior .starved-lab-room{
+  min-height:clamp(440px,66vh,760px);
+ }
+ body.layout-pc #starved-lab-interior .starved-lab-stations{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:minmax(128px,auto);
+  gap:12px;align-content:center;min-width:0;
+ }
+ body.layout-pc #starved-lab-interior .starved-lab-station{
+  min-width:0;min-height:128px;padding:16px;
+ }
+ body.layout-pc #starved-lab-interior .starved-lab-station strong{
+  font-size:clamp(10px,.85vw,13px);
+ }
+ body.layout-pc #starved-lab-interior .starved-lab-station span{
+  font-size:clamp(9px,.72vw,11px);
+ }
+}
+@media(max-width:700px){
+ #starved-lab-interior .starved-horror-overlay{position:absolute}
+ #starved-lab-interior.is-open .starved-lab-content{animation-duration:14s}
+}
+@media(prefers-reduced-motion:reduce){
+ #starved-lab-interior .starved-horror-overlay:before,
+ #starved-lab-interior .starved-horror-overlay:after,
+ #starved-lab-interior.is-open .starved-lab-content{
+  animation:none!important;
+ }
+ #starved-lab-interior .starved-horror-overlay:before,
+ #starved-lab-interior .starved-horror-overlay:after{display:none!important}
+}
+</style>
 
 </body></html>
