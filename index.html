@@ -8088,6 +8088,50 @@ body.starved-lab-mode #sonic-storm-weather{visibility:hidden!important;opacity:0
 }
 body.ldm-mode #sonic-storm-weather .sonic-storm-clouds{filter:blur(7px);animation:none}
 body.ldm-mode #sonic-storm-weather .rain-front{display:none}
+
+/* WATERFALL SOURCE FIX · cada caída nace de una grieta/repisa de roca, no del cielo. */
+body[data-theme="sonic"] #sonic-world .sonic-waterfall{
+ z-index:5!important;overflow:visible!important;clip-path:none!important;
+ border-radius:0 0 42% 42%!important;
+ background:linear-gradient(90deg,#164d70 0%,#318eb6 9%,#9be8f7 23%,#eaffff 35%,#64c9e8 52%,#c8f5ff 69%,#277ca7 88%,#12466d 100%)!important;
+ box-shadow:inset 3px 0 5px #e7ffffaa,inset -3px 0 5px #0a426c99,0 3px 8px #153d5a66!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall-lip{
+ left:-31%!important;top:-3px!important;width:162%!important;height:13px!important;
+ z-index:8!important;display:block!important;
+ clip-path:polygon(0 28%,12% 8%,25% 24%,39% 0,50% 19%,62% 5%,77% 24%,90% 2%,100% 27%,96% 100%,4% 100%)!important;
+ background:linear-gradient(180deg,#e6b77d 0%,#a86a3e 27%,#75462c 63%,#38251d 100%)!important;
+ border:0!important;box-shadow:0 3px 5px #1c130e99,inset 0 1px #ffe0a5aa,inset 0 -3px #271911aa!important;
+ filter:drop-shadow(0 2px 2px #160f0b99);
+}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall-lip:after{
+ content:"";position:absolute;left:28%;right:28%;top:5px;height:6px;border-radius:50% 50% 0 0;
+ background:linear-gradient(180deg,#152d37,#0d506d 70%,#1a7895);box-shadow:0 0 5px #081d2c99;
+}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall:before{
+ top:0!important;left:1px!important;right:1px!important;bottom:0!important;border-radius:0 0 45% 45%;
+ background:repeating-linear-gradient(180deg,transparent 0 7px,#ffffffd9 8px 10px,transparent 11px 19px),linear-gradient(90deg,transparent 0 12%,#f4ffff88 13% 16%,transparent 17% 72%,#eaffff77 73% 76%,transparent 77% 100%)!important;
+ animation:sonicCascadeFlow .9s linear infinite!important;opacity:.8!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-a{left:18.5%!important;top:24%!important}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-b{left:55%!important;top:20%!important}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-c{right:15%!important;top:23%!important}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
+ content:"";position:absolute;left:-65%;right:-65%;bottom:-15px;height:22px;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 35%,#ffffffef 0 9%,#d9fbffcc 23%,#6bd5f0a6 47%,transparent 74%);
+ filter:blur(1px);pointer-events:none;
+}
+@media(max-width:600px){
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-a{left:17%!important;top:34%!important}
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-b{left:49%!important;top:30%!important}
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-c{right:16%!important;top:32%!important}
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall-lip{height:10px!important;left:-28%!important;width:156%!important}
+}
+@media(max-width:380px){
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-a{top:35%!important}
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-b{top:31%!important}
+ body[data-theme="sonic"] #sonic-world .sonic-waterfall.fall-c{top:33%!important}
+}
 </style>
 
 
