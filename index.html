@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL</title>
+<title>SIGMA FMM TOOL · BETA 6.0</title>
 <style>
 .sigma-visit-counter{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:10px 14px;width:max-content;max-width:100%;border:1px solid #394365;border-radius:12px;background:linear-gradient(145deg,#171b30,#202744);color:#dfe4ff;font-size:12px;box-shadow:0 8px 24px #05071333}
 .sigma-visit-label{font-weight:800;letter-spacing:.06em;color:#bfc7ff}
@@ -3914,7 +3914,8 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 }
 </style>
 
-<link rel="stylesheet" href="sigma-control-center.css?v=5.9">\n<style id="sigma-feedback-styles">
+<link rel="stylesheet" href="sigma-control-center.css?v=6.0">
+<link rel="stylesheet" href="sigma-theme-studio.css?v=6.0">\n<style id="sigma-feedback-styles">
 .sigma-feedback-tool .sigma-feedback-form{display:grid;gap:13px}
 .sigma-feedback-tool textarea,.sigma-feedback-tool select{width:100%;background:#101528;border:1px solid #465071;color:var(--text);border-radius:10px;padding:12px;resize:vertical;min-height:46px}
 .sigma-feedback-tool textarea{min-height:112px;line-height:1.5}
@@ -4064,7 +4065,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 5.9"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 5.9 · SPRITESHEET EDITOR · ZOOM + BORRADOR 64 PX</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 6.0"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 6.0 · SIGMA THEME STUDIO · EDITOR VISUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4073,8 +4074,9 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 5.9</strong><small>Resumen de cambios y añadidos</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 6.0</strong><small>Resumen de cambios y añadidos</small></div></div>
    <ul>
+    <li><strong>SIGMA THEME STUDIO:</strong> nuevo editor visual con vista previa interactiva de Inicio, Editor FMP, SIGMA IA y Extractor. Incluye selección directa, capas, ajustes de color y opacidad, desplazamiento, carga de PNG/JPG/GIF/WEBP, borradores locales e importación/exportación .sigma-theme. Aplicación global o selectiva.</li>
     <li><strong>SIGMA FEEDBACK:</strong> tablero público y anónimo para publicar sugerencias y reportar bugs. Incluye filtros, conexión con Supabase y eliminación automática de publicaciones después de 48 horas.</li>
     <li><strong>Spritesheet Creator:</strong> nueva opción para eliminar cuadros duplicados y reducir el peso. Incluye advertencia de posibles bugs visuales porque FMM ya realiza esta optimización automáticamente.</li>
     <li><strong>Ajustes del editor de frames:</strong> borrador ampliado hasta 64 px, guía circular activable con vista previa al tocar y controles de zoom para editar con más precisión.</li><li><strong>Editor de frames:</strong> permite seleccionar cada cuadro, borrar píxeles, deshacer y restaurar el frame antes de exportar.</li>
@@ -4098,7 +4100,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 5.9 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 5.9 · SPRITESHEET EDITOR</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 6.0 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 6.0 · THEME STUDIO</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4232,12 +4234,93 @@ window.sigmaContinueBeta=function(){
   <article class="card dorado-menu-card hidden" id="dorado-secret-card"><div class="icon" style="background:linear-gradient(135deg,#fff1a8,#c58b20);color:#4a2d00">🌟</div><h3>Dorado Gamer</h3><p>Un rincón secreto para el caos dorado. Entrá y probá el aplastón.</p><button class="btn" type="button" onclick="openTool('dorado-gamer',this)">Entrar</button></article>
   <article class="card sigma-credits-menu-card"><div class="icon" style="background:linear-gradient(135deg,#8e7bff,#50d9ed)">🏆</div><h3>Créditos</h3><p>Conocé a quienes están detrás de SIGMA FMM TOOL y sus invitados especiales.</p><button class="btn" type="button" onclick="window.sigmaOpenCredits()">Ver créditos</button></article>
 
+  <article class="card sigma-theme-studio-card"><div class="icon" style="background:linear-gradient(135deg,#8e7bff,#50d9ed)">🎨</div><h3>SIGMA THEME STUDIO</h3><p>Creá temas personalizados con un editor visual, capas, recursos propios y vista previa interactiva.</p><button class="btn" type="button" onclick="openTool('theme-studio',this)">Crear tema</button></article>
   <article class="card"><div class="icon" style="background:linear-gradient(135deg,#155e75,#6d5dfc)">💬</div><h3>SIGMA FEEDBACK</h3><p>Compartí sugerencias y reportá errores. Las publicaciones son públicas y anónimas.</p><button class="btn" type="button" onclick="openTool('feedback',this)">Abrir sugerencias y bugs</button></article>
  </div>
  <div class="panel hidden" id="among-easter"><h3>Easter egg secreto</h3><p class="hint">¡Tocá el peluche para activar los dos sonidos y la animación de aplastamiento!</p><div class="plush-easter"><button class="plush-trigger" id="among-btn" onclick="amongReport()" aria-label="Activar easter egg"><img src="easter-plush.png" alt="Peluche rojo de Among Us con gorra y uniforme"></button><div class="plush-copy"><strong>PELUCHE REPORTADOR</strong><p class="hint">Incluye el sonido del peluche y el efecto de revelación de rol. Cada toque reproduce ambos efectos.</p><span id="among-status" class="small" aria-live="polite">Esperando que lo toques…</span></div></div></div>
  <div class="panel"><h3>Antes de empezar</h3><p class="hint">Usá copias de seguridad. La fusión de charts necesita archivos del mismo formato y una sincronización compatible. La mezcla de audio exporta un WAV estéreo.</p></div>
 </section>
 
+
+
+<section id="tool-theme-studio" class="tool sigma-theme-studio">
+ <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎨 SIGMA THEME STUDIO</h2><span class="pill sigma-theme-tool-badge">BETA 6.0 · EDITOR VISUAL</span></div>
+ <div class="panel sigma-theme-intro">
+  <div><div class="eyebrow">VISUAL THEME BUILDER</div><h3>Diseñá la apariencia de SIGMA</h3>
+   <p class="hint">Elegí una base existente o empezá desde cero. Seleccioná elementos directamente en la vista previa, arrastralos y ajustá sus propiedades. Todo permanece en un borrador aislado hasta que pulses Aplicar tema.</p>
+  </div>
+  <span class="pill">PROCESAMIENTO LOCAL</span>
+ </div>
+ <div class="panel">
+  <div class="row three sigma-theme-toolbar">
+   <div class="field"><label for="sigma-theme-mode">Modo de creación</label><select id="sigma-theme-mode"><option value="mix">🧩 Personalizar un tema existente</option><option value="blank">✨ Crear desde cero</option></select></div>
+   <div class="field"><label for="sigma-theme-base">Tema base</label><select id="sigma-theme-base">
+    <option value="sigma">SIGMA</option><option value="cyber">Cyber</option><option value="sunset">Sunset</option><option value="ice">Ice</option><option value="optijuegos">OptiJuegos</option><option value="mint">Mint</option><option value="lavender">Lavender</option><option value="graphite">Graphite</option><option value="sakura">Sakura</option><option value="ocean">Ocean</option><option value="sand">Sand</option><option value="matrix">Matrix</option><option value="nebula">Nebula X</option><option value="gta">GTA 6</option><option value="storm">Tormenta</option><option value="sonic">Sonic 1 &amp; 2</option><option value="aurora">Aurora</option><option value="volcanic">Volcánico</option><option value="cyberpunk">Cyberpunk</option><option value="galaxy">Galaxy</option><option value="inferno">Inferno</option><option value="toxic">Toxic</option><option value="dreamwave">Dreamwave</option><option value="roblox">Roblox</option>
+   </select></div>
+   <div class="field"><label for="sigma-theme-preview-page">Pantalla de vista previa</label><select id="sigma-theme-preview-page"><option value="home">Inicio / Menú principal</option><option value="fmp">Editor de niveles FMM</option><option value="ai">SIGMA IA</option><option value="extractor">Resource Extractor</option></select></div>
+  </div>
+  <p class="hint">En esta primera etapa, el modo personalizar usa un tema base y permite sumarle recursos y estilos propios. La mezcla independiente de componentes de varios presets se ampliará en una siguiente etapa. En modo selectivo se aplican las propiedades personalizadas solo en las áreas marcadas; las bases completas se aplican globalmente.</p>
+ </div>
+ <div class="panel">
+  <h3>Aplicación del tema</h3>
+  <div class="field" style="max-width:360px"><label for="sigma-theme-apply-mode">Al aplicar</label><select id="sigma-theme-apply-mode"><option value="global">🌐 Toda SIGMA (tema base + ajustes)</option><option value="selective">🎯 Solo las secciones seleccionadas</option></select></div>
+  <div class="sigma-theme-scopes">
+   <label class="sigma-theme-scope"><input id="sigma-theme-scope-home" type="checkbox" checked> Menú principal</label>
+   <label class="sigma-theme-scope"><input id="sigma-theme-scope-fmp" type="checkbox" checked> Editor FMP</label>
+   <label class="sigma-theme-scope"><input id="sigma-theme-scope-ai" type="checkbox" checked> SIGMA IA</label>
+   <label class="sigma-theme-scope"><input id="sigma-theme-scope-extractor" type="checkbox" checked> Extractor</label>
+   <label class="sigma-theme-scope"><input id="sigma-theme-scope-other" type="checkbox" checked> Otras herramientas</label>
+  </div>
+ </div>
+ <div class="sigma-theme-workbench">
+  <aside class="panel sigma-theme-side">
+   <h3>🗂️ Capas</h3><p class="hint">Seleccioná una capa aquí o tocá directamente un elemento de la vista previa.</p>
+   <div id="sigma-theme-layer-list" class="sigma-theme-layer-list" aria-label="Capas del tema"></div>
+   <label class="btn secondary sigma-theme-file-label" for="sigma-theme-add-image">＋ Añadir imagen o GIF</label>
+   <input id="sigma-theme-add-image" class="sigma-theme-hidden-input" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+   <p class="small">PNG, JPG, GIF o WEBP · máximo 5 MB por recurso.</p>
+   <div class="note sigma-theme-danger-note">Starved está protegido. Sus fondos, personajes, sonidos y recursos exclusivos no se importan ni se reutilizan en Theme Studio.</div>
+  </aside>
+  <div class="panel sigma-theme-preview-panel">
+   <div class="sigma-theme-preview-head"><strong>🖥️ Vista previa interactiva</strong><div class="sigma-theme-preview-actions">
+    <button class="btn secondary" id="sigma-theme-view-pc" type="button" aria-pressed="true">PC</button>
+    <button class="btn secondary" id="sigma-theme-view-mobile" type="button" aria-pressed="false">Móvil</button>
+    <button class="btn secondary" id="sigma-theme-preview-refresh" type="button">↻ Actualizar</button>
+   </div></div>
+   <div class="sigma-theme-viewport"><iframe id="sigma-theme-preview" title="Vista previa editable de SIGMA" loading="lazy"></iframe></div>
+   <p class="sigma-theme-preview-caption">Tocá un elemento para seleccionarlo. Arrastralo para moverlo. La selección con borde violeta indica qué estás editando. Los cambios todavía no afectan la página real.</p>
+  </div>
+  <aside class="panel sigma-theme-side sigma-theme-properties">
+   <h3>🎛️ Propiedades</h3>
+   <p class="hint">Elemento seleccionado</p>
+   <strong id="sigma-theme-selected-label">Portada / título</strong>
+   <div class="sigma-theme-props" style="margin-top:14px">
+    <div class="field"><label for="sigma-theme-color-bg">Color de fondo</label><input id="sigma-theme-color-bg" type="color" value="#171b30"></div>
+    <div class="field"><label for="sigma-theme-color-text">Color del texto</label><input id="sigma-theme-color-text" type="color" value="#f5f6ff"></div>
+    <div class="field"><label for="sigma-theme-opacity">Opacidad <span id="sigma-theme-opacity-label">100%</span></label><input id="sigma-theme-opacity" type="range" min="0" max="1" step="0.01" value="1"></div>
+    <div class="sigma-theme-number-row">
+     <div class="field"><label for="sigma-theme-x">Desplazamiento X</label><input id="sigma-theme-x" type="number" step="1" value="0"></div>
+     <div class="field"><label for="sigma-theme-y">Desplazamiento Y</label><input id="sigma-theme-y" type="number" step="1" value="0"></div>
+    </div>
+    <div class="field hidden" id="sigma-theme-width-wrap"><label for="sigma-theme-width">Ancho de la imagen (%)</label><input id="sigma-theme-width" type="number" min="5" max="90" step="1" value="28"></div>
+   </div>
+   <p class="small">Los desplazamientos se aplican al elemento seleccionado. Para volver atrás, usá el botón Restaurar borrador.</p>
+  </aside>
+ </div>
+ <div class="panel">
+  <div class="sigma-theme-audio-roadmap"><div class="icon">🎵</div><div><strong>Audio y música · siguiente fase</strong><p class="hint" style="margin:3px 0 0">El sistema visual ya está en esta primera etapa. Los canales de música, ambiente y efectos de activación se incorporarán en la siguiente fase del constructor.</p></div></div>
+  <div class="divider"></div>
+  <div class="sigma-theme-bottom-actions">
+   <button class="btn secondary" id="sigma-theme-save-draft" type="button">💾 Guardar borrador</button>
+   <button class="btn secondary" id="sigma-theme-export" type="button">📦 Exportar .sigma-theme</button>
+   <button class="btn secondary" id="sigma-theme-import-button" type="button">📂 Importar tema</button>
+   <input id="sigma-theme-import-file" class="sigma-theme-hidden-input" type="file" accept=".sigma-theme,.json,application/json">
+   <button class="btn" id="sigma-theme-apply" type="button">✓ Aplicar tema a SIGMA</button>
+   <button class="btn outline" id="sigma-theme-reset" type="button">Restaurar</button>
+  </div>
+  <div id="sigma-theme-status" class="status sigma-theme-status" role="status" aria-live="polite">Preparando el editor visual…</div>
+ </div>
+</section>
 
 <section id="tool-feedback" class="tool sigma-feedback-tool">
  <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>💬 SIGMA FEEDBACK</h2></div>
@@ -4584,7 +4667,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 5.9</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 6.0</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -4654,7 +4737,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · Beta 5.9 · SPRITESHEET FRAME EDITOR · Créditos: Sigma_boy y ChatGPT · Procesamiento local
+ SIGMA FMM TOOL · Beta 6.0 · SIGMA THEME STUDIO · Créditos: Sigma_boy y ChatGPT · Procesamiento local
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -8879,7 +8962,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
 })();
 </script>
 
-<script src="sigma-control-center.js?v=5.9" defer></script>\n<script id="sigma-feedback-client">
+<script src="sigma-control-center.js?v=6.0" defer></script>\n<script id="sigma-feedback-client">
 (function(){
  const PROJECT_URL='https://rpwssabspfhjwtqapkmi.supabase.co';
  const PUBLISHABLE_KEY='sb_publishable__sugs7itk1axWyL_GJ36rg_za-03H3E';
@@ -8934,4 +9017,5 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  load();
 })();
 </script>
+<script src="sigma-theme-studio.js?v=6.0" defer></script>
 </body></html>
