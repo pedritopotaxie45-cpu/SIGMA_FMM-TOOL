@@ -8296,8 +8296,8 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   if(e==='json'&&text){try{const j=JSON.parse(text);if(j&&((Array.isArray(j.notes))||(j.song&&typeof j.song==='object')||(Array.isArray(j.events))||(Array.isArray(j.song?.notes))))return 'charts';}catch(_){}}
   if(/(^|\/)(characters?|chars?|playables?)(\/|$)|(^|[_\- ])(bf|boyfriend|gf|girlfriend|dad|opponent)([_\-. ]|$)/i.test(path))return 'characters';
   if(/(^|\/)(stages?|backgrounds?|weeks?)(\/|$)|stage|background|\bbg[_\-]/.test(p))return 'stages';
-  if(/(^|\/)(music|audio|songs?)(\/|$)|(^|[_\-. ])(inst|voices?|voice-player|voice-enemy)([_\-. ]|$)/.test(p)||['ogg','mp3','wav','m4a','flac'].includes(e))return 'music';
   if(['wav','ogg','mp3','m4a'].includes(e)&&/(sound|sfx|effect)/.test(p))return 'sounds';
+  if(/(^|\/)(music|audio|songs?)(\/|$)|(^|[_\-. ])(inst|voices?|voice-player|voice-enemy)([_\-. ]|$)/.test(p)||['ogg','mp3','wav','m4a','flac'].includes(e))return 'music';
   if(['xml','json','txt','atlas'].includes(e)&&/(sprite|sheet|atlas|character|anim)/.test(p))return 'sprites';
   if(['png','jpg','jpeg','webp','gif','bmp'].includes(e))return 'images';
   if(['wav','ogg','mp3','m4a'].includes(e)&&/(sound|sfx|effect)/.test(p))return 'sounds';
