@@ -5474,7 +5474,7 @@ function voiceChartAnalyzeBuffer(buffer,difficulty,makeSustains){
  const frame=Math.max(256,Math.round(rate*.008)),total=Math.ceil(buffer.length/frame);
  const arrays=Array.from({length:channels},(_,c)=>buffer.getChannelData(c));
  const rms=new Array(total),brightness=new Array(total);
- let lowpass=0,previous=0;
+ let lowpass=0;
  for(let i=0;i<total;i++){
   const from=i*frame,to=Math.min(buffer.length,from+frame);
   let energy=0,highEnergy=0,count=0;
@@ -5486,8 +5486,8 @@ function voiceChartAnalyzeBuffer(buffer,difficulty,makeSustains){
    energy+=sample*sample;highEnergy+=high*high;count++;
   }
   rms[i]=Math.sqrt(energy/Math.max(1,count));
-  brightness[i]=highEnergy/Math.max(1e-10,energy);
-  previous=rms[i];
+  brightness[i]=highEnergy/Math.max(1e-10,highEnergy+energy);
+
  }
  const smooth=rms.map((v,i)=>(v*.5+(rms[Math.max(0,i-1)]||v)*.25+(rms[Math.min(total-1,i+1)]||v)*.25));
  const flux=new Array(total).fill(0);
@@ -5497,7 +5497,7 @@ function voiceChartAnalyzeBuffer(buffer,difficulty,makeSustains){
   base/=5;bandBase/=5;
   const rise=Math.max(0,smooth[i]-base);
   const bandRise=Math.max(0,brightness[i]-bandBase);
-  flux[i]=rise+bandRise*Math.sqrt(Math.max(0,smooth[i]))*.22;
+  flux[i]=rise*(1+Math.min(.5,bandRise));
  }
  const percentile=(values,p)=>{if(!values.length)return 0;const a=values.slice().sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.floor((a.length-1)*p))]||0};
  const positive=flux.filter(v=>v>0),levels=smooth.filter(v=>v>0);
