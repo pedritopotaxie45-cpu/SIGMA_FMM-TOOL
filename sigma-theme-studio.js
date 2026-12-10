@@ -200,7 +200,7 @@
   nodes.forEach(node=>{
    if(key.startsWith('asset-'))return;
    node.classList.add('sigma-theme-editable');
-   if(rule.background)node.style.backgroundColor=validColor(rule.background,'');
+   if(rule.background)node.style.background=validColor(rule.background,'');
    if(rule.color)node.style.color=validColor(rule.color,'');
    if(rule.opacity!==undefined)node.style.opacity=String(clamp(rule.opacity,0,1));
    if(rule.x!==undefined||rule.y!==undefined)node.style.translate=(Number(rule.x)||0)+'px '+(Number(rule.y)||0)+'px';
@@ -233,12 +233,12 @@
  function showPropertyControls(){
   selectedLabel.textContent=keyLabel(selectedKey);
   const computed=readComputed(selectedKey);
-  const rule=state.rules[selectedKey]||{};
+  const asset=state.assets.find(x=>x.id===selectedKey);
+  const rule=state.rules[selectedKey]||asset||{};
   colorBg.value=validColor(rule.background,computed.background);
   colorText.value=validColor(rule.color,computed.color);
   opacity.value=String(clamp(rule.opacity===undefined?computed.opacity:rule.opacity,0,1));
   xInput.value=String(Number(rule.x)||0);yInput.value=String(Number(rule.y)||0);
-  const asset=state.assets.find(x=>x.id===selectedKey);
   widthWrap.classList.toggle('hidden',!asset);
   if(asset)widthInput.value=String(clamp(asset.width,5,90));
   $('sigma-theme-opacity-label').textContent=Math.round(Number(opacity.value)*100)+'%';
@@ -374,7 +374,7 @@
  }
  function cssForRule(rule){
   const css=[];
-  if(rule.background)css.push('background-color:'+validColor(rule.background,'#171b30')+'!important');
+  if(rule.background)css.push('background:'+validColor(rule.background,'#171b30')+'!important');
   if(rule.color)css.push('color:'+validColor(rule.color,'#f5f6ff')+'!important');
   if(rule.opacity!==undefined)css.push('opacity:'+clamp(rule.opacity,0,1)+'!important');
   if(rule.x!==undefined||rule.y!==undefined)css.push('translate:'+(Number(rule.x)||0)+'px '+(Number(rule.y)||0)+'px!important');
