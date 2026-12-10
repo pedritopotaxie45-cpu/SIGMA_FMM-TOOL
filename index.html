@@ -7387,8 +7387,9 @@ body[data-theme="sonic"] #sonic-world .sonic-rock-seam{
 /* Cascadas: su caja ahora usa toda la altura del escenario, no la altura reducida de la montaña.
    Así empiezan en la ladera y terminan exactamente en la superficie del agua. */
 body[data-theme="sonic"] #sonic-world .sonic-waterfall{
- position:absolute!important;z-index:4!important;
+ display:block!important;position:absolute!important;z-index:4!important;
  top:40%!important;bottom:calc(100% - var(--sigma-sonic-waterline,55%))!important;
+ width:var(--sigma-sonic-fall-width,24px)!important;
  height:auto!important;max-height:none!important;
  border:0!important;border-radius:0!important;overflow:hidden!important;
  clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)!important;
@@ -7521,7 +7522,7 @@ body[data-theme="sonic"] #sonic-world .sonic-ground-soil:after{
 }
 body[data-theme="sonic"] #sonic-world .sonic-grass-surface{
  position:absolute!important;z-index:6!important;left:-3%!important;right:-3%!important;
- bottom:25%!important;height:17%!important;
+ bottom:22%!important;height:15%!important;
  clip-path:polygon(0 37%,5% 37%,5% 20%,10% 20%,10% 34%,15% 34%,15% 14%,20% 14%,20% 31%,26% 31%,26% 12%,31% 12%,31% 30%,38% 30%,38% 8%,43% 8%,43% 29%,50% 29%,50% 12%,56% 12%,56% 32%,63% 32%,63% 10%,69% 10%,69% 30%,76% 30%,76% 13%,82% 13%,82% 33%,89% 33%,89% 15%,95% 15%,95% 34%,100% 34%,100% 100%,0 100%)!important;
  background:
   radial-gradient(ellipse at 13% 12%,#eaffad88 0 4%,transparent 35%),
@@ -7608,7 +7609,7 @@ body[data-theme="sonic"] #sonic-world .sonic-character{z-index:10!important}
  body[data-theme="sonic"] #sonic-world .sonic-waterfall-mist.mist-b{left:39%!important}
  body[data-theme="sonic"] #sonic-world .sonic-waterfall-mist.mist-c{left:71%!important;display:block!important}
  body[data-theme="sonic"] #sonic-world .sonic-ground-soil{height:30%!important}
- body[data-theme="sonic"] #sonic-world .sonic-grass-surface{bottom:24%!important;height:17%!important}
+ body[data-theme="sonic"] #sonic-world .sonic-grass-surface{bottom:22%!important;height:15%!important}
  body[data-theme="sonic"] #sonic-world .sonic-grass-blades{bottom:33%!important;height:8%!important}
  body[data-theme="sonic"] #sonic-world .sonic-stone{width:18px;height:8px}
  body[data-theme="sonic"] #sonic-world .sonic-stone.stone-b{display:none}
