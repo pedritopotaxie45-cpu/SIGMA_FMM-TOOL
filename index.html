@@ -6543,13 +6543,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    }
    atlas.close();atlas=null;
    const groups=[...byName.entries()].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true,sensitivity:'base'}));
-   const usedNames=new Set();let completed=0,previewDone=false,groupIndex=0;
+   const usedNames=new Set();let completed=0,previewDone=false,groupIndex=0,totalDuplicateFrames=0;
    for(const [name,frames] of groups){
     frames.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));
     let duplicateCount=0;
     if($('starved-sheet-remove-duplicates')?.checked){
      const result=removeExactDuplicateFrames(frames);
-     frames.splice(0,frames.length,...result.frames);duplicateCount=result.removed;
+     frames.splice(0,frames.length,...result.frames);duplicateCount=result.removed;totalDuplicateFrames+=result.removed;
     }
     if(!frames.length)continue;
     /* Todas las celdas de una animación comparten tamaño y línea de apoyo. Esto evita que el personaje se desplace al cambiar de frame. */
@@ -6579,7 +6579,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    frameCanvases.forEach(c=>{c.width=1;c.height=1;});frameCanvases=[];
    progress(100,'Imágenes listas');
    const duplicateMode=$('starved-sheet-remove-duplicates')?.checked;
-   say('¡Listo! Se crearon '+outputFiles.length+' PNG independientes, uno por animación.'+(duplicateMode?' Se eliminaron solo los cuadros idénticos detectados.':'')+' No se exporta XML ni JSON.','good');
+   say('¡Listo! Se crearon '+outputFiles.length+' PNG independientes, uno por animación.'+(duplicateMode?' Se eliminaron '+totalDuplicateFrames+' cuadros idénticos.':'')+' No se exporta XML ni JSON.','good');
    downloadBtn.disabled=false;
   }catch(err){if(atlas)atlas.close();frameCanvases.forEach(c=>{c.width=1;c.height=1;});outputFiles=[];say('No se pudo separar las animaciones: '+err.message,'warn');progress(0,'Error');}
   finally{buildBtn.disabled=false;}
