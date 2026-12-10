@@ -3993,7 +3993,30 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
  <div class="sonic-flowers" aria-hidden="true"><i class="flower f1"></i><i class="flower f2"></i><i class="flower f3"></i><i class="flower f4"></i><i class="flower f5"></i><i class="flower f6"></i><i class="flower f7"></i><i class="flower f8"></i><i class="flower f9"></i><i class="flower f10"></i><i class="flower f11"></i><i class="flower f12"></i></div>
  <img class="sonic-character sonic-main" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-sonic.webp" alt="">
  <img class="sonic-character sonic-tails" src="https://asia.sega.com/SonicTheHedgehog/assets/images/common/img-chara-tails.webp" alt="">
-</div><div id="gta6-atmosphere" aria-hidden="true">
+</div>
+<div id="sonic-storm-weather" aria-hidden="true">
+ <div class="sonic-storm-clouds"></div>
+ <div class="sonic-storm-darken"></div>
+ <div class="sonic-storm-rain rain-far"></div>
+ <div class="sonic-storm-rain rain-mid"></div>
+ <div class="sonic-storm-rain rain-front"></div>
+ <div class="sonic-storm-flash"></div>
+ <div class="sonic-storm-bolt bolt-a">
+  <svg viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+   <path class="bolt-glow" d="M62 0 39 94 57 88 25 213 42 126 22 133 52 0Z"/>
+   <path class="bolt-core" d="M60 0 43 92 51 89 32 194 45 121 29 128 55 0Z"/>
+   <path class="bolt-branch" d="m42 102-18 37-16 9m31-5 20 21 13 24"/>
+  </svg>
+ </div>
+ <div class="sonic-storm-bolt bolt-b">
+  <svg viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+   <path class="bolt-glow" d="m57 0 19 80-17-5 27 109-18-71 15 7L64 0Z"/>
+   <path class="bolt-core" d="m58 0 13 78-7-3 15 91-14-57 11 5-15-114Z"/>
+   <path class="bolt-branch" d="m68 91 16 30 12 9m-27-2-20 20-9 18"/>
+  </svg>
+ </div>
+</div>
+<div id="gta6-atmosphere" aria-hidden="true">
  <div class="gta-cloud-bank gta-cloud-back"></div><div class="gta-cloud-bank gta-cloud-front"></div>
  <div class="gta-city-haze"></div><div class="gta-skyline gta-skyline-back"></div><div class="gta-skyline gta-skyline-front"></div>
  <div class="gta-neon-sign gta-neon-left"></div><div class="gta-neon-sign gta-neon-right"></div>
@@ -6863,8 +6886,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   }
   fadeFrame=requestAnimationFrame(step);
  }
+ function shouldPlayStormAudio(){
+  const body=document.body;
+  return enabled&&(body.dataset.theme==='storm'||(body.dataset.theme==='sonic'&&body.classList.contains('sonic-storm-active')));
+ }
  async function activateStorm(){
-  if(!enabled||document.body.dataset.theme!=='storm'){fadeTo(0,()=>{if(document.body.dataset.theme!=='storm'||!enabled)audio.pause()});return}
+  if(!shouldPlayStormAudio()){fadeTo(0,()=>{if(!shouldPlayStormAudio())audio.pause()});return}
   try{await audio.play();fadeTo(1)}catch(e){toggle.dataset.state='blocked'}
  }
  toggle.addEventListener('click',()=>{
@@ -6878,13 +6905,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  window.sigmaMusicOnThemeChange=function(theme){
   if(typeof previousThemeHandler==='function')previousThemeHandler(theme);
   if(theme==='storm')activateStorm();
-  else fadeTo(0,()=>audio.pause());
+  else fadeTo(0,()=>{if(!shouldPlayStormAudio())audio.pause()});
+ };
+ window.sigmaSetStormAudioActive=function(active){
+  /* No silenciar el tema Tormenta cuando Sonic termina o se cambia de tema. */
+  if(document.body.dataset.theme==='storm'){if(enabled)activateStorm();return}
+  if(active&&shouldPlayStormAudio()){activateStorm();return}
+  fadeTo(0,()=>{if(!shouldPlayStormAudio())audio.pause()});
  };
  document.addEventListener('pointerdown',()=>{
-  if(enabled&&document.body.dataset.theme==='storm'&&audio.paused)activateStorm();
+  if(enabled&&shouldPlayStormAudio()&&audio.paused)activateStorm();
  },{passive:true});
  document.addEventListener('keydown',()=>{
-  if(enabled&&document.body.dataset.theme==='storm'&&audio.paused)activateStorm();
+  if(enabled&&shouldPlayStormAudio()&&audio.paused)activateStorm();
  });
  audio.addEventListener('error',()=>{toggle.title='No se pudo cargar el audio externo. Revisá tu conexión.'});
  paint();
@@ -7776,5 +7809,383 @@ body[data-theme="sonic"] #sonic-world .sonic-character{z-index:10!important}
  body[data-theme="sonic"] #sonic-world .sonic-waterfall:before{animation:none!important}
 }
 </style>
+
+
+<style id="sigma-sonic-overhaul-v3">
+/* GREEN HILL REMASTER · volumen, profundidad, agua, vegetación y acabado atmosférico. */
+body[data-theme="sonic"] #sonic-world{
+ --sigma-sonic-waterline:58%;
+ background:
+  radial-gradient(ellipse at 79% 12%,#fff7c944 0 3%,transparent 14%),
+  linear-gradient(180deg,#067dc8 0%,#149cdb 26%,#49bde8 53%,#9ae3f4 75%,#b5eaf2 100%)!important;
+}
+body[data-theme="sonic"] #sonic-world:after{
+ background:
+  radial-gradient(ellipse at 79% 13%,#fffbdc 0 3.2%,#fff0a577 4.4%,transparent 15%),
+  radial-gradient(ellipse at 18% 25%,#ffffff2b 0 4%,transparent 24%),
+  linear-gradient(180deg,#dffaff12 0%,transparent 44%,#07518a24 100%)!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-cloud{
+ filter:drop-shadow(0 8px 8px #155d8b38)!important;
+ opacity:.96!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-cloud:before,
+body[data-theme="sonic"] #sonic-world .sonic-cloud:after{
+ box-shadow:inset -7px -5px 10px #83c5e522,0 2px 0 #ffffff99!important;
+}
+/* Rocas con planos cálidos, sombras profundas y vetas menos repetitivas. */
+body[data-theme="sonic"] #sonic-world .sonic-mountain{
+ background:
+  radial-gradient(ellipse at 28% 24%,#f0b36d44 0 9%,transparent 35%),
+  linear-gradient(112deg,#4b2b20 0%,#87502e 16%,#bd7540 34%,#a96034 51%,#754128 72%,#36241f 100%)!important;
+ border-top:1px solid #f7c17b66!important;
+ filter:drop-shadow(0 13px 12px #102b3b88) drop-shadow(0 2px 1px #47271966)!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-mountain:before{
+ background:
+  repeating-linear-gradient(163deg,transparent 0 13px,#27170f38 14px 16px,transparent 17px 30px),
+  repeating-linear-gradient(92deg,transparent 0 28px,#ffd18a25 29px 31px,transparent 32px 49px),
+  linear-gradient(118deg,#e3a362 0%,#bd743e 20%,#8d4e2d 43%,#593421 66%,#34231e 83%,#86512f 100%)!important;
+ opacity:.98!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-mountain:after{
+ background:
+  linear-gradient(116deg,transparent 0 11%,#ffd08b66 11.6% 12.8%,transparent 13.5% 29%,#f1b16a55 30% 31.2%,transparent 32% 62%,#e59b4e55 63% 64.5%,transparent 65% 100%),
+  linear-gradient(90deg,#ffd18a44,transparent 30%,transparent 69%,#160f0d55)!important;
+ opacity:.98!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-rock-fragment{
+ background:linear-gradient(145deg,#f0b875 0%,#c77a43 35%,#744029 76%,#3d271e 100%)!important;
+ border-top:1px solid #ffe0a5cc!important;
+ border-left:1px solid #f4b66e99!important;
+ box-shadow:inset -5px -4px 0 #321d1766,0 3px 4px #25160f55!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-rock-seam{
+ height:3px!important;
+ background:linear-gradient(90deg,transparent,#28160fb3,#f5bd7a99,#44271b88,transparent)!important;
+}
+/* Cascadas: bandas de agua claras y profundas, reflejos y espuma en movimiento. */
+body[data-theme="sonic"] #sonic-world .sonic-waterfall{
+ background:
+  repeating-linear-gradient(180deg,transparent 0 7px,#ffffffc7 8px 10px,transparent 11px 19px),
+  repeating-linear-gradient(180deg,transparent 0 23px,#2b95c766 24px 27px,transparent 28px 39px),
+  linear-gradient(90deg,#145b91 0%,#3aa7d3 11%,#b9f3ff 25%,#65cbe9 39%,#f4ffff 53%,#80d9f2 70%,#267aa9 88%,#124c80 100%)!important;
+ box-shadow:inset 4px 0 5px #e2fbffb3,inset -4px 0 7px #0d426e88,0 0 14px #8de9ff66!important;
+ filter:drop-shadow(0 2px 5px #0e3a5f66);
+}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall:before{
+ background:
+  repeating-linear-gradient(180deg,transparent 0 8px,#ffffffed 9px 11px,transparent 12px 21px),
+  repeating-linear-gradient(180deg,transparent 0 26px,#56c9eb99 27px 30px,transparent 31px 44px),
+  linear-gradient(90deg,transparent 0 18%,#f2ffff77 19% 21%,transparent 22% 61%,#ffffff55 62% 64%,transparent 65% 100%)!important;
+ animation:sonicCascadeFlow .82s linear infinite!important;
+ opacity:.78!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-waterfall-lip{
+ height:9px!important;
+ background:linear-gradient(180deg,#f0bf79 0%,#b46b3c 30%,#68402c 78%,#34251e 100%)!important;
+ border-top:1px solid #ffe2a7!important;
+ border-bottom:2px solid #271913cc!important;
+ box-shadow:0 3px 7px #150e0b99,inset 0 1px #fff1c566!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-water-glint{
+ width:3px!important;
+ background:linear-gradient(180deg,transparent,#ffffff 17%,#bff4ff 49%,#f8ffff 68%,transparent)!important;
+ filter:drop-shadow(0 0 3px #d8faff)!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-water-ribbon{
+ width:4px!important;
+ background:linear-gradient(180deg,#eaffff66,#ffffffed 20%,#70dff8cc 65%,transparent)!important;
+}
+/* Agua con profundidad, reflejos horizontales y pequeñas ondulaciones. */
+body[data-theme="sonic"] #sonic-world .sonic-water-plane{
+ background:
+  repeating-linear-gradient(176deg,transparent 0 10px,#e6fbff7d 11px 13px,transparent 14px 24px),
+  repeating-linear-gradient(3deg,transparent 0 17px,#0b70ad77 18px 20px,transparent 21px 33px),
+  radial-gradient(ellipse at 52% 0%,#baf5ff9c 0%,transparent 52%),
+  linear-gradient(180deg,#61cde9 0%,#258fc9 38%,#1067a6 74%,#08467f 100%)!important;
+ box-shadow:inset 0 6px 0 #e4ffffd1,inset 0 14px 23px #c9f8ff30,inset 0 -12px 20px #043e7c88!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-water-plane:before{
+ inset:-24% -30%!important;
+ background:
+  repeating-linear-gradient(90deg,transparent 0 26px,#f0ffff66 27px 29px,transparent 30px 55px),
+  repeating-linear-gradient(0deg,transparent 0 13px,#b8f4ff3b 14px 16px,transparent 17px 31px)!important;
+ animation:sonicPixelWater 5.8s linear infinite!important;
+ opacity:.7!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-water-plane:after{
+ height:7px!important;
+ background:
+  repeating-linear-gradient(90deg,#ffffff 0 13px,transparent 13px 27px,#c4f7ff 27px 39px,transparent 39px 55px),
+  linear-gradient(180deg,#eaffff,#78d9f3)!important;
+ box-shadow:0 3px 7px #d6fbff77!important;
+ animation:sonicWaterEdgeShimmer 3.2s ease-in-out infinite alternate;
+}
+@keyframes sonicWaterEdgeShimmer{from{opacity:.62;filter:brightness(.92)}to{opacity:1;filter:brightness(1.18)}}
+/* Espuma más suave y extendida, pegada a la base de cada caída. */
+body[data-theme="sonic"] #sonic-world .sonic-waterfall-mist{
+ filter:blur(.15px) drop-shadow(0 3px 6px #d5faff55)!important;
+}
+body[data-theme="sonic"] #sonic-world .mist-plume{
+ opacity:.94!important;
+ filter:blur(8px)!important;
+}
+body[data-theme="sonic"] #sonic-world .mist-pool{
+ opacity:.9!important;
+ filter:blur(4px)!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-fall-impacts>span i{
+ box-shadow:0 0 8px #ecffff,0 0 16px #74dffc!important;
+}
+/* Tierra estratificada, con rocas y reflejos de sol; césped con más volumen. */
+body[data-theme="sonic"] #sonic-world .sonic-ground-soil{
+ background:
+  radial-gradient(ellipse at 9% 38%,#e3a05a33 0 2%,transparent 9%),
+  radial-gradient(ellipse at 33% 68%,#2d1b1744 0 3%,transparent 13%),
+  radial-gradient(ellipse at 63% 48%,#e7a15b22 0 2%,transparent 10%),
+  radial-gradient(ellipse at 88% 72%,#29191455 0 4%,transparent 14%),
+  repeating-linear-gradient(0deg,transparent 0 13px,#321b1244 14px 16px,transparent 17px 27px),
+  linear-gradient(180deg,#ad6737 0%,#99552e 18%,#824727 43%,#603820 73%,#3b281f 100%)!important;
+ box-shadow:inset 0 8px 0 #f2b56a33,inset 0 18px 28px #2d190e22!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-ground-soil:after{
+ background:
+  repeating-linear-gradient(90deg,transparent 0 37px,#63351b44 38px 40px,transparent 41px 69px),
+  repeating-linear-gradient(0deg,transparent 0 29px,#f1b16b22 30px 32px,transparent 33px 48px)!important;
+ opacity:.82!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-grass-surface{
+ background:
+  radial-gradient(ellipse at 15% 8%,#f2ffbdcc 0 3%,transparent 32%),
+  radial-gradient(ellipse at 77% 12%,#e9ffac99 0 4%,transparent 37%),
+  repeating-linear-gradient(118deg,transparent 0 18px,#e5ff9b55 19px 21px,transparent 22px 34px),
+  linear-gradient(180deg,#e0ff81 0%,#b4f15a 20%,#66ce39 55%,#218b2e 100%)!important;
+ box-shadow:0 -7px 0 #efffb2,0 -15px 23px #b7ff6477,inset 0 5px 8px #f8ffcf55!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-grass-surface:before{
+ height:12px!important;
+ background:repeating-linear-gradient(105deg,transparent 0 10px,#f5ffd2c4 11px 13px,transparent 14px 24px)!important;
+ opacity:.72!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-grass-blades{
+ animation:sonicGrassSway 4.8s ease-in-out infinite alternate!important;
+ transform-origin:50% 100%!important;
+ filter:drop-shadow(0 2px 2px #17491c66)!important;
+}
+@keyframes sonicGrassSway{from{transform:skewX(-1.1deg)}to{transform:skewX(1.6deg)}}
+body[data-theme="sonic"] #sonic-world .sonic-stone{
+ background:linear-gradient(150deg,#d1a176 0%,#9a704d 32%,#5b4334 73%,#35291f 100%)!important;
+ box-shadow:inset -5px -4px 0 #30251e66,0 4px 5px #1d321c77,0 0 0 1px #f0c39444!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-grass-tuft i{
+ filter:drop-shadow(0 1px 1px #174b1f88)!important;
+}
+body[data-theme="sonic"] #sonic-world .sonic-flowers .flower{
+ filter:drop-shadow(0 2px 2px #174b2d66)!important;
+}
+/* TORmenta aleatoria: lluvia de tres profundidades encima de la interfaz, sin bloquear botones. */
+#sonic-storm-weather{
+ position:fixed;inset:0;z-index:8;display:block;overflow:hidden;
+ visibility:hidden;opacity:0;pointer-events:none;isolation:isolate;contain:strict;
+ transition:opacity 1.4s ease,visibility 0s linear 1.4s;
+}
+body[data-theme="sonic"].sonic-storm-active #sonic-storm-weather{
+ visibility:visible;opacity:1;transition:opacity 1.4s ease,visibility 0s linear 0s;
+}
+body.starved-lab-mode #sonic-storm-weather{visibility:hidden!important;opacity:0!important}
+#sonic-storm-weather .sonic-storm-clouds{
+ position:absolute;left:-15%;right:-15%;top:-18%;height:77%;z-index:1;
+ background:
+  radial-gradient(ellipse at 9% 41%,#172638 0 13%,transparent 34%),
+  radial-gradient(ellipse at 27% 30%,#243448 0 15%,transparent 38%),
+  radial-gradient(ellipse at 51% 34%,#111f31 0 17%,transparent 42%),
+  radial-gradient(ellipse at 75% 28%,#26384a 0 16%,transparent 41%),
+  radial-gradient(ellipse at 94% 45%,#142438 0 15%,transparent 37%),
+  linear-gradient(180deg,#0a1628 0%,#172a3b99 58%,transparent 100%);
+ filter:blur(13px);opacity:.96;
+ animation:sonicStormCloudDrift 31s ease-in-out infinite alternate;
+}
+@keyframes sonicStormCloudDrift{from{transform:translate3d(-1.5%,0,0) scale(1.02)}to{transform:translate3d(2.5%,2%,0) scale(1.08)}}
+#sonic-storm-weather .sonic-storm-darken{
+ position:absolute;inset:0;z-index:2;
+ background:
+  linear-gradient(180deg,#061426b8 0%,#0b20377d 42%,#11273a55 67%,#0613238c 100%),
+  radial-gradient(ellipse at 50% 28%,transparent 8%,#020a1680 100%);
+ opacity:.9;mix-blend-mode:multiply;
+}
+#sonic-storm-weather .sonic-storm-rain{
+ position:absolute;inset:-26% -22%;z-index:3;pointer-events:none;
+ background-repeat:repeat;will-change:background-position;mix-blend-mode:screen;
+ transform:translateZ(0);
+}
+#sonic-storm-weather .rain-far{
+ opacity:.34;filter:blur(.2px);
+ background-image:
+  linear-gradient(105deg,transparent 0 47%,#cdeaffad 48% 49%,transparent 50% 100%),
+  radial-gradient(ellipse 1px 5px at 16px 20px,#f0f8ffb8 0 65%,transparent 100%);
+ background-size:74px 91px,91px 113px;
+ animation:sonicRainFar .8s linear infinite;
+}
+#sonic-storm-weather .rain-mid{
+ opacity:.48;
+ background-image:
+  linear-gradient(105deg,transparent 0 46%,#e0f3ffdb 47% 49%,transparent 50% 100%),
+  linear-gradient(105deg,transparent 0 69%,#86c9efaa 70% 71%,transparent 72% 100%);
+ background-size:49px 73px,67px 89px;
+ animation:sonicRainMid .49s linear infinite;
+}
+#sonic-storm-weather .rain-front{
+ opacity:.38;filter:blur(.35px);
+ background-image:
+  linear-gradient(105deg,transparent 0 46%,#f5fbffe8 47% 49%,transparent 50% 100%),
+  radial-gradient(ellipse 1.4px 8px at 23px 37px,#e8f7ffda 0 68%,transparent 100%);
+ background-size:34px 61px,58px 77px;
+ animation:sonicRainFront .34s linear infinite;
+}
+@keyframes sonicRainFar{from{background-position:0 0,21px -50px}to{background-position:0 91px,21px 63px}}
+@keyframes sonicRainMid{from{background-position:0 0,24px -44px}to{background-position:0 146px,24px 134px}}
+@keyframes sonicRainFront{from{background-position:0 0,16px -38px}to{background-position:0 183px,16px 116px}}
+#sonic-storm-weather.sonic-weather-gust .rain-mid{opacity:.68}
+#sonic-storm-weather.sonic-weather-gust .rain-front{opacity:.56}
+#sonic-storm-weather .sonic-storm-flash{
+ position:absolute;inset:0;z-index:5;opacity:0;pointer-events:none;
+ background:radial-gradient(ellipse at 52% 25%,#f3f8ff 0%,#d9edff88 25%,#e6f4ff22 52%,transparent 78%);
+ mix-blend-mode:screen;
+}
+#sonic-storm-weather .sonic-storm-bolt{
+ position:absolute;z-index:6;top:-3%;width:clamp(54px,7vw,96px);height:66%;
+ opacity:0;pointer-events:none;
+ filter:drop-shadow(0 0 7px #e9f5ff) drop-shadow(0 0 18px #9bcaff) drop-shadow(0 0 34px #5798e5);
+}
+#sonic-storm-weather .sonic-storm-bolt svg{display:block;width:100%;height:100%;overflow:visible}
+#sonic-storm-weather .bolt-a{left:19%}
+#sonic-storm-weather .bolt-b{left:71%;top:2%;width:clamp(42px,5.5vw,75px);height:54%}
+#sonic-storm-weather .bolt-glow{fill:#b9d9ff;opacity:.9}
+#sonic-storm-weather .bolt-core{fill:#fff}
+#sonic-storm-weather .bolt-branch{fill:none;stroke:#f2f8ff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#sonic-storm-weather.sonic-weather-flash .sonic-storm-flash{animation:sonicStormFlash .5s ease-out both}
+#sonic-storm-weather[data-bolt="a"].sonic-weather-flash .bolt-a,
+#sonic-storm-weather[data-bolt="b"].sonic-weather-flash .bolt-b{opacity:1}
+@keyframes sonicStormFlash{
+ 0%{opacity:0}8%{opacity:.8}18%{opacity:.18}34%{opacity:.56}54%{opacity:0}100%{opacity:0}
+}
+@media(max-width:600px){
+ #sonic-storm-weather .sonic-storm-clouds{height:72%;filter:blur(16px)}
+ #sonic-storm-weather .rain-far{opacity:.28}
+ #sonic-storm-weather .rain-mid{opacity:.52}
+ #sonic-storm-weather .rain-front{opacity:.42}
+ #sonic-storm-weather .sonic-storm-bolt{height:55%}
+}
+@media(prefers-reduced-motion:reduce){
+ #sonic-storm-weather .sonic-storm-clouds,
+ #sonic-storm-weather .sonic-storm-rain{animation:none!important}
+ #sonic-storm-weather .sonic-storm-bolt{display:none!important}
+ #sonic-storm-weather .sonic-storm-flash{display:none!important}
+ body[data-theme="sonic"] #sonic-world .sonic-grass-blades,
+ body[data-theme="sonic"] #sonic-world .sonic-water-plane:after{animation:none!important}
+}
+body.ldm-mode #sonic-storm-weather .sonic-storm-clouds{filter:blur(7px);animation:none}
+body.ldm-mode #sonic-storm-weather .rain-front{display:none}
+</style>
+
+
+<script id="sigma-sonic-random-weather-v1">
+/* Probabilidad de lluvia en Green Hill: tormentas de 15 minutos y rayos irregulares. */
+(function(){
+ const body=document.body;
+ const layer=document.getElementById('sonic-storm-weather');
+ if(!layer)return;
+ const STORM_MS=15*60*1000;
+ let checkTimer=0,endTimer=0,lightningTimer=0,flashTimer=0,secondFlashTimer=0,gustTimer=0,gustEndTimer=0,active=false;
+ const reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+ function clearTimer(name){if(name&&window[name]){clearTimeout(window[name]);window[name]=0}}
+ function eligible(){return body.dataset.theme==='sonic'&&!body.classList.contains('starved-lab-mode')}
+ function scheduleCheck(initial){
+  if(!eligible()||active||checkTimer)return;
+  const delay=initial?(35000+Math.random()*55000):(175000+Math.random()*145000);
+  checkTimer=setTimeout(()=>{
+   checkTimer=0;
+   if(!eligible())return;
+   const chance=initial?.27:.21;
+   if(Math.random()<chance)startStorm();
+   else scheduleCheck(false);
+  },delay);
+ }
+ function scheduleLightning(){
+  if(!active||reduced)return;
+  lightningTimer=setTimeout(()=>{
+   if(!active)return;
+   layer.dataset.bolt=Math.random()<.5?'a':'b';
+   layer.classList.add('sonic-weather-flash');
+   flashTimer=setTimeout(()=>layer.classList.remove('sonic-weather-flash'),560);
+   if(Math.random()<.32){
+    secondFlashTimer=setTimeout(()=>{
+     if(!active)return;
+     layer.classList.add('sonic-weather-flash');
+     flashTimer=setTimeout(()=>layer.classList.remove('sonic-weather-flash'),420);
+    },210);
+   }
+   scheduleLightning();
+  },8500+Math.random()*14500);
+ }
+ function scheduleGust(){
+  if(!active)return;
+  gustTimer=setTimeout(()=>{
+   if(!active)return;
+   layer.classList.add('sonic-weather-gust');
+   gustEndTimer=setTimeout(()=>layer.classList.remove('sonic-weather-gust'),6500+Math.random()*3500);
+   scheduleGust();
+  },23000+Math.random()*22000);
+ }
+ function stopStorm(reschedule){
+  if(endTimer){clearTimeout(endTimer);endTimer=0}
+  if(lightningTimer){clearTimeout(lightningTimer);lightningTimer=0}
+  if(flashTimer){clearTimeout(flashTimer);flashTimer=0}
+  if(secondFlashTimer){clearTimeout(secondFlashTimer);secondFlashTimer=0}
+  if(gustTimer){clearTimeout(gustTimer);gustTimer=0}
+  if(gustEndTimer){clearTimeout(gustEndTimer);gustEndTimer=0}
+  active=false;
+  body.classList.remove('sonic-storm-active');
+  layer.classList.remove('sonic-weather-flash','sonic-weather-gust');
+  layer.removeAttribute('data-bolt');
+  if(typeof window.sigmaSetStormAudioActive==='function')window.sigmaSetStormAudioActive(false);
+  if(reschedule&&eligible())scheduleCheck(false);
+ }
+ function startStorm(){
+  if(active||!eligible())return;
+  active=true;
+  body.classList.add('sonic-storm-active');
+  layer.classList.add('sonic-weather-gust');
+  if(typeof window.sigmaSetStormAudioActive==='function')window.sigmaSetStormAudioActive(true);
+  scheduleLightning();
+  scheduleGust();
+  endTimer=setTimeout(()=>stopStorm(true),STORM_MS);
+ }
+ function onTheme(theme){
+  if(theme==='sonic'){
+   if(active){
+    if(typeof window.sigmaSetStormAudioActive==='function'&&!body.classList.contains('starved-lab-mode'))window.sigmaSetStormAudioActive(true);
+   }else scheduleCheck(true);
+  }else{
+   if(checkTimer){clearTimeout(checkTimer);checkTimer=0}
+   if(active)stopStorm(false);
+  }
+ }
+ const previousThemeHandler=window.sigmaMusicOnThemeChange;
+ window.sigmaMusicOnThemeChange=function(theme){
+  if(typeof previousThemeHandler==='function')previousThemeHandler(theme);
+  onTheme(theme);
+ };
+ document.addEventListener('visibilitychange',()=>{
+  if(!active)return;
+  if(document.hidden){
+   if(lightningTimer){clearTimeout(lightningTimer);lightningTimer=0}
+   if(typeof window.sigmaSetStormAudioActive==='function')window.sigmaSetStormAudioActive(false);
+  }else if(eligible()&&typeof window.sigmaSetStormAudioActive==='function')window.sigmaSetStormAudioActive(true);
+ });
+ if(body.dataset.theme==='sonic')scheduleCheck(true);
+})();
+</script>
 
 </body></html>
