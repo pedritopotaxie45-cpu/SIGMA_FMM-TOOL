@@ -4045,7 +4045,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 5.3"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 5.3 · CHARTS MEJORADOS</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 5.4"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 5.4 · HEAL DRAIN CORREGIDO</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4054,8 +4054,9 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 5.3</strong><small>Resumen de cambios y añadidos</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 5.4</strong><small>Resumen de cambios y añadidos</small></div></div>
    <ul>
+    <li><strong>Heal Drain corregido:</strong> ahora genera PlayerHealth con operation: "remove", daño positivo y un mínimo de vida protegido de 1.</li>
     <li><strong>SIGMA IA 2.0:</strong> análisis de niveles FMM y charts JSON de Psych Engine.</li>
     <li><strong>Diagnóstico avanzado:</strong> notas, BPM, eventos, objetos, sprites y recursos pesados.</li>
     <li><strong>Tema Sonic:</strong> cascadas integradas a las montañas y paisaje visual mejorado.</li>
@@ -4393,13 +4394,13 @@ window.sigmaContinueBeta=function(){
    <p class="hint">SIGMA lee las notas del StrumLine que selecciones y crea una acción <code>PlayerHealth</code> por cada nota de esa línea. Las notas simultáneas generan varias acciones en el mismo instante.</p>
    <div class="row three">
     <div class="field"><label for="fmp-heal-strumline">StrumLine que usa el enemigo</label><select id="fmp-heal-strumline"><option value="">Elegí un StrumLine…</option></select></div>
-    <div class="field"><label for="fmp-heal-percent">Daño por nota (%)</label><input id="fmp-heal-percent" type="number" min="0.01" max="100" step="0.1" value="2"></div>
-    <div class="field"><label for="fmp-heal-min">Vida mínima</label><input id="fmp-heal-min" type="number" min="0" max="2" step="0.01" value="1"></div>
+    <div class="field"><label for="fmp-heal-percent">Daño por nota (valor PlayerHealth)</label><input id="fmp-heal-percent" type="number" min="0.01" max="100" step="0.1" value="2"></div>
+    <div class="field"><label for="fmp-heal-min">Vida mínima</label><input id="fmp-heal-min" type="number" min="1" max="2" step="0.01" value="1"></div>
    </div>
    <label class="check"><input id="fmp-heal-dedupe" type="checkbox" checked> Evitar duplicar acciones iguales si ya existen</label>
    <div class="toolbar"><button type="button" class="btn" id="fmp-heal-generate">⚡ Generar Heal Drain</button></div>
    <div class="status" id="fmp-heal-status" role="status" aria-live="polite">Abrí un nivel y elegí el StrumLine correspondiente al enemigo.</div>
-   <p class="note">En los ports examinados, los StrumLines aparecen por índice, pero no indican cuál es del enemigo. Por eso SIGMA te deja elegirlo y no adivina. El índice se usa para filtrar las notas; no se agrega como propiedad inventada a <code>PlayerHealth</code>. Se usa <code>operation: "add"</code> con un valor negativo para restar vida. Probalo en una copia del nivel.</p>
+   <p class="note">En los ports examinados, los StrumLines aparecen por índice, pero no indican cuál es del enemigo. Por eso SIGMA te deja elegirlo y no adivina. El índice se usa para filtrar las notas; no se agrega como propiedad inventada a <code>PlayerHealth</code>. Se usa <code>operation: "remove"</code> con un valor positivo para restar vida. La vida mínima no puede configurarse por debajo de 1, según el evento funcional comprobado. Probalo en una copia del nivel.</p>
   </div>
   <div class="divider"></div>
   <h3>Otras automatizaciones experimentales</h3>
@@ -5190,8 +5191,8 @@ function fmpGenerateHealDrain(){
  if(!Number.isInteger(lineIndex)||!Array.isArray(line)){say('El StrumLine seleccionado no tiene el formato esperado.','warn');return}
  const percent=Number($('fmp-heal-percent').value),minHealth=Number($('fmp-heal-min').value);
  if(!Number.isFinite(percent)||percent<=0||percent>100){say('El daño por nota debe estar entre 0,01% y 100%.','warn');return}
- if(!Number.isFinite(minHealth)||minHealth<0||minHealth>2){say('La vida mínima debe estar entre 0 y 2.','warn');return}
- const damage=percent/100,props={minHealth:minHealth,operation:'add',value:-damage};
+ if(!Number.isFinite(minHealth)||minHealth<1||minHealth>2){say('La vida mínima debe estar entre 1 y 2 para mantener la protección contra la muerte.','warn');return}
+ const damage=percent;
  const targets=new Map();let invalid=0,totalNotes=0;
  line.forEach(lane=>{
   if(!Array.isArray(lane)){invalid++;return}
@@ -5216,20 +5217,20 @@ function fmpGenerateHealDrain(){
   const matchingEvents=eventMap.get(key)||[];let existing=0;
   if(dedupe)matchingEvents.forEach(ev=>(Array.isArray(ev.actions)?ev.actions:[]).forEach(action=>{
    const p=action&&action.props;
-   if(action&&action.type==='PlayerHealth'&&p&&Number(p.minHealth)===minHealth&&p.operation==='add'&&Number(p.value)===-damage)existing++;
+   if(action&&action.type==='PlayerHealth'&&p&&Number(p.minHealth)===minHealth&&p.operation==='remove'&&Number(p.value)===damage)existing++;
   }));
   const needed=dedupe?Math.max(0,target.count-existing):target.count;
   skipped+=target.count-needed;if(!needed)return;
   let event=matchingEvents[0];
   if(!event){event={time:target.time,actions:[]};fmpEvents.events.push(event);eventMap.set(key,[event]);createdEvents++}
   if(!Array.isArray(event.actions))event.actions=[];
-  for(let k=0;k<needed;k++)event.actions.push({type:'PlayerHealth',props:{minHealth:minHealth,operation:'add',value:-damage}});
+  for(let k=0;k<needed;k++)event.actions.push({type:'PlayerHealth',props:{minHealth:minHealth,operation:'remove',value:damage}});
   added+=needed;
  });
  fmpEvents.events.sort((a,b)=>Number(a.time)-Number(b.time));
  fmpResetActionEditor();renderFmp();
  const result='Heal Drain listo · StrumLine #'+lineIndex+' · '+totalNotes.toLocaleString('es-AR')+' notas analizadas · '+added.toLocaleString('es-AR')+' acciones creadas · '+skipped.toLocaleString('es-AR')+' ya existentes evitadas · '+createdEvents.toLocaleString('es-AR')+' nuevos instantes.';
- say(result+(invalid?' Se omitieron '+invalid+' entradas inválidas.':'')+' Valor PlayerHealth: '+(-damage).toFixed(4)+'. Exportá el nivel para guardar los cambios.','good');
+ say(result+(invalid?' Se omitieron '+invalid+' entradas inválidas.':'')+' Valor PlayerHealth: '+damage.toFixed(4)+' (remove). Vida mínima protegida: '+minHealth+'. Exportá el nivel para guardar los cambios.','good');
 }
 $('fmp-heal-generate').addEventListener('click',fmpGenerateHealDrain);
 function renderFmp(){
