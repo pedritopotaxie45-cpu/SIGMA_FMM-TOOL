@@ -6939,13 +6939,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   showCount(data.total_hits,'Total global actualizado');
  }
  async function registerDailyVisit(){
+  let reserved=false;
+  try{localStorage.setItem(storageKey,day);reserved=true}catch(e){}
   try{
    const response=await fetch(hitUrl,{method:'GET',cache:'no-store'});
    if(!response.ok)throw new Error('No se pudo registrar la visita');
    const data=await response.json();
    showCount(data.total_hits,'Visita de hoy registrada');
-   try{localStorage.setItem(storageKey,day)}catch(e){}
   }catch(error){
+   if(reserved){try{if(localStorage.getItem(storageKey)===day)localStorage.removeItem(storageKey)}catch(e){}}
    try{await readSharedTotal();stateEl.textContent='Total global · registro pendiente'}catch(readError){
     totalEl.textContent='—';stateEl.textContent='Contador no disponible';
    }
