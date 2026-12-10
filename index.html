@@ -2512,7 +2512,7 @@ body.starved-lab-mode #starved-lab-interior{isolation:isolate}
 #starved-lab-interior .starved-lab-room:before{
  z-index:1;
  background:
-  linear-gradient(90deg,transparent 0 9%,#09080766 9.2% 9.7%,transparent 10% 31%,#0005 31.3% 31.8%,transparent 32% 65%,#0005 65.2% 65.7%,transparent 66%),
+  linear-gradient(90deg,transparent 0 9%,#09080766 9.2% 9.7%,transparent 10% 31%,#0005 31.3% 31.8%,transparent 32% 65%,#0005 65.2% 65.8%,transparent 66%),
   repeating-linear-gradient(0deg,transparent 0 43px,#0b09081c 44px 46px),
   linear-gradient(180deg,#0003,transparent 34%,#0008 100%);
 }
@@ -3914,7 +3914,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 }
 </style>
 
-<link rel="stylesheet" href="sigma-control-center.css?v=5.7">\n<style id="sigma-feedback-styles">
+<link rel="stylesheet" href="sigma-control-center.css?v=5.8">\n<style id="sigma-feedback-styles">
 .sigma-feedback-tool .sigma-feedback-form{display:grid;gap:13px}
 .sigma-feedback-tool textarea,.sigma-feedback-tool select{width:100%;background:#101528;border:1px solid #465071;color:var(--text);border-radius:10px;padding:12px;resize:vertical;min-height:46px}
 .sigma-feedback-tool textarea{min-height:112px;line-height:1.5}
@@ -4064,7 +4064,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 5.7"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 5.7 · SIGMA FEEDBACK</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 5.8"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 5.8 · SIGMA FEEDBACK</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4073,10 +4073,11 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 5.7</strong><small>Resumen de cambios y añadidos</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 5.8</strong><small>Resumen de cambios y añadidos</small></div></div>
    <ul>
     <li><strong>SIGMA FEEDBACK:</strong> tablero público y anónimo para publicar sugerencias y reportar bugs. Incluye filtros, conexión con Supabase y eliminación automática de publicaciones después de 48 horas.</li>
     <li><strong>Spritesheet Creator:</strong> nueva opción para eliminar cuadros duplicados y reducir el peso. Incluye advertencia de posibles bugs visuales porque FMM ya realiza esta optimización automáticamente.</li>
+    <li><strong>Separación entre frames:</strong> permite añadir márgenes transparentes configurables para reducir el contacto entre sprites vecinos y posibles líneas visuales.</li>
    </ul>
   </div>
   <button class="btn" id="beta-notice-accept" type="button" onclick="window.sigmaContinueBeta()">Entendido, continuar</button>
@@ -4096,7 +4097,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 5.7 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 5.7 · SIGMA FEEDBACK</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 5.8 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 5.8 · SIGMA FEEDBACK</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4582,7 +4583,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 5.7</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 5.8</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -4652,7 +4653,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · Beta 5.7 · SIGMA FEEDBACK · Créditos: Sigma_boy y ChatGPT · Procesamiento local
+ SIGMA FMM TOOL · Beta 5.8 · SIGMA FEEDBACK · Créditos: Sigma_boy y ChatGPT · Procesamiento local
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -5890,6 +5891,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
    <div class="starved-sheet-info"><b>Modo automático activado:</b> SIGMA detecta si cargaste XML o JSON, reconoce las animaciones y calcula la separación y los márgenes según el tamaño de los cuadros. El XML/JSON solo se usa para reconocer y ordenar los cuadros. Se descargará un PNG independiente por animación, sin archivos de coordenadas.</div>
    <label class="starved-sheet-opt-toggle" for="starved-sheet-optimize"><input id="starved-sheet-optimize" type="checkbox"><span><b>Optimizar imágenes del resultado</b><small>Desactivado por defecto. Recorta los bordes transparentes de cada cuadro y conserva sus desplazamientos en los datos XML/JSON. Puede reducir el tamaño del atlas sin cambiar la escala de los sprites.</small></span></label>
    <label class="starved-sheet-opt-toggle" for="starved-sheet-remove-duplicates"><input id="starved-sheet-remove-duplicates" type="checkbox"><span><b>Eliminar cuadros duplicados · menor peso</b><small>Desactivado por defecto. FMM ya realiza esta optimización automáticamente; activarla aquí puede causar bugs visuales o alterar la duración de la animación. Úsalo solo si necesitas reducir el peso.</small></span></label>
+   <div class="field" style="margin-top:12px"><label for="starved-sheet-frame-spacing">Separación transparente entre frames</label><select id="starved-sheet-frame-spacing"><option value="0" selected>Sin separación (0 px)</option><option value="2">Pequeña (2 px)</option><option value="4">Media (4 px)</option><option value="8">Amplia (8 px)</option><option value="12">Extra amplia (12 px)</option></select><small class="small">Añade espacio transparente entre cuadros para reducir el contacto visual entre sprites vecinos. Si el programa donde lo importas usa cortes por ancho fijo, tendrás que tener en cuenta esta separación.</small></div>
    <div class="starved-sheet-info" id="starved-sheet-info">Esperando imagen y archivo XML/JSON. Los nombres como <b>idle_0001</b>, <b>idle_0002</b> se agrupan en la fila <b>idle</b>.</div>
    <div class="starved-sheet-actions"><button class="btn" type="button" id="starved-sheet-build">⚙️ Separar animaciones en PNG</button><button class="btn secondary" type="button" id="starved-sheet-download" disabled>⬇ Descargar animaciones PNG (.zip)</button></div>
    <div class="progress-wrap"><progress id="starved-sheet-progress" max="100" value="0"></progress><div class="small" id="starved-sheet-progress-label">Esperando archivos · 0%</div></div>
@@ -6554,12 +6556,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
     if(!frames.length)continue;
     /* Todas las celdas de una animación comparten tamaño y línea de apoyo. Esto evita que el personaje se desplace al cambiar de frame. */
     const cellW=Math.max(...frames.map(f=>f.canvas.width)),cellH=Math.max(...frames.map(f=>f.canvas.height));
-    const width=cellW*frames.length,height=cellH;
+    const frameSpacing=Math.max(0,Math.min(12,Number($('starved-sheet-frame-spacing')?.value)||0));
+    const width=cellW*frames.length+frameSpacing*Math.max(0,frames.length-1),height=cellH;
     if(width>16384||height>8192||width*height>32000000)throw new Error('La animación '+name+' es demasiado grande para una sola imagen. Reducí el tamaño de origen o dividí esa animación.');
     const canvas=document.createElement('canvas');canvas.width=Math.max(1,width);canvas.height=Math.max(1,height);
     const ctx=canvas.getContext('2d');if(!ctx)throw new Error('No se pudo crear la imagen de '+name+'.');
     let x=0;
-    for(const f of frames){const y=cellH-f.canvas.height;ctx.drawImage(f.canvas,x+Math.round((cellW-f.canvas.width)/2),y);x+=cellW;}
+    for(const f of frames){const y=cellH-f.canvas.height;ctx.drawImage(f.canvas,x+Math.round((cellW-f.canvas.width)/2),y);x+=cellW+frameSpacing;}
     let filename=safeFileName(name),candidate=filename,n=2;
     while(usedNames.has(candidate.toLowerCase()))candidate=filename+' ('+(n++)+')';
     usedNames.add(candidate.toLowerCase());
@@ -6569,7 +6572,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
      preview.width=Math.max(1,Math.round(canvas.width*scale));preview.height=Math.max(1,Math.round(canvas.height*scale));
      preview.getContext('2d').clearRect(0,0,preview.width,preview.height);
      preview.getContext('2d').drawImage(canvas,0,0,preview.width,preview.height);
-     $('starved-sheet-summary').textContent='Vista previa: '+candidate+'.png · '+frames.length+' cuadros'+(duplicateCount?' · '+duplicateCount+' duplicados eliminados':'')+' · '+canvas.width+' × '+canvas.height+' px. Se exportarán '+groups.length+' PNG independientes.';
+     $('starved-sheet-summary').textContent='Vista previa: '+candidate+'.png · '+frames.length+' cuadros'+(duplicateCount?' · '+duplicateCount+' duplicados eliminados':'')+' · separación '+frameSpacing+' px · '+canvas.width+' × '+canvas.height+' px. Se exportarán '+groups.length+' PNG independientes.';
      $('starved-sheet-preview').hidden=false;previewDone=true;
     }
     completed+=frames.length;groupIndex++;progress(50+groupIndex/groups.length*45,'Creando PNG '+outputFiles.length+'/'+groups.length);
@@ -8758,7 +8761,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
 })();
 </script>
 
-<script src="sigma-control-center.js?v=5.7" defer></script>\n<script id="sigma-feedback-client">
+<script src="sigma-control-center.js?v=5.8" defer></script>\n<script id="sigma-feedback-client">
 (function(){
  const PROJECT_URL='https://rpwssabspfhjwtqapkmi.supabase.co';
  const PUBLISHABLE_KEY='sb_publishable__sugs7itk1axWyL_GJ36rg_za-03H3E';
