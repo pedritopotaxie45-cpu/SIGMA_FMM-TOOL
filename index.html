@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL · BETA 6.0</title>
+<title>SIGMA FMM TOOL · BETA 6.1</title>
 <style>
 .sigma-visit-counter{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:10px 14px;width:max-content;max-width:100%;border:1px solid #394365;border-radius:12px;background:linear-gradient(145deg,#171b30,#202744);color:#dfe4ff;font-size:12px;box-shadow:0 8px 24px #05071333}
 .sigma-visit-label{font-weight:800;letter-spacing:.06em;color:#bfc7ff}
@@ -3914,8 +3914,8 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 }
 </style>
 
-<link rel="stylesheet" href="sigma-control-center.css?v=6.0">
-<link rel="stylesheet" href="sigma-theme-studio.css?v=6.0">\n<style id="sigma-feedback-styles">
+<link rel="stylesheet" href="sigma-control-center.css?v=6.1">
+<link rel="stylesheet" href="sigma-theme-studio.css?v=6.1">\n<style id="sigma-feedback-styles">
 .sigma-feedback-tool .sigma-feedback-form{display:grid;gap:13px}
 .sigma-feedback-tool textarea,.sigma-feedback-tool select{width:100%;background:#101528;border:1px solid #465071;color:var(--text);border-radius:10px;padding:12px;resize:vertical;min-height:46px}
 .sigma-feedback-tool textarea{min-height:112px;line-height:1.5}
@@ -4065,7 +4065,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 6.0"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 6.0 · SIGMA THEME STUDIO · EDITOR VISUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 6.1"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 6.1 · CHART GENERATOR 2.0 · SIGMA THEME STUDIO</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4074,8 +4074,9 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 6.0</strong><small>Resumen de cambios y añadidos</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 6.1</strong><small>Resumen de cambios y añadidos</small></div></div>
    <ul>
+    <li><strong>Chart Generator 2.0:</strong> generación desde cero con análisis vocal de ataques y continuidad, frases musicales, carriles variables, holds opcionales y cambios de BPM por sección. No copia notas ni estructuras de charts de referencia.</li>
     <li><strong>SIGMA THEME STUDIO:</strong> nuevo editor visual con vista previa interactiva de Inicio, Editor FMP, SIGMA IA y Extractor. Incluye selección directa, capas, ajustes de color y opacidad, desplazamiento, carga de PNG/JPG/GIF/WEBP, borradores locales e importación/exportación .sigma-theme. Aplicación global o selectiva.</li>
     <li><strong>SIGMA FEEDBACK:</strong> tablero público y anónimo para publicar sugerencias y reportar bugs. Incluye filtros, conexión con Supabase y eliminación automática de publicaciones después de 48 horas.</li>
     <li><strong>Spritesheet Creator:</strong> nueva opción para eliminar cuadros duplicados y reducir el peso. Incluye advertencia de posibles bugs visuales porque FMM ya realiza esta optimización automáticamente.</li>
@@ -4100,7 +4101,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 6.0 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 6.0 · THEME STUDIO</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 6.1 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 6.1 · THEME STUDIO</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4168,7 +4169,7 @@ window.sigmaContinueBeta=function(){
 <article class="card" id="optijuegos-optimal-card"><div class="icon">⚡</div><h3>Optimización Óptima</h3><p>Compresión inteligente, limpieza prudente de recursos y sello OptiJuegos dentro del nivel.</p><button class="btn" onclick="openTool('optimal',this)">Optimizar al máximo</button></article>
   <article class="card"><div class="icon">🎮</div><h3>Editor de niveles FMM</h3><p>Explorá la escena, seleccioná objetos, editá sus propiedades y cámaras, y administrá las acciones existentes antes de exportar.</p><button class="btn" onclick="openTool('fmp',this)">Abrir editor</button></article>
   <article class="card"><div class="icon">🎼</div><h3>Fusionar charts de FNF</h3><p>Uní dos charts compatibles en uno. Conservá las notas y eventos y ajustá el desfase del segundo chart.</p><button class="btn" onclick="openTool('chart',this)">Fusionar charts</button></article>
-  <article class="card"><div class="icon">🎤</div><h3>Generador de charts por Voices</h3><p>Detectá ataques vocales, cuantizá las notas y generá un chart Psych Engine con control de densidad.</p><button class="btn" onclick="openTool('generate-chart',this)">Generar chart</button></article>
+  <article class="card"><div class="icon">🎤</div><h3>Generador de charts desde Voices</h3><p>Detectá ataques vocales, cuantizá las notas y generá un chart Psych Engine con control de densidad.</p><button class="btn" onclick="openTool('generate-chart',this)">Generar chart</button></article>
   <article class="card audio-join-card"><img class="audio-join-card-image" src="Screenshot_20261209-0147042.jpg" alt="Imagen de la herramienta Juntar canciones" loading="lazy" decoding="async"><div class="icon">🎧</div><h3>Juntar canciones</h3><p>Mezclá Inst, Voice Player y Voice Enemy para que suenen al mismo tiempo. Ajustá volumen e inicio de cada pista.</p><button class="btn" onclick="openTool('audio',this)">Mezclar audio</button></article>
   <article class="card sigma-resource-card"><div class="icon" style="background:linear-gradient(135deg,#155e75,#5b5bd6)">🧩</div><h3>SIGMA Resource Extractor</h3><p>Subí un ZIP de un mod y organizá charts, personajes, XML, escenarios, música, imágenes y sonidos automáticamente.</p><button class="btn" onclick="openTool('resource-extractor',this)">Extraer recursos</button></article>
   <article class="card starved-poster-card" id="starved-lab-poster" aria-label="Cartel del laboratorio Starved">
@@ -4244,7 +4245,7 @@ window.sigmaContinueBeta=function(){
 
 
 <section id="tool-theme-studio" class="tool sigma-theme-studio">
- <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎨 SIGMA THEME STUDIO</h2><span class="pill sigma-theme-tool-badge">BETA 6.0 · EDITOR VISUAL</span></div>
+ <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎨 SIGMA THEME STUDIO</h2><span class="pill sigma-theme-tool-badge">BETA 6.1 · EDITOR VISUAL</span></div>
  <div class="panel sigma-theme-intro">
   <div><div class="eyebrow">VISUAL THEME BUILDER</div><h3>Diseñá la apariencia de SIGMA</h3>
    <p class="hint">Elegí una base existente o empezá desde cero. Seleccioná elementos directamente en la vista previa, arrastralos y ajustá sus propiedades. Todo permanece en un borrador aislado hasta que pulses Aplicar tema.</p>
@@ -4594,16 +4595,20 @@ window.sigmaContinueBeta=function(){
    <div class="field"><label>Voice Player (BF) · opcional si cargás la otra</label><input id="voice-chart-player" type="file" accept="audio/*,.ogg,.mp3,.wav,.m4a"></div>
    <div class="field"><label>Voice Enemy (opponent) · opcional si cargás la otra</label><input id="voice-chart-enemy" type="file" accept="audio/*,.ogg,.mp3,.wav,.m4a"></div>
   </div>
-  <p class="hint">Cargá al menos una pista de Voices. Si tenés ambas, el generador separa las notas del jugador y del enemigo. No usa Inst para detectar notas.</p>
+  <p class="hint">Cargá al menos una pista de Voices. Si tenés ambas, SIGMA conserva las entradas simultáneas y diferencia Player/Enemy. Inst no se usa para colocar notas.</p>
  </div>
  <div class="panel"><h3>2. Ajustes del chart</h3>
   <div class="row three">
-   <div class="field"><label for="voice-chart-bpm">BPM de la canción</label><input id="voice-chart-bpm" type="number" min="40" max="300" step="1" value="120"></div>
+   <div class="field"><label for="voice-chart-bpm">BPM inicial de la canción</label><input id="voice-chart-bpm" type="number" min="40" max="300" step="1" value="120"></div>
    <div class="field"><label for="voice-chart-difficulty">Dificultad</label><select id="voice-chart-difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="erect">Erect</option><option value="nightmare">Nightmare</option></select></div>
    <div class="field"><label for="voice-chart-offset">Desfase (ms)</label><input id="voice-chart-offset" type="number" step="1" value="0"></div>
   </div>
-  <div class="field"><label for="voice-chart-name">Nombre de la canción</label><input id="voice-chart-name" type="text" maxlength="60" value="mi-cancion" placeholder="Nombre de la canción"></div>
-  <p class="hint">El BPM y el desfase deben coincidir con tu canción. El detector busca ataques vocales (no cada fluctuación de volumen), reduce repeticiones y limita la densidad por sección. No reconoce melodía ni reemplaza una revisión manual.</p>
+  <div class="field"><label for="voice-chart-bpm-map">Cambios de BPM por sección (opcional)</label><input id="voice-chart-bpm-map" type="text" maxlength="240" placeholder="17:166, 33:100"><span class="small">Formato sección:BPM, separado por comas. Ejemplo: 17:166, 33:100. La sección 1 usa el BPM inicial.</span></div>
+  <div class="row">
+   <div class="field"><label for="voice-chart-name">Nombre de la canción</label><input id="voice-chart-name" type="text" maxlength="60" value="mi-cancion" placeholder="Nombre de la canción"></div>
+   <div class="field"><label>Opciones de lectura</label><label class="check"><input id="voice-chart-sustains" type="checkbox" checked> Detectar notas sostenidas cuando la voz lo justifique</label></div>
+  </div>
+  <p class="hint">SIGMA analiza ataques, continuidad y energía vocal para organizar frases. La dificultad modifica la densidad y el espacio entre notas. Los carriles varían según la frase; no se usa una secuencia fija. Los cambios de BPM se aplican al inicio de la sección indicada.</p>
  </div>
  <div class="panel"><h3>3. Generar y exportar</h3>
   <button class="btn" id="voice-chart-run">⚡ Analizar Voices y descargar Psych Engine JSON</button>
@@ -4667,7 +4672,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 6.0</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 6.1</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -4737,7 +4742,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · Beta 6.0 · SIGMA THEME STUDIO · Créditos: Sigma_boy y ChatGPT · Procesamiento local
+ SIGMA FMM TOOL · Beta 6.1 · SIGMA THEME STUDIO · Créditos: Sigma_boy y ChatGPT · Procesamiento local
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -5463,95 +5468,184 @@ function mergeFmp(a,b,offsetSeconds,dedupe){const A=a.data,B=b.data;if(Math.abs(
 $('chart-merge').onclick=async()=>{const fa=$('chart-a').files[0],fb=$('chart-b').files[0];if(!fa||!fb){status('chart-status','Elegí los dos archivos antes de fusionar.','warn');return}const offset=Number($('chart-offset').value),dedupe=$('chart-dedupe').checked;if(!Number.isFinite(offset)){status('chart-status','El desfase debe ser un número.','warn');return}status('chart-status','Leyendo y fusionando los dos charts…');$('chart-merge').disabled=true;setProgress('chart-progress','chart-progress-label',5,'Leyendo archivos');try{const [a,b]=await Promise.all([readChart(fa),readChart(fb)]);setProgress('chart-progress','chart-progress-label',45,'Validando y fusionando notas');if(a.format!==b.format)throw new Error('Los formatos no coinciden: '+a.format+' y '+b.format+'.');if(a.format==='psych'){const merged=mergePsych(a,b,offset,dedupe);downloadBlob(new Blob([JSON.stringify(merged,null,2)],{type:'application/json'}),fa.name.replace(/\.json$/i,'')+'_FUSION.json')}else if(a.format==='official'){const merged=mergeOfficial(a,b,offset,dedupe);downloadBlob(new Blob([JSON.stringify(merged,null,2)],{type:'application/json'}),fa.name.replace(/\.json$/i,'')+'_FUSION-chart.json')}else if(a.format==='official-package'){const merged=mergeOfficial(a,b,offset,dedupe);a.zip.file(a.chartPath,JSON.stringify(merged));const blob=await a.zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},m=>setProgress('chart-progress','chart-progress-label',45+m.percent*.55,'Empaquetando chart')) ;downloadBlob(blob,fa.name.replace(/\.fnfc$/i,'')+'_FUSION.fnfc')}else{const merged=mergeFmp(a,b,offset/1000,dedupe);a.zip.file('data.json',JSON.stringify(merged));const blob=await a.zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},m=>setProgress('chart-progress','chart-progress-label',45+m.percent*.55,'Empaquetando nivel')) ;downloadBlob(blob,fa.name.replace(/\.fmp$/i,'')+'_FUSION.fmp')}setProgress('chart-progress','chart-progress-label',100,'¡Terminado!');status('chart-status','¡Fusión terminada! Se descargó el archivo combinado. Probalo en el motor correspondiente y guardá los originales.','good')}catch(err){setProgress('chart-progress','chart-progress-label',0,'Error');status('chart-status','No pude fusionar los charts: '+err.message,'warn')}finally{$('chart-merge').disabled=false}};
 
 
-// Voice Chart Generator: analiza únicamente las pistas vocales y exporta Psych Engine JSON.
-function voiceChartEnvelope(buffer){
- const channels=buffer.numberOfChannels,rate=buffer.sampleRate,data=[];
- const frame=Math.max(256,Math.round(rate*.01));
- const total=Math.ceil(buffer.length/frame);
+// Voice Chart Generator 2.0: crea notas desde el audio, sin usar charts como plantilla.
+function voiceChartAnalyzeBuffer(buffer,difficulty,makeSustains){
+ const rate=buffer.sampleRate,channels=buffer.numberOfChannels;
+ const frame=Math.max(256,Math.round(rate*.008)),total=Math.ceil(buffer.length/frame);
  const arrays=Array.from({length:channels},(_,c)=>buffer.getChannelData(c));
+ const rms=new Array(total),brightness=new Array(total);
+ let lowpass=0;
  for(let i=0;i<total;i++){
-  const start=i*frame,end=Math.min(buffer.length,start+frame);let sum=0,count=0;
-  for(let c=0;c<channels;c++)for(let j=start;j<end;j+=2){const v=arrays[c][j];sum+=v*v;count++}
-  data.push(Math.sqrt(sum/Math.max(1,count)));
+  const from=i*frame,to=Math.min(buffer.length,from+frame);
+  let energy=0,highEnergy=0,count=0;
+  for(let j=from;j<to;j+=2){
+   let sample=0;for(let c=0;c<channels;c++)sample+=arrays[c][j]||0;
+   sample/=channels;
+   lowpass+=.12*(sample-lowpass);
+   const high=sample-lowpass;
+   energy+=sample*sample;highEnergy+=high*high;count++;
+  }
+  rms[i]=Math.sqrt(energy/Math.max(1,count));
+  brightness[i]=highEnergy/Math.max(1e-10,highEnergy+energy);
+
  }
- return data;
-}
-function voiceChartDetect(envelope,difficulty){
- const cfg={
-  easy:{gap:360},
-  normal:{gap:260},
-  hard:{gap:190},
-  erect:{gap:150},
-  nightmare:{gap:120}
- }[difficulty]||{gap:260};
- if(!envelope||envelope.length<8)return [];
- const sorted=envelope.filter(x=>Number.isFinite(x)&&x>0).slice().sort((a,b)=>a-b);
- if(!sorted.length)return [];
- const percentile=(a,p)=>a[Math.min(a.length-1,Math.floor((a.length-1)*p))]||0;
- const noise=percentile(sorted,.20),high=percentile(sorted,.90);
- const flux=new Array(envelope.length).fill(0);
- for(let i=4;i<envelope.length;i++){
-  const previous=(envelope[i-1]+envelope[i-2]+envelope[i-3]+envelope[i-4])*.25;
-  flux[i]=Math.max(0,envelope[i]-previous);
+ const smooth=rms.map((v,i)=>(v*.5+(rms[Math.max(0,i-1)]||v)*.25+(rms[Math.min(total-1,i+1)]||v)*.25));
+ const flux=new Array(total).fill(0);
+ for(let i=5;i<total;i++){
+  let base=0,bandBase=0;
+  for(let k=1;k<=5;k++){base+=smooth[i-k];bandBase+=brightness[i-k]}
+  base/=5;bandBase/=5;
+  const rise=Math.max(0,smooth[i]-base);
+  const bandRise=Math.max(0,brightness[i]-bandBase);
+  flux[i]=rise*(1+Math.min(.5,bandRise));
  }
- const sortedFlux=flux.filter(x=>x>0).sort((a,b)=>a-b);
- if(!sortedFlux.length)return [];
- const fluxMedian=percentile(sortedFlux,.50),fluxHigh=percentile(sortedFlux,.90);
- const riseThreshold=Math.max(.0012,fluxMedian*3.2,fluxHigh*.14);
- const levelThreshold=Math.max(.0018,noise*2.1,high*.075);
+ const percentile=(values,p)=>{if(!values.length)return 0;const a=values.slice().sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.floor((a.length-1)*p))]||0};
+ const positive=flux.filter(v=>v>0),levels=smooth.filter(v=>v>0);
+ if(!positive.length||!levels.length)return [];
+ const noise=percentile(smooth,.10),maxLevel=percentile(smooth,.96);
+ const medianFlux=percentile(positive,.55),highFlux=percentile(positive,.9);
+ const riseThreshold=Math.max(.00075,medianFlux*1.75,highFlux*.19);
+ const levelThreshold=Math.max(.0011,noise*1.3,maxLevel*.025);
+ const cfg={easy:{gap:230,hold:300},normal:{gap:175,hold:270},hard:{gap:125,hold:240},erect:{gap:100,hold:210},nightmare:{gap:80,hold:180}}[difficulty]||{gap:175,hold:270};
+ const frameMs=frame/rate*1000,raw=[];
+ for(let i=6;i<total-3;i++){
+  const rise=flux[i],level=smooth[i];
+  if(rise<riseThreshold||level<levelThreshold)continue;
+  let peak=true;
+  for(let k=1;k<=2;k++)if(rise<flux[i-k]||rise<flux[i+k]){peak=false;break}
+  if(!peak)continue;
+  const strength=Math.min(8,(rise/riseThreshold)*.72+(level/Math.max(levelThreshold,.001))*.12);
+  raw.push({frame:i,time:i*frameMs/1000,strength,brightness:brightness[i],sustainMs:0});
+ }
  const peaks=[];
- for(let i=5;i<flux.length-2;i++){
-  const rise=flux[i],level=envelope[i];
-  if(rise<riseThreshold||level<levelThreshold||rise<flux[i-1]||rise<flux[i+1]||rise<flux[i-2]||rise<flux[i+2])continue;
-  const time=i*.01;
-  const strength=Math.min(4,rise/Math.max(.001,riseThreshold));
-  if(peaks.length&&time-peaks[peaks.length-1].time<cfg.gap/1000){
-   if(strength>peaks[peaks.length-1].strength)peaks[peaks.length-1]={time,strength};
-  }else peaks.push({time,strength});
+ for(const p of raw){
+  if(peaks.length&&p.time*1000-peaks[peaks.length-1].time*1000<cfg.gap){
+   if(p.strength>peaks[peaks.length-1].strength)peaks[peaks.length-1]=p;
+  }else peaks.push(p);
+ }
+ if(makeSustains){
+  for(let p=0;p<peaks.length;p++){
+   const note=peaks[p],next=peaks[p+1],limit=Math.min(total-1,note.frame+Math.ceil(2.8*1000/frameMs));
+   const cutoff=Math.max(noise*1.38,smooth[note.frame]*.43,levelThreshold*.9);
+   let cursor=note.frame+1;
+   while(cursor<=limit&&smooth[cursor]>cutoff){
+    if(next&&cursor*frameMs>next.time*1000-40)break;
+    cursor++;
+   }
+   const duration=Math.max(0,(cursor-note.frame)*frameMs);
+   if(duration>=cfg.hold)note.sustainMs=Math.min(2200,duration*.84);
+  }
  }
  return peaks;
 }
-function voiceChartBuildSections(playerPeaks,enemyPeaks,bpm,offset,difficulty,songName){
- const beat=60000/bpm,step=beat/4,sectionMs=beat*4;
- const all=[];
- playerPeaks.forEach((p,i)=>all.push({time:p.time*1000+offset,side:'player',strength:p.strength,index:i}));
- enemyPeaks.forEach((p,i)=>all.push({time:p.time*1000+offset,side:'enemy',strength:p.strength,index:i}));
- const valid=all.filter(n=>n.time>=0).sort((a,b)=>a.time-b.time);
- const count=Math.max(1,Math.floor((valid.length?valid[valid.length-1].time:0)/sectionMs)+1),sections=[];
- const patterns=[0,2,1,3,2,0,3,1];
- const cap={easy:8,normal:12,hard:16,erect:20,nightmare:24}[difficulty]||12;
- const minGap={easy:170,normal:125,hard:95,erect:75,nightmare:60}[difficulty]||125;
- const candidates=[];
- for(let i=0;i<count;i++){
-  const start=i*sectionMs,end=start+sectionMs;
-  const chunk=valid.filter(n=>n.time>=start&&n.time<end);
-  const playerCount=chunk.filter(n=>n.side==='player').length,enemyCount=chunk.length-playerCount;
-  const mustHit=playerCount>=enemyCount;
-  chunk.forEach(n=>{
-   const rawStep=Math.max(0,Math.min(15,Math.round((n.time-start)/step)));
-   const snapped=start+rawStep*step;
-   const lane=patterns[(rawStep+(n.side==='enemy'?2:0))%patterns.length];
-   const noteData=n.side==='player'?(mustHit?lane:lane+4):(mustHit?lane+4:lane);
-   candidates.push({time:snapped,data:noteData,sustain:0,section:i,strength:n.strength,side:n.side});
-  });
-  sections.push({sectionNotes:[],sectionBeats:4,mustHitSection:mustHit,gfSection:false,bpm:bpm,changeBPM:false,altAnim:false,lengthInSteps:16});
+function voiceChartParseBpmMap(raw){
+ const map=new Map(),value=String(raw||'').trim();
+ if(!value)return map;
+ value.split(/[;,]+/).map(x=>x.trim()).filter(Boolean).forEach(item=>{
+  const match=item.match(/^(\d+)\s*[:=]\s*(\d+(?:\.\d+)?)$/);
+  if(!match)throw new Error('Cambios de BPM inválidos. Usá sección:BPM, por ejemplo 17:166, 33:100.');
+  const section=Number(match[1]),bpm=Number(match[2]);
+  if(!Number.isInteger(section)||section<2||!Number.isFinite(bpm)||bpm<40||bpm>300)throw new Error('Cada cambio debe indicar una sección desde la 2 y un BPM entre 40 y 300.');
+  map.set(section-1,bpm);
+ });
+ return map;
+}
+function voiceChartPickLane(note,history,phraseIndex){
+ const prev=history.length?history[history.length-1]:1;
+ const prev2=history.length>1?history[history.length-2]:-1;
+ const lastBrightness=note.previousBrightness;
+ const contour=Number.isFinite(lastBrightness)?note.brightness-lastBrightness:0;
+ const phraseBias=[0,.45,-.3,.25][phraseIndex%4];
+ const desired=Math.max(0,Math.min(3,Math.round(note.brightness*2.3+contour*1.3+phraseBias+(note.strength>3?.25:0))));
+ let best=0,bestCost=Infinity;
+ for(let lane=0;lane<4;lane++){
+  let cost=Math.abs(lane-desired);
+  if(lane===prev)cost+=1.05;
+  if(lane===prev2)cost+=.28;
+  if(Math.abs(lane-prev)>2)cost+=.16;
+  if(phraseIndex%4===0&&lane===prev)cost+=.35;
+  if(cost<bestCost){bestCost=cost;best=lane}
  }
- const accepted=[];
- for(let section=0;section<count;section++){
-  const group=candidates.filter(n=>n.section===section).sort((a,b)=>b.strength-a.strength||a.time-b.time);
-  const chosen=[];
-  for(const n of group){
-   if(chosen.length>=cap)break;
-   const duplicate=chosen.some(a=>a.side===n.side&&a.data===n.data&&Math.abs(a.time-n.time)<35);
-   const tooClose=chosen.some(a=>a.side===n.side&&Math.abs(a.time-n.time)<minGap);
-   if(!duplicate&&!tooClose){chosen.push(n);accepted.push(n);}
+ return best;
+}
+function voiceChartBuildSections(playerPeaks,enemyPeaks,bpm,offset,difficulty,songName,bpmMap,makeSustains){
+ const all=[];
+ playerPeaks.forEach(p=>all.push({...p,time:p.time*1000+offset,side:'player'}));
+ enemyPeaks.forEach(p=>all.push({...p,time:p.time*1000+offset,side:'enemy'}));
+ const valid=all.filter(n=>Number.isFinite(n.time)&&n.time>=0).sort((a,b)=>a.time-b.time);
+ if(!valid.length)throw new Error('No quedaron entradas vocales dentro del tiempo válido.');
+ const lastTime=valid[valid.length-1].time;
+ const sections=[];
+ let cursor=0,sectionIndex=0,currentBpm=bpm,previousBpm=bpm;
+ while(cursor<=lastTime||sections.length===0){
+  if(bpmMap.has(sectionIndex))currentBpm=bpmMap.get(sectionIndex);
+  const sectionMs=240000/currentBpm;
+  sections.push({start:cursor,end:cursor+sectionMs,bpm:currentBpm,changeBPM:sectionIndex>0&&currentBpm!==previousBpm,sectionNotes:[],sectionBeats:4,mustHitSection:false,gfSection:false,altAnim:false,lengthInSteps:16});
+  previousBpm=currentBpm;cursor+=sectionMs;sectionIndex++;
+  if(sectionIndex>10000)throw new Error('El audio es demasiado largo para crear tantas secciones.');
+ }
+ let sectionCursor=0;
+ valid.forEach(n=>{while(sectionCursor<sections.length-1&&n.time>=sections[sectionCursor].end)sectionCursor++;n.section=sectionCursor});
+ const cfg={
+  easy:{cap:12,gap:190,tolerance:.43},
+  normal:{cap:18,gap:140,tolerance:.39},
+  hard:{cap:28,gap:95,tolerance:.35},
+  erect:{cap:36,gap:72,tolerance:.32},
+  nightmare:{cap:44,gap:55,tolerance:.29}
+ }[difficulty]||{cap:18,gap:140,tolerance:.39};
+ const selected=[];
+ for(let si=0;si<sections.length;si++){
+  const section=sections[si],group=valid.filter(n=>n.section===si);
+  const playerCount=group.filter(n=>n.side==='player').length;
+  const enemyCount=group.length-playerCount;
+  section.mustHitSection=playerCount>=enemyCount;
+  const scored=group.map(n=>{
+   const stepMs=(60000/section.bpm)/4;
+   const relative=n.time-section.start,nearest=Math.round(relative/stepMs);
+   const snapped=section.start+nearest*stepMs;
+   const time=Math.abs(snapped-n.time)<=stepMs*cfg.tolerance?snapped:n.time;
+   return {...n,time,stepMs,score:n.strength+(n.sustainMs>0?.2:0)};
+  }).sort((a,b)=>b.score-a.score||a.time-b.time);
+  const accepted=[];
+  for(const n of scored){
+   if(accepted.length>=cfg.cap)break;
+   if(accepted.some(x=>x.side===n.side&&Math.abs(x.time-n.time)<cfg.gap))continue;
+   accepted.push(n);
+  }
+  const laneHistory={player:[],enemy:[]},phraseCount={player:0,enemy:0},lastTimeBySide={player:-Infinity,enemy:-Infinity},lastBrightness={player:null,enemy:null};
+  accepted.sort((a,b)=>a.time-b.time||a.side.localeCompare(b.side));
+  const built=[];
+  for(const n of accepted){
+   const side=n.side,phraseGap=n.time-lastTimeBySide[side]>850;
+   if(phraseGap)phraseCount[side]=0;
+   const lane=voiceChartPickLane({...n,previousBrightness:lastBrightness[side]},laneHistory[side],phraseCount[side]);
+   laneHistory[side].push(lane);phraseCount[side]++;lastTimeBySide[side]=n.time;lastBrightness[side]=n.brightness;
+   const playerLane=section.mustHitSection?lane:lane+4;
+   const enemyLane=section.mustHitSection?lane+4:lane;
+   const data=side==='player'?playerLane:enemyLane;
+   const stepMs=n.stepMs;
+   let sustain=0;
+   if(makeSustains&&n.sustainMs>0){
+    sustain=Math.round(n.sustainMs/stepMs)*stepMs;
+    if(sustain<stepMs)sustain=stepMs;
+    sustain=Math.min(sustain,stepMs*24);
+   }
+   built.push({time:Math.max(0,n.time),data,sustain,side});
+  }
+  built.sort((a,b)=>a.time-b.time||a.data-b.data);
+  for(let i=0;i<built.length;i++){
+   const n=built[i];
+   if(n.sustain>0){
+    const next=built.slice(i+1).find(x=>x.data===n.data&&x.time>n.time);
+    if(next)n.sustain=Math.max(0,Math.min(n.sustain,next.time-n.time-8));
+   }
+   section.sectionNotes.push([Number(n.time.toFixed(3)),n.data,Number(n.sustain.toFixed(3)),""]);
+   selected.push(n);
   }
  }
- accepted.sort((a,b)=>a.time-b.time||a.data-b.data);
- accepted.forEach(n=>sections[n.section].sectionNotes.push([n.time,n.data,n.sustain,""]));
- return {song:{
+ const chart={song:{
   song:songName||'generated-song',
-  notes:sections,
+  notes:sections.map(({start,end,...meta})=>meta),
   bpm:bpm,
   needsVoices:true,
   speed:1,
@@ -5563,13 +5657,28 @@ function voiceChartBuildSections(playerPeaks,enemyPeaks,bpm,offset,difficulty,so
   splashSkin:'',
   validScore:true
  }};
+ const total=selected.length;
+ return {chart,stats:{total,sections:sections.length,sustains:selected.filter(n=>n.sustain>0).length,bpmChanges:sections.filter(s=>s.changeBPM).length,emptySections:sections.filter(s=>!s.sectionNotes.length).length,player:selected.filter(n=>n.side==='player').length,enemy:selected.filter(n=>n.side==='enemy').length}};
+}
+function voiceChartValidate(chart){
+ if(!chart||!chart.song||!Array.isArray(chart.song.notes)||!chart.song.notes.length)throw new Error('El chart generado no tiene secciones válidas.');
+ for(let i=0;i<chart.song.notes.length;i++){
+  const section=chart.song.notes[i];
+  if(!Array.isArray(section.sectionNotes)||!Number.isFinite(Number(section.bpm))||!Number.isInteger(section.lengthInSteps))throw new Error('La sección '+(i+1)+' no tiene una estructura Psych Engine válida.');
+  section.sectionNotes.forEach((note,j)=>{
+   if(!Array.isArray(note)||note.length<3||!Number.isFinite(Number(note[0]))||Number(note[0])<0||!Number.isInteger(Number(note[1]))||!Number.isFinite(Number(note[2]))||Number(note[2])<0)throw new Error('La nota '+(j+1)+' de la sección '+(i+1)+' contiene datos inválidos.');
+  });
+ }
 }
 $('voice-chart-run').onclick=async()=>{
  const playerFile=$('voice-chart-player').files[0],enemyFile=$('voice-chart-enemy').files[0];
  if(!playerFile&&!enemyFile)return status('voice-chart-status','Cargá al menos un archivo Voice Player o Voice Enemy.','warn');
  const bpm=Number($('voice-chart-bpm').value),offset=Number($('voice-chart-offset').value),difficulty=$('voice-chart-difficulty').value;
  const songName=($('voice-chart-name').value||'generated-song').trim().replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'').toLowerCase()||'generated-song';
- if(!Number.isFinite(bpm)||bpm<40||bpm>300||!Number.isFinite(offset))return status('voice-chart-status','Revisá el BPM (40–300) y el desfase.','warn');
+ const makeSustains=$('voice-chart-sustains').checked;
+ if(!Number.isFinite(bpm)||bpm<40||bpm>300||!Number.isFinite(offset))return status('voice-chart-status','Revisá el BPM inicial (40–300) y el desfase.','warn');
+ let bpmMap;
+ try{bpmMap=voiceChartParseBpmMap($('voice-chart-bpm-map').value)}catch(err){return status('voice-chart-status',err.message,'warn')}
  const btn=$('voice-chart-run'),Ctx=audioContextCtor();
  if(!Ctx)return status('voice-chart-status','Este navegador no permite analizar audio. Probá Chrome actualizado.','warn');
  btn.disabled=true;setProgress('voice-chart-progress','voice-chart-progress-label',0,'Preparando análisis');let ctx;
@@ -5577,22 +5686,21 @@ $('voice-chart-run').onclick=async()=>{
   ctx=new Ctx();let playerPeaks=[],enemyPeaks=[];
   const tasks=[{file:playerFile,side:'player'},{file:enemyFile,side:'enemy'}].filter(x=>x.file);
   for(let i=0;i<tasks.length;i++){
-   const task=tasks[i];setProgress('voice-chart-progress','voice-chart-progress-label',10+i*35,'Decodificando '+(task.side==='player'?'Voice Player':'Voice Enemy'));
+   const task=tasks[i];setProgress('voice-chart-progress','voice-chart-progress-label',8+i*34,'Decodificando '+(task.side==='player'?'Voice Player':'Voice Enemy'));
    const decoded=await ctx.decodeAudioData(await task.file.arrayBuffer());
-   const envelope=voiceChartEnvelope(decoded);
-   const peaks=voiceChartDetect(envelope,difficulty);
+   const peaks=voiceChartAnalyzeBuffer(decoded,difficulty,makeSustains);
    if(task.side==='player')playerPeaks=peaks;else enemyPeaks=peaks;
-   setProgress('voice-chart-progress','voice-chart-progress-label',35+i*30,'Detectando entradas vocales');
+   setProgress('voice-chart-progress','voice-chart-progress-label',35+i*30,'Analizando ataques y continuidad vocal');
   }
   const detectedTotal=playerPeaks.length+enemyPeaks.length;
-  if(!detectedTotal)throw new Error('No se detectaron ataques vocales claros. Probá otro archivo con voces más definidas o revisá el audio.');
-  const chart=voiceChartBuildSections(playerPeaks,enemyPeaks,bpm,offset,difficulty,songName);
-  const total=chart.song.notes.reduce((sum,section)=>sum+section.sectionNotes.length,0);
-  if(!total)throw new Error('Se detectó audio, pero no quedaron notas válidas después de limpiar el chart.');
-  const blob=new Blob([JSON.stringify(chart,null,2)],{type:'application/json'});
+  if(!detectedTotal)throw new Error('No se detectaron ataques vocales claros. Probá voces más definidas o revisá el volumen del archivo.');
+  const result=voiceChartBuildSections(playerPeaks,enemyPeaks,bpm,offset,difficulty,songName,bpmMap,makeSustains);
+  voiceChartValidate(result.chart);
+  const blob=new Blob([JSON.stringify(result.chart,null,2)],{type:'application/json'});
   downloadBlob(blob,songName+'-'+difficulty+'.json');
-  setProgress('voice-chart-progress','voice-chart-progress-label',100,'¡Chart generado!');
-  status('voice-chart-status','Chart Psych Engine generado: '+total+' notas aproximadas ('+playerPeaks.length+' Player · '+enemyPeaks.length+' Enemy), '+chart.song.notes.length+' secciones. Dificultad '+difficulty.toUpperCase()+'. Revisalo en Psych Engine/FMM: el análisis vocal es automático y puede necesitar correcciones.','good');
+  setProgress('voice-chart-progress','voice-chart-progress-label',100,'¡Chart validado y generado!');
+  const st=result.stats;
+  status('voice-chart-status','Psych Engine JSON generado desde el audio: '+st.total+' notas ('+st.player+' Player · '+st.enemy+' Enemy), '+st.sections+' secciones, '+st.sustains+' holds, '+st.bpmChanges+' cambios de BPM y '+st.emptySections+' secciones vacías. Dificultad '+difficulty.toUpperCase()+'. Revisá el resultado en el motor: el análisis ayuda a organizar el chart, pero no sustituye el ajuste musical manual.','good');
  }catch(err){setProgress('voice-chart-progress','voice-chart-progress-label',0,'Error');status('voice-chart-status','No se pudo generar el chart: '+err.message,'warn')}
  finally{if(ctx)try{await ctx.close()}catch(e){}btn.disabled=false}
 };
@@ -8962,7 +9070,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
 })();
 </script>
 
-<script src="sigma-control-center.js?v=6.0" defer></script>\n<script id="sigma-feedback-client">
+<script src="sigma-control-center.js?v=6.1" defer></script>\n<script id="sigma-feedback-client">
 (function(){
  const PROJECT_URL='https://rpwssabspfhjwtqapkmi.supabase.co';
  const PUBLISHABLE_KEY='sb_publishable__sugs7itk1axWyL_GJ36rg_za-03H3E';
@@ -9017,5 +9125,5 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  load();
 })();
 </script>
-<script src="sigma-theme-studio.js?v=6.0" defer></script>
+<script src="sigma-theme-studio.js?v=6.1" defer></script>
 </body></html>
