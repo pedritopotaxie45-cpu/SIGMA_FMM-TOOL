@@ -3914,7 +3914,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 }
 </style>
 
-<link rel="stylesheet" href="sigma-control-center.css?v=5.8">\n<style id="sigma-feedback-styles">
+<link rel="stylesheet" href="sigma-control-center.css?v=5.9">\n<style id="sigma-feedback-styles">
 .sigma-feedback-tool .sigma-feedback-form{display:grid;gap:13px}
 .sigma-feedback-tool textarea,.sigma-feedback-tool select{width:100%;background:#101528;border:1px solid #465071;color:var(--text);border-radius:10px;padding:12px;resize:vertical;min-height:46px}
 .sigma-feedback-tool textarea{min-height:112px;line-height:1.5}
@@ -4064,7 +4064,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 5.8"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 5.8 · SIGMA FEEDBACK</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 5.9"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 5.9 · SPRITESHEET FRAME EDITOR</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4073,11 +4073,12 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 5.8</strong><small>Resumen de cambios y añadidos</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 5.9</strong><small>Resumen de cambios y añadidos</small></div></div>
    <ul>
     <li><strong>SIGMA FEEDBACK:</strong> tablero público y anónimo para publicar sugerencias y reportar bugs. Incluye filtros, conexión con Supabase y eliminación automática de publicaciones después de 48 horas.</li>
     <li><strong>Spritesheet Creator:</strong> nueva opción para eliminar cuadros duplicados y reducir el peso. Incluye advertencia de posibles bugs visuales porque FMM ya realiza esta optimización automáticamente.</li>
-    <li><strong>Separación entre frames:</strong> permite añadir márgenes transparentes configurables para reducir el contacto entre sprites vecinos y posibles líneas visuales.</li>
+    <li><strong>Editor de frames:</strong> permite seleccionar cada cuadro, borrar píxeles, deshacer y restaurar el frame antes de exportar.</li>
+    <li><strong>Espaciado:</strong> se eliminó la separación artificial entre frames para conservar el espaciado original y evitar desajustes al importar.</li>
    </ul>
   </div>
   <button class="btn" id="beta-notice-accept" type="button" onclick="window.sigmaContinueBeta()">Entendido, continuar</button>
@@ -4097,7 +4098,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 5.8 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 5.8 · SIGMA FEEDBACK</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 5.9 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 5.9 · SPRITESHEET EDITOR</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4583,7 +4584,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 5.8</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 5.9</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -4653,7 +4654,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · Beta 5.8 · SIGMA FEEDBACK · Créditos: Sigma_boy y ChatGPT · Procesamiento local
+ SIGMA FMM TOOL · Beta 5.9 · SPRITESHEET FRAME EDITOR · Créditos: Sigma_boy y ChatGPT · Procesamiento local
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -5891,13 +5892,32 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
    <div class="starved-sheet-info"><b>Modo automático activado:</b> SIGMA detecta si cargaste XML o JSON, reconoce las animaciones y calcula la separación y los márgenes según el tamaño de los cuadros. El XML/JSON solo se usa para reconocer y ordenar los cuadros. Se descargará un PNG independiente por animación, sin archivos de coordenadas.</div>
    <label class="starved-sheet-opt-toggle" for="starved-sheet-optimize"><input id="starved-sheet-optimize" type="checkbox"><span><b>Optimizar imágenes del resultado</b><small>Desactivado por defecto. Recorta los bordes transparentes de cada cuadro y conserva sus desplazamientos en los datos XML/JSON. Puede reducir el tamaño del atlas sin cambiar la escala de los sprites.</small></span></label>
    <label class="starved-sheet-opt-toggle" for="starved-sheet-remove-duplicates"><input id="starved-sheet-remove-duplicates" type="checkbox"><span><b>Eliminar cuadros duplicados · menor peso</b><small>Desactivado por defecto. FMM ya realiza esta optimización automáticamente; activarla aquí puede causar bugs visuales o alterar la duración de la animación. Úsalo solo si necesitas reducir el peso.</small></span></label>
-   <div class="field" style="margin-top:12px"><label for="starved-sheet-frame-spacing">Separación transparente entre frames</label><select id="starved-sheet-frame-spacing"><option value="0" selected>Sin separación (0 px)</option><option value="2">Pequeña (2 px)</option><option value="4">Media (4 px)</option><option value="8">Amplia (8 px)</option><option value="12">Extra amplia (12 px)</option></select><small class="small">Añade espacio transparente entre cuadros para reducir el contacto visual entre sprites vecinos. Si el programa donde lo importas usa cortes por ancho fijo, tendrás que tener en cuenta esta separación.</small></div>
-   <div class="starved-sheet-info" id="starved-sheet-info">Esperando imagen y archivo XML/JSON. Los nombres como <b>idle_0001</b>, <b>idle_0002</b> se agrupan en la fila <b>idle</b>.</div>
+
+   <div class="starved-sheet-info" id="starved-sheet-info">Esperando imagen y archivo XML/JSON. SIGMA agrupa los cuadros por animación y permite retocar cada frame antes de exportar.</div>
    <div class="starved-sheet-actions"><button class="btn" type="button" id="starved-sheet-build">⚙️ Separar animaciones en PNG</button><button class="btn secondary" type="button" id="starved-sheet-download" disabled>⬇ Descargar animaciones PNG (.zip)</button></div>
    <div class="progress-wrap"><progress id="starved-sheet-progress" max="100" value="0"></progress><div class="small" id="starved-sheet-progress-label">Esperando archivos · 0%</div></div>
    <div class="status" id="starved-sheet-status" role="status" aria-live="polite"></div>
    <div class="starved-sheet-preview" id="starved-sheet-preview" hidden><div><strong>VISTA PREVIA DEL NUEVO ATLAS</strong><span id="starved-sheet-summary"></span></div><canvas id="starved-sheet-canvas"></canvas><div class="small">La vista previa muestra la primera animación. Cada animación se exporta como un PNG independiente.</div></div>
+   <section class="panel" id="starved-frame-editor" hidden>
+    <h3>🖌️ EDITOR DE FRAMES · VISTA TIPO FMM</h3>
+    <p class="hint">Elegí un cuadro y borrá píxeles de partes que no quieras conservar. El fondo cuadriculado representa la transparencia; la vista es estática y no reproduce animaciones.</p>
+    <div class="row">
+     <label class="field"><span>FRAME PARA EDITAR</span><select id="starved-frame-select"></select></label>
+     <label class="field"><span>TAMAÑO DEL BORRADOR · <b id="starved-eraser-size-label">4 px</b></span><input id="starved-eraser-size" type="range" min="1" max="32" value="4"></label>
+    </div>
+    <div class="starved-frame-canvas-wrap"><canvas id="starved-frame-canvas" width="1" height="1" aria-label="Frame seleccionado para borrar partes"></canvas></div>
+    <div class="toolbar">
+     <button class="btn secondary" type="button" id="starved-frame-undo" disabled>↶ Deshacer</button>
+     <button class="btn secondary" type="button" id="starved-frame-reset">Restaurar este frame</button>
+     <span class="small" id="starved-frame-position">Seleccioná un frame para comenzar.</span>
+    </div>
+    <div class="note">El borrador modifica únicamente el frame seleccionado. Los cambios se aplican al PNG exportado. Revisá el resultado en FMM: esta vista ayuda a inspeccionar el recorte, pero no sustituye el motor ni garantiza que todos los formatos de atlas se interpreten igual.</div>
+   </section>
    <p class="small">Procesamiento local: los archivos no se envían a ningún servidor. Conservá el atlas original; el resultado es un nuevo spritesheet y su archivo de coordenadas.</p>
+   <style id="starved-frame-editor-styles">
+.starved-frame-canvas-wrap{display:flex;align-items:center;justify-content:center;min-height:190px;max-height:520px;overflow:auto;padding:16px;margin:12px 0;border:1px solid #526080;border-radius:12px;background-color:#f1f1f1;background-image:linear-gradient(45deg,#c9c9c9 25%,transparent 25%),linear-gradient(-45deg,#c9c9c9 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#c9c9c9 75%),linear-gradient(-45deg,transparent 75%,#c9c9c9 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+#starved-frame-canvas{display:block;max-width:100%;max-height:480px;width:auto;height:auto;image-rendering:pixelated;touch-action:none;cursor:crosshair;box-shadow:0 3px 18px #0005}
+</style>
    <div class="starved-sheet-info" style="margin-top:8px"><b>TERMINAL EXTRA · FMM CHARACTER BUILDER</b><br>Herramienta adicional del laboratorio Starved para preparar personajes FMM.</div>
    <section class="panel" id="fmm-character-builder" style="margin-top:22px;border-color:#557d65">
     <h3>🧬 FMM CHARACTER BUILDER</h3>
@@ -6477,7 +6497,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  const openBtn=$('starved-open-spritesheet'),panel=$('starved-spritesheet-studio'),closeBtn=$('starved-sheet-close');
  const buildBtn=$('starved-sheet-build'),downloadBtn=$('starved-sheet-download');
  if(!openBtn||!panel||!closeBtn||!buildBtn||!downloadBtn)return;
- let outputFiles=[];
+ let outputFiles=[],editableGroups=[],activeFrameKey="",undoStack=[];
  function say(message,kind){const el=$('starved-sheet-status');if(el){el.textContent=message;el.className='status '+(kind||'');}}
  function progress(value,label){$('starved-sheet-progress').value=Math.max(0,Math.min(100,value));$('starved-sheet-progress-label').textContent=label+' · '+Math.round(value)+'%';}
  function open(){document.body.classList.add('sigma-spritesheet-focus');if(typeof window.sigmaSuspendStarvedVisuals==='function')window.sigmaSuspendStarvedVisuals();panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');closeBtn.focus();}
@@ -6540,7 +6560,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
     if(!byName.has(key))byName.set(key,[]);
     let frame=cropFrame(atlas,e);
     if($('starved-sheet-optimize')?.checked)frame=optimizeTransparentFrame(frame);
-    byName.get(key).push({name:e.name,canvas:frame});frameCanvases.push(frame);
+    const frameRecord={name:e.name,canvas:frame,originalCanvas:document.createElement('canvas')};frameRecord.originalCanvas.width=frame.width;frameRecord.originalCanvas.height=frame.height;frameRecord.originalCanvas.getContext('2d').drawImage(frame,0,0);byName.get(key).push(frameRecord);frameCanvases.push(frame);
     if(i%12===0){progress(5+(i+1)/parsed.length*45,'Separando cuadros '+(i+1)+'/'+parsed.length);await new Promise(requestAnimationFrame);}
    }
    atlas.close();atlas=null;
@@ -6556,13 +6576,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
     if(!frames.length)continue;
     /* Todas las celdas de una animación comparten tamaño y línea de apoyo. Esto evita que el personaje se desplace al cambiar de frame. */
     const cellW=Math.max(...frames.map(f=>f.canvas.width)),cellH=Math.max(...frames.map(f=>f.canvas.height));
-    const frameSpacing=Math.max(0,Math.min(12,Number($('starved-sheet-frame-spacing')?.value)||0));
-    const width=cellW*frames.length+frameSpacing*Math.max(0,frames.length-1),height=cellH;
+    const width=cellW*frames.length,height=cellH;
     if(width>16384||height>8192||width*height>32000000)throw new Error('La animación '+name+' es demasiado grande para una sola imagen. Reducí el tamaño de origen o dividí esa animación.');
     const canvas=document.createElement('canvas');canvas.width=Math.max(1,width);canvas.height=Math.max(1,height);
     const ctx=canvas.getContext('2d');if(!ctx)throw new Error('No se pudo crear la imagen de '+name+'.');
     let x=0;
-    for(const f of frames){const y=cellH-f.canvas.height;ctx.drawImage(f.canvas,x+Math.round((cellW-f.canvas.width)/2),y);x+=cellW+frameSpacing;}
+    for(const f of frames){const y=cellH-f.canvas.height;ctx.drawImage(f.canvas,x+Math.round((cellW-f.canvas.width)/2),y);x+=cellW;}
     let filename=safeFileName(name),candidate=filename,n=2;
     while(usedNames.has(candidate.toLowerCase()))candidate=filename+' ('+(n++)+')';
     usedNames.add(candidate.toLowerCase());
@@ -6572,21 +6591,75 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
      preview.width=Math.max(1,Math.round(canvas.width*scale));preview.height=Math.max(1,Math.round(canvas.height*scale));
      preview.getContext('2d').clearRect(0,0,preview.width,preview.height);
      preview.getContext('2d').drawImage(canvas,0,0,preview.width,preview.height);
-     $('starved-sheet-summary').textContent='Vista previa: '+candidate+'.png · '+frames.length+' cuadros'+(duplicateCount?' · '+duplicateCount+' duplicados eliminados':'')+' · separación '+frameSpacing+' px · '+canvas.width+' × '+canvas.height+' px. Se exportarán '+groups.length+' PNG independientes.';
+     $('starved-sheet-summary').textContent='Vista previa: '+candidate+'.png · '+frames.length+' cuadros'+(duplicateCount?' · '+duplicateCount+' duplicados eliminados':'')+' · '+canvas.width+' × '+canvas.height+' px. Se exportarán '+groups.length+' PNG independientes.';
      $('starved-sheet-preview').hidden=false;previewDone=true;
     }
     completed+=frames.length;groupIndex++;progress(50+groupIndex/groups.length*45,'Creando PNG '+outputFiles.length+'/'+groups.length);
     canvas.width=1;canvas.height=1;
     await new Promise(requestAnimationFrame);
    }
-   frameCanvases.forEach(c=>{c.width=1;c.height=1;});frameCanvases=[];
+   editableGroups=groups.map(([name,frames])=>({name,frames}));
+   frameCanvases=[];
+   renderFrameEditor();
    progress(100,'Imágenes listas');
    const duplicateMode=$('starved-sheet-remove-duplicates')?.checked;
-   say('¡Listo! Se crearon '+outputFiles.length+' PNG independientes, uno por animación.'+(duplicateMode?' Se eliminaron '+totalDuplicateFrames+' cuadros idénticos.':'')+' No se exporta XML ni JSON.','good');
+   say('¡Listo! Se crearon '+outputFiles.length+' PNG independientes, uno por animación. Podés retocar cada frame con el borrador antes de descargar.'+(duplicateMode?' Se eliminaron '+totalDuplicateFrames+' cuadros idénticos.':'')+' No se exporta XML ni JSON.','good');
    downloadBtn.disabled=false;
   }catch(err){if(atlas)atlas.close();frameCanvases.forEach(c=>{c.width=1;c.height=1;});outputFiles=[];say('No se pudo separar las animaciones: '+err.message,'warn');progress(0,'Error');}
   finally{buildBtn.disabled=false;}
  }
+
+ function flatFrames(){return editableGroups.flatMap((group,gi)=>group.frames.map((frame,fi)=>({group,gi,frame,fi,key:gi+':'+fi})))}
+ function selectedFrame(){return flatFrames().find(x=>x.key===activeFrameKey)||null}
+ function renderFrameEditor(){
+  const editor=$('starved-frame-editor'),select=$('starved-frame-select');if(!editor||!select)return;
+  const all=flatFrames();if(!all.length){editor.hidden=true;return;}
+  const old=activeFrameKey;select.replaceChildren();
+  all.forEach(item=>{const option=document.createElement('option');option.value=item.key;option.textContent=item.group.name+' · '+item.frame.name;select.appendChild(option);});
+  activeFrameKey=all.some(x=>x.key===old)?old:all[0].key;select.value=activeFrameKey;editor.hidden=false;drawSelectedFrame();
+ }
+ function drawSelectedFrame(){
+  const item=selectedFrame(),view=$('starved-frame-canvas');if(!item||!view)return;
+  view.width=item.frame.canvas.width;view.height=item.frame.canvas.height;
+  const ctx=view.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,view.width,view.height);ctx.drawImage(item.frame.canvas,0,0);
+  $('starved-frame-position').textContent='Frame '+(item.fi+1)+' de '+item.group.frames.length+' · '+view.width+' × '+view.height+' px';
+  $('starved-frame-undo').disabled=!undoStack.length;
+ }
+ function snapshotFrame(){
+  const item=selectedFrame();if(!item)return;
+  const ctx=item.frame.canvas.getContext('2d',{willReadFrequently:true});
+  undoStack.push({key:item.key,image:ctx.getImageData(0,0,item.frame.canvas.width,item.frame.canvas.height)});
+  if(undoStack.length>8)undoStack.shift();$('starved-frame-undo').disabled=false;
+ }
+ function eraseAt(event){
+  const view=$('starved-frame-canvas'),item=selectedFrame();if(!item)return;
+  const rect=view.getBoundingClientRect(),x=(event.clientX-rect.left)*view.width/rect.width,y=(event.clientY-rect.top)*view.height/rect.height;
+  const ctx=item.frame.canvas.getContext('2d');ctx.save();ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(x,y,Number($('starved-eraser-size').value)/2,0,Math.PI*2);ctx.fill();ctx.restore();drawSelectedFrame();
+ }
+ const frameCanvas=$('starved-frame-canvas');
+ if(frameCanvas){
+  let erasing=false;
+  frameCanvas.addEventListener('pointerdown',event=>{if(!selectedFrame())return;erasing=true;snapshotFrame();frameCanvas.setPointerCapture(event.pointerId);eraseAt(event);});
+  frameCanvas.addEventListener('pointermove',event=>{if(erasing)eraseAt(event);});
+  const stopErase=()=>{erasing=false;};
+  frameCanvas.addEventListener('pointerup',stopErase);frameCanvas.addEventListener('pointercancel',stopErase);frameCanvas.addEventListener('lostpointercapture',stopErase);
+ }
+ $('starved-frame-select').addEventListener('change',event=>{activeFrameKey=event.target.value;undoStack=[];drawSelectedFrame();});
+ $('starved-eraser-size').addEventListener('input',event=>{$('starved-eraser-size-label').textContent=event.target.value+' px';});
+ $('starved-frame-undo').addEventListener('click',()=>{const item=selectedFrame(),entry=undoStack.pop();if(!item||!entry||entry.key!==item.key)return;item.frame.canvas.getContext('2d').putImageData(entry.image,0,0);drawSelectedFrame();});
+ $('starved-frame-reset').addEventListener('click',()=>{const item=selectedFrame();if(!item||!item.frame.originalCanvas)return;const src=item.frame.originalCanvas,dst=item.frame.canvas;dst.width=src.width;dst.height=src.height;dst.getContext('2d').drawImage(src,0,0);undoStack=[];drawSelectedFrame();});
+ function rebuildEditedPNGs(){
+  outputFiles=[];const used=new Set();
+  editableGroups.forEach(group=>{
+   const frames=group.frames;if(!frames.length)return;
+   const cellW=Math.max(...frames.map(f=>f.canvas.width)),cellH=Math.max(...frames.map(f=>f.canvas.height)),width=cellW*frames.length,height=cellH;
+   if(width>16384||height>8192||width*height>32000000)throw new Error('La animación '+group.name+' supera el límite de tamaño para exportar.');
+   const canvas=document.createElement('canvas');canvas.width=Math.max(1,width);canvas.height=Math.max(1,height);
+   const ctx=canvas.getContext('2d');let x=0;frames.forEach(f=>{ctx.drawImage(f.canvas,x+Math.round((cellW-f.canvas.width)/2),cellH-f.canvas.height);x+=cellW;});
+   const base=safeFileName(group.name);let candidate=base,n=2;while(used.has(candidate.toLowerCase()))candidate=base+' ('+(n++)+')';used.add(candidate.toLowerCase());outputFiles.push({name:candidate+'.png',canvas});
+  });
+ }
+
  openBtn.addEventListener('click',open);closeBtn.addEventListener('click',close);
  panel.addEventListener('click',e=>{if(e.target===panel)close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('is-open'))close()});
@@ -6595,11 +6668,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   if(!outputFiles.length)return;downloadBtn.disabled=true;
   try{
    if(!window.JSZip)throw new Error('No se cargó JSZip. Recargá SIGMA con conexión y volvé a intentar.');
+   rebuildEditedPNGs();
    const zip=new JSZip();
-   outputFiles.forEach(file=>zip.file(file.name,file.blob));
+   for(const file of outputFiles)zip.file(file.name,await canvasBlob(file.canvas));
    const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:4}},m=>progress(90+m.percent*.1,'Preparando ZIP'));
    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='animaciones_png.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
-   progress(100,'ZIP descargado');say('ZIP descargado con '+outputFiles.length+' imágenes PNG. Solo contiene las animaciones separadas.','good');
+   progress(100,'ZIP descargado');say('ZIP descargado con '+outputFiles.length+' imágenes PNG, incluyendo los retoques del editor.','good');
   }catch(err){say(err.message,'warn');}
   finally{downloadBtn.disabled=false;}
  });
@@ -8761,7 +8835,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
 })();
 </script>
 
-<script src="sigma-control-center.js?v=5.8" defer></script>\n<script id="sigma-feedback-client">
+<script src="sigma-control-center.js?v=5.9" defer></script>\n<script id="sigma-feedback-client">
 (function(){
  const PROJECT_URL='https://rpwssabspfhjwtqapkmi.supabase.co';
  const PUBLISHABLE_KEY='sb_publishable__sugs7itk1axWyL_GJ36rg_za-03H3E';
