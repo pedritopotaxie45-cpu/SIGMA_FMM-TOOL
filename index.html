@@ -7037,8 +7037,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   const highs=bandRms(1400,6200);
   const energy=bass*.48+mids*.38+highs*.14;
   const punch=bass*.78+mids*.22;
-  const baseFollow=punch<baseline?.105:.014;
-  baseline+=(punch-baseline)*(1-Math.exp(-dt/(1000/baseFollow)));
+  const baselineTime=punch<baseline?380:1800;
+  baseline+=(punch-baseline)*(1-Math.exp(-dt/baselineTime));
   sectionEnergy+=(energy-sectionEnergy)*(1-Math.exp(-dt/850));
   energyBaseline+=(energy-energyBaseline)*(1-Math.exp(-dt/7800));
   const ratio=sectionEnergy/Math.max(.012,energyBaseline);
