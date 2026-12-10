@@ -8297,6 +8297,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   if(/(^|\/)(characters?|chars?|playables?)(\/|$)|(^|[_\- ])(bf|boyfriend|gf|girlfriend|dad|opponent)([_\-. ]|$)/i.test(path))return 'characters';
   if(/(^|\/)(stages?|backgrounds?|weeks?)(\/|$)|stage|background|\bbg[_\-]/.test(p))return 'stages';
   if(/(^|\/)(music|audio|songs?)(\/|$)|(^|[_\-. ])(inst|voices?|voice-player|voice-enemy)([_\-. ]|$)/.test(p)||['ogg','mp3','wav','m4a','flac'].includes(e))return 'music';
+  if(['wav','ogg','mp3','m4a'].includes(e)&&/(sound|sfx|effect)/.test(p))return 'sounds';
   if(['xml','json','txt','atlas'].includes(e)&&/(sprite|sheet|atlas|character|anim)/.test(p))return 'sprites';
   if(['png','jpg','jpeg','webp','gif','bmp'].includes(e))return 'images';
   if(['wav','ogg','mp3','m4a'].includes(e)&&/(sound|sfx|effect)/.test(p))return 'sounds';
@@ -8313,7 +8314,8 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   const total=organized.length,totalSize=organized.reduce((n,x)=>n+x.size,0);
   const cards=[['Archivos',total],['Tamaño descomprimido',fmt(totalSize)],['Charts',counts.charts],['Personajes',counts.characters],['Escenarios',counts.stages],['Música',counts.music],['Spritesheets / XML',counts.sprites],['Imágenes',counts.images],['Sonidos',counts.sounds],['Otros',counts.other+counts.config]];
   stats.innerHTML=cards.map(([a,b])=>'<div class="sigma-resource-stat"><strong>'+esc(b)+'</strong><span>'+esc(a)+'</span></div>').join('');
-  const paired=new Set(organized.filter(x=>x.ext==='xml'&&organized.some(y=>y.ext==='png'&&base(y.path)===base(x.path))).map(x=>x.path));
+  const imageExts=['png','jpg','jpeg','webp','gif','bmp'];
+  const paired=new Set(organized.filter(x=>x.ext==='xml'&&organized.some(y=>imageExts.includes(y.ext)&&base(y.path)===base(x.path))).map(x=>x.path));
   const xmlOrphans=organized.filter(x=>x.ext==='xml'&&!paired.has(x.path)).length;
   const jsonCharts=organized.filter(x=>x.category==='charts').length;
   const warningParts=[];
@@ -8327,7 +8329,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
    if(['png','jpg','jpeg','webp','gif','bmp'].includes(x.ext)&&x.blob.size<18*1024*1024){const u=URL.createObjectURL(x.blob);objectUrls.push(u);thumb='<img src="'+u+'" alt="" loading="lazy">';}
    let audio='';
    if(['ogg','mp3','wav','m4a'].includes(x.ext)&&x.blob.size<35*1024*1024&&sorted.filter(y=>['ogg','mp3','wav','m4a'].includes(y.ext)).indexOf(x)<3){const u=URL.createObjectURL(x.blob);objectUrls.push(u);audio='<audio class="sigma-resource-audio" controls preload="none" src="'+u+'"></audio>';}
-   const pairedXml=x.ext==='png'&&organized.some(y=>y.ext==='xml'&&base(y.path)===base(x.path));
+   const pairedXml=imageExts.includes(x.ext)&&organized.some(y=>y.ext==='xml'&&base(y.path)===base(x.path));
    const tag=pairedXml?'PNG + XML':categories[x.category];
    return '<div class="sigma-resource-item">'+thumb+'<div class="sigma-resource-item-main"><div class="sigma-resource-item-name">'+esc(x.path)+'</div><div class="sigma-resource-item-meta">'+esc(fmt(x.size))+' · '+esc(x.ext.toUpperCase()||'ARCHIVO')+'</div></div><span class="sigma-resource-tag">'+esc(tag)+'</span>'+audio+'</div>';
   }).join('')+(sorted.length>500?'<p class="small">Se muestran 500 de '+sorted.length+' archivos. La exportación incluye todos.</p>':'');
@@ -8353,6 +8355,8 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
     organized.push({path,category,ext:e,size:blob.size,blob});
     done++;if(done%12===0||done===entries.length){const pct=5+Math.round(done/entries.length*85);progress.value=pct;progressLabel.textContent='Clasificando archivos · '+pct+'%';await new Promise(resolve=>setTimeout(resolve,0));}
    }
+   const imageExts=['png','jpg','jpeg','webp','gif','bmp'];
+   organized.filter(x=>x.ext==='xml').forEach(xml=>{const match=organized.find(y=>imageExts.includes(y.ext)&&base(y.path)===base(xml.path));if(match){xml.category=['characters','stages'].includes(match.category)?match.category:'sprites';}});
    progress.value=100;progressLabel.textContent='Análisis completado · 100%';setStatus('Se analizaron '+organized.length+' archivos. El ZIP original permanece intacto.','good');render();exportBtn.disabled=false;
   }catch(err){organized=[];setStatus('No se pudo analizar el ZIP: '+(err&&err.message?err.message:'error desconocido')+'. Comprobá que no esté dañado o protegido con contraseña.','warn');progressLabel.textContent='Análisis interrumpido';}
   finally{busy=false;scan.disabled=false;reset.disabled=false;}
