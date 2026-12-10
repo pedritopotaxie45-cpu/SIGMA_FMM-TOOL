@@ -8747,7 +8747,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  const status=$('sigma-feedback-status'),list=$('sigma-feedback-list'),charcount=$('sigma-feedback-charcount');
  if(!type||!message||!submit||!status||!list)return;
  let posts=[],filter='todos',loading=false;
- const headers={'apikey':PUBLISHABLE_KEY,'Authorization':'Bearer '+PUBLISHABLE_KEY};
+ const headers={'apikey':PUBLISHABLE_KEY};
  function setStatus(text,kind){status.textContent=text;status.className='status'+(kind?' '+kind:'')}
  function safeDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?'Fecha desconocida':d.toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'})}
  function render(){
