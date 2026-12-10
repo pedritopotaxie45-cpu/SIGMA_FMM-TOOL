@@ -190,7 +190,7 @@
   return {
    background:rgbToHex(css.backgroundColor,'#171b30'),
    color:rgbToHex(css.color,'#f5f6ff'),
-   opacity:Number(css.opacity)||1,x:0,y:0,width:30
+   opacity:Number.isFinite(parseFloat(css.opacity))?parseFloat(css.opacity):1,x:0,y:0,width:30
   };
  }
  function applyRuleToPreview(key){
@@ -240,6 +240,11 @@
   opacity.value=String(clamp(rule.opacity===undefined?computed.opacity:rule.opacity,0,1));
   xInput.value=String(Number(rule.x)||0);yInput.value=String(Number(rule.y)||0);
   widthWrap.classList.toggle('hidden',!asset);
+  colorBg.disabled=!!asset;colorText.disabled=!!asset;
+  const xLabel=tool.querySelector('label[for="sigma-theme-x"]');
+  const yLabel=tool.querySelector('label[for="sigma-theme-y"]');
+  if(xLabel)xLabel.textContent=asset?'Posición X (%)':'Desplazamiento X (px)';
+  if(yLabel)yLabel.textContent=asset?'Posición Y (%)':'Desplazamiento Y (px)';
   if(asset)widthInput.value=String(clamp(asset.width,5,90));
   $('sigma-theme-opacity-label').textContent=Math.round(Number(opacity.value)*100)+'%';
  }
@@ -296,10 +301,19 @@
    const dx=event.clientX-dragState.startX,dy=event.clientY-dragState.startY;
    if(Math.abs(dx)+Math.abs(dy)<3&&!dragState.moved)return;
    dragState.moved=true;
-   const target=state.assets.find(x=>x.id===dragState.key)||ensureRule(dragState.key);
-   target.x=clamp(dragState.originX+dx,-900,900);
-   target.y=clamp(dragState.originY+dy,-900,900);
-   if(dragState.key.startsWith('asset-'))addAssetToPreview(target);else applyRuleToPreview(dragState.key);
+   const asset=state.assets.find(x=>x.id===dragState.key);
+   const target=asset||ensureRule(dragState.key);
+   if(asset){
+    const viewWidth=Math.max(1,frameDoc.documentElement.clientWidth);
+    const viewHeight=Math.max(1,frameDoc.documentElement.clientHeight);
+    target.x=clamp(dragState.originX+(dx/viewWidth)*100,0,95);
+    target.y=clamp(dragState.originY+(dy/viewHeight)*100,0,95);
+    addAssetToPreview(target);
+   }else{
+    target.x=clamp(dragState.originX+dx,-900,900);
+    target.y=clamp(dragState.originY+dy,-900,900);
+    applyRuleToPreview(dragState.key);
+   }
    showPropertyControls();
    updateSelectedOutline();
   },true);
@@ -384,7 +398,7 @@
   const selector=baseSelector(key);
   if(!selector)return [];
   if(config.applyMode==='global')return [selector];
-  if(key==='page'||key==='header'||key==='footer')return [selector];
+  if(key==='page'||key==='header'||key==='footer')return [];
   const roots=sectionScopes.filter(s=>config.scopes[s.id]).map(s=>s.selector);
   if(!roots.length)return [];
   const child=key.startsWith('card-')?'.card:not(.starved-poster-card)':selector;
@@ -427,7 +441,7 @@
   if(config.applyMode==='selective'&&config.assets.length){
    setStatus('Ajustes aplicados a las secciones seleccionadas. Las capas de imagen se reservan para la aplicación global.','warn');
   }else if(showMessage){
-   setStatus('Tema aplicado a SIGMA. Podés volver a modificarlo desde Theme Studio.','good');
+   setStatus('Ajustes aplicados a las secciones seleccionadas. El fondo global, la cabecera y el pie se mantienen sin cambios en modo selectivo.','good');
   }
  }
  function saveDraft(){
