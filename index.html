@@ -5342,7 +5342,7 @@ $('chart-merge').onclick=async()=>{const fa=$('chart-a').files[0],fb=$('chart-b'
 // Voice Chart Generator: analiza únicamente las pistas vocales y exporta Psych Engine JSON.
 function voiceChartEnvelope(buffer){
  const channels=buffer.numberOfChannels,rate=buffer.sampleRate,data=[];
- const frame=Math.max(256,Math.round(rate*.02));
+ const frame=Math.max(256,Math.round(rate*.01));
  const total=Math.ceil(buffer.length/frame);
  const arrays=Array.from({length:channels},(_,c)=>buffer.getChannelData(c));
  for(let i=0;i<total;i++){
@@ -5350,31 +5350,40 @@ function voiceChartEnvelope(buffer){
   for(let c=0;c<channels;c++)for(let j=start;j<end;j+=2){const v=arrays[c][j];sum+=v*v;count++}
   data.push(Math.sqrt(sum/Math.max(1,count)));
  }
- // Suavizado corto para evitar que cada microvariación se convierta en una nota.
- return data.map((v,i)=>(data[Math.max(0,i-1)]+v+data[Math.min(data.length-1,i+1)])/3);
+ return data;
 }
 function voiceChartDetect(envelope,difficulty){
  const cfg={
-  easy:{gap:330,threshold:1.9,cap:2.8},
-  normal:{gap:235,threshold:1.65,cap:2.5},
-  hard:{gap:165,threshold:1.48,cap:2.2},
-  erect:{gap:125,threshold:1.34,cap:2.0},
-  nightmare:{gap:92,threshold:1.22,cap:1.85}
- }[difficulty]||{gap:235,threshold:1.65,cap:2.5};
- const sorted=envelope.filter(x=>x>0).slice().sort((a,b)=>a-b);
+  easy:{gap:360},
+  normal:{gap:260},
+  hard:{gap:190},
+  erect:{gap:150},
+  nightmare:{gap:120}
+ }[difficulty]||{gap:260};
+ if(!envelope||envelope.length<8)return [];
+ const sorted=envelope.filter(x=>Number.isFinite(x)&&x>0).slice().sort((a,b)=>a-b);
  if(!sorted.length)return [];
- const median=sorted[Math.floor(sorted.length*.5)]||0;
- const high=sorted[Math.floor(sorted.length*.88)]||0;
- const threshold=Math.max(.0025,median*cfg.threshold,high*.12);
+ const percentile=(a,p)=>a[Math.min(a.length-1,Math.floor((a.length-1)*p))]||0;
+ const noise=percentile(sorted,.20),high=percentile(sorted,.90);
+ const flux=new Array(envelope.length).fill(0);
+ for(let i=4;i<envelope.length;i++){
+  const previous=(envelope[i-1]+envelope[i-2]+envelope[i-3]+envelope[i-4])*.25;
+  flux[i]=Math.max(0,envelope[i]-previous);
+ }
+ const sortedFlux=flux.filter(x=>x>0).sort((a,b)=>a-b);
+ if(!sortedFlux.length)return [];
+ const fluxMedian=percentile(sortedFlux,.50),fluxHigh=percentile(sortedFlux,.90);
+ const riseThreshold=Math.max(.0012,fluxMedian*3.2,fluxHigh*.14);
+ const levelThreshold=Math.max(.0018,noise*2.1,high*.075);
  const peaks=[];
- for(let i=2;i<envelope.length-2;i++){
-  const v=envelope[i];
-  if(v<threshold||v<envelope[i-1]||v<envelope[i+1]||v<envelope[i-2]||v<envelope[i+2])continue;
-  const t=i*.02;
-  const strength=Math.min(cfg.cap,v/Math.max(.001,median));
-  if(peaks.length&&t-peaks[peaks.length-1].time<cfg.gap/1000){
-   if(strength>peaks[peaks.length-1].strength)peaks[peaks.length-1]={time:t,strength};
-  }else peaks.push({time:t,strength});
+ for(let i=5;i<flux.length-2;i++){
+  const rise=flux[i],level=envelope[i];
+  if(rise<riseThreshold||level<levelThreshold||rise<flux[i-1]||rise<flux[i+1]||rise<flux[i-2]||rise<flux[i+2])continue;
+  const time=i*.01;
+  const strength=Math.min(4,rise/Math.max(.001,riseThreshold));
+  if(peaks.length&&time-peaks[peaks.length-1].time<cfg.gap/1000){
+   if(strength>peaks[peaks.length-1].strength)peaks[peaks.length-1]={time,strength};
+  }else peaks.push({time,strength});
  }
  return peaks;
 }
@@ -5385,39 +5394,36 @@ function voiceChartBuildSections(playerPeaks,enemyPeaks,bpm,offset,difficulty,so
  enemyPeaks.forEach((p,i)=>all.push({time:p.time*1000+offset,side:'enemy',strength:p.strength,index:i}));
  const valid=all.filter(n=>n.time>=0).sort((a,b)=>a.time-b.time);
  const count=Math.max(1,Math.floor((valid.length?valid[valid.length-1].time:0)/sectionMs)+1),sections=[];
- const patterns={easy:[0,2,1,3],normal:[0,2,1,3],hard:[0,2,1,3],erect:[0,1,2,3],nightmare:[0,1,2,3]};
- const pattern=patterns[difficulty]||patterns.normal;
- const minGap={easy:180,normal:145,hard:110,erect:85,nightmare:70}[difficulty]||145;
+ const patterns=[0,2,1,3,2,0,3,1];
+ const cap={easy:8,normal:12,hard:16,erect:20,nightmare:24}[difficulty]||12;
+ const minGap={easy:170,normal:125,hard:95,erect:75,nightmare:60}[difficulty]||125;
  const candidates=[];
  for(let i=0;i<count;i++){
   const start=i*sectionMs,end=start+sectionMs;
   const chunk=valid.filter(n=>n.time>=start&&n.time<end);
   const playerCount=chunk.filter(n=>n.side==='player').length,enemyCount=chunk.length-playerCount;
   const mustHit=playerCount>=enemyCount;
-  chunk.forEach((n,j)=>{
-   const beatPos=(n.time-start)/step;
-   const snapped=Math.max(0,Math.round(start+Math.min(15,Math.round(beatPos))*step));
-   const lane=pattern[(n.index+j)%pattern.length];
-   const noteData=n.side===(mustHit?'player':'enemy')?lane:lane+4;
-   candidates.push({time:snapped,data:noteData,sustain:0,section:i,strength:n.strength});
+  chunk.forEach(n=>{
+   const rawStep=Math.max(0,Math.min(15,Math.round((n.time-start)/step)));
+   const snapped=start+rawStep*step;
+   const lane=patterns[(rawStep+(n.side==='enemy'?2:0))%patterns.length];
+   const noteData=n.side==='player'?(mustHit?lane:lane+4):(mustHit?lane+4:lane);
+   candidates.push({time:snapped,data:noteData,sustain:0,section:i,strength:n.strength,side:n.side});
   });
   sections.push({sectionNotes:[],sectionBeats:4,mustHitSection:mustHit,gfSection:false,bpm:bpm,changeBPM:false,altAnim:false,lengthInSteps:16});
  }
- // Evita notas amontonadas y cualquier nota que caiga dentro del tramo de una sustain/Long Note.
- // Actualmente el generador crea notas normales (sustain=0); la comprobación también protege si se añaden sustains más adelante.
  const accepted=[];
- candidates.sort((a,b)=>b.strength-a.strength||a.time-b.time);
- for(const n of candidates){
-  const end=n.time+Math.max(0,Number(n.sustain)||0);
-  const conflict=accepted.some(a=>{
-   const aEnd=a.time+Math.max(0,Number(a.sustain)||0);
-   const insideLong=(n.time>a.time&&n.time<aEnd)||(a.time>n.time&&a.time<end);
-   const tooClose=Math.abs(n.time-a.time)<minGap;
-   return insideLong||tooClose;
-  });
-  if(!conflict)accepted.push(n);
+ for(let section=0;section<count;section++){
+  const group=candidates.filter(n=>n.section===section).sort((a,b)=>b.strength-a.strength||a.time-b.time);
+  const chosen=[];
+  for(const n of group){
+   if(chosen.length>=cap)break;
+   const duplicate=chosen.some(a=>a.side===n.side&&a.data===n.data&&Math.abs(a.time-n.time)<35);
+   const tooClose=chosen.some(a=>a.side===n.side&&Math.abs(a.time-n.time)<minGap);
+   if(!duplicate&&!tooClose){chosen.push(n);accepted.push(n);}
+  }
  }
- accepted.sort((a,b)=>a.time-b.time);
+ accepted.sort((a,b)=>a.time-b.time||a.data-b.data);
  accepted.forEach(n=>sections[n.section].sectionNotes.push([n.time,n.data,n.sustain,""]));
  return {song:{
   song:songName||'generated-song',
