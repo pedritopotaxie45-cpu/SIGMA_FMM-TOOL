@@ -3994,7 +3994,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 4.4"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 4.4 · BUILD ACTUAL</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 4.5"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 4.5 · BUILD ACTUAL</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4019,7 +4019,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 4.4 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 4.4 · PROCESAMIENTO LOCAL</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 4.5 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 4.5 · PROCESAMIENTO LOCAL</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4465,7 +4465,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · Beta 4.4 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador
+ SIGMA FMM TOOL · Beta 4.5 · Créditos: Sigma_boy y ChatGPT · Los archivos se procesan en este navegador
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -6951,19 +6951,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
 <script id="starved-music-reactive-atmosphere">
 (()=>{
  'use strict';
- if(window.__sigmaStarvedMusicReactiveV2)return;
+ if(window.__sigmaStarvedMusicReactiveV3)return;
  const lab=document.getElementById('starved-lab-interior');
  const audio=document.getElementById('starved-ambient-audio');
  const poster=document.getElementById('starved-lab-poster');
  const overlay=lab&&lab.querySelector('.starved-horror-overlay');
  const content=lab&&lab.querySelector('.starved-lab-content');
  if(!lab||!audio||!overlay||!content)return;
- window.__sigmaStarvedMusicReactiveV2=true;
+ window.__sigmaStarvedMusicReactiveV3=true;
  const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
  let context=null,source=null,analyser=null,data=null,raf=0,lastFrame=0,lastBeat=0;
- let baseline=0,energyBaseline=0,sectionEnergy=0,previousPunch=0;
- let beatPulse=0,flashPulse=0,epic=0,wasShaking=false,lastEpicState=false;
+ let fastEnergy=0,slowEnergy=0,bassFloor=0,previousBass=0;
+ let beatPulse=0,flashPulse=0,dropEnvelope=0,epic=0;
+ let wasShaking=false,lastEpicState=false;
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  function active(){
   return lab.classList.contains('is-open')&&!audio.paused&&!document.hidden&&
@@ -6976,7 +6977,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
     context=new AudioContextClass();
     analyser=context.createAnalyser();
     analyser.fftSize=2048;
-    analyser.smoothingTimeConstant=.16;
+    analyser.smoothingTimeConstant=.08;
     source=context.createMediaElementSource(audio);
     source.connect(analyser);
     analyser.connect(context.destination);
@@ -6993,8 +6994,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   if(event&&event.isTrusted===false)return;
   prepareAudioGraph();
  }
- /* Crear/desbloquear el contexto en el gesto de entrada evita que el navegador
-    bloquee resume() cuando la transición ya terminó y la música empezó. */
+ /* Desbloquea el audio durante el toque real, antes de que termine la transición. */
  if(poster){
   poster.addEventListener('pointerdown',primeFromGesture,{capture:true,passive:true});
   poster.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')primeFromGesture(e)},{capture:true});
@@ -7010,14 +7010,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  function resetVisuals(){
   overlay.style.setProperty('--starved-audio-flash','0');
   overlay.style.setProperty('--starved-audio-epic-glow','0');
-  lab.style.setProperty('--starved-audio-fire-opacity','.58');
-  lab.style.setProperty('--starved-audio-fire-scale','1');
+  lab.style.setProperty('--starved-audio-fire-opacity','.48');
+  lab.style.setProperty('--starved-audio-fire-scale','.96');
   content.style.setProperty('--starved-shake-x','0px');
   content.style.setProperty('--starved-shake-y','0px');
   content.style.setProperty('--starved-shake-rotation','0deg');
   lab.classList.remove('is-epic');
-  beatPulse=0;flashPulse=0;epic=0;baseline=0;energyBaseline=0;sectionEnergy=0;previousPunch=0;
-  wasShaking=false;lastEpicState=false;
+  fastEnergy=0;slowEnergy=0;bassFloor=0;previousBass=0;
+  beatPulse=0;flashPulse=0;dropEnvelope=0;epic=0;
+  wasShaking=false;lastEpicState=false;lastBeat=0;
  }
  function stop(){
   if(raf){cancelAnimationFrame(raf);raf=0;}
@@ -7027,42 +7028,61 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  function tick(now){
   raf=0;
   if(!active()){stop();return;}
-  /* 30 Hz basta para detectar el ritmo y evita trabajo innecesario por frame. */
+  /* 30 Hz: suficiente para los golpes musicales sin cargar el hilo principal. */
   if(lastFrame&&now-lastFrame<32){raf=requestAnimationFrame(tick);return;}
   const dt=lastFrame?clamp(now-lastFrame,20,70):33;
   lastFrame=now;
   analyser.getByteFrequencyData(data);
-  const bass=bandRms(38,180);
-  const mids=bandRms(180,1400);
-  const highs=bandRms(1400,6200);
-  const energy=bass*.48+mids*.38+highs*.14;
-  const punch=bass*.78+mids*.22;
-  const baselineTime=punch<baseline?380:1800;
-  baseline+=(punch-baseline)*(1-Math.exp(-dt/baselineTime));
-  sectionEnergy+=(energy-sectionEnergy)*(1-Math.exp(-dt/850));
-  energyBaseline+=(energy-energyBaseline)*(1-Math.exp(-dt/7800));
-  const ratio=sectionEnergy/Math.max(.012,energyBaseline);
-  epic=clamp((ratio-1.08)/.82,0,1);
-  beatPulse*=Math.exp(-dt/245);
-  flashPulse*=Math.exp(-dt/125);
-  const rise=punch-baseline;
-  const delta=punch-previousPunch;
-  const threshold=Math.max(.0045,baseline*.13);
-  if(now-lastBeat>185&&punch>.009&&rise>threshold&&delta>.0014){
+
+  const sub=bandRms(35,110);
+  const bass=bandRms(110,260);
+  const mids=bandRms(260,1800);
+  const highs=bandRms(1800,6500);
+  const energy=sub*.42+bass*.28+mids*.22+highs*.08;
+  const kick=sub*.72+bass*.28;
+
+  /* Ventana rápida contra una base lenta: el salto repentino del drop destaca. */
+  fastEnergy+=(energy-fastEnergy)*(1-Math.exp(-dt/105));
+  slowEnergy+=(energy-slowEnergy)*(1-Math.exp(-dt/2700));
+  bassFloor+=(kick-bassFloor)*(1-Math.exp(-dt/900));
+  const onset=Math.max(0,fastEnergy-slowEnergy);
+  const loudness=clamp((fastEnergy-.018)/.12,0,1);
+  const dropThreshold=Math.max(.012,slowEnergy*.34);
+  const dropCandidate=clamp((onset-dropThreshold)/.105,0,1)*loudness;
+  dropEnvelope=Math.max(dropEnvelope,dropCandidate);
+  dropEnvelope*=Math.exp(-dt/1900);
+
+  const kickRise=kick-bassFloor;
+  const kickThreshold=Math.max(.010,bassFloor*.34);
+  const bassImpact=clamp((kickRise-kickThreshold)/.075,0,1);
+  const bassDelta=kick-previousBass;
+  const transient=bassImpact>.10&&bassDelta>Math.max(.0035,bassFloor*.08);
+  const dropHit=dropCandidate>.22&&onset>.018;
+  beatPulse*=Math.exp(-dt/205);
+  flashPulse*=Math.exp(-dt/115);
+
+  if(now-lastBeat>215&&(transient||dropHit)&&fastEnergy>.021){
    lastBeat=now;
-   const impact=clamp(rise*8.5+Math.max(0,delta)*10,.2,1);
-   beatPulse=Math.max(beatPulse,.78+impact*.72);
-   flashPulse=Math.max(flashPulse,.095+impact*.12+epic*.095);
+   const impact=Math.max(bassImpact,dropCandidate*.98);
+   beatPulse=Math.max(beatPulse,.22+impact*1.18);
+   flashPulse=Math.max(flashPulse,.10+impact*.36+dropEnvelope*.12);
   }
-  previousPunch=punch;
+  previousBass=kick;
+
+  const sectionRatio=fastEnergy/Math.max(.018,slowEnergy);
+  const ratioEpic=clamp((sectionRatio-1.22)/1.05,0,.82)*loudness;
+  const epicTarget=Math.max(dropEnvelope,ratioEpic);
+  epic+=(epicTarget-epic)*(1-Math.exp(-dt/(epicTarget>epic?95:620)));
+
   const desktop=window.matchMedia&&window.matchMedia('(min-width:1000px)').matches;
-  const maxShake=desktop?4.5:3.2;
-  const shake=clamp(beatPulse*(.82+epic*1.9),0,maxShake);
-  if(shake>.035){
-   const phase=(now-lastBeat)/22;
+  const maxShake=desktop?9.5:7.5;
+  const movementGain=clamp((fastEnergy-.018)/.085,.06,1);
+  const shake=clamp(beatPulse*(.22+epic*2.35)*movementGain*maxShake,0,maxShake);
+  if(shake>.045){
+   const phase=(now-lastBeat)/17;
    content.style.setProperty('--starved-shake-x',(Math.sin(phase)*shake).toFixed(2)+'px');
-   content.style.setProperty('--starved-shake-y',(Math.cos(phase*1.27)*shake*.46).toFixed(2)+'px');
-   content.style.setProperty('--starved-shake-rotation',(Math.sin(phase*.79)*shake*.06).toFixed(3)+'deg');
+   content.style.setProperty('--starved-shake-y',(Math.cos(phase*1.31)*shake*.58).toFixed(2)+'px');
+   content.style.setProperty('--starved-shake-rotation',(Math.sin(phase*.83)*shake*.075).toFixed(3)+'deg');
    wasShaking=true;
   }else if(wasShaking){
    content.style.setProperty('--starved-shake-x','0px');
@@ -7070,12 +7090,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    content.style.setProperty('--starved-shake-rotation','0deg');
    wasShaking=false;
   }
-  overlay.style.setProperty('--starved-audio-flash',clamp(flashPulse,0,.26).toFixed(3));
-  overlay.style.setProperty('--starved-audio-epic-glow',(epic*.15).toFixed(3));
-  const fire=clamp(sectionEnergy*2.6+epic*.24,.08,1);
-  lab.style.setProperty('--starved-audio-fire-opacity',(.42+fire*.46).toFixed(3));
-  lab.style.setProperty('--starved-audio-fire-scale',(.91+fire*.12).toFixed(3));
-  const epicState=epic>.38;
+
+  overlay.style.setProperty('--starved-audio-flash',clamp(flashPulse,0,.58).toFixed(3));
+  overlay.style.setProperty('--starved-audio-epic-glow',clamp(epic*.42,0,.42).toFixed(3));
+  const fire=clamp(loudness*.38+epic*.82,0,1);
+  lab.style.setProperty('--starved-audio-fire-opacity',(.46+fire*.42).toFixed(3));
+  lab.style.setProperty('--starved-audio-fire-scale',(.96+fire*.19).toFixed(3));
+  const epicState=epic>.31;
   if(epicState!==lastEpicState){lab.classList.toggle('is-epic',epicState);lastEpicState=epicState;}
   raf=requestAnimationFrame(tick);
  }
