@@ -1,5 +1,5 @@
 /* SIGMA CONTROL CENTER audio ambience.
-   Web Audio synthesizes a quiet computer-room hum locally; no remote audio or autoplay. */
+   Primary: free Pixabay space ambience. Local Web Audio fallback + UI ticks. */
 (function(){
  const root=document.getElementById('tool-settings');
  if(!root||root.dataset.sigmaControlAudioReady==='1')return;
@@ -10,6 +10,8 @@
  const volumeOutput=document.getElementById('sigma-settings-ambience-value');
  if(!ambientToggle||!sfxToggle||!volumeSlider||!volumeOutput)return;
  let ctx=null,master=null,noiseSource=null,noiseGain=null,humA=null,humB=null;
+ const spaceAudio=new Audio('https://cdn.pixabay.com/download/audio/2022/03/19/audio_9762a354dc.mp3?filename=ambient-space-music-11015.mp3');
+ spaceAudio.loop=true;spaceAudio.preload='none';spaceAudio.volume=.09;
  let ambienceOn=false,sfxOn=false,volume=22;
  const storage={
   get(k,f){try{const v=localStorage.getItem(k);return v===null?f:v}catch(e){return f}},
@@ -20,6 +22,7 @@
   volumeSlider.value=String(volume);
   volumeOutput.value=volume+'%';volumeOutput.textContent=volume+'%';
   storage.set('sigma-control-ambience-volume',volume);
+  spaceAudio.volume=(volume/100)*.38;
   if(master&&ctx){const target=ambienceOn?(volume/100)*.13:0;master.gain.setTargetAtTime(target,ctx.currentTime,.12);}
  }
  function buildAudio(){
@@ -48,11 +51,23 @@
   ambientToggle.setAttribute('aria-pressed',String(ambienceOn));
   ambientToggle.textContent=ambienceOn?'▣ AMBIENTE ON':'▢ AMBIENTE OFF';
   if(ambienceOn){
-   if(!buildAudio()){ambientToggle.textContent='AUDIO NO DISPONIBLE';ambientToggle.setAttribute('aria-pressed','false');ambienceOn=false;return;}
-   try{await ctx.resume();updateVolume(volume);}catch(e){}
-  }else if(ctx&&master){
-   master.gain.setTargetAtTime(0,ctx.currentTime,.09);
-   window.setTimeout(()=>{if(!ambienceOn&&ctx&&ctx.state==='running')ctx.suspend().catch(()=>{});},260);
+   updateVolume(volume);
+   try{
+    await spaceAudio.play();
+    ambientToggle.textContent='▣ AMBIENTE ESPACIAL ON';
+    if(ctx&&master)master.gain.setTargetAtTime(0,ctx.currentTime,.08);
+    return;
+   }catch(error){
+    /* Respaldo local si no hay conexión o el servidor externo no responde. */
+    if(!buildAudio()){ambientToggle.textContent='AUDIO NO DISPONIBLE';ambientToggle.setAttribute('aria-pressed','false');ambienceOn=false;return;}
+    try{await ctx.resume();updateVolume(volume);ambientToggle.textContent='▣ AMBIENTE LOCAL ON';}catch(e){}
+   }
+  }else{
+   spaceAudio.pause();spaceAudio.currentTime=0;
+   if(ctx&&master){
+    master.gain.setTargetAtTime(0,ctx.currentTime,.09);
+    window.setTimeout(()=>{if(!ambienceOn&&ctx&&ctx.state==='running')ctx.suspend().catch(()=>{});},260);
+   }
   }
  }
  function playUiTick(){
@@ -94,7 +109,7 @@
  const savedAmbience=storage.get('sigma-control-ambience','0')==='1';
  if(savedAmbience){
   /* El navegador puede exigir un gesto nuevo tras recargar; no se fuerza reproducción. */
-  ambientToggle.textContent='▶ REANUDAR AMBIENTE';
+  ambientToggle.textContent='▶ REANUDAR AMBIENTE ESPACIAL';
   ambientToggle.setAttribute('aria-pressed','false');
  }
  window.sigmaControlCenterAudio={setAmbience,get ambienceEnabled(){return ambienceOn;}};
