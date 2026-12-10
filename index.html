@@ -7051,13 +7051,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
   if(now-lastBeat>185&&punch>.009&&rise>threshold&&delta>.0014){
    lastBeat=now;
    const impact=clamp(rise*8.5+Math.max(0,delta)*10,.2,1);
-   beatPulse=Math.max(beatPulse,.48+impact*.62);
-   flashPulse=Math.max(flashPulse,.035+impact*.085+epic*.065);
+   beatPulse=Math.max(beatPulse,.78+impact*.72);
+   flashPulse=Math.max(flashPulse,.095+impact*.12+epic*.095);
   }
   previousPunch=punch;
   const desktop=window.matchMedia&&window.matchMedia('(min-width:1000px)').matches;
-  const maxShake=desktop?3.8:2.5;
-  const shake=clamp(beatPulse*(.7+epic*2.1),0,maxShake);
+  const maxShake=desktop?4.5:3.2;
+  const shake=clamp(beatPulse*(.82+epic*1.9),0,maxShake);
   if(shake>.035){
    const phase=(now-lastBeat)/22;
    content.style.setProperty('--starved-shake-x',(Math.sin(phase)*shake).toFixed(2)+'px');
@@ -7070,7 +7070,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    content.style.setProperty('--starved-shake-rotation','0deg');
    wasShaking=false;
   }
-  overlay.style.setProperty('--starved-audio-flash',clamp(flashPulse,0,.2).toFixed(3));
+  overlay.style.setProperty('--starved-audio-flash',clamp(flashPulse,0,.26).toFixed(3));
   overlay.style.setProperty('--starved-audio-epic-glow',(epic*.15).toFixed(3));
   const fire=clamp(sectionEnergy*2.6+epic*.24,.08,1);
   lab.style.setProperty('--starved-audio-fire-opacity',(.42+fire*.46).toFixed(3));
