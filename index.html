@@ -4076,6 +4076,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
    <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 5.6</strong><small>Resumen de cambios y añadidos</small></div></div>
    <ul>
     <li><strong>SIGMA FEEDBACK:</strong> tablero público y anónimo para publicar sugerencias y reportar bugs. Incluye filtros, conexión con Supabase y eliminación automática de publicaciones después de 48 horas.</li>
+    <li><strong>Spritesheet Creator:</strong> nueva opción para eliminar cuadros duplicados y reducir el peso. Incluye advertencia de posibles bugs visuales porque FMM ya realiza esta optimización automáticamente.</li>
    </ul>
   </div>
   <button class="btn" id="beta-notice-accept" type="button" onclick="window.sigmaContinueBeta()">Entendido, continuar</button>
@@ -5888,6 +5889,7 @@ $('audio-mix').onclick=async()=>{const specs=[['Inst','audio-inst','vol-inst','o
    </div>
    <div class="starved-sheet-info"><b>Modo automático activado:</b> SIGMA detecta si cargaste XML o JSON, reconoce las animaciones y calcula la separación y los márgenes según el tamaño de los cuadros. El XML/JSON solo se usa para reconocer y ordenar los cuadros. Se descargará un PNG independiente por animación, sin archivos de coordenadas.</div>
    <label class="starved-sheet-opt-toggle" for="starved-sheet-optimize"><input id="starved-sheet-optimize" type="checkbox"><span><b>Optimizar imágenes del resultado</b><small>Desactivado por defecto. Recorta los bordes transparentes de cada cuadro y conserva sus desplazamientos en los datos XML/JSON. Puede reducir el tamaño del atlas sin cambiar la escala de los sprites.</small></span></label>
+   <label class="starved-sheet-opt-toggle" for="starved-sheet-remove-duplicates"><input id="starved-sheet-remove-duplicates" type="checkbox"><span><b>Eliminar cuadros duplicados · menor peso</b><small>Desactivado por defecto. FMM ya realiza esta optimización automáticamente; activarla aquí puede causar bugs visuales o alterar la duración de la animación. Úsalo solo si necesitas reducir el peso.</small></span></label>
    <div class="starved-sheet-info" id="starved-sheet-info">Esperando imagen y archivo XML/JSON. Los nombres como <b>idle_0001</b>, <b>idle_0002</b> se agrupan en la fila <b>idle</b>.</div>
    <div class="starved-sheet-actions"><button class="btn" type="button" id="starved-sheet-build">⚙️ Separar animaciones en PNG</button><button class="btn secondary" type="button" id="starved-sheet-download" disabled>⬇ Descargar animaciones PNG (.zip)</button></div>
    <div class="progress-wrap"><progress id="starved-sheet-progress" max="100" value="0"></progress><div class="small" id="starved-sheet-progress-label">Esperando archivos · 0%</div></div>
@@ -6497,6 +6499,26 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
  }
  function safeFileName(name){return String(name).trim().replace(/[\\/:*?"<>|]/g,'_').replace(/\s+/g,' ').slice(0,100)||'animacion';}
  async function canvasBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('No se pudo exportar una animación PNG.')),'image/png'));}
+ function removeExactDuplicateFrames(frames){
+  const buckets=new Map(),unique=[];let removed=0;
+  for(const frame of frames){
+   const canvas=frame.canvas,w=canvas.width,h=canvas.height;
+   const pixels=canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+   let hash=2166136261;
+   for(let i=0;i<pixels.length;i++){hash^=pixels[i];hash=Math.imul(hash,16777619);}
+   const key=w+'x'+h+':'+(hash>>>0),candidates=buckets.get(key)||[];
+   let duplicate=false;
+   for(const candidate of candidates){
+    const other=candidate.pixels;
+    if(other.length!==pixels.length)continue;
+    let same=true;for(let i=0;i<pixels.length;i++){if(pixels[i]!==other[i]){same=false;break;}}
+    if(same){duplicate=true;break;}
+   }
+   if(duplicate){removed++;continue;}
+   const entry={frame,pixels};candidates.push(entry);buckets.set(key,candidates);unique.push(frame);
+  }
+  return{frames:unique,removed};
+ }
  async function build(){
   buildBtn.disabled=true;downloadBtn.disabled=true;outputFiles=[];
   let atlas=null,frameCanvases=[];
@@ -6524,6 +6546,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    const usedNames=new Set();let completed=0,previewDone=false,groupIndex=0;
    for(const [name,frames] of groups){
     frames.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));
+    let duplicateCount=0;
+    if($('starved-sheet-remove-duplicates')?.checked){
+     const result=removeExactDuplicateFrames(frames);
+     frames.splice(0,frames.length,...result.frames);duplicateCount=result.removed;
+    }
+    if(!frames.length)continue;
     /* Todas las celdas de una animación comparten tamaño y línea de apoyo. Esto evita que el personaje se desplace al cambiar de frame. */
     const cellW=Math.max(...frames.map(f=>f.canvas.width)),cellH=Math.max(...frames.map(f=>f.canvas.height));
     const width=cellW*frames.length,height=cellH;
@@ -6541,7 +6569,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
      preview.width=Math.max(1,Math.round(canvas.width*scale));preview.height=Math.max(1,Math.round(canvas.height*scale));
      preview.getContext('2d').clearRect(0,0,preview.width,preview.height);
      preview.getContext('2d').drawImage(canvas,0,0,preview.width,preview.height);
-     $('starved-sheet-summary').textContent='Vista previa: '+candidate+'.png · '+frames.length+' cuadros · '+canvas.width+' × '+canvas.height+' px. Se exportarán '+groups.length+' PNG independientes.';
+     $('starved-sheet-summary').textContent='Vista previa: '+candidate+'.png · '+frames.length+' cuadros'+(duplicateCount?' · '+duplicateCount+' duplicados eliminados':'')+' · '+canvas.width+' × '+canvas.height+' px. Se exportarán '+groups.length+' PNG independientes.';
      $('starved-sheet-preview').hidden=false;previewDone=true;
     }
     completed+=frames.length;groupIndex++;progress(50+groupIndex/groups.length*45,'Creando PNG '+outputFiles.length+'/'+groups.length);
@@ -6550,7 +6578,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElem
    }
    frameCanvases.forEach(c=>{c.width=1;c.height=1;});frameCanvases=[];
    progress(100,'Imágenes listas');
-   say('¡Listo! Se crearon '+outputFiles.length+' PNG independientes, uno por animación. No se exporta XML ni JSON.','good');
+   const duplicateMode=$('starved-sheet-remove-duplicates')?.checked;
+   say('¡Listo! Se crearon '+outputFiles.length+' PNG independientes, uno por animación.'+(duplicateMode?' Se eliminaron solo los cuadros idénticos detectados.':'')+' No se exporta XML ni JSON.','good');
    downloadBtn.disabled=false;
   }catch(err){if(atlas)atlas.close();frameCanvases.forEach(c=>{c.width=1;c.height=1;});outputFiles=[];say('No se pudo separar las animaciones: '+err.message,'warn');progress(0,'Error');}
   finally{buildBtn.disabled=false;}
