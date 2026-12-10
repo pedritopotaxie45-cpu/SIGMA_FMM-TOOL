@@ -306,7 +306,7 @@
   frameDoc.addEventListener('pointerup',()=>{if(dragState){dragState=null;renderLayers();}},true);
   frameDoc.addEventListener('pointercancel',()=>{dragState=null},true);
   applyAllPreviewRules();
-  if(selectedKey&&!targetNode(selectedKey)&&!selectedKey.startsWith('asset-'))selectedKey='hero';
+  if(selectedKey&&!targetNode(selectedKey)&&!selectedKey.startsWith('asset-'))selectedKey='page';
   selectKey(selectedKey);
  }
  function refreshPreview(){
@@ -467,7 +467,7 @@
      baseTheme:safeThemes.includes(imported.baseTheme)?imported.baseTheme:'sigma',
      applyMode:imported.applyMode==='selective'?'selective':'global',
      scopes:imported.scopes||state.scopes,rules:imported.rules,
-     assets:imported.assets.filter(a=>a&&typeof a.id==='string'&&/^data:image\/(png|jpeg|gif|webp);base64,/i.test(a.dataUrl||'')).slice(0,20),
+     assets:imported.assets.filter(a=>a&&typeof a.id==='string'&&/^asset-[a-z0-9-]+$/i.test(a.id)&&/^data:image\/(png|jpeg|gif|webp);base64,/i.test(a.dataUrl||'')).slice(0,20),
      previewPage:pageMap[imported.previewPage]?imported.previewPage:'home'
     };
     syncControls();renderLayers();refreshPreview();setStatus('Tema importado. Revisá la vista previa antes de aplicarlo.','good');
@@ -536,7 +536,6 @@
   });
   bindProperties();
   frame.addEventListener('load',attachFrameEvents);
-  $('sigma-theme-scope-global').addEventListener('change',()=>{});
   refreshPreview();applySavedActive();
  }
  initialise();
