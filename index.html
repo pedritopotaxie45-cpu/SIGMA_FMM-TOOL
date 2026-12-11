@@ -9294,7 +9294,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   var view=new DataView(head),signature=[137,80,78,71,13,10,26,10];
   for(var i=0;i<8;i++)if(view.getUint8(i)!==signature[i])throw new Error((label||'Archivo')+' no es un PNG válido.');
   var width=view.getUint32(16),height=view.getUint32(20);
-  if(!width||!height||width>24000||height>12000||width*height>32000000)throw new Error((label||'La hoja')+' supera el límite de resolución de la vista previa (32 megapíxeles).');
+  if(!width||!height||width>40000||height>12000||width*height>32000000)throw new Error((label||'La hoja')+' supera el límite de resolución de la vista previa (32 megapíxeles).');
   return await createImageBitmap(blob);
  }
  async function loadAtlas(){
