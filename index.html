@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL · BETA 7.2</title>
+<title>SIGMA FMM TOOL · BETA 7.3</title>
 
 <style id="sigma-quick-assistant-style">
 #sigma-quick-assistant{display:grid;gap:12px;margin:10px 0 16px;padding:16px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#1d2340ee,#12182cee);box-shadow:0 12px 28px #05071335}
@@ -4495,7 +4495,7 @@ footer{position:relative;z-index:2;display:block;width:100%;box-sizing:border-bo
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 7.2"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 7.2 · ASISTENTE RÁPIDO · MENÚ INTELIGENTE</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 7.3"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 7.3 · DOCK IA ADAPTABLE · MEJORAS MÓVILES</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4504,8 +4504,9 @@ footer{position:relative;z-index:2;display:block;width:100%;box-sizing:border-bo
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 7.2</strong><small>STARVED LAB en formato horizontal 16:9</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 7.3</strong><small>Barra SIGMA IA adaptable y navegación móvil más limpia</small></div></div>
    <ul>
+    <li><strong>SIGMA IA 7.3:</strong> la barra flotante se oculta mientras navegás hacia abajo y reaparece brevemente al desplazarte hacia arriba o al volver al inicio. Así deja de tapar tarjetas, botones y descripciones en móviles. Se añadió espacio inferior de seguridad y compatibilidad con accesibilidad de movimiento reducido.</li>
     <li><strong>STARVED LAB 7.2:</strong> escenario forzado a formato apaisado 16:9 en móviles y PC, con altura limitada para evitar habitaciones excesivamente largas y desbordes visuales.</li>
     <li><strong>STARVED LAB 7.1:</strong> la abertura de la pared ahora muestra una ciudad nocturna con skyline ámbar y edificios iluminados. Se agregaron manchas rojizas estilizadas, escurridos, grietas, pintura desprendida, óxido, tornillos, señalética y detalles eléctricos en las paredes.</li>
     <li><strong>Corrección visual:</strong> eliminados dos fragmentos de texto suelto entre etiquetas HTML. Se conservaron los saltos escapados que necesita JavaScript.</li>
@@ -4536,7 +4537,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 7.2 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 7.2 · QUICK TOOL ASSISTANT</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 7.3 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 7.3 · QUICK TOOL ASSISTANT</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4966,7 +4967,7 @@ window.sigmaContinueBeta=function(){
 </section>
 
 <section id="tool-character-aligner" class="tool">
- <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 7.2 · FMP DIRECT</span></div>
+ <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 7.3 · FMP DIRECT</span></div>
  <div class="panel">
   <h3>01 · Abrir nivel FMM</h3>
   <p class="hint">Cargá un .fmp para detectar los personajes y sus animaciones. Todo se procesa localmente en tu navegador.</p>
@@ -5239,7 +5240,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 7.2</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 7.3</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -5309,7 +5310,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · BETA 7.2 · EL OBSERVADOR · CRÉDITOS: SIGMA_BOY Y CHATGPT · PROCESAMIENTO LOCAL
+ SIGMA FMM TOOL · BETA 7.3 · EL OBSERVADOR · CRÉDITOS: SIGMA_BOY Y CHATGPT · PROCESAMIENTO LOCAL
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -10156,5 +10157,55 @@ function contextualLine(move,who){if(!move)return 'El tablero espera tu siguient
  }
 }
 </style>
+
+
+<style id="sigma-ai-dock-mobile-fix-v73">
+/* BETA 7.3 · el acceso rápido no debe tapar tarjetas mientras se navega */
+#sigma-ai-dock{
+ transition:transform .22s ease,opacity .22s ease!important;
+ will-change:transform,opacity;
+}
+#sigma-ai-dock.sigma-ai-dock-hidden{
+ transform:translate3d(-50%,calc(100% + 26px),0)!important;
+ opacity:0!important;
+ pointer-events:none!important;
+}
+body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:600px){
+ #sigma-ai-dock{bottom:calc(env(safe-area-inset-bottom,0px) + 9px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #sigma-ai-dock{transition:none!important}
+}
+</style>
+<script id="sigma-ai-dock-auto-hide-v73">
+(function(){
+ const dock=document.getElementById('sigma-ai-dock');
+ if(!dock)return;
+ let lastY=window.scrollY||0,hideTimer=0;
+ const show=()=>dock.classList.remove('sigma-ai-dock-hidden');
+ const hide=()=>dock.classList.add('sigma-ai-dock-hidden');
+ function onScroll(){
+  const y=window.scrollY||0,delta=y-lastY;
+  if(y<70){show();clearTimeout(hideTimer)}
+  else if(delta>4){hide();clearTimeout(hideTimer)}
+  else if(delta< -4){
+   show();clearTimeout(hideTimer);
+   hideTimer=window.setTimeout(()=>{if((window.scrollY||0)>70)hide()},1500);
+  }
+  lastY=y;
+ }
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('pageshow',()=>{lastY=window.scrollY||0;if(lastY<70)show()});
+ document.addEventListener('focusin',event=>{
+  if(event.target&&event.target.matches('input,textarea,select,[contenteditable="true"]'))hide();
+ });
+ document.addEventListener('focusout',event=>{
+  if(event.target&&event.target.matches('input,textarea,select,[contenteditable="true"]')){
+   window.setTimeout(()=>{if((window.scrollY||0)<70)show()},120);
+  }
+ });
+})();
+</script>
 
 </body></html>
