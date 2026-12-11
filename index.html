@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL · BETA 7.4</title>
+<title>SIGMA FMM TOOL · BETA 7.5</title>
 
 <style id="sigma-quick-assistant-style">
 #sigma-quick-assistant{display:grid;gap:12px;margin:10px 0 16px;padding:16px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#1d2340ee,#12182cee);box-shadow:0 12px 28px #05071335}
@@ -4006,6 +4006,16 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 
 <link rel="stylesheet" href="sigma-control-center.css?v=6.1">
 <link rel="stylesheet" href="sigma-theme-studio.css?v=6.1">
+<style id="sigma-moderation-styles">
+.sigma-auth-panel{display:grid;gap:12px}
+.sigma-auth-panel input,.sigma-admin-box input{width:100%;min-width:0;background:#101528;border:1px solid #465071;color:var(--text);border-radius:9px;padding:11px}
+#sigma-admin-box .field select{background:#101528;border:1px solid #465071;color:var(--text);border-radius:9px;padding:10px}
+#sigma-admin-box .sigma-feedback-post{display:grid;gap:9px}
+#sigma-admin-box .toolbar{align-items:stretch}
+#sigma-admin-box .toolbar input{flex:1 1 180px}
+#sigma-admin-box .toolbar select{flex:0 0 130px}
+@media(max-width:520px){#sigma-admin-box .toolbar select{flex:1 1 100%}}
+</style>
 <style id="sigma-feedback-styles">
 .sigma-feedback-tool .sigma-feedback-form{display:grid;gap:13px}
 .sigma-feedback-tool textarea,.sigma-feedback-tool select{width:100%;background:#101528;border:1px solid #465071;color:var(--text);border-radius:10px;padding:12px;resize:vertical;min-height:46px}
@@ -4508,9 +4518,9 @@ footer{position:relative;z-index:2;display:block;width:100%;box-sizing:border-bo
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 7.4</strong><small>SIGMA FEEDBACK: publicaciones con nombre y reinicio de comunidad</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 7.5</strong><small>SIGMA MODERATION: cuentas, acceso seguro y sanciones</small></div></div>
    <ul>
-    <li><strong>SIGMA FEEDBACK 7.4:</strong> nombre o apodo obligatorio en cada publicación, visible junto al mensaje; validación de longitud y caracteres. Se prepara el reinicio de las publicaciones antiguas mediante migración SQL de Supabase.</li>
+    <li><strong>SIGMA MODERATION 7.5:</strong> registro e inicio de sesión con correo y contraseña, publicación vinculada a una cuenta confirmada y panel administrativo para buscar cuentas y aplicar sanciones temporales o permanentes. Requiere aplicar la migración SQL de Supabase y asignar manualmente el rol de administrador.</li>
     <li><strong>SIGMA IA 7.3:</strong> la barra flotante se oculta mientras navegás hacia abajo y reaparece brevemente al desplazarte hacia arriba o al volver al inicio. Así deja de tapar tarjetas, botones y descripciones en móviles. Se añadió espacio inferior de seguridad y compatibilidad con accesibilidad de movimiento reducido.</li>
     <li><strong>STARVED LAB 7.2:</strong> escenario forzado a formato apaisado 16:9 en móviles y PC, con altura limitada para evitar habitaciones excesivamente largas y desbordes visuales.</li>
     <li><strong>STARVED LAB 7.1:</strong> la abertura de la pared ahora muestra una ciudad nocturna con skyline ámbar y edificios iluminados. Se agregaron manchas rojizas estilizadas, escurridos, grietas, pintura desprendida, óxido, tornillos, señalética y detalles eléctricos en las paredes.</li>
@@ -4823,8 +4833,23 @@ window.sigmaContinueBeta=function(){
  <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>💬 SIGMA FEEDBACK</h2></div>
  <div class="panel"><div class="eyebrow">COMUNIDAD SIGMA</div><h3>Compartí tu opinión</h3>
   <p class="hint">Publicá una sugerencia o reportá un error. Tu nombre o apodo será visible para la comunidad. Las publicaciones se eliminan automáticamente después de 48 horas. No uses tu nombre legal ni incluyas datos personales.</p>
-  <div class="sigma-feedback-form">
-   <label class="field"><span>Nombre o apodo público (2 a 24 caracteres)</span><input id="sigma-feedback-author" type="text" maxlength="24" minlength="2" autocomplete="nickname" placeholder="¿Cómo querés aparecer?" required></label>
+  <div id="sigma-auth-box" class="panel sigma-auth-panel">
+  <div class="eyebrow">CUENTA SIGMA</div><h3>🔐 Acceso con correo y contraseña</h3>
+  <p class="hint">Creá una cuenta con un apodo público. Usá una contraseña única y no compartas tus datos de acceso.</p>
+  <div id="sigma-auth-forms">
+   <div class="row">
+    <label class="field"><span>Apodo público (2–24)</span><input id="sigma-auth-display" maxlength="24" minlength="2" autocomplete="nickname" placeholder="Tu apodo"></label>
+    <label class="field"><span>Correo electrónico</span><input id="sigma-auth-email-input" type="email" autocomplete="email" placeholder="correo@ejemplo.com"></label>
+   </div>
+   <label class="field"><span>Contraseña (mínimo 8 caracteres)</span><input id="sigma-auth-password" type="password" minlength="8" autocomplete="new-password" placeholder="Elegí una contraseña segura"></label>
+   <div class="toolbar"><button class="btn" id="sigma-auth-signup" type="button">Crear cuenta</button><button class="btn secondary" id="sigma-auth-login" type="button">Iniciar sesión</button></div>
+  </div>
+  <div id="sigma-auth-session" class="hidden"><p id="sigma-auth-email" class="hint">Sesión iniciada</p><button class="btn secondary" id="sigma-auth-logout" type="button">Cerrar sesión</button></div>
+  <p id="sigma-auth-status" class="status" role="status" aria-live="polite">La autenticación usa Supabase.</p>
+ </div>
+ <div id="sigma-feedback-login-required" class="note">Iniciá sesión con una cuenta confirmada para publicar sugerencias o reportar errores.</div>
+ <div id="sigma-feedback-compose" class="sigma-feedback-form hidden">
+   <label class="field"><span>Tipo de publicación</span><select id="sigma-feedback-type"><option value="sugerencia">💡 Sugerencia</option><option value="bug">🐛 Reportar un bug</option></select></label>
    <label class="field"><span>Tipo de publicación</span><select id="sigma-feedback-type"><option value="sugerencia">💡 Sugerencia</option><option value="bug">🐛 Reportar un bug</option></select></label>
    <label class="field"><span>Mensaje (5 a 500 caracteres)</span><textarea id="sigma-feedback-message" maxlength="500" rows="4" placeholder="Contanos tu idea o qué error encontraste…" required></textarea></label>
    <label class="sigma-feedback-trap" aria-hidden="true">Dejar vacío<input id="sigma-feedback-website" type="text" tabindex="-1" autocomplete="off"></label>
@@ -4832,7 +4857,14 @@ window.sigmaContinueBeta=function(){
    <p id="sigma-feedback-status" class="status" role="status" aria-live="polite">Conectando con la comunidad…</p>
   </div>
  </div>
- <div class="panel"><div class="sigma-feedback-list-head"><div><h3>📢 Publicaciones recientes</h3><p class="hint">Lo que comparte la comunidad SIGMA.</p></div><button class="btn secondary" id="sigma-feedback-refresh" type="button">↻ Actualizar</button></div>
+ <div id="sigma-admin-box" class="panel hidden">
+  <div class="eyebrow">SOLO ADMINISTRACIÓN</div><h3>🛡️ SIGMA MODERATION</h3>
+  <p class="hint">Buscá cuentas por apodo o correo y aplicá sanciones temporales o permanentes. La autorización real se valida en Supabase.</p>
+  <div class="row"><label class="field"><span>Buscar cuenta</span><input id="sigma-admin-search" type="search" placeholder="Apodo o correo"></label><div class="field"><span>Acción</span><button class="btn secondary" id="sigma-admin-search-btn" type="button">Buscar cuentas</button></div></div>
+  <div id="sigma-admin-users" class="list"><p class="hint">Cargando cuentas…</p></div>
+  <p id="sigma-admin-status" class="status" role="status" aria-live="polite"></p>
+ </div>
+  <div class="panel"><div class="sigma-feedback-list-head"><div><h3>📢 Publicaciones recientes</h3><p class="hint">Lo que comparte la comunidad SIGMA.</p></div><button class="btn secondary" id="sigma-feedback-refresh" type="button">↻ Actualizar</button></div>
   <div class="sigma-feedback-filters" role="group" aria-label="Filtrar publicaciones">
    <button type="button" class="sigma-feedback-filter active" data-feedback-filter="todos">Todas</button>
    <button type="button" class="sigma-feedback-filter" data-feedback-filter="sugerencia">💡 Sugerencias</button>
@@ -9666,15 +9698,73 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
 (function(){
  const PROJECT_URL='https://rpwssabspfhjwtqapkmi.supabase.co';
  const PUBLISHABLE_KEY='sb_publishable__sugs7itk1axWyL_GJ36rg_za-03H3E';
- const ENDPOINT=PROJECT_URL+'/rest/v1/sigma_feedback';
+ const REST=PROJECT_URL+'/rest/v1', AUTH=PROJECT_URL+'/auth/v1';
  const $=id=>document.getElementById(id);
  const type=$('sigma-feedback-type'),message=$('sigma-feedback-message'),submit=$('sigma-feedback-submit');
  const status=$('sigma-feedback-status'),list=$('sigma-feedback-list'),charcount=$('sigma-feedback-charcount');
  if(!type||!message||!submit||!status||!list)return;
- let posts=[],filter='todos',loading=false;
- const headers={'apikey':PUBLISHABLE_KEY};
+ const authBox=$('sigma-auth-box'),adminBox=$('sigma-admin-box');
+ let posts=[],filter='todos',loading=false,session=null,profile=null;
+ const headers=()=>({'apikey':PUBLISHABLE_KEY,...(session&&session.access_token?{'Authorization':'Bearer '+session.access_token}:{})});
  function setStatus(text,kind){status.textContent=text;status.className='status'+(kind?' '+kind:'')}
+ function authStatus(text,kind){const el=$('sigma-auth-status');if(el){el.textContent=text;el.className='status'+(kind?' '+kind:'')}}
+ function adminStatus(text,kind){const el=$('sigma-admin-status');if(el){el.textContent=text;el.className='status'+(kind?' '+kind:'')}}
  function safeDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?'Fecha desconocida':d.toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'})}
+ function persist(){try{if(session)localStorage.setItem('sigma-auth-session',JSON.stringify(session));else localStorage.removeItem('sigma-auth-session')}catch(e){}}
+ function setSession(value){session=value&&value.access_token?value:null;persist();refreshIdentity().catch(()=>{});updateAuthUI()}
+ async function api(path,options={}){
+  const response=await fetch(path,{...options,headers:{...headers(),...(options.headers||{})}});
+  const raw=await response.text();let data=null;try{data=raw?JSON.parse(raw):null}catch(e){data=raw}
+  if(!response.ok){const msg=data&&(data.msg||data.message||data.error_description||data.error)||('HTTP '+response.status);throw new Error(String(msg).slice(0,220))}
+  return data;
+ }
+ async function refreshIdentity(){
+  profile=null;
+  if(session&&session.access_token){
+   try{
+    const user=await api(AUTH+'/user');
+    session.user=user;persist();
+    const rows=await api(REST+'/sigma_profiles?select=display_name,role&id=eq.'+encodeURIComponent(user.id));
+    profile=rows&&rows[0]?rows[0]:null;
+   }catch(e){session=null;persist();}
+  }
+  updateAuthUI();
+ }
+ function updateAuthUI(){
+  const logged=!!(session&&session.access_token);
+  const user=session&&session.user;
+  const email=$('sigma-auth-email');
+  if(email)email.textContent=logged?(profile&&profile.display_name?profile.display_name+' · '+(user.email||''):user.email||'Sesión iniciada'):'No has iniciado sesión';
+  $('sigma-auth-forms')?.classList.toggle('hidden',logged);
+  $('sigma-auth-session')?.classList.toggle('hidden',!logged);
+  $('sigma-feedback-compose')?.classList.toggle('hidden',!logged);
+  $('sigma-feedback-login-required')?.classList.toggle('hidden',logged);
+  adminBox?.classList.toggle('hidden',!(logged&&profile&&profile.role==='admin'));
+  if(logged&&profile&&profile.role==='admin')loadAdminUsers().catch(e=>adminStatus('No se pudo cargar el panel: '+e.message,'warn'));
+ }
+ async function signUp(){
+  const email=$('sigma-auth-email-input').value.trim(),password=$('sigma-auth-password').value,display_name=$('sigma-auth-display').value.trim().replace(/\s+/g,' ');
+  if(!email||password.length<8||display_name.length<2||display_name.length>24){authStatus('Completá correo, contraseña de al menos 8 caracteres y apodo de 2 a 24 caracteres.','warn');return}
+  const btn=$('sigma-auth-signup');btn.disabled=true;
+  try{
+   const data=await api(AUTH+'/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,data:{display_name}})});
+   if(data&&data.access_token){setSession(data);authStatus('Cuenta creada e iniciada.','good')}
+   else authStatus('Cuenta creada. Revisá tu correo y confirmá la dirección antes de iniciar sesión.','good');
+  }catch(e){authStatus('No se pudo crear la cuenta: '+e.message,'warn')}
+  finally{btn.disabled=false}
+ }
+ async function signIn(){
+  const email=$('sigma-auth-email-input').value.trim(),password=$('sigma-auth-password').value;
+  if(!email||!password){authStatus('Ingresá tu correo y contraseña.','warn');return}
+  const btn=$('sigma-auth-login');btn.disabled=true;
+  try{const data=await api(AUTH+'/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});setSession(data);authStatus('Sesión iniciada correctamente.','good')}
+  catch(e){authStatus('No se pudo iniciar sesión: '+e.message,'warn')}
+  finally{btn.disabled=false}
+ }
+ async function signOut(){
+  try{if(session)await api(AUTH+'/logout',{method:'POST'})}catch(e){}
+  session=null;profile=null;persist();updateAuthUI();authStatus('Sesión cerrada.','good');
+ }
  function render(){
   const shown=posts.filter(p=>filter==='todos'||p.tipo===filter);list.replaceChildren();
   if(!shown.length){const empty=document.createElement('div');empty.className='sigma-feedback-empty';empty.textContent=filter==='todos'?'Todavía no hay publicaciones. ¡Podés iniciar la conversación!':'No hay publicaciones en esta categoría.';list.appendChild(empty);return}
@@ -9684,7 +9774,9 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
    const label=document.createElement('span');label.className='sigma-feedback-type';label.textContent=p.tipo==='bug'?'🐛 REPORTE DE BUG':'💡 SUGERENCIA';
    const date=document.createElement('time');date.className='sigma-feedback-date';date.dateTime=p.created_at;date.textContent=safeDate(p.created_at);
    const author=document.createElement('strong');author.className='sigma-feedback-author';author.textContent=p.autor||'Comunidad';
-   const body=document.createElement('p');body.textContent=p.mensaje;top.append(label,date);article.append(top,author,body);list.appendChild(article);
+   const body=document.createElement('p');body.textContent=p.mensaje;top.append(label,date);article.append(top,author,body);
+   if(profile&&profile.role==='admin'){const del=document.createElement('button');del.className='btn secondary';del.type='button';del.textContent='Eliminar';del.addEventListener('click',()=>deletePost(p.id));article.appendChild(del)}
+   list.appendChild(article);
   });
  }
  async function load(){
@@ -9692,33 +9784,68 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   try{
    const cutoff=new Date(Date.now()-48*60*60*1000).toISOString();
    const params=new URLSearchParams({select:'id,autor,tipo,mensaje,created_at',created_at:'gte.'+cutoff,order:'created_at.desc',limit:'100'});
-   const res=await fetch(ENDPOINT+'?'+params.toString(),{headers});if(!res.ok)throw new Error('HTTP '+res.status);
-   posts=await res.json();render();setStatus('Conectado. Las publicaciones muestran el nombre o apodo elegido.','good');
-  }catch(err){list.innerHTML='<div class="sigma-feedback-empty">No se pudieron cargar las publicaciones. El administrador debe aplicar la migración SQL de BETA 7.4.</div>';setStatus('No se pudo conectar con Supabase ('+err.message+'). Verificá que se haya aplicado la migración de BETA 7.4.','warn')}
+   posts=await api(REST+'/sigma_feedback?'+params.toString());render();
+   setStatus('Comunidad conectada. Para publicar necesitás una cuenta confirmada.','good');
+  }catch(err){list.innerHTML='<div class="sigma-feedback-empty">No se pudieron cargar las publicaciones. La base de datos todavía puede necesitar la migración de SIGMA MODERATION.</div>';setStatus('No se pudo conectar con Supabase ('+err.message+').','warn')}
   finally{loading=false}
  }
  async function publish(){
-  const authorInput=$('sigma-feedback-author'),author=(authorInput&&authorInput.value||'').trim().replace(/\s+/g,' ');
+  if(!session||!session.user){setStatus('Iniciá sesión para publicar.','warn');return}
+  const author=(profile&&profile.display_name||$('sigma-auth-display').value||'').trim().replace(/\s+/g,' ');
   const text=message.value.trim(),kind=type.value,trap=$('sigma-feedback-website');
   if(trap&&trap.value)return;
-  if(author.length<2||author.length>24){setStatus('Ingresá un nombre o apodo de 2 a 24 caracteres.','warn');if(authorInput)authorInput.focus();return}
-  if(/[<>\u0000-\u001f]/.test(author)){setStatus('El nombre contiene caracteres no permitidos.','warn');return}
+  if(author.length<2||author.length>24){setStatus('Tu apodo debe tener entre 2 y 24 caracteres.','warn');return}
   if(text.length<5||text.length>500){setStatus('El mensaje debe tener entre 5 y 500 caracteres.','warn');return}
   let last=0;try{last=Number(localStorage.getItem('sigma-feedback-last-post')||0)}catch(e){}
   if(Date.now()-last<20000){setStatus('Esperá unos segundos antes de publicar otro mensaje.','warn');return}
   submit.disabled=true;submit.textContent='Publicando…';
   try{
-   const res=await fetch(ENDPOINT,{method:'POST',headers:{...headers,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({autor:author,tipo:kind,mensaje:text})});
-   if(!res.ok){const detail=await res.text();throw new Error('HTTP '+res.status+(detail?' · '+detail.slice(0,180):''))}
+   await api(REST+'/sigma_feedback',{method:'POST',headers:{'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({user_id:session.user.id,autor:author,tipo:kind,mensaje:text})});
    try{localStorage.setItem('sigma-feedback-last-post',String(Date.now()))}catch(e){}
-   message.value='';if(authorInput)authorInput.value='';charcount.textContent='0 / 500';setStatus('¡Publicación enviada! Ya puede verla la comunidad.','good');await load();
-  }catch(err){setStatus('No se pudo publicar ('+err.message+'). Aplicá la migración SQL de BETA 7.4 si falta la columna autor.','warn')}
+   message.value='';charcount.textContent='0 / 500';setStatus('¡Publicación enviada! Ya puede verla la comunidad.','good');await load();
+  }catch(err){setStatus('No se pudo publicar: '+err.message+'. Si tu cuenta está sancionada, no podrás publicar hasta que termine la sanción.','warn')}
   finally{submit.disabled=false;submit.textContent='Publicar'}
  }
+ async function deletePost(id){
+  if(!confirm('¿Eliminar esta publicación?'))return;
+  try{await api(REST+'/sigma_feedback?id=eq.'+encodeURIComponent(id),{method:'DELETE'});await load();adminStatus('Publicación eliminada.','good')}
+  catch(e){adminStatus('No se pudo eliminar: '+e.message,'warn')}
+ }
+ async function loadAdminUsers(){
+  if(!profile||profile.role!=='admin')return;
+  const q=($('sigma-admin-search').value||'').trim();
+  const rows=await api(REST+'/rpc/sigma_admin_list_users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({search_text:q})});
+  const target=$('sigma-admin-users');target.replaceChildren();
+  if(!rows||!rows.length){target.textContent='No se encontraron cuentas.';return}
+  rows.forEach(u=>{
+   const card=document.createElement('div');card.className='sigma-feedback-post';
+   const heading=document.createElement('strong');heading.textContent=(u.display_name||'Usuario')+' · '+(u.email||'sin correo');
+   const meta=document.createElement('p');meta.className='small';meta.textContent='Creada: '+safeDate(u.created_at)+' · '+(u.active_sanction?'Sanción activa':'Sin sanción activa');
+   card.append(heading,meta);
+   if(!u.active_sanction&&u.user_id!==session.user.id){
+    const controls=document.createElement('div');controls.className='toolbar';
+    const reason=document.createElement('input');reason.className='field';reason.placeholder='Motivo (3–240 caracteres)';reason.maxLength=240;
+    const duration=document.createElement('select');duration.innerHTML='<option value="1">1 hora</option><option value="24">24 horas</option><option value="168">7 días</option><option value="720">30 días</option><option value="-1">Permanente</option>';
+    const ban=document.createElement('button');ban.className='btn secondary';ban.type='button';ban.textContent='Sancionar';ban.addEventListener('click',()=>sanction(u.user_id,duration.value,reason.value));
+    controls.append(reason,duration,ban);card.appendChild(controls);
+   }
+   target.appendChild(card);
+  });
+ }
+ async function sanction(id,hours,reason){
+  if(reason.trim().length<3){adminStatus('Escribí un motivo de al menos 3 caracteres.','warn');return}
+  try{await api(REST+'/rpc/sigma_admin_sanction',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target_user:id,duration_hours:Number(hours),sanction_reason:reason.trim()})});adminStatus('Sanción aplicada.','good');await loadAdminUsers()}
+  catch(e){adminStatus('No se pudo aplicar la sanción: '+e.message,'warn')}
+ }
+ $('sigma-auth-signup')?.addEventListener('click',signUp);
+ $('sigma-auth-login')?.addEventListener('click',signIn);
+ $('sigma-auth-logout')?.addEventListener('click',signOut);
+ $('sigma-admin-search-btn')?.addEventListener('click',()=>loadAdminUsers().catch(e=>adminStatus(e.message,'warn')));
  message.addEventListener('input',()=>{charcount.textContent=message.value.length+' / 500'});
  submit.addEventListener('click',publish);$('sigma-feedback-refresh').addEventListener('click',load);
  document.querySelectorAll('[data-feedback-filter]').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.feedbackFilter;document.querySelectorAll('[data-feedback-filter]').forEach(b=>b.classList.toggle('active',b===btn));render()}));
- load();
+ try{const saved=localStorage.getItem('sigma-auth-session');if(saved)session=JSON.parse(saved)}catch(e){session=null}
+ updateAuthUI();refreshIdentity().then(load).catch(load);
 })();
 </script>
 <script src="sigma-theme-studio.js?v=6.1" defer></script>
