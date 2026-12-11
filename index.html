@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL · BETA 8.0</title>
+<title>SIGMA FMM TOOL · BETA 8.1</title>
 
 <style id="sigma-quick-assistant-style">
 #sigma-quick-assistant{display:grid;gap:12px;margin:10px 0 16px;padding:16px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#1d2340ee,#12182cee);box-shadow:0 12px 28px #05071335}
@@ -4509,7 +4509,7 @@ footer{position:relative;z-index:2;display:block;width:100%;box-sizing:border-bo
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 8.0"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 8.0 · FEEDBACK CON NOMBRE · MODERACIÓN</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 8.1"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 8.1 · FEEDBACK CON NOMBRE · MODERACIÓN</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4518,9 +4518,10 @@ footer{position:relative;z-index:2;display:block;width:100%;box-sizing:border-bo
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 8.0</strong><small>SIGMA CHARACTER ALIGNER: gestor de sprites y vista aislada</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 8.1</strong><small>SIGMA CHARACTER ALIGNER: gestor de sprites y vista aislada</small></div></div>
    <ul>
     <li><strong>SIGMA CHARACTER ALIGNER 3.0:</strong> galería visual de sprites detectados en el FMP, selección individual tipo Gestor de Sprites de Funky Maker y vista previa aislada que ya no dibuja el resto de la escena. Los demás objetos y recursos permanecen intactos.</li>
+    <li><strong>SIGMA CHARACTER ALIGNER 3.1:</strong> alineación por referencia entre animaciones. Analiza el contorno visible de todos los frames de cada spritesheet y calcula offsets compatibles con sus escalas para mantener fijo el punto de apoyo elegido sin mover la animación de referencia.</li>
     <li><strong>SIGMA MODERATION 7.5:</strong> registro e inicio de sesión con correo y contraseña, publicación vinculada a una cuenta confirmada y panel administrativo para buscar cuentas y aplicar sanciones temporales o permanentes. Requiere aplicar la migración SQL de Supabase y asignar manualmente el rol de administrador.</li>
     <li><strong>SIGMA CHARACTER ALIGNER 2.4:</strong> botón «Importar FMP» vinculado al selector nativo de archivos y barra superior reorganizada para evitar que el texto invada el título o se corte en móviles.</li>
     <li><strong>SIGMA IA 7.3:</strong> la barra flotante se oculta mientras navegás hacia abajo y reaparece brevemente al desplazarte hacia arriba o al volver al inicio. Así deja de tapar tarjetas, botones y descripciones en móviles. Se añadió espacio inferior de seguridad y compatibilidad con accesibilidad de movimiento reducido.</li>
@@ -4554,7 +4555,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 8.0 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 8.0 · QUICK TOOL ASSISTANT</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 8.1 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 8.1 · QUICK TOOL ASSISTANT</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -5008,7 +5009,7 @@ window.sigmaContinueBeta=function(){
 </section>
 
 <section id="tool-character-aligner" class="tool sigma-aligner-fmm-mode">
- <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 8.0 · FMM STYLE</span></div>
+ <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 8.1 · FMM STYLE</span></div>
  <div class="panel sigma-align-console">
   <div class="sigma-align-topbar">
    <button class="sigma-align-icon-button" type="button" id="sigma-align-export" title="Exportar FMP" aria-label="Exportar nivel FMP">▣</button>
@@ -5028,6 +5029,19 @@ window.sigmaContinueBeta=function(){
     <select id="sigma-align-animation" aria-label="Animación actual"><option value="0">Animación</option></select>
     <button class="sigma-align-mini-button" id="sigma-align-next-animation" type="button" aria-label="Animación siguiente">＋</button>
    </div>
+  </div>
+  <div class="sigma-align-reference-panel" id="sigma-align-reference-panel">
+   <div class="sigma-align-reference-heading"><strong>🧲 Alineación por referencia</strong><span class="pill">TODOS LOS FRAMES</span></div>
+   <p>Elegí una animación bien colocada como base. SIGMA analiza el contorno visible de todos los frames y ajusta el punto de apoyo de las demás sin mover la referencia.</p>
+   <div class="sigma-align-reference-controls">
+    <label class="field"><span>Animación de referencia</span><select id="sigma-align-reference" aria-label="Animación de referencia"></select></label>
+    <label class="field"><span>Punto de apoyo</span><select id="sigma-align-anchor-mode" aria-label="Punto de apoyo para alinear"><option value="feet">Base del sprite (pies)</option><option value="center">Centro del sprite</option><option value="top">Parte superior</option></select></label>
+   </div>
+   <div class="sigma-align-reference-actions">
+    <button class="sigma-align-action-button secondary" type="button" id="sigma-align-use-reference">Usar animación actual como referencia</button>
+    <button class="sigma-align-action-button" type="button" id="sigma-align-align-all">⚡ Alinear todas las animaciones</button>
+   </div>
+   <div class="sigma-align-reference-status" id="sigma-align-reference-status" role="status" aria-live="polite">Primero acomodá la animación base. Después aplicá la alineación.</div>
   </div>
   <div class="sigma-align-stage-toolbar">
    <label class="field"><span>Cámara</span><select id="sigma-align-camera" aria-label="Cámara de referencia"></select></label>
@@ -5164,6 +5178,19 @@ window.sigmaContinueBeta=function(){
 #tool-character-aligner .sigma-align-sprite-card.active{border-color:#ffe28a;background:#536ba0;box-shadow:0 0 0 2px #ffe28a33}
 #tool-character-aligner .sigma-align-sprite-empty{grid-column:1/-1;padding:18px;text-align:center;color:#d7ddff;font-size:12px}
 #tool-character-aligner .sigma-align-character-bar>select{display:none}
+#tool-character-aligner .sigma-align-reference-panel{display:grid;gap:9px;margin:12px 0;padding:13px;border:1px solid #7c8ce0;border-radius:14px;background:linear-gradient(145deg,#182858,#263a75);color:#f3f5ff}
+#tool-character-aligner .sigma-align-reference-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#tool-character-aligner .sigma-align-reference-heading strong{font-size:14px}
+#tool-character-aligner .sigma-align-reference-panel>p{margin:0;color:#ccd6ff;font-size:11px;line-height:1.5}
+#tool-character-aligner .sigma-align-reference-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#tool-character-aligner .sigma-align-reference-controls .field{min-width:0;margin:0}
+#tool-character-aligner .sigma-align-reference-controls .field span{display:block;margin-bottom:5px;color:#dce4ff;font-size:11px}
+#tool-character-aligner .sigma-align-reference-controls select{width:100%;min-width:0;min-height:42px;padding:8px;border:1px solid #7387d8;border-radius:9px;background:#101c46;color:white;font-size:12px}
+#tool-character-aligner .sigma-align-reference-actions{display:grid;grid-template-columns:1fr 1.15fr;gap:8px}
+#tool-character-aligner .sigma-align-reference-actions .sigma-align-action-button{min-width:0;min-height:44px;font-size:11px}
+#tool-character-aligner .sigma-align-reference-actions .secondary{background:#273969;border-color:#657acb}
+#tool-character-aligner .sigma-align-reference-actions button:disabled{opacity:.55;cursor:wait}
+#tool-character-aligner .sigma-align-reference-status{padding:8px 10px;border-radius:9px;background:#0d173b88;color:#dce5ff;font-size:11px;line-height:1.45}
 </style>
 <section id="tool-fmp" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>Editor de niveles FMM</h2></div>
@@ -5362,7 +5389,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 8.0</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 8.1</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -5432,7 +5459,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · BETA 8.0 · EL OBSERVADOR · CRÉDITOS: SIGMA_BOY Y CHATGPT · PROCESAMIENTO LOCAL
+ SIGMA FMM TOOL · BETA 8.1 · EL OBSERVADOR · CRÉDITOS: SIGMA_BOY Y CHATGPT · PROCESAMIENTO LOCAL
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -9960,7 +9987,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  if(!fileInput||!canvas||!ctx)return;
  var zip=null,scene=null,sceneOriginalObjects=[],selected=-1,transformIndex=0,animationIndex=0,originalObject=null,originalSpriteMeta=null,dirty=false;
  var spriteMeta={},spriteMetaOriginal={},spriteMetaDirty={},bitmapCache=new Map(),previewToken=0,dragging=false,dragStart=null;
- var cameraIndex=0,compare=false,previousAnimationIndex=-1,previousAnimationTransform=null,onionEnabled=true,onionOpacity=.25,viewZoom=1,viewPanX=0,viewPanY=0;
+ var cameraIndex=0,compare=false,previousAnimationIndex=-1,previousAnimationTransform=null,referenceAnimationIndex=0,onionEnabled=true,onionOpacity=.25,viewZoom=1,viewPanX=0,viewPanY=0;
  function clone(v){return JSON.parse(JSON.stringify(v))}
  function say(message,kind){var e=$('sigma-align-status');e.textContent=message;e.className='status '+(kind||'')}
  function progress(value,label){$('sigma-align-progress').value=value;$('sigma-align-progress-label').textContent=label+' · '+Math.round(value)+'%'}
@@ -10002,10 +10029,65 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   if(full.width>18000||full.height>6000){full.close();throw Error('Spritesheet demasiado grande para previsualizarlo con seguridad.')}
   var count=Math.max(1,Math.floor(Number(a.num)||1)),fw=Math.max(1,Math.floor(full.width/count));
   var frame=await createImageBitmap(full,0,0,Math.min(fw,full.width),full.height);full.close();
-  var result={bitmap:frame,width:frame.width,height:frame.height,offset:a.offset||{x:frame.width/2,y:frame.height/2},scale:Number(a.scale)||1};
+  var storedOffset=a.offset||{},result={bitmap:frame,width:frame.width,height:frame.height,offset:{x:Number.isFinite(Number(storedOffset.x))?Number(storedOffset.x):frame.width/2,y:Number.isFinite(Number(storedOffset.y))?Number(storedOffset.y):frame.height/2},scale:Number(a.scale)||1};
   bitmapCache.set(key,result);return result;
  }
  function clearCache(){bitmapCache.forEach(function(v){try{v.bitmap.close()}catch(e){}});bitmapCache.clear()}
+ async function getAnimationBounds(spr,index,anchorMode){
+  var meta=await loadMeta(spr),anim=meta.data[index]||{},entry=zip.file('sprites/'+spr+'/'+index+'.png');
+  if(!entry&&index!==0)entry=zip.file('sprites/'+spr+'/0.png');
+  if(!entry)throw Error('Falta el PNG de la animación '+(index+1)+' ('+spr+').');
+  var bitmap=await createImageBitmap(await entry.async('blob'));
+  try{
+   if(bitmap.width>24000||bitmap.height>8000)throw Error('La spritesheet '+(index+1)+' supera el tamaño admitido para analizarla.');
+   var count=Math.max(1,Math.floor(Number(anim.num)||1)),frameWidth=Math.max(1,Math.floor(bitmap.width/count));
+   var maxPixels=3000000,factor=Math.min(1,Math.sqrt(maxPixels/(bitmap.width*bitmap.height)));
+   var scan=document.createElement('canvas');scan.width=Math.max(1,Math.floor(bitmap.width*factor));scan.height=Math.max(1,Math.floor(bitmap.height*factor));
+   var scanCtx=scan.getContext('2d',{willReadFrequently:true});if(!scanCtx)throw Error('No se pudo crear el analizador de píxeles.');
+   scanCtx.imageSmoothingEnabled=false;scanCtx.drawImage(bitmap,0,0,scan.width,scan.height);
+   var pixels=scanCtx.getImageData(0,0,scan.width,scan.height).data,minX=scan.width,minY=scan.height,maxX=-1,maxY=-1;
+   for(var y=0;y<scan.height;y++)for(var x=0;x<scan.width;x++){if(pixels[(y*scan.width+x)*4+3]>8){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y}}
+   if(maxX<0)throw Error('La animación '+(index+1)+' está completamente transparente; no se modificó nada.');
+   var inv=1/factor,left=minX*inv,top=minY*inv,right=(maxX+1)*inv,bottom=(maxY+1)*inv;
+   var anchorX=(left+right)/2,anchorY=bottom;
+   if(anchorMode==='center')anchorY=(top+bottom)/2;
+   else if(anchorMode==='top')anchorY=top;
+   return {anchor:{x:anchorX,y:anchorY},scale:Number(anim.scale)||1,frameWidth:frameWidth,frameHeight:bitmap.height,frames:count};
+  }finally{bitmap.close()}
+ }
+ async function alignAllAnimations(){
+  var o=selectedObject();if(!o||!zip)return;
+  var button=$('sigma-align-align-all'),m=await loadMeta(o.spr),referenceIndex=Number($('sigma-align-reference').value);
+  if(!Array.isArray(m.data)||m.data.length<2){say('Este sprite tiene una sola animación; no hay otras para alinear.','warn');return}
+  if(!Number.isInteger(referenceIndex)||referenceIndex<0||referenceIndex>=m.data.length)throw Error('Elegí una animación de referencia válida.');
+  button.disabled=true;$('sigma-align-use-reference').disabled=true;
+  try{
+   var mode=$('sigma-align-anchor-mode').value,bounds=[];
+   $('sigma-align-reference-status').textContent='Analizando todos los frames de '+m.data.length+' animaciones…';
+   for(var i=0;i<m.data.length;i++){
+    $('sigma-align-reference-status').textContent='Analizando animación '+(i+1)+' de '+m.data.length+' · '+(Math.max(1,Math.floor(Number(m.data[i]&&m.data[i].num)||1)))+' frames declarados.';
+    bounds.push(await getAnimationBounds(o.spr,i,mode));
+   }
+   var refAnim=m.data[referenceIndex]||{},refBounds=bounds[referenceIndex],stored=refAnim.offset||{};
+   var refOffset={x:Number.isFinite(Number(stored.x))?Number(stored.x):refBounds.frameWidth/2,y:Number.isFinite(Number(stored.y))?Number(stored.y):refBounds.frameHeight/2};
+   var newOffsets=[];
+   for(var j=0;j<m.data.length;j++){
+    var ratio=refBounds.scale/bounds[j].scale;
+    newOffsets.push({
+     x:bounds[j].anchor.x-((refBounds.anchor.x-refOffset.x)*ratio),
+     y:bounds[j].anchor.y-((refBounds.anchor.y-refOffset.y)*ratio)
+    });
+   }
+   // No se modifica sprite.json hasta que todas las hojas hayan sido analizadas correctamente.
+   newOffsets.forEach(function(offset,index){m.data[index].offset={x:Number(offset.x.toFixed(3)),y:Number(offset.y.toFixed(3))}});
+   spriteMetaDirty[o.spr]=true;referenceAnimationIndex=referenceIndex;$('sigma-align-reference').value=String(referenceIndex);
+   $('sigma-align-reference-status').textContent='Listo: '+m.data.length+' animaciones alineadas usando todos sus frames. La referencia no se desplazó.';
+   clearCache();updateFields();syncAlignerMeta();markDirty();render();
+   say('Alineación aplicada a '+m.data.length+' animaciones. Se mantuvo fija la referencia y se calcularon los offsets con el contorno completo de cada spritesheet.','good');
+  }finally{
+   button.disabled=false;$('sigma-align-use-reference').disabled=false;
+  }
+ }
  function camera(){var list=Array.isArray(scene.cameras)?scene.cameras:[];return list[cameraIndex]||{position:{x:1080,y:960},scale:.4}}
  function worldMap(){var c=camera(),p=c.position||{},unit=Math.min(canvas.width/2160,canvas.height/1920),scale=Math.max(.01,Number(c.scale)||1)*viewZoom;return {x:(Number(p.x)||1080)+viewPanX,y:(Number(p.y)||960)+viewPanY,k:unit*scale}}
  function drawObject(obj,index,override,alpha,selectedFrame){
@@ -10016,7 +10098,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
    var px=obj.fixed?(Number(p.x)||0)*canvas.width:canvas.width/2+((Number(p.x)||0)-map.x*(Number(sf.x)||1))*k;
    var py=obj.fixed?(Number(p.y)||0)*canvas.height:canvas.height/2+((Number(p.y)||0)-map.y*(Number(sf.y)||1))*k;
    var sx=Math.abs(Number(sc.x)||1)*(Number(frame.scale)||1),sy=Math.abs(Number(sc.y)||1)*(Number(frame.scale)||1);
-   var ox=Number(frame.offset.x)||frame.width/2,oy=Number(frame.offset.y)||frame.height/2;
+   var ox=Number.isFinite(Number(frame.offset.x))?Number(frame.offset.x):frame.width/2,oy=Number.isFinite(Number(frame.offset.y))?Number(frame.offset.y):frame.height/2;
    var w=frame.width*sx*k,h=frame.height*sy*k,dx=px-ox*sx*k,dy=py-oy*sy*k;
    ctx.save();ctx.globalAlpha=alpha===undefined?(obj.visible===false?.18:Math.max(0,Math.min(1,Number(obj.opacity===undefined?1:obj.opacity)||0))):alpha;
    ctx.drawImage(frame.bitmap,dx,dy,w,h);
@@ -10038,8 +10120,8 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
     var originalT=originalObject.transform&&originalObject.transform[transformIndex];
     if(originalT){try{await drawObject(o,selected,originalT,.26)}catch(e){}}
    }
-   if(onionEnabled&&previousAnimationIndex>=0&&previousAnimationIndex!==animationIndex){try{var prev=await getFrame(o.spr,previousAnimationIndex);if(token!==previewToken)return;await drawObject(o,selected,previousAnimationTransform||getTransform(o,transformIndex,false),onionOpacity,prev)}catch(e){}}
-  try{var fr=await getFrame(o.spr,animationIndex);if(token!==previewToken)return;await drawObject(o,selected,getTransform(o,transformIndex,false),1,fr)}catch(e){}
+   if(onionEnabled&&referenceAnimationIndex>=0&&referenceAnimationIndex!==animationIndex){try{var refFrame=await getFrame(o.spr,referenceAnimationIndex);if(token!==previewToken)return;await drawObject(o,selected,getTransform(o,transformIndex,false),onionOpacity,refFrame)}catch(e){}}
+   try{var fr=await getFrame(o.spr,animationIndex);if(token!==previewToken)return;await drawObject(o,selected,getTransform(o,transformIndex,false),1,fr)}catch(e){}
   }
   ctx.save();ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(10,10,260,28);ctx.fillStyle='#eef0ff';ctx.font='bold 12px system-ui';ctx.fillText('SIGMA ALIGNER · CÁMARA '+cameraIndex,18,29);ctx.restore();
  }
@@ -10059,7 +10141,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  }
  async function loadSelected(){
   var o=selectedObject();if(!o)return;
-  originalObject=clone(sceneOriginalObjects[selected]||o);transformIndex=0;animationIndex=0;previousAnimationIndex=-1;previousAnimationTransform=null;
+  originalObject=clone(sceneOriginalObjects[selected]||o);transformIndex=0;animationIndex=0;previousAnimationIndex=-1;previousAnimationTransform=null;referenceAnimationIndex=0;
   var m=await loadMeta(o.spr);originalSpriteMeta=clone(spriteMetaOriginal[o.spr]||m);
   var tr=$('sigma-align-transform');tr.innerHTML='';
   var transforms=Array.isArray(o.transform)?o.transform:[];
@@ -10068,6 +10150,10 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   var an=$('sigma-align-animation');an.innerHTML='';
   m.data.forEach(function(a,i){var op=document.createElement('option');op.value=String(i);op.textContent='Animación '+(i+1)+' · '+(a.name||a.anim||('Frame set '+(i+1)))+' · '+(Number(a.num)||1)+' frames';an.appendChild(op)});
   if(!an.options.length){var op=document.createElement('option');op.value='0';op.textContent='Animación 1';an.appendChild(op)}
+  var reference=$('sigma-align-reference');reference.innerHTML='';
+  m.data.forEach(function(a,i){var op=document.createElement('option');op.value=String(i);op.textContent=(i+1)+'. '+(a.name||a.anim||('Animación '+(i+1)));reference.appendChild(op)});
+  referenceAnimationIndex=Math.min(animationIndex,Math.max(0,m.data.length-1));reference.value=String(referenceAnimationIndex);
+  $('sigma-align-reference-status').textContent='Referencia: '+(reference.options[reference.selectedIndex]?.textContent||'Animación 1')+'. Acomodá esta animación antes de alinear.';
   updateFields();syncAlignerMeta();render();
  }
  function syncSceneFields(){
@@ -10114,6 +10200,9 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  $('sigma-align-character').addEventListener('change',function(){selected=Number(this.value);var gallery=$('sigma-align-sprite-manager');gallery.querySelectorAll('.sigma-align-sprite-card').forEach(function(x){x.classList.toggle('active',Number(x.dataset.index)===selected)});loadSelected().catch(function(e){say(e.message,'warn')})});
  $('sigma-align-transform').addEventListener('change',selectTransform);
  $('sigma-align-animation').addEventListener('change',selectAnimation);
+ $('sigma-align-reference').addEventListener('change',function(){referenceAnimationIndex=Number(this.value)||0;$('sigma-align-reference-status').textContent='Referencia seleccionada: '+(this.options[this.selectedIndex]?.textContent||'Animación')+'.';render()});
+ $('sigma-align-use-reference').addEventListener('click',function(){referenceAnimationIndex=animationIndex;$('sigma-align-reference').value=String(animationIndex);$('sigma-align-reference-status').textContent='La animación actual quedó fijada como referencia.';render();say('Referencia establecida en la animación actual.','good')});
+ $('sigma-align-align-all').addEventListener('click',function(){alignAllAnimations().catch(function(e){$('sigma-align-reference-status').textContent='No se pudo alinear: '+e.message;say('Alineación cancelada: '+e.message,'warn')})});
  ['sigma-align-x','sigma-align-y','sigma-align-sx','sigma-align-sy'].forEach(function(id){$(id).addEventListener('change',syncSceneFields)});
  ['sigma-align-ox','sigma-align-oy'].forEach(function(id){$(id).addEventListener('change',syncOffsetFields)});
  $('sigma-align-scale').addEventListener('input',function(){var v=Math.max(10,Number(this.value)||100)/100;$('sigma-align-scale-label').textContent=Math.round(v*100)+'%';$('sigma-align-sx').value=v;$('sigma-align-sy').value=v;syncSceneFields()});
