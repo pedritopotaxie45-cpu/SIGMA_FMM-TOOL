@@ -4170,9 +4170,8 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
     <li><strong>Cámara de edición:</strong> zoom, desplazamiento X/Y y centrado de vista independientes de la cámara guardada en el FMP.</li>
     <li><strong>Auto Align y diagnóstico:</strong> centrado según cámara, ajuste de base usando el objeto floor, comparación antes/después y análisis de archivos de animación, cantidad de frames y márgenes transparentes.</li>
     <li><strong>Exportación FMP:</strong> guarda los cambios de alineación conservando canciones, eventos, sprites y el resto de los recursos del nivel.</li>
-    <li><strong>SIGMA: EL OBSERVADOR:</strong> minijuego de ajedrez con comentarios contextuales, avatar de El Observador y 30 reflexiones filosóficas.</li>
+    <li><strong>SIGMA: EL OBSERVADOR:</strong> motor de ajedrez local, selección de movimientos legales corregida, avatar compacto sobre el tablero, burbujas animadas y comentarios contextuales para capturas, jaques y promociones.</li>
     <li><strong>Chart Generator 2.0 y SIGMA THEME STUDIO:</strong> se mantienen las herramientas de generación desde audio y personalización visual incorporadas en 6.1.</li>
-       <li><strong>SIGMA: EL OBSERVADOR:</strong> motor de ajedrez incluido localmente para que el tablero funcione sin depender de CDNs externos; avatar pequeño sobre el tablero, burbujas animadas y comentarios según capturas, jaques y promociones.</li>
    </ul>
   </div>
   <button class="btn" id="beta-notice-accept" type="button" onclick="window.sigmaContinueBeta()">Entendido, continuar</button>
@@ -9624,7 +9623,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   for(let r=0;r<8;r++)for(let c=0;c<8;c++){
    const name=squareName(r,c),p=rows[r][c],b=document.createElement('button');b.type='button';b.className='observer-square '+((r+c)%2?'dark':'light');
    if(selected===name)b.classList.add('selected');if(lastMove&&(lastMove.from===name||lastMove.to===name))b.classList.add('last');
-   const move=legalTargets.find(x=>x.to===name);if(move)b.classList.add(p?'capture':'legal');
+   const isLegal=legalTargets.includes(name);if(isLegal)b.classList.add(p?'capture':'legal');
    b.setAttribute('aria-label',name+(p?' '+(p.color==='w'?'blanca ':'negra ')+p.type:' vacío'));b.dataset.square=name;
    if(c===0){const co=document.createElement('span');co.className='coord';co.textContent=8-r;b.appendChild(co);}
    b.insertAdjacentHTML('beforeend',pieceHtml(p));boardEl.appendChild(b);
@@ -9651,7 +9650,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  function onSquare(name){
   if(busy||game.game_over()||game.turn()!=='w')return;
   const p=game.get(name);
-  if(selected&&legalTargets.some(m=>m.to===name)){
+  if(selected&&legalTargets.includes(name)){
    const moving=game.get(selected),promotion=moving&&moving.type==='p'&&(name[1]==='8'||name[1]==='1');
    const move=game.move({from:selected,to:name,promotion:promotion?($('observer-promotion').value||'q'):'q'});
    if(move){lastMove={from:move.from,to:move.to};selected=null;render();$('observer-last-move').textContent=move.san;setQuote(contextualLine(move,'player'));afterHuman(move);}
