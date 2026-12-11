@@ -4024,6 +4024,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 }
 </style>
 
+<style id="sigma-observer-audio-engine-style">.observer-volume-label{display:inline-flex;align-items:center;gap:7px;color:#aaa8c5;font-size:11px}.observer-volume-label input{width:92px;accent-color:#a795df}#observer-sound-toggle[aria-pressed="false"]{opacity:.7}.observer-controls #observer-sound-toggle{min-width:145px}@media(max-width:600px){.observer-volume-label{width:100%;justify-content:center}.observer-volume-label input{flex:1;max-width:160px}}</style>
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -4170,7 +4171,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
     <li><strong>Cámara de edición:</strong> zoom, desplazamiento X/Y y centrado de vista independientes de la cámara guardada en el FMP.</li>
     <li><strong>Auto Align y diagnóstico:</strong> centrado según cámara, ajuste de base usando el objeto floor, comparación antes/después y análisis de archivos de animación, cantidad de frames y márgenes transparentes.</li>
     <li><strong>Exportación FMP:</strong> guarda los cambios de alineación conservando canciones, eventos, sprites y el resto de los recursos del nivel.</li>
-    <li><strong>SIGMA: EL OBSERVADOR:</strong> motor de ajedrez local, selección de movimientos legales corregida, avatar compacto sobre el tablero, burbujas animadas y comentarios contextuales para capturas, jaques y promociones.</li>
+    <li><strong>SIGMA: EL OBSERVADOR:</strong> motor optimizado con búsqueda iterativa y caché, sonidos con control de volumen, 50 reflexiones y diálogos contextuales durante la partida.</li>
     <li><strong>Chart Generator 2.0 y SIGMA THEME STUDIO:</strong> se mantienen las herramientas de generación desde audio y personalización visual incorporadas en 6.1.</li>
    </ul>
   </div>
@@ -4341,7 +4342,7 @@ window.sigmaContinueBeta=function(){
 
 <section id="tool-observer-chess" class="tool sigma-observer-tool">
  <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>♟ SIGMA: EL OBSERVADOR</h2></div>
- <div class="observer-hero panel"><div class="observer-eyebrow">EL TABLERO NO OLVIDA</div><h3>«No juego para vencerte. Juego para comprender aquello que te lleva a mover tus piezas».</h3><p>Un rival calculador. Treinta reflexiones. Una partida cuyo significado quizá no descubras.</p></div>
+ <div class="observer-hero panel"><div class="observer-eyebrow">EL TABLERO NO OLVIDA</div><h3>«No juego para vencerte. Juego para comprender aquello que te lleva a mover tus piezas».</h3><p>Un rival calculador. Cincuenta reflexiones. Comentarios durante la batalla y sonidos reactivos a cada jugada.</p></div>
  <div class="observer-layout observer-layout-single">
   <div class="panel observer-board-panel">
    <div class="observer-voice-row">
@@ -4351,17 +4352,17 @@ window.sigmaContinueBeta=function(){
    <p class="observer-tap-hint">Tocá una pieza blanca y después una casilla marcada para moverla.</p>
    <div class="observer-status-row"><strong id="observer-status" aria-live="polite">Preparando el tablero…</strong><span class="pill" id="observer-turn">BLANCAS</span></div>
    <div class="observer-board-wrap"><div class="observer-files observer-files-top">abcdefgh</div><div id="observer-board" class="observer-board" role="group" aria-label="Tablero de ajedrez"></div><div class="observer-files observer-files-bottom">abcdefgh</div></div>
-   <div class="observer-controls"><button class="btn secondary" id="observer-undo" type="button">↶ Deshacer</button><button class="btn secondary" id="observer-restart" type="button">↻ Nueva partida</button><label class="observer-promotion-label">Promoción <select id="observer-promotion"><option value="q">Dama</option><option value="r">Torre</option><option value="b">Alfil</option><option value="n">Caballo</option></select></label></div>
+   <div class="observer-controls"><button class="btn secondary" id="observer-undo" type="button">↶ Deshacer</button><button class="btn secondary" id="observer-restart" type="button">↻ Nueva partida</button><button class="btn secondary" id="observer-sound-toggle" type="button" aria-pressed="true">🔊 Sonido: activado</button><label class="observer-volume-label" for="observer-sound-volume">Volumen <input id="observer-sound-volume" type="range" min="0" max="100" value="38"></label><label class="observer-promotion-label">Promoción <select id="observer-promotion"><option value="q">Dama</option><option value="r">Torre</option><option value="b">Alfil</option><option value="n">Caballo</option></select></label></div>
    <div class="observer-meta">
-    <div class="observer-quote-count"><span>REFLEXIONES DESCUBIERTAS</span><strong id="observer-quote-count">0 / 30</strong></div>
-    <progress id="observer-quote-progress" max="30" value="0"></progress>
+    <div class="observer-quote-count"><span>REFLEXIONES DESCUBIERTAS</span><strong id="observer-quote-count">0 / 50</strong></div>
+    <progress id="observer-quote-progress" max="50" value="0"></progress>
     <div class="observer-last-move"><span>ÚLTIMA JUGADA</span><strong id="observer-last-move">Ninguna</strong></div>
    </div>
-   <p class="observer-engine-note" id="observer-engine-note">Motor SIGMA · búsqueda alfa-beta · profundidad adaptativa</p>
+   <p class="observer-engine-note" id="observer-engine-note">Motor SIGMA · alfa-beta iterativo · caché de posiciones</p>
    <div class="observer-moves"><strong>Registro de la partida</strong><ol id="observer-history"><li>El silencio precede al primer movimiento.</li></ol></div>
   </div>
  </div>
- <div class="panel observer-rules"><strong>Sobre el Observador</strong><p>El Observador busca variantes con poda alfa-beta, ordena capturas y promociones, y evalúa material, desarrollo, centro, estructura de peones y seguridad del rey. La fuerza depende del tiempo de cálculo disponible en tu dispositivo.</p></div>
+ <div class="panel observer-rules"><strong>Sobre el Observador</strong><p>El Observador usa búsqueda alfa-beta iterativa, tabla de transposición, ordenamiento de jugadas, movimientos de refutación y búsqueda de capturas que también responde a jaques. Evalúa material, desarrollo, centro y seguridad del rey. Los sonidos se generan localmente y podés ajustar su volumen.</p></div>
 </section>
 
 <section id="tool-theme-studio" class="tool sigma-theme-studio">
@@ -9605,7 +9606,27 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  'No confundas sobrevivir con avanzar. Incluso una pieza intacta puede estar completamente fuera de la partida.',
  'El horizonte de una pieza termina donde comienza la imaginación de quien la observa.',
  'Al final, el tablero no juzga nuestras intenciones. Solo conserva las consecuencias.',
- 'Cuando el último movimiento termina, queda una pregunta que ninguna victoria puede responder: ¿qué buscábamos realmente?'
+ 'Cuando el último movimiento termina, queda una pregunta que ninguna victoria puede responder: ¿qué buscábamos realmente?',
+ 'Una jugada brillante no siempre es la más ruidosa; a veces es la que deja al rival sin una buena pregunta.',
+ 'El centro no pertenece a quien lo ocupa, sino a quien comprende sus posibilidades.',
+ 'Cada pieza tiene una voz distinta; la estrategia consiste en hacer que todas formen una sola idea.',
+ 'El miedo a perder material puede hacernos perder algo mucho más importante: la iniciativa.',
+ 'La amenaza que no se ejecuta también transforma el tablero.',
+ 'Un rey protegido puede parecer invencible, hasta que descubre que sus propias murallas limitan sus salidas.',
+ 'No todas las retiradas son derrotas; algunas preparan el terreno para volver con propósito.',
+ 'La ventaja cambia de manos cuando dejamos de observar las amenazas pequeñas.',
+ 'El reloj mide segundos, pero la presión mide decisiones.',
+ 'Una buena defensa no niega el peligro: lo reconoce y encuentra una respuesta.',
+ 'La coordinación convierte piezas comunes en una fuerza extraordinaria.',
+ 'Quien solo mira la última jugada pierde de vista la historia que la hizo posible.',
+ 'El sacrificio sin cálculo es una apuesta; el sacrificio con propósito es una idea.',
+ 'El tablero se estrecha cuando dejamos de buscar alternativas.',
+ 'La iniciativa es una puerta abierta: si no la cruzas, alguien más lo hará.',
+ 'No subestimes una pieza quieta; quizá esté sosteniendo toda la posición.',
+ 'La precisión no consiste en no equivocarse, sino en revisar cada posibilidad antes de elegir.',
+ 'Una partida intensa se construye con decisiones pequeñas que se responden unas a otras.',
+ 'El rival también piensa. Respetar sus amenazas es parte de comprender el juego.',
+ 'Cuando el tablero parece no ofrecer caminos, quizá sea nuestra mirada la que necesita cambiar.',
  ];
  const special={
  capture:'«Tomar una pieza es sencillo. Comprender el precio de alterar el equilibrio exige otra clase de pensamiento».',
@@ -9614,6 +9635,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  loss:'«Has caído, pero una derrota también puede revelar la forma de aquello que todavía no comprendes».',
  win:'«Hoy el tablero te concede la última palabra. No la confundas con la verdad absoluta».'
  };
+ const battleLines={player:['«Interesante elección. Ahora debo responder a la amenaza que acabás de crear».','«Has ganado espacio, pero todavía tenés que demostrar cómo pensás utilizarlo».','«Veo tu plan empezar a tomar forma. No voy a ignorar sus consecuencias».','«Esa pieza se mueve con intención. La pregunta es qué dejaste de defender».','«El centro empieza a cambiar de dueño. Cada casilla tendrá que disputarse».','«No esperaba esa ruta. Voy a recalcular el equilibrio».','«Tu última jugada abre una posibilidad y cierra otra. Ambas importan».','«La presión aumenta. Una respuesta apresurada podría costar más que una pieza».','«Has cambiado el ritmo de la partida. Veamos si podés sostenerlo».','«Una amenaza bien colocada obliga a pensar incluso cuando no captura nada».'],observer:['«Respondo a tu idea, no solamente a tu última pieza».','«No confundas mi silencio con indecisión. Estoy comparando caminos».','«Tu posición conserva recursos. Todavía no es momento de celebrar».','«He encontrado una respuesta. Ahora el tablero tendrá que juzgarla».','«La defensa también puede ser una forma de tomar la iniciativa».','«Cada intercambio modifica el mapa. Observá qué casillas quedan atrás».','«No necesito apresurarme si la posición todavía tiene preguntas».','«Tu plan sigue vivo, pero ahora tiene una nueva dificultad».','«La partida se vuelve más estrecha. La precisión será importante».','«Una pieza bien coordinada puede valer más que una ventaja aislada».']};let battleIndex=0;
  let game=new Chess(),selected=null,legalTargets=[],lastMove=null,quoteIndex=0,busy=false;
  const files='abcdefgh';
  function squareName(r,c){return files[c]+(8-r);}
@@ -9636,27 +9658,18 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   const hist=game.history();if(!hist.length){const li=document.createElement('li');li.textContent='El silencio precede al primer movimiento.';$('observer-history').appendChild(li);}
   for(let i=0;i<hist.length;i+=2){const li=document.createElement('li');li.textContent=(Math.floor(i/2)+1)+'. '+hist[i]+(hist[i+1]?'  '+hist[i+1]:'');$('observer-history').appendChild(li);}
  }
- function setQuote(text){$('observer-quote').textContent='«'+text.replace(/^«|»$/g,'')+'»';$('observer-quote-count').textContent=Math.min(quoteIndex,30)+' / 30';$('observer-quote-progress').value=Math.min(quoteIndex,30);const bubble=$('observer-speech');if(bubble){bubble.classList.remove('is-speaking');void bubble.offsetWidth;bubble.classList.add('is-speaking');}}
- function contextualLine(move,who){
-  if(!move)return 'El tablero espera tu siguiente decisión.';
-  if(move.flags&&move.flags.indexOf('e')!==-1)return '«Incluso lo que parece estar fuera de alcance puede cambiar el curso de la partida».';
-  if(move.flags&&move.flags.indexOf('c')!==-1)return special.capture;
-  if(move.flags&&move.flags.indexOf('p')!==-1)return '«Una transformación cambia el valor de una pieza, pero no borra el camino que la trajo hasta aquí».';
-  if(move.san&&move.san.includes('#'))return special.mate;
-  if(move.san&&move.san.includes('+'))return special.check;
-  if(who==='player')return '«He visto tu elección. Cada movimiento revela algo de quien lo realiza».';
-  return '«Mi respuesta no es el final de tu idea. Es otra pregunta sobre el tablero».';
- }
+let soundEnabled=true,soundVolume=.38,audioContext=null;const soundButton=$('observer-sound-toggle'),volumeControl=$('observer-sound-volume');function syncSoundUi(){if(soundButton){soundButton.textContent=soundEnabled?'🔊 Sonido: activado':'🔇 Sonido: apagado';soundButton.setAttribute('aria-pressed',String(soundEnabled));}}function playSound(kind){if(!soundEnabled)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{if(!audioContext)audioContext=new AC();if(audioContext.state==='suspended')audioContext.resume();const patterns={select:[{f:560,d:.055,t:'sine'}],move:[{f:420,d:.075,t:'triangle'},{f:620,d:.055,t:'sine',delay:.035}],capture:[{f:520,d:.09,t:'triangle'},{f:300,d:.12,t:'sawtooth',delay:.055}],check:[{f:240,d:.12,t:'sawtooth'},{f:360,d:.15,t:'triangle',delay:.08}],win:[{f:440,d:.12,t:'sine'},{f:554,d:.12,t:'sine',delay:.1},{f:659,d:.2,t:'sine',delay:.2}],mate:[{f:330,d:.12,t:'triangle'},{f:220,d:.2,t:'sawtooth',delay:.1}],reset:[{f:392,d:.1,t:'sine'},{f:523,d:.12,t:'sine',delay:.09}]};const now=audioContext.currentTime;(patterns[kind]||patterns.move).forEach(n=>{const o=audioContext.createOscillator(),g=audioContext.createGain(),at=now+(n.delay||0);o.type=n.t;o.frequency.setValueAtTime(n.f,at);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(Math.max(.0002,soundVolume*.13),at+.012);g.gain.exponentialRampToValueAtTime(.0001,at+n.d);o.connect(g);g.connect(audioContext.destination);o.start(at);o.stop(at+n.d+.02);});}catch(e){}}if(soundButton)soundButton.addEventListener('click',()=>{soundEnabled=!soundEnabled;syncSoundUi();if(soundEnabled)playSound('reset');});if(volumeControl)volumeControl.addEventListener('input',()=>{soundVolume=Math.max(0,Math.min(1,Number(volumeControl.value)/100));});syncSoundUi(); function setQuote(text){$('observer-quote').textContent='«'+text.replace(/^«|»$/g,'')+'»';$('observer-quote-count').textContent=Math.min(quoteIndex,50)+' / 50';$('observer-quote-progress').value=Math.min(quoteIndex,50);const bubble=$('observer-speech');if(bubble){bubble.classList.remove('is-speaking');void bubble.offsetWidth;bubble.classList.add('is-speaking');}}
+function contextualLine(move,who){if(!move)return 'El tablero espera tu siguiente decisión.';if(move.flags&&move.flags.includes('e'))return '«Incluso lo que parece estar fuera de alcance puede cambiar el curso de la partida».';if(move.flags&&move.flags.includes('c'))return special.capture;if(move.flags&&move.flags.includes('p'))return '«Una transformación cambia el valor de una pieza, pero no borra el camino que la trajo hasta aquí».';if(move.san&&move.san.includes('#'))return special.mate;if(move.san&&move.san.includes('+'))return special.check;if(move.flags&&(move.flags.includes('k')||move.flags.includes('q')))return '«Enrocarse es elegir seguridad, pero también comprometer el lugar desde el que lucharás».';const pool=battleLines[who==='player'?'player':'observer'];const line=pool[battleIndex%pool.length];battleIndex++;return line;}
  function onSquare(name){
   if(busy||game.game_over()||game.turn()!=='w')return;
   const p=game.get(name);
   if(selected&&legalTargets.includes(name)){
    const moving=game.get(selected),promotion=moving&&moving.type==='p'&&(name[1]==='8'||name[1]==='1');
    const move=game.move({from:selected,to:name,promotion:promotion?($('observer-promotion').value||'q'):'q'});
-   if(move){lastMove={from:move.from,to:move.to};selected=null;render();$('observer-last-move').textContent=move.san;setQuote(contextualLine(move,'player'));afterHuman(move);}
+   if(move){lastMove={from:move.from,to:move.to};selected=null;render();$('observer-last-move').textContent=move.san;playSound(move.captured?'capture':move.san.includes('+')?'check':'move');setQuote(contextualLine(move,'player'));afterHuman(move);}
    return;
   }
-  selected=p&&p.color==='w'?name:null;render();
+  selected=p&&p.color==='w'?name:null;if(selected)playSound('select');render();
  }
  boardEl.addEventListener('click',function(event){
   const square=event.target&&event.target.closest?event.target.closest('button.observer-square[data-square]'):null;
@@ -9669,10 +9682,10 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   busy=true;boardEl.classList.add('observer-thinking');$('observer-status').textContent='El Observador está calculando…';$('observer-undo').disabled=true;
   setTimeout(()=>{
    try{
-    const before=game.fen(),choice=chooseMove(game,4,26000);
+    const choice=chooseMove(game,5,22000);
     if(!choice){finishGame();return;}
     const result=game.move({from:choice.from,to:choice.to,promotion:choice.promotion||'q'});
-    if(result){lastMove={from:result.from,to:result.to};$('observer-last-move').textContent=result.san;quoteIndex=Math.min(30,quoteIndex+1);
+    if(result){lastMove={from:result.from,to:result.to};$('observer-last-move').textContent=result.san;playSound(result.captured?'capture':result.san.includes('+')?'check':'move');quoteIndex=Math.min(50,quoteIndex+1);
      let q=contextualLine(result,'observer');if(game.in_checkmate())q=special.mate;else if(game.in_check())q=special.check;
      if(quoteIndex>0&&quoteIndex%3===0&&!game.in_checkmate()&&!game.in_check()&&result.flags.indexOf('c')===-1)q=quotes[(quoteIndex-1)%quotes.length];
      setQuote(q);$('observer-engine-note').textContent='El Observador examinó '+nodes.toLocaleString('es-AR')+' posiciones.';}
@@ -9681,41 +9694,9 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
    finally{busy=false;boardEl.classList.remove('observer-thinking');render();}
   },80);
  }
- let nodes=0,nodeLimit=26000;
- const values={p:100,n:320,b:335,r:500,q:900,k:20000};
- function evaluate(g){
-  const b=g.board();let score=0,phase=0;
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p)continue;const sign=p.color==='w'?1:-1,center=3.5-(Math.abs(3.5-r)+Math.abs(3.5-c))/2;
-   let positional=0;if(p.type==='p')positional=(p.color==='w'?(6-r):(r-1))*7+center*2;
-   if(p.type==='n')positional=center*12;if(p.type==='b')positional=center*7;if(p.type==='q')positional=center*3;
-   if(p.type==='k'){const home=p.color==='w'?7:0;positional=(Math.abs(r-home)<2?-center*2:center*2);}
-   score+=sign*(values[p.type]+positional);if(p.type!=='p'&&p.type!=='k')phase++;
-  }
-  // Tiny development bonus: minor pieces leaving their home rank.
-  return (g.turn()==='w'?score:-score)+phase*.01;
- }
- function moveScore(m){let s=0;if(m.captured)s+=10*values[m.captured]-values[m.piece];if(m.promotion)s+=values[m.promotion];if(m.san&&m.san.includes('+'))s+=45;return s;}
- function ordered(g){return g.moves({verbose:true}).sort((a,b)=>moveScore(b)-moveScore(a));}
- function qsearch(g,alpha,beta,ply){
-  nodes++;let stand=evaluate(g);if(stand>=beta)return beta;if(stand>alpha)alpha=stand;if(ply>=3||nodes>=nodeLimit)return alpha;
-  const caps=ordered(g).filter(m=>m.captured||m.promotion);
-  for(const m of caps){g.move({from:m.from,to:m.to,promotion:m.promotion||'q'});const score=-qsearch(g,-beta,-alpha,ply+1);g.undo();if(score>=beta)return beta;if(score>alpha)alpha=score;}
-  return alpha;
- }
- function search(g,depth,alpha,beta,ply){
-  nodes++;if(g.in_checkmate())return -100000+ply;if(g.in_draw())return 0;if(depth<=0)return qsearch(g,alpha,beta,0);if(nodes>=nodeLimit)return evaluate(g);
-  let best=-Infinity,moves=ordered(g);if(!moves.length)return g.in_check()?-100000+ply:0;
-  for(const m of moves){g.move({from:m.from,to:m.to,promotion:m.promotion||'q'});const score=-search(g,depth-1,-beta,-alpha,ply+1);g.undo();if(score>best)best=score;if(score>alpha)alpha=score;if(alpha>=beta||nodes>=nodeLimit)break;}
-  return best;
- }
- function chooseMove(g,depth,limit){
-  nodes=0;nodeLimit=limit;let best=null,bestScore=-Infinity,alpha=-Infinity,beta=Infinity;
-  const moves=ordered(g);for(const m of moves){g.move({from:m.from,to:m.to,promotion:m.promotion||'q'});const score=-search(g,depth-1,-beta,-alpha,1);g.undo();if(score>bestScore){bestScore=score;best=m;}if(score>alpha)alpha=score;if(nodes>=nodeLimit)break;}
-  return best;
- }
- function finishGame(){
-  if(game.in_checkmate()){setQuote(game.turn()==='w'?special.loss:special.win);$('observer-status').textContent=game.turn()==='w'?'Jaque mate. El Observador gana.':'Jaque mate. Has vencido al Observador.';}
-  else if(game.in_draw()){$('observer-status').textContent='Tablas. Ninguna voluntad se impuso.';setQuote('La partida terminó sin vencedor. Tal vez el equilibrio también sea una respuesta.');}
+ let nodes=0,nodeLimit=22000,tt=new Map(),killers=Array.from({length:32},()=>[]);const values={p:100,n:320,b:335,r:500,q:900,k:20000};const moveKey=m=>m.from+m.to+(m.promotion||'');function evaluate(g){const b=g.board();let score=0,phase=0,wk=null,bk=null;for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p)continue;const sign=p.color==='w'?1:-1,center=3.5-(Math.abs(3.5-r)+Math.abs(3.5-c))/2;let pos=0;if(p.type==='p')pos=(p.color==='w'?(6-r):(r-1))*7+center*2;else if(p.type==='n')pos=center*12;else if(p.type==='b')pos=center*7;else if(p.type==='q')pos=center*3;else if(p.type==='k'){if(p.color==='w')wk=[r,c];else bk=[r,c];}score+=sign*(values[p.type]+pos);if(p.type!=='p'&&p.type!=='k')phase++;}const end=phase<=4;if(wk)score+=(end?1:-1)*(3.5-(Math.abs(3.5-wk[1])+Math.abs(3.5-wk[0]))/2)*2;if(bk)score-=(end?1:-1)*(3.5-(Math.abs(3.5-bk[1])+Math.abs(3.5-bk[0]))/2)*2;return g.turn()==='w'?score:-score;}function moveScore(m,ttMove,ply){const k=moveKey(m);let v=0;if(k===ttMove)v+=1000000;if(m.captured)v+=10000+10*values[m.captured]-values[m.piece];if(m.promotion)v+=8000+values[m.promotion];if(m.san&&m.san.includes('+'))v+=900;if(m.flags&&(m.flags.includes('k')||m.flags.includes('q')))v+=80;const ks=killers[Math.min(ply,31)]||[];if(k===ks[0])v+=500;else if(k===ks[1])v+=250;return v;}function ordered(g,ttMove,ply){return g.moves({verbose:true}).sort((a,b)=>moveScore(b,ttMove,ply)-moveScore(a,ttMove,ply));}function rememberKiller(m,ply){if(m.captured||m.promotion)return;const list=killers[Math.min(ply,31)],k=moveKey(m);if(list[0]!==k){list[1]=list[0];list[0]=k;}}function qsearch(g,alpha,beta,ply){nodes++;const check=g.in_check();if(ply>=5||nodes>=nodeLimit)return evaluate(g);let moves=ordered(g,null,ply);if(check){if(!moves.length)return -100000+ply;}else{const stand=evaluate(g);if(stand>=beta)return beta;if(stand>alpha)alpha=stand;moves=moves.filter(m=>m.captured||m.promotion);if(!moves.length)return alpha;}for(const m of moves){g.move({from:m.from,to:m.to,promotion:m.promotion||'q'});const score=-qsearch(g,-beta,-alpha,ply+1);g.undo();if(score>=beta)return beta;if(score>alpha)alpha=score;if(nodes>=nodeLimit)break;}return alpha;}function search(g,depth,alpha,beta,ply){nodes++;if(g.in_checkmate())return -100000+ply;if(g.in_draw())return 0;if(depth<=0)return qsearch(g,alpha,beta,0);if(nodes>=nodeLimit)return evaluate(g);const key=g.fen(),a0=alpha,b0=beta,entry=tt.get(key);if(entry&&entry.depth>=depth){if(entry.flag==='exact')return entry.score;if(entry.flag==='lower')alpha=Math.max(alpha,entry.score);else if(entry.flag==='upper')beta=Math.min(beta,entry.score);if(alpha>=beta)return entry.score;}const moves=ordered(g,entry&&entry.move,ply);if(!moves.length)return g.in_check()?-100000+ply:0;let best=-Infinity,bestMove=null;for(const m of moves){g.move({from:m.from,to:m.to,promotion:m.promotion||'q'});const score=-search(g,depth-1,-beta,-alpha,ply+1);g.undo();if(score>best){best=score;bestMove=moveKey(m);}if(score>alpha)alpha=score;if(alpha>=beta){rememberKiller(m,ply);break;}if(nodes>=nodeLimit)break;}const flag=best<=a0?'upper':best>=b0?'lower':'exact';if(tt.size>18000)tt.clear();tt.set(key,{depth,score:best,flag,move:bestMove});return best;}function chooseMove(g,maxDepth,limit){nodes=0;nodeLimit=limit;tt.clear();killers.forEach(k=>k.length=0);let best=null;for(let depth=1;depth<=maxDepth;depth++){const roots=ordered(g,best?moveKey(best):null,0);let iter=null,scoreBest=-Infinity,alpha=-Infinity,beta=Infinity;for(const m of roots){g.move({from:m.from,to:m.to,promotion:m.promotion||'q'});const score=-search(g,depth-1,-beta,-alpha,1);g.undo();if(score>scoreBest){scoreBest=score;iter=m;}if(score>alpha)alpha=score;if(nodes>=nodeLimit)break;}if(iter)best=iter;if(nodes>=nodeLimit)break;}return best;} function finishGame(){
+  if(game.in_checkmate()){playSound(game.turn()==='w'?'mate':'win');setQuote(game.turn()==='w'?special.loss:special.win);$('observer-status').textContent=game.turn()==='w'?'Jaque mate. El Observador gana.':'Jaque mate. Has vencido al Observador.';}
+  else if(game.in_draw()){playSound('mate');$('observer-status').textContent='Tablas. Ninguna voluntad se impuso.';setQuote('La partida terminó sin vencedor. Tal vez el equilibrio también sea una respuesta.');}
  }
  $('observer-undo').addEventListener('click',()=>{if(busy)return;if(game.history().length){game.undo();if(game.turn()==='b'&&game.history().length)game.undo();selected=null;lastMove=null;render();setQuote('Reconsiderar una decisión no borra el pasado; solo cambia la posición desde la que lo contemplamos.');}});
  $('observer-restart').addEventListener('click',()=>{if(busy)return;game.reset();selected=null;lastMove=null;quoteIndex=0;$('observer-last-move').textContent='Ninguna';$('observer-engine-note').textContent='Motor SIGMA · búsqueda alfa-beta · profundidad adaptativa';setQuote('El tablero está preparado. No confundas el comienzo con el propósito.');render();});
