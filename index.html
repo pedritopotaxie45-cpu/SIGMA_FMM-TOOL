@@ -9988,7 +9988,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  if(!fileInput||!canvas||!ctx)return;
  var zip=null,scene=null,sceneOriginalObjects=[],selected=-1,transformIndex=0,animationIndex=0,originalObject=null,originalSpriteMeta=null,dirty=false;
  var spriteMeta={},spriteMetaOriginal={},spriteMetaDirty={},bitmapCache=new Map(),previewToken=0,dragging=false,dragStart=null;
- var cameraIndex=0,compare=false,previousAnimationIndex=-1,previousAnimationTransform=null,referenceAnimationIndex=0,referenceFrameSnapshot=null,referenceTransformSnapshot=null,onionEnabled=true,onionOpacity=.32,viewZoom=1,viewPanX=0,viewPanY=0;
+ var cameraIndex=0,compare=false,previousAnimationIndex=-1,previousAnimationTransform=null,referenceAnimationIndex=0,referenceFrameSnapshot=null,referenceTransformSnapshot=null,onionEnabled=true,onionOpacity=.25,viewZoom=1,viewPanX=0,viewPanY=0;
  function clone(v){return JSON.parse(JSON.stringify(v))}
  function say(message,kind){var e=$('sigma-align-status');e.textContent=message;e.className='status '+(kind||'')}
  function progress(value,label){$('sigma-align-progress').value=value;$('sigma-align-progress-label').textContent=label+' · '+Math.round(value)+'%'}
