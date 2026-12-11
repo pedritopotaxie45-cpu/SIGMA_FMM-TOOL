@@ -10233,11 +10233,12 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  function panView(dx,dy){viewPanX+=dx;viewPanY+=dy;render()}
  $('sigma-align-pan-left').addEventListener('click',function(){panView(-100,0)});$('sigma-align-pan-right').addEventListener('click',function(){panView(100,0)});$('sigma-align-pan-up').addEventListener('click',function(){panView(0,-100)});$('sigma-align-pan-down').addEventListener('click',function(){panView(0,100)});
  $('sigma-align-compare').addEventListener('change',function(){compare=this.checked;render()});
- $('sigma-align-reset').addEventListener('click',function(){
+ $('sigma-align-reset').addEventListener('click',async function(){
   var o=selectedObject();if(!o||!originalObject)return;
   o.transform=clone(originalObject.transform||[]);
   if(originalSpriteMeta){spriteMeta[o.spr]=clone(originalSpriteMeta);spriteMetaDirty[o.spr]=true}
-  updateFields();clearCache();markDirty();render();say('Se restauraron las transformaciones y offsets originales de este personaje.','good');
+  clearCache();await pinReference(referenceAnimationIndex);
+  updateFields();markDirty();render();say('Se restauraron las transformaciones, offsets y sombra de referencia originales.','good');
  });
  $('sigma-align-auto').addEventListener('click',async function(){
   var o=selectedObject();if(!o)return;
