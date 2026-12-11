@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL · BETA 8.2</title>
+<title>SIGMA FMM TOOL · BETA 8.3</title>
 
 <style id="sigma-quick-assistant-style">
 #sigma-quick-assistant{display:grid;gap:12px;margin:10px 0 16px;padding:16px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#1d2340ee,#12182cee);box-shadow:0 12px 28px #05071335}
@@ -4509,7 +4509,7 @@ footer{position:relative;z-index:2;display:block;width:100%;box-sizing:border-bo
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 8.2"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 8.2 · FEEDBACK CON NOMBRE · MODERACIÓN</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 8.3"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 8.3 · FEEDBACK CON NOMBRE · MODERACIÓN</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4518,11 +4518,12 @@ footer{position:relative;z-index:2;display:block;width:100%;box-sizing:border-bo
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 8.2</strong><small>SIGMA CHARACTER ALIGNER: gestor de sprites y vista aislada</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 8.3</strong><small>SIGMA CHARACTER ALIGNER: gestor de sprites y vista aislada</small></div></div>
    <ul>
     <li><strong>SIGMA CHARACTER ALIGNER 3.0:</strong> galería visual de sprites detectados en el FMP, selección individual tipo Gestor de Sprites de Funky Maker y vista previa aislada que ya no dibuja el resto de la escena. Los demás objetos y recursos permanecen intactos.</li>
     <li><strong>SIGMA CHARACTER ALIGNER 3.1:</strong> alineación por referencia entre animaciones. Analiza el contorno visible de todos los frames de cada spritesheet y calcula offsets compatibles con sus escalas para mantener fijo el punto de apoyo elegido sin mover la animación de referencia.</li>
     <li><strong>SIGMA CHARACTER ALIGNER 3.2:</strong> sombra fantasma bloqueada como referencia independiente. Arrastrar y usar las flechas modifica solo el offset de la animación actual; la sombra conserva su posición y escala al cambiar de animación.</li>
+    <li><strong>SIGMA CHARACTER ALIGNER 3.3:</strong> etiqueta visible «Exportar FMP» en el botón de la barra superior para identificar claramente su función, también en móviles.</li>
     <li><strong>SIGMA MODERATION 7.5:</strong> registro e inicio de sesión con correo y contraseña, publicación vinculada a una cuenta confirmada y panel administrativo para buscar cuentas y aplicar sanciones temporales o permanentes. Requiere aplicar la migración SQL de Supabase y asignar manualmente el rol de administrador.</li>
     <li><strong>SIGMA CHARACTER ALIGNER 2.4:</strong> botón «Importar FMP» vinculado al selector nativo de archivos y barra superior reorganizada para evitar que el texto invada el título o se corte en móviles.</li>
     <li><strong>SIGMA IA 7.3:</strong> la barra flotante se oculta mientras navegás hacia abajo y reaparece brevemente al desplazarte hacia arriba o al volver al inicio. Así deja de tapar tarjetas, botones y descripciones en móviles. Se añadió espacio inferior de seguridad y compatibilidad con accesibilidad de movimiento reducido.</li>
@@ -4556,7 +4557,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 8.2 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 8.2 · QUICK TOOL ASSISTANT</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 8.3 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 8.3 · QUICK TOOL ASSISTANT</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -5010,10 +5011,10 @@ window.sigmaContinueBeta=function(){
 </section>
 
 <section id="tool-character-aligner" class="tool sigma-aligner-fmm-mode">
- <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 8.2 · FMM STYLE</span></div>
+ <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 8.3 · FMM STYLE</span></div>
  <div class="panel sigma-align-console">
   <div class="sigma-align-topbar">
-   <button class="sigma-align-icon-button" type="button" id="sigma-align-export" title="Exportar FMP" aria-label="Exportar nivel FMP">▣</button>
+   <button class="sigma-align-icon-button sigma-align-export-button" type="button" id="sigma-align-export" title="Exportar FMP" aria-label="Exportar nivel FMP"><span aria-hidden="true">▣</span><small>Exportar FMP</small></button>
    <label class="sigma-align-import-button" for="sigma-align-file" title="Elegir un archivo FMP">📂 <span>Importar FMP</span></label><input id="sigma-align-file" class="sigma-align-file-input" type="file" accept=".fmp,.zip,application/zip" aria-label="Seleccionar archivo FMP">
    <div class="sigma-align-app-name"><strong>FMM CHARACTER ALIGNER</strong><span>POSITION EDITOR</span></div>
    <button class="sigma-align-icon-button" type="button" id="sigma-align-view-reset" title="Centrar vista" aria-label="Centrar vista">◎</button>
@@ -5105,6 +5106,8 @@ window.sigmaContinueBeta=function(){
 #tool-character-aligner .sigma-align-console{padding:clamp(10px,2.2vw,20px);border:1px solid #6877c9;background:linear-gradient(160deg,#35488d,#202b60 72%);border-radius:20px;box-shadow:0 14px 36px #070d2d55}
 #tool-character-aligner .sigma-align-topbar{display:grid;grid-template-columns:50px minmax(118px,max-content) minmax(0,1fr) 50px;gap:9px;align-items:center;margin-bottom:14px}
 #tool-character-aligner .sigma-align-icon-button{width:50px;height:50px;display:flex;align-items:center;justify-content:center;border:0;border-radius:14px;background:var(--align-lilac);color:#26316f;font-size:25px;font-weight:950;text-decoration:none;box-shadow:0 4px 0 #6971c9;cursor:pointer;touch-action:manipulation}
+#tool-character-aligner .sigma-align-export-button{flex-direction:column;gap:0;font-size:19px;line-height:1}
+#tool-character-aligner .sigma-align-export-button small{display:block;margin-top:3px;font-size:7px;line-height:1;font-weight:950;letter-spacing:.015em;white-space:nowrap}
 #tool-character-aligner .sigma-align-icon-button:active,#tool-character-aligner .sigma-align-pad-row button:active{transform:translateY(2px);box-shadow:0 1px 0 #6971c9}
 #tool-character-aligner .sigma-align-import-button{min-width:118px;min-height:50px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:13px;background:#9297f2;color:#26316f;font-size:13px;font-weight:950;line-height:1.1;text-align:center;white-space:nowrap;box-shadow:0 4px 0 #6971c9;cursor:pointer;touch-action:manipulation}
 #tool-character-aligner .sigma-align-import-button:active{transform:translateY(2px);box-shadow:0 1px 0 #6971c9}
@@ -5158,7 +5161,7 @@ window.sigmaContinueBeta=function(){
 #tool-character-aligner .sigma-align-export-panel{margin-bottom:14px}
 @media(max-width:430px){
  #tool-character-aligner .sigma-align-console{padding:9px}
- #tool-character-aligner .sigma-align-topbar{grid-template-columns:44px minmax(108px,auto) minmax(0,1fr) 44px;gap:7px}
+ #tool-character-aligner .sigma-align-topbar{grid-template-columns:48px minmax(108px,auto) minmax(0,1fr) 44px;gap:7px}
  #tool-character-aligner .sigma-align-import-button{min-width:108px;min-height:44px;padding:0 8px;font-size:11px;gap:4px}
  #tool-character-aligner .sigma-align-app-name strong{font-size:10px;letter-spacing:.04em}
  #tool-character-aligner .sigma-align-icon-button{width:44px;height:44px;border-radius:12px}
@@ -5390,7 +5393,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 8.2</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 8.3</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -5460,7 +5463,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · BETA 8.2 · EL OBSERVADOR · CRÉDITOS: SIGMA_BOY Y CHATGPT · PROCESAMIENTO LOCAL
+ SIGMA FMM TOOL · BETA 8.3 · EL OBSERVADOR · CRÉDITOS: SIGMA_BOY Y CHATGPT · PROCESAMIENTO LOCAL
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
