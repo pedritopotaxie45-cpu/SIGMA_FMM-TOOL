@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL · BETA 8.3</title>
+<title>SIGMA FMM TOOL · BETA 8.4</title>
 
 <style id="sigma-quick-assistant-style">
 #sigma-quick-assistant{display:grid;gap:12px;margin:10px 0 16px;padding:16px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#1d2340ee,#12182cee);box-shadow:0 12px 28px #05071335}
@@ -84,6 +84,53 @@ body[data-theme="storm"]{--bg:#080e19;--panel:#101a2a;--panel2:#17263b;--line:#3
 @keyframes sectionBounce{0%{opacity:0;transform:translateY(28px) scale(.97)}65%{opacity:1;transform:translateY(-5px)}100%{transform:translateY(0)}}
 @keyframes sectionGlitch{0%{opacity:0;transform:translateX(-5px);filter:hue-rotate(80deg)}30%{transform:translateX(5px)}60%{transform:translateX(-2px);filter:hue-rotate(-50deg)}100%{opacity:1;transform:none;filter:none}}
 @media(max-width:560px){.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-card{padding:17px}}
+#theme-bar-picker .theme-bar-card{width:min(760px,100%);max-height:min(92dvh,900px);padding:clamp(15px,3vw,24px);border:1px solid color-mix(in srgb,var(--cyan) 35%,var(--line));box-shadow:0 28px 90px #0009,0 0 34px color-mix(in srgb,var(--accent) 14%,transparent)}
+#theme-bar-picker.open .theme-bar-card{animation:sigmaThemePickerIn .24s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sigmaThemePickerIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+#theme-bar-picker .theme-picker-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin:14px 0 16px}
+#theme-bar-picker .theme-picker-search{display:grid;gap:5px;color:var(--muted);font-size:11px;font-weight:800}
+#theme-bar-picker .theme-picker-search input{width:100%;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);outline:none}
+#theme-bar-picker .theme-picker-search input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 18%,transparent)}
+#theme-bar-picker .theme-active-chip{display:grid;gap:3px;min-width:112px;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}
+#theme-bar-picker .theme-active-chip span{font-size:9px;color:var(--muted);font-weight:900;letter-spacing:.12em}
+#theme-bar-picker .theme-active-chip strong{font-size:12px;color:var(--text)}
+#theme-bar-picker .theme-category{margin:12px 0 17px}
+#theme-bar-picker .theme-category-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+#theme-bar-picker .theme-category-heading h3{margin:0;font-size:14px}
+#theme-bar-picker .theme-category-heading p{margin:0;color:var(--muted);font-size:10px;line-height:1.4}
+#theme-bar-picker .choice-grid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:9px}
+#theme-bar-picker .choice{position:relative;min-height:78px;padding:10px 7px;border-radius:14px;background:var(--panel2);font-size:11px;line-height:1.25;box-shadow:0 3px 0 color-mix(in srgb,var(--line) 70%,transparent);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+#theme-bar-picker .choice:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 5px 0 color-mix(in srgb,var(--line) 72%,transparent)}
+#theme-bar-picker .choice[aria-pressed="true"]{outline:2px solid var(--cyan);outline-offset:1px;border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 10%,var(--panel2));box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 12%,transparent)}
+#theme-bar-picker .choice[aria-pressed="true"]:after{content:"✓";position:absolute;top:6px;right:7px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:var(--cyan);color:#0f2438;font-size:11px;font-weight:950}
+#theme-bar-picker .choice .swatch{width:30px;height:30px;box-shadow:0 3px 8px #0002}
+#theme-bar-picker .choice[hidden],#theme-bar-picker .theme-category[hidden]{display:none!important}
+#theme-bar-picker .theme-picker-empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;font-size:12px}
+#theme-bar-picker #animation-bar-choices .choice{min-height:60px}
+@media(max-width:430px){#theme-bar-picker{padding:8px}#theme-bar-picker .theme-picker-toolbar{grid-template-columns:1fr}#theme-bar-picker .theme-active-chip{display:flex;align-items:center;justify-content:space-between}#theme-bar-picker .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#theme-bar-picker .theme-category-heading{display:grid;gap:3px}}
+/* Roblox · mundo pastel de bloques, sin fondos externos ni animaciones pesadas */
+body[data-theme="roblox"]{--bg:#bfe8ff;--panel:rgba(255,255,255,.91);--panel2:rgba(247,251,255,.96);--line:rgba(83,143,204,.34);--text:#304565;--muted:#657e9d;--accent:#ff82bd;--cyan:#50bce9;background-color:#bfe8ff!important;background-image:radial-gradient(ellipse at 12% 15%,#ffffffbb 0 5%,transparent 18%),radial-gradient(ellipse at 78% 23%,#ffffff99 0 6%,transparent 19%),radial-gradient(ellipse at 48% 70%,#fce3f1aa 0 9%,transparent 27%),linear-gradient(180deg,#8fd6ff 0%,#d8f0ff 48%,#fce5f1 100%)!important;background-size:auto!important;background-position:center top!important;background-attachment:scroll!important;color:var(--text)}
+body[data-theme="roblox"] .panel,body[data-theme="roblox"] .card,body[data-theme="roblox"] .hero,body[data-theme="roblox"] .toolTop,body[data-theme="roblox"] .picker-card,body[data-theme="roblox"] .sigma-setting-card{background:rgba(255,255,255,.88)!important;border:1px solid rgba(255,255,255,.88)!important;border-radius:19px!important;box-shadow:0 5px 0 #83b9dc55,0 12px 26px #507eaa22!important;backdrop-filter:blur(9px)}
+body[data-theme="roblox"] h1,body[data-theme="roblox"] h2,body[data-theme="roblox"] h3{color:#3d587c}
+body[data-theme="roblox"] header{background:#ffffffc9!important;border-bottom:1px solid #ffffff!important;box-shadow:0 5px 18px #5887ad20}
+body[data-theme="roblox"] .headTag{background:#eaf7ff!important;border:1px solid #a9d6f3!important;color:#477297!important;border-radius:999px;padding:7px 11px}
+body[data-theme="roblox"] .btn:not(.secondary){background:linear-gradient(135deg,#ff90c6,#9b94ff)!important;color:#fff!important;border:1px solid #ffffff99!important;border-radius:13px!important;box-shadow:0 5px 0 #a978c0,0 9px 18px #9d8ce933!important}
+body[data-theme="roblox"] .btn.secondary,body[data-theme="roblox"] .choice{background:#f6fbff!important;color:#536b91!important;border:1px solid #c4e1f5!important;border-radius:13px!important;box-shadow:0 4px 0 #a9cce4!important}
+body[data-theme="roblox"] .btn:not(:disabled),body[data-theme="roblox"] .choice{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+body[data-theme="roblox"] .btn:not(:disabled):hover,body[data-theme="roblox"] .choice:hover{transform:translateY(-2px);filter:brightness(1.025)}
+body[data-theme="roblox"] .btn:not(:disabled):active,body[data-theme="roblox"] .choice:active{transform:translateY(3px);box-shadow:0 1px 0 #a978c0!important}
+body[data-theme="roblox"] input:not([type="checkbox"]):not([type="range"]),body[data-theme="roblox"] select,body[data-theme="roblox"] textarea{border:1px solid #badcf1!important;border-radius:11px!important;background:#ffffffed!important;color:#304565!important}
+body[data-theme="roblox"] input:focus,body[data-theme="roblox"] select:focus,body[data-theme="roblox"] textarea:focus{outline:2px solid #6ac7ee!important;outline-offset:2px}
+body[data-theme="roblox"] progress{background:#e7f5ff}body[data-theme="roblox"] progress::-webkit-progress-bar{background:#e7f5ff}body[data-theme="roblox"] progress::-webkit-progress-value{background:linear-gradient(90deg,#69c9f0,#9c91ff,#ff92c6)}body[data-theme="roblox"] progress::-moz-progress-bar{background:linear-gradient(90deg,#69c9f0,#9c91ff,#ff92c6)}
+body[data-theme="roblox"] .hero:after{content:"☁️  ✦  🧱  ♡  ✧  ☁️";display:block;margin-top:12px;color:#718ec0;letter-spacing:7px}
+body[data-theme="roblox"] .sigma-visit-counter{border:1px solid #fff;border-radius:18px;background:#ffffffc9;box-shadow:0 5px 0 #83b9dc55,0 10px 20px #507eaa18}
+body[data-theme="roblox"] .sigma-quick-action{border:1px solid #c2e0f4;background:linear-gradient(145deg,#fff,#eaf7ff);color:#405879;border-radius:15px;box-shadow:0 4px 0 #a9cce4}
+body[data-theme="roblox"] .sigma-quick-action small{color:#647f9e}
+body[data-theme="roblox"] #sigma-toast{border-color:#b8d8ef;background:linear-gradient(145deg,#fff,#edf7ff);box-shadow:0 14px 35px #42678933}
+body[data-theme="roblox"] #sigma-toast strong{color:#304565}body[data-theme="roblox"] #sigma-toast span{color:#607b9a}
+body[data-theme="roblox"] #sigma-global-loader .sigma-loader-card{border-color:#b8d8ef;background:linear-gradient(145deg,#fff,#edf7ff);color:#304565}
+body[data-theme="roblox"] #sigma-global-loader .sigma-loader-detail{color:#607b9a}
+@media(prefers-reduced-motion:reduce){body[data-theme="roblox"] .btn,body[data-theme="roblox"] .choice{transition:none!important}}
 
 
 /* TORMENTA: lluvia continua, con capas de profundidad y bucles sin saltos */
@@ -366,13 +413,21 @@ button:focus-visible,a.btn:focus-visible{
 
 
 /* Notificaciones SIGMA: avisos breves de éxito y error */
-#sigma-toast{position:fixed;top:88px;right:18px;z-index:1300;width:min(350px,calc(100vw - 28px));padding:14px 16px;display:flex;align-items:flex-start;gap:11px;border:1px solid #52618d;border-radius:15px;background:linear-gradient(145deg,#202847f5,#12182bf5);box-shadow:0 16px 45px #0009;opacity:0;transform:translateX(24px) scale(.96);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(14px)}
-#sigma-toast.show{opacity:1;transform:translateX(0) scale(1)}
-#sigma-toast .sigma-toast-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:#263e48;font-size:18px}
-#sigma-toast[data-kind="warn"] .sigma-toast-icon{background:#493b26}
-#sigma-toast strong{display:block;font-size:13px;margin:1px 0 4px;color:#fff}
-#sigma-toast span{display:block;font-size:12px;line-height:1.45;color:#c4cce8;overflow-wrap:anywhere}
-@media(max-width:430px){#sigma-toast{top:76px;right:10px}}
+#sigma-toast{position:fixed;top:max(78px,env(safe-area-inset-top));right:16px;z-index:1300;width:min(390px,calc(100vw - 28px));min-height:68px;padding:13px 42px 16px 13px;display:flex;align-items:flex-start;gap:11px;border:1px solid #64739d;border-left:4px solid #73d7c4;border-radius:16px;background:linear-gradient(145deg,#202b4af7,#10182df7);box-shadow:0 18px 48px #0008,0 4px 18px #0004;opacity:0;transform:translateY(-10px) scale(.98);pointer-events:none;transition:opacity .22s ease,transform .24s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(16px);overflow:hidden}
+#sigma-toast.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+#sigma-toast .sigma-toast-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:12px;background:#214b4b;color:#aaf4dd;font-size:18px;font-weight:950}
+#sigma-toast[data-kind="warn"]{border-left-color:#f2c66d}#sigma-toast[data-kind="warn"] .sigma-toast-icon{background:#493b26;color:#ffdd9c}
+#sigma-toast[data-kind="error"]{border-left-color:#ff777f}#sigma-toast[data-kind="error"] .sigma-toast-icon{background:#512a39;color:#ffb4b8}
+#sigma-toast[data-kind="info"]{border-left-color:#73cfff}#sigma-toast[data-kind="info"] .sigma-toast-icon{background:#1e3d59;color:#a7e1ff}
+#sigma-toast .sigma-toast-copy{min-width:0;flex:1}
+#sigma-toast strong{display:block;font-size:13px;margin:1px 0 4px;color:#fff;letter-spacing:.02em}
+#sigma-toast span{display:block;font-size:12px;line-height:1.45;color:#cbd5ef;overflow-wrap:anywhere}
+#sigma-toast .sigma-toast-dismiss{position:absolute;right:7px;top:7px;width:27px;height:27px;border:0;border-radius:8px;background:#ffffff12;color:#dce6ff;font-size:19px;line-height:1;cursor:pointer;pointer-events:auto}
+#sigma-toast .sigma-toast-timer{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#6fe1c6,#79cfff,#ba9cff);transform-origin:left;opacity:.9}
+#sigma-toast.show .sigma-toast-timer{animation:sigmaToastTimer 4.2s linear both}
+@keyframes sigmaToastTimer{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(max-width:430px){#sigma-toast{top:max(70px,env(safe-area-inset-top));right:10px;width:calc(100vw - 20px);padding:12px 40px 15px 11px}}
+@media(prefers-reduced-motion:reduce){#sigma-toast{transition:none}#sigma-toast.show .sigma-toast-timer{animation:none;opacity:.4}}
 
 /* Portada de versión visible sobre el aviso inicial */
 #sigma-version-splash{position:fixed;z-index:1100;top:clamp(16px,5vh,46px);left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 28px));text-align:center;pointer-events:none;animation:sigmaVersionIntro .85s cubic-bezier(.2,1.3,.35,1) both}
@@ -1810,18 +1865,6 @@ body[data-theme="sonic"] #sonic-world .sonic-mountain:before{background:repeatin
 body[data-theme="sonic"] #sonic-world .sonic-grass-surface{background:repeating-linear-gradient(90deg,transparent 0 9px,#7ce33b 9px 13px,transparent 13px 19px),linear-gradient(180deg,#c9ff57,var(--sigma-sonic-grass,#48bd2e) 62%,#16812b)!important}
 
 
-/* Roblox (Adopt Me) */
-body[data-theme="roblox"]{--bg:#a8ddff;--panel:rgba(255,255,255,.84);--panel2:rgba(245,250,255,.9);--line:rgba(93,139,202,.28);--text:#33415f;--muted:#667b9b;--accent:#ff8fc8;--cyan:#54bfe8;background-color:#a8ddff!important;background-image:linear-gradient(180deg,rgba(176,225,255,.28),rgba(255,207,231,.36)),url("images%20(1).jpeg")!important;background-size:cover!important;background-position:center center!important;background-attachment:fixed!important}
-body[data-theme="roblox"] .panel,body[data-theme="roblox"] .card,body[data-theme="roblox"] .hero,body[data-theme="roblox"] .toolTop,body[data-theme="roblox"] .picker-card{background:rgba(255,255,255,.82)!important;border-color:rgba(104,159,218,.34)!important;backdrop-filter:blur(12px)}
-body[data-theme="roblox"] h1,body[data-theme="roblox"] h2,body[data-theme="roblox"] h3{color:#42577d}
-body[data-theme="roblox"] .btn:not(.secondary){background:linear-gradient(135deg,#ff91c8,#9a91ff)!important;color:#fff!important;box-shadow:0 7px 20px #9d8ce955}
-body[data-theme="roblox"] .btn.secondary,body[data-theme="roblox"] .choice{background:rgba(255,255,255,.82)!important;color:#536b91!important}
-body[data-theme="roblox"] .btn,body[data-theme="roblox"] .choice{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
-body[data-theme="roblox"] .btn:hover,body[data-theme="roblox"] .choice:hover{transform:translateY(-3px) scale(1.025);box-shadow:0 9px 22px #7aaee955}
-body[data-theme="roblox"] .btn:active,body[data-theme="roblox"] .choice:active{transform:scale(.96)}
-body[data-theme="roblox"] .hero:after{content:"☁️  ✦  ♡  ✧  ☁️";display:block;margin-top:12px;color:#8b8cda;letter-spacing:12px;animation:roblox-cloud-drift 8s ease-in-out infinite alternate}
-@keyframes roblox-cloud-drift{from{transform:translateX(-8px);opacity:.65}to{transform:translateX(8px);opacity:1}}
-@media(prefers-reduced-motion:reduce){body[data-theme="roblox"] .hero:after{animation:none}}
 #sigma-ai-dock{position:fixed;z-index:1200;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 28px));border:1px solid rgba(142,125,255,.55);border-radius:20px;padding:9px 15px;background:linear-gradient(110deg,rgba(24,22,48,.96),rgba(45,34,78,.96));box-shadow:0 12px 38px #0005,0 0 24px #8e7bff3d;display:flex;align-items:center;justify-content:center;gap:11px;color:#fff;backdrop-filter:blur(16px);cursor:pointer}#sigma-ai-dock .ai-orb{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8e7bff,#50d9ed);box-shadow:0 0 18px #8e7bff88;font-weight:900}#sigma-ai-dock .ai-copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}#sigma-ai-dock strong{font-size:14px;letter-spacing:.08em}#sigma-ai-dock .ai-prompt{font-size:11px;color:#e5dcff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;animation:sigmaAiBlink 1.5s ease-in-out infinite}@keyframes sigmaAiBlink{0%,100%{opacity:1;text-shadow:0 0 8px #c9baff}50%{opacity:.38;text-shadow:none}}#sigma-ai-dock:active{transform:translateX(-50%) scale(.97)}#tool-sigma-ai{padding-bottom:90px}#sigma-ai-results{margin-top:16px;display:grid;gap:12px}#sigma-ai-results .ai-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#sigma-ai-results .ai-metric,#sigma-ai-results .ai-report{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}#sigma-ai-results .ai-metric strong{display:block;font-size:21px}#sigma-ai-results .ai-report h4{margin:0 0 8px}#sigma-ai-results ul{margin:0;padding-left:20px}#sigma-ai-results li{margin:5px 0}@media(max-width:420px){#sigma-ai-dock{bottom:max(8px,env(safe-area-inset-bottom));padding:8px 12px}#sigma-ai-dock .ai-prompt{font-size:10px}}
 /* SIGMA IA dock: centrado real y respetando el área segura del móvil */
 #sigma-ai-dock{
@@ -4507,9 +4550,10 @@ footer{position:relative;z-index:2;display:block;width:100%;box-sizing:border-bo
 #sigma-music-controls .music-volume-value{color:var(--cyan);font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){#sigma-universal-music{transition:none}}
 </style>
-<div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
+<div id="sigma-toast" role="status" aria-live="polite" aria-atomic="true" data-kind="good"><div class="sigma-toast-icon" aria-hidden="true">✓</div><div class="sigma-toast-copy"><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div><button id="sigma-toast-dismiss" class="sigma-toast-dismiss" type="button" aria-label="Cerrar notificación">×</button><span class="sigma-toast-timer" aria-hidden="true"></span></div>
+<div id="sigma-global-loader" class="sigma-global-loader" aria-hidden="true" aria-live="polite"><div class="sigma-loader-card"><span class="sigma-loader-spinner" aria-hidden="true"></span><div class="sigma-loader-copy"><strong id="sigma-loader-title">Preparando SIGMA…</strong><span id="sigma-loader-detail" class="sigma-loader-detail">Procesando archivo localmente</span></div><div class="sigma-loader-meter"><span id="sigma-loader-fill"></span></div><span id="sigma-loader-percent" class="sigma-loader-percent">…</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 8.3"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 8.3 · FEEDBACK CON NOMBRE · MODERACIÓN</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 8.4"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 8.4 · FEEDBACK CON NOMBRE · MODERACIÓN</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4518,12 +4562,16 @@ footer{position:relative;z-index:2;display:block;width:100%;box-sizing:border-bo
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 8.3</strong><small>SIGMA CHARACTER ALIGNER: gestor de sprites y vista aislada</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 8.4</strong><small>SIGMA VISUAL 8.4: cargas, avisos y apariencia renovados</small></div></div>
    <ul>
     <li><strong>SIGMA CHARACTER ALIGNER 3.0:</strong> galería visual de sprites detectados en el FMP, selección individual tipo Gestor de Sprites de Funky Maker y vista previa aislada que ya no dibuja el resto de la escena. Los demás objetos y recursos permanecen intactos.</li>
     <li><strong>SIGMA CHARACTER ALIGNER 3.1:</strong> alineación por referencia entre animaciones. Analiza el contorno visible de todos los frames de cada spritesheet y calcula offsets compatibles con sus escalas para mantener fijo el punto de apoyo elegido sin mover la animación de referencia.</li>
     <li><strong>SIGMA CHARACTER ALIGNER 3.2:</strong> sombra fantasma bloqueada como referencia independiente. Arrastrar y usar las flechas modifica solo el offset de la animación actual; la sombra conserva su posición y escala al cambiar de animación.</li>
     <li><strong>SIGMA CHARACTER ALIGNER 3.3:</strong> etiqueta visible «Exportar FMP» en el botón de la barra superior para identificar claramente su función, también en móviles.</li>
+    <li><strong>SIGMA LOADING 8.4:</strong> indicador compacto reutilizable para lectura y procesamiento de archivos, con spinner, detalle de tarea y progreso cuando está disponible.</li>
+    <li><strong>SIGMA NOTIFICATIONS 8.4:</strong> avisos rediseñados con estados de éxito, información, advertencia y error; cierre manual y temporizador visual.</li>
+    <li><strong>THEME SELECTOR 8.4:</strong> buscador de temas, identificación del tema activo, tarjetas más claras y selección resaltada.</li>
+    <li><strong>ROBLOX THEME 8.4:</strong> fondo pastel reconstruido con CSS, paneles tipo bloques, botones con relieve y controles adaptados; sin imagen externa de fondo.</li>
     <li><strong>SIGMA MODERATION 7.5:</strong> registro e inicio de sesión con correo y contraseña, publicación vinculada a una cuenta confirmada y panel administrativo para buscar cuentas y aplicar sanciones temporales o permanentes. Requiere aplicar la migración SQL de Supabase y asignar manualmente el rol de administrador.</li>
     <li><strong>SIGMA CHARACTER ALIGNER 2.4:</strong> botón «Importar FMP» vinculado al selector nativo de archivos y barra superior reorganizada para evitar que el texto invada el título o se corte en móviles.</li>
     <li><strong>SIGMA IA 7.3:</strong> la barra flotante se oculta mientras navegás hacia abajo y reaparece brevemente al desplazarte hacia arriba o al volver al inicio. Así deja de tapar tarjetas, botones y descripciones en móviles. Se añadió espacio inferior de seguridad y compatibilidad con accesibilidad de movimiento reducido.</li>
@@ -4557,12 +4605,13 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 8.3 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 8.3 · QUICK TOOL ASSISTANT</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 8.4 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 8.4 · QUICK TOOL ASSISTANT</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
   <div class="eyebrow">SIGMA APPEARANCE</div><h2 id="theme-bar-title">Elegí tu tema</h2>
-  <p class="hint">El cambio se aplica inmediatamente y queda guardado en este navegador.</p>
+  <p class="hint">Buscá un tema, compará sus colores y seleccioná el que quieras aplicar.</p>
+  <div class="theme-picker-toolbar"><label class="theme-picker-search"><span>BUSCAR TEMA</span><input id="theme-bar-search" type="search" placeholder="Ej.: Roblox, Sonic, Cyber…" autocomplete="off"></label><div class="theme-active-chip" aria-live="polite"><span>TEMA ACTIVO</span><strong id="theme-bar-current">SIGMA</strong></div></div>
   <div class="theme-categories" id="theme-bar-choices">
    <section class="theme-category">
     <div class="theme-category-heading"><h3>🍃 Bajo consumo</h3><p>Efectos visuales moderados: recomendados para móviles o equipos con menos recursos.</p></div>
@@ -4589,6 +4638,7 @@ window.sigmaContinueBeta=function(){
     </div>
    </section>
   </div>
+  <p id="theme-bar-empty" class="theme-picker-empty" hidden>No hay temas que coincidan con esa búsqueda.</p>
   <h3 style="margin-top:20px">✨ Animación de entrada</h3>
   <p class="hint">Se ejecuta al abrir cualquier herramienta.</p>
   <div class="choice-grid" id="animation-bar-choices">
@@ -5011,7 +5061,7 @@ window.sigmaContinueBeta=function(){
 </section>
 
 <section id="tool-character-aligner" class="tool sigma-aligner-fmm-mode">
- <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 8.3 · FMM STYLE</span></div>
+ <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 8.4 · FMM STYLE</span></div>
  <div class="panel sigma-align-console">
   <div class="sigma-align-topbar">
    <button class="sigma-align-icon-button sigma-align-export-button" type="button" id="sigma-align-export" title="Exportar FMP" aria-label="Exportar nivel FMP"><span aria-hidden="true">▣</span><small>Exportar FMP</small></button>
@@ -5393,7 +5443,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 8.3</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 8.4</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -5463,7 +5513,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · BETA 8.3 · EL OBSERVADOR · CRÉDITOS: SIGMA_BOY Y CHATGPT · PROCESAMIENTO LOCAL
+ SIGMA FMM TOOL · BETA 8.4 · EL OBSERVADOR · CRÉDITOS: SIGMA_BOY Y CHATGPT · PROCESAMIENTO LOCAL
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -5575,32 +5625,29 @@ const $=id=>document.getElementById(id);
  apply(enabled);btn.addEventListener('click',()=>apply(!document.body.classList.contains('ldm-mode')));
 })();
 let pendingTool=null,chosenTheme='sigma',chosenAnimation='fade';
-// Selector permanente de tema desde la barra superior.
+// Selector de temas SIGMA · búsqueda y selección activa.
 (function(){
- const modal=$('theme-bar-picker'),toggle=$('theme-bar-toggle'),close=$('theme-bar-close'),choices=$('theme-bar-choices'),animationChoices=$('animation-bar-choices');
+ const modal=$('theme-bar-picker'),toggle=$('theme-bar-toggle'),close=$('theme-bar-close'),choices=$('theme-bar-choices'),animationChoices=$('animation-bar-choices'),search=$('theme-bar-search'),activeLabel=$('theme-bar-current'),empty=$('theme-bar-empty');
  if(!modal||!toggle||!close||!choices||!animationChoices)return;
- function applyTheme(theme){
-  chosenTheme=theme;
-  document.body.dataset.theme=theme;
-  if(window.sigmaMusicOnThemeChange)window.sigmaMusicOnThemeChange(theme);
-  if(window.sigmaRobloxThemeChange)window.sigmaRobloxThemeChange(theme);
+ function themeLabel(theme){const button=Array.from(choices.querySelectorAll('[data-theme-value]')).find(b=>b.dataset.themeValue===theme);return button?button.textContent.replace(/\\s+/g,' ').trim():String(theme||'SIGMA')}
+ function filterThemes(){const query=String(search&&search.value||'').trim().toLocaleLowerCase();let visible=0;choices.querySelectorAll('.theme-category').forEach(section=>{let count=0;section.querySelectorAll('[data-theme-value]').forEach(button=>{const match=!query||button.textContent.toLocaleLowerCase().includes(query)||button.dataset.themeValue.includes(query);button.hidden=!match;if(match)count++});section.hidden=count===0;visible+=count});if(empty)empty.hidden=visible>0}
+ function applyTheme(theme,announce=false){
+  chosenTheme=theme;document.body.dataset.theme=theme;if(window.sigmaMusicOnThemeChange)window.sigmaMusicOnThemeChange(theme);if(window.sigmaRobloxThemeChange)window.sigmaRobloxThemeChange(theme);
   try{localStorage.setItem('sigma-theme',theme)}catch(e){}
   choices.querySelectorAll('[data-theme-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeValue===theme)));
-  const entryChoices=$('theme-choices');
-  if(entryChoices)entryChoices.querySelectorAll('[data-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===theme)));
+  const entryChoices=$('theme-choices');if(entryChoices)entryChoices.querySelectorAll('[data-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===theme)));
+  if(activeLabel)activeLabel.textContent=themeLabel(theme);if(announce&&typeof showSigmaToast==='function')showSigmaToast('Tema aplicado: '+themeLabel(theme),'info');
  }
- let saved='sigma';
- try{saved=localStorage.getItem('sigma-theme')||'sigma'}catch(e){}
+ let saved='sigma';try{saved=localStorage.getItem('sigma-theme')||'sigma'}catch(e){}
  if(!['sigma','cyber','sunset','matrix','ice','nebula','gta','sonic','optijuegos','aurora','volcanic','mint','lavender','graphite','sakura','ocean','sand','cyberpunk','galaxy','inferno','toxic','dreamwave','roblox'].includes(saved))saved='sigma';
- applyTheme(saved);
- toggle.addEventListener('click',()=>modal.classList.add('open'));
- close.addEventListener('click',()=>modal.classList.remove('open'));
- modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
- choices.querySelectorAll('[data-theme-value]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeValue)));
- document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
- function chooseAnimation(value){chosenAnimation=value;try{localStorage.setItem('sigma-animation',value)}catch(e){}
-  animationChoices.querySelectorAll('[data-animation-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.animationValue===value)));
- }
+ applyTheme(saved);toggle.setAttribute('aria-expanded','false');
+ toggle.addEventListener('click',()=>{modal.classList.add('open');toggle.setAttribute('aria-expanded','true');filterThemes();if(search){search.focus();search.select()}});
+ function closePicker(){modal.classList.remove('open');toggle.setAttribute('aria-expanded','false')}
+ close.addEventListener('click',closePicker);modal.addEventListener('click',e=>{if(e.target===modal)closePicker()});
+ choices.querySelectorAll('[data-theme-value]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeValue,true)));
+ if(search)search.addEventListener('input',filterThemes);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closePicker()});
+ function chooseAnimation(value){chosenAnimation=value;try{localStorage.setItem('sigma-animation',value)}catch(e){}animationChoices.querySelectorAll('[data-animation-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.animationValue===value)))}
  let savedAnimation='fade';try{savedAnimation=localStorage.getItem('sigma-animation')||'fade'}catch(e){}
  if(!['fade','slide','zoom','bounce','glitch','orbit','elastic','ripple','flip','burst'].includes(savedAnimation))savedAnimation='fade';chooseAnimation(savedAnimation);
  animationChoices.querySelectorAll('[data-animation-value]').forEach(b=>b.addEventListener('click',()=>chooseAnimation(b.dataset.animationValue)));
@@ -5655,18 +5702,37 @@ document.addEventListener('click',function(e){
 },true);
 function showSigmaToast(msg,kind='good'){
  const box=$('sigma-toast'),title=$('sigma-toast-title'),body=$('sigma-toast-message'),ico=box&&box.querySelector('.sigma-toast-icon');if(!box)return;
- box.dataset.kind=kind;title.textContent=kind==='warn'?'Atención SIGMA':'¡Listo, SIGMA!';ico.textContent=kind==='warn'?'⚠️':'✓';body.textContent=String(msg).replace(/\\s+/g,' ').slice(0,190);if(!document.body.classList.contains('starved-lab-mode'))playSonicUiSound(kind==='warn'?'error':'done');box.classList.add('show');clearTimeout(sigmaToastTimer);sigmaToastTimer=setTimeout(()=>box.classList.remove('show'),3800);
+ const types={good:{title:'Operación completada',icon:'✓'},info:{title:'Información SIGMA',icon:'i'},warn:{title:'Atención SIGMA',icon:'⚠️'},error:{title:'Error SIGMA',icon:'×'}};
+ const chosen=types[kind]||types.good;box.dataset.kind=types[kind]?kind:'good';title.textContent=chosen.title;ico.textContent=chosen.icon;body.textContent=String(msg).replace(/\\s+/g,' ').slice(0,190);
+ box.setAttribute('role',kind==='error'?'alert':'status');box.classList.remove('show');void box.offsetWidth;box.classList.add('show');
+ clearTimeout(sigmaToastTimer);sigmaToastTimer=setTimeout(()=>box.classList.remove('show'),4200);
+ if(!document.body.classList.contains('starved-lab-mode')&&(kind==='good'||kind==='warn'||kind==='error'))playSonicUiSound(kind==='good'?'done':'error');
 }
-function status(id,msg,kind=''){const el=$(id);el.className='status '+kind;el.textContent=msg;if(kind==='good'||kind==='warn')showSigmaToast(msg,kind);if(kind==='good'&&document.body.dataset.theme==='roblox'&&window.sigmaRobloxCompleteSound)window.sigmaRobloxCompleteSound()}
+const sigmaToastDismiss=$('sigma-toast-dismiss');if(sigmaToastDismiss)sigmaToastDismiss.addEventListener('click',()=>{const box=$('sigma-toast');box.classList.remove('show');clearTimeout(sigmaToastTimer)});
+let sigmaLoaderHideTimer=null;
+function showSigmaLoading(title,detail='',value=null){
+ const box=$('sigma-global-loader');if(!box)return;clearTimeout(sigmaLoaderHideTimer);
+ $('sigma-loader-title').textContent=String(title||'Procesando…');$('sigma-loader-detail').textContent=String(detail||'SIGMA está trabajando localmente.');
+ const determinate=value!==null&&value!==undefined&&Number.isFinite(Number(value));box.classList.toggle('indeterminate',!determinate);
+ $('sigma-loader-fill').style.width=determinate?Math.max(0,Math.min(100,Number(value)))+'%':'34%';$('sigma-loader-percent').textContent=determinate?Math.round(Math.max(0,Math.min(100,Number(value))))+'%':'…';
+ box.classList.add('show');box.setAttribute('aria-hidden','false');
+}
+function finishSigmaLoading(delay=420){const box=$('sigma-global-loader');if(!box)return;clearTimeout(sigmaLoaderHideTimer);sigmaLoaderHideTimer=setTimeout(()=>{box.classList.remove('show','indeterminate');box.setAttribute('aria-hidden','true')},Math.max(0,delay))}
+function syncSigmaLoading(value,label,detail=''){
+ const text=String(label||'Procesando');if(/esperando|listo para|archivo no abierto|error|cancelad|exportado|terminad/i.test(text)){finishSigmaLoading(160);return}
+ const p=Math.max(0,Math.min(100,Number(value)||0));showSigmaLoading(text,detail||'Procesamiento local · no cierres esta pestaña.',p);if(p>=100)finishSigmaLoading(520);
+}
+window.sigmaUpdateLoading=syncSigmaLoading;window.sigmaFinishLoading=finishSigmaLoading;
+function status(id,msg,kind=''){const el=$(id);if(!el)return;el.className='status '+kind;el.textContent=msg;if(['good','warn','info','error'].includes(kind))showSigmaToast(msg,kind);if(kind==='good'&&document.body.dataset.theme==='roblox'&&window.sigmaRobloxCompleteSound)window.sigmaRobloxCompleteSound()}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function setProgress(id,labelId,value,label){const p=Math.max(0,Math.min(100,value));$(id).value=p;$(labelId).textContent=label+' · '+Math.round(p)+'%'}
-function readFileWithProgress(file,onProgress){return new Promise((resolve,reject)=>{const r=new FileReader();r.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded/e.total*100)};r.onerror=()=>reject(new Error('No se pudo leer el archivo.'));r.onload=()=>resolve(r.result);r.readAsArrayBuffer(file)})}
+function setProgress(id,labelId,value,label){const p=Math.max(0,Math.min(100,value));$(id).value=p;$(labelId).textContent=label+' · '+Math.round(p)+'%';syncSigmaLoading(p,label,'La herramienta está procesando tu archivo.')}
+function readFileWithProgress(file,onProgress){return new Promise((resolve,reject)=>{const r=new FileReader(),large=file&&file.size>=1024*1024;if(large)showSigmaLoading('Leyendo archivo',file.name,0);r.onprogress=e=>{if(e.lengthComputable){const p=e.loaded/e.total*100;onProgress(p);if(large)showSigmaLoading('Leyendo archivo',file.name,p)}};r.onerror=()=>{if(large)finishSigmaLoading(180);reject(new Error('No se pudo leer el archivo.'))};r.onload=()=>{if(large){showSigmaLoading('Archivo leído','Preparando la herramienta…',100);finishSigmaLoading(650)}resolve(r.result)};r.readAsArrayBuffer(file)})}
 
 // MP4 -> GIF: seek determinista, worker local vía Blob y progreso real.
 let gifObjectUrl=null;
 $('gif-video').addEventListener('change',e=>{const f=e.target.files[0],v=$('gif-source');if(!f)return;if(gifObjectUrl)URL.revokeObjectURL(gifObjectUrl);gifObjectUrl=URL.createObjectURL(f);v.src=gifObjectUrl;v.classList.remove('hidden');v.load();status('gif-status','Video cargado. Esperá la vista previa antes de convertirlo.');setGifProgress(0,'Listo para convertir')});
-function setGifProgress(value,label){const p=Math.max(0,Math.min(100,value));$('gif-progress').value=p;$('gif-progress-label').textContent=label+' · '+Math.round(p)+'%'}
+function setGifProgress(value,label){const p=Math.max(0,Math.min(100,value));$('gif-progress').value=p;$('gif-progress-label').textContent=label+' · '+Math.round(p)+'%';syncSigmaLoading(p,label,'Conversión de video a GIF/WEBP.')}
 function waitForSeek(video,time){return new Promise((resolve,reject)=>{if(Math.abs(video.currentTime-time)<0.015&&video.readyState>=2)return resolve();let timer=setTimeout(()=>{cleanup();reject(new Error('El video tardó demasiado en posicionarse. Probá un clip más corto o un MP4 compatible.'))},8000);const done=()=>{cleanup();resolve()};const cleanup=()=>{clearTimeout(timer);video.removeEventListener('seeked',done);video.removeEventListener('error',bad)};const bad=()=>{cleanup();reject(new Error('No se pudo leer un cuadro del video.'))};video.addEventListener('seeked',done,{once:true});video.addEventListener('error',bad,{once:true});video.currentTime=time})}
 $('gif-convert').onclick=async()=>{const v=$('gif-source'),f=$('gif-video').files[0],btn=$('gif-convert');if(!f)return status('gif-status','Elegí un video primero.','warn');if(!v.videoWidth||!Number.isFinite(v.duration))return status('gif-status','Esperá a que termine de cargar la vista previa.','warn');const fps=Number($('gif-fps').value),w=Number($('gif-width').value),limit=Number($('gif-duration').value),format=$('gif-format').value;if(!Number.isFinite(limit)||limit<=0)return status('gif-status','La duración debe ser mayor que cero.','warn');const dur=Math.min(v.duration,limit),count=Math.max(1,Math.ceil(dur*fps));if(count>150)return status('gif-status','Son demasiados cuadros. Bajá los FPS o la duración (máximo 150 cuadros).','warn');btn.disabled=true;v.pause();let workerUrl=null;try{setGifProgress(0,'Preparando conversión');if(format==='webp'){if(!window.JSZip)throw new Error('No se cargó JSZip. Revisá la conexión y recargá la página.');const zip=new JSZip(),canvas=document.createElement('canvas'),scale=Math.min(1,w/v.videoWidth);canvas.width=Math.max(1,Math.round(v.videoWidth*scale));canvas.height=Math.max(1,Math.round(v.videoHeight*scale));const ctx=canvas.getContext('2d');if(!ctx)throw new Error('El navegador no pudo crear el lienzo de imagen.');for(let i=0;i<count;i++){await waitForSeek(v,Math.min(i/fps,Math.max(0,v.duration-0.04)));ctx.drawImage(v,0,0,canvas.width,canvas.height);const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('No se pudo codificar un cuadro WEBP.')),'image/webp',0.86));zip.file('frame_'+String(i+1).padStart(4,'0')+'.webp',blob);setGifProgress((i+1)/count*75,'Creando WEBP '+(i+1)+'/'+count)}status('gif-status','Empaquetando imágenes WEBP…');const out=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:5}},meta=>setGifProgress(75+meta.percent*.25,'Creando ZIP'));downloadBlob(out,f.name.replace(/\\.[^.]+$/,'')+'_WEBP_frames.zip');setGifProgress(100,'¡Terminado!');status('gif-status',count+' cuadros WEBP creados · '+(out.size/1024/1024).toFixed(2)+' MB · descargados en ZIP.','good');return}if(!window.GIF)throw new Error('No se cargó gif.js. Revisá la conexión y recargá la página.');setGifProgress(0,'Preparando codificador');status('gif-status','Preparando el convertidor…');const workerResponse=await fetch('https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js');if(!workerResponse.ok)throw new Error('No se pudo descargar el componente de codificación. Revisá tu conexión.');const workerCode=await workerResponse.text();workerUrl=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}));const canvas=document.createElement('canvas'),scale=Math.min(1,w/v.videoWidth);canvas.width=Math.max(1,Math.round(v.videoWidth*scale));canvas.height=Math.max(1,Math.round(v.videoHeight*scale));const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)throw new Error('El navegador no pudo crear el lienzo de imagen.');const gif=new GIF({workers:2,quality:18,width:canvas.width,height:canvas.height,workerScript:workerUrl});for(let i=0;i<count;i++){await waitForSeek(v,Math.min(i/fps,Math.max(0,v.duration-0.04)));ctx.drawImage(v,0,0,canvas.width,canvas.height);gif.addFrame(canvas,{copy:true,delay:Math.round(1000/fps)});setGifProgress((i+1)/count*70,'Capturando cuadros '+(i+1)+'/'+count)}status('gif-status','Codificando GIF…');const blob=await new Promise((resolve,reject)=>{gif.on('progress',p=>setGifProgress(70+p*30,'Codificando GIF'));gif.on('finished',resolve);gif.on('abort',()=>reject(new Error('La codificación fue cancelada.')));gif.render()});if(!blob||!blob.size)throw new Error('El codificador generó un archivo vacío.');downloadBlob(blob,f.name.replace(/\\.[^.]+$/,'')+'.gif');setGifProgress(100,'¡Terminado!');status('gif-status','GIF creado correctamente · '+(blob.size/1024/1024).toFixed(2)+' MB.','good')}catch(err){status('gif-status','No se pudo convertir: '+err.message,'warn')}finally{if(workerUrl)URL.revokeObjectURL(workerUrl);btn.disabled=false}};
  
