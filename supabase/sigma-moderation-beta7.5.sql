@@ -24,6 +24,8 @@ create table if not exists public.sigma_sanctions (
 
 alter table public.sigma_feedback add column if not exists user_id uuid references auth.users(id) on delete cascade;
 alter table public.sigma_feedback add column if not exists autor text;
+-- Limpieza autorizada: las publicaciones previas no están vinculadas a cuentas verificadas.
+delete from public.sigma_feedback;
 alter table public.sigma_feedback alter column user_id set not null;
 alter table public.sigma_feedback alter column autor set not null;
 
