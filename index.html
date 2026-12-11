@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL · BETA 6.3</title>
+<title>SIGMA FMM TOOL · BETA 6.4</title>
 <style>
 .sigma-visit-counter{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:10px 14px;width:max-content;max-width:100%;border:1px solid #394365;border-radius:12px;background:linear-gradient(145deg,#171b30,#202744);color:#dfe4ff;font-size:12px;box-shadow:0 8px 24px #05071333}
 .sigma-visit-label{font-weight:800;letter-spacing:.06em;color:#bfc7ff}
@@ -4065,7 +4065,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 6.3"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 6.3 · CHARACTER ALIGNER · THEME STUDIO 2.0</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 6.4"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 6.4 · CHARACTER ALIGNER · THEME STUDIO 2.0</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4074,9 +4074,9 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 6.3</strong><small>Actualización del alineador FMM y herramientas SIGMA</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 6.4</strong><small>Actualización del alineador FMM y herramientas SIGMA</small></div></div>
    <ul>
-    <li><strong>SIGMA CHARACTER ALIGNER 2.0:</strong> superposición de la animación anterior con opacidad ajustable para comparar poses y alinear offsets con precisión.</li>
+    <li><strong>SIGMA CHARACTER ALIGNER 2.1:</strong> la referencia translúcida conserva su posición al cambiar de animación; mover el personaje actual ya no desplaza la sombra.</li>
     <li><strong>Cámara de edición:</strong> zoom, desplazamiento X/Y y centrado de vista independientes de la cámara guardada en el FMP.</li>
     <li><strong>Auto Align y diagnóstico:</strong> centrado según cámara, ajuste de base usando el objeto floor, comparación antes/después y análisis de archivos de animación, cantidad de frames y márgenes transparentes.</li>
     <li><strong>Exportación FMP:</strong> guarda los cambios de alineación conservando canciones, eventos, sprites y el resto de los recursos del nivel.</li>
@@ -4100,7 +4100,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 6.3 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 6.3 · CHARACTER ALIGNER</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 6.4 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 6.4 · CHARACTER ALIGNER</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4476,7 +4476,7 @@ window.sigmaContinueBeta=function(){
 </section>
 
 <section id="tool-character-aligner" class="tool">
- <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 6.3 · FMP DIRECT</span></div>
+ <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 6.4 · FMP DIRECT</span></div>
  <div class="panel">
   <h3>01 · Abrir nivel FMM</h3>
   <p class="hint">Cargá un .fmp para detectar los personajes y sus animaciones. Todo se procesa localmente en tu navegador.</p>
@@ -4487,7 +4487,7 @@ window.sigmaContinueBeta=function(){
  <div id="sigma-align-workspace" class="hidden">
   <div class="sigma-align-grid">
    <div class="panel sigma-align-preview-panel">
-    <div class="sigma-align-preview-head"><div><h3>02 · Vista previa del escenario</h3><p class="hint">La animación anterior queda como referencia translúcida. Usa zoom y desplazamiento de cámara para alinear con precisión.</p></div><label class="check"><input type="checkbox" id="sigma-align-compare"> Comparar antes / después</label></div>
+    <div class="sigma-align-preview-head"><div><h3>02 · Vista previa del escenario</h3><p class="hint">La animación anterior queda fija en la posición que tenía al cambiar; mover el personaje actual no desplaza esa referencia. Usa zoom y desplazamiento de cámara para alinear con precisión.</p></div><label class="check"><input type="checkbox" id="sigma-align-compare"> Comparar antes / después</label></div>
     <canvas id="sigma-align-canvas" width="960" height="720" aria-label="Vista previa del escenario FMM"></canvas>
     <div class="toolbar"><label class="field sigma-align-camera-field"><span>Cámara de referencia</span><select id="sigma-align-camera"></select></label><span class="small" id="sigma-align-preview-info">La navegación no modifica la cámara guardada en el FMP.</span></div>
     <div class="toolbar sigma-align-view-tools"><label class="field"><span>Zoom <strong id="sigma-align-zoom-label">100%</strong></span><input id="sigma-align-zoom" type="range" min="25" max="300" value="100"></label><button class="btn secondary" id="sigma-align-view-reset" type="button">Centrar vista</button></div>
@@ -4749,7 +4749,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 6.3</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 6.4</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -9212,7 +9212,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  if(!fileInput||!workspace||!canvas||!ctx)return;
  var zip=null,scene=null,sceneOriginalObjects=[],selected=-1,transformIndex=0,animationIndex=0,originalObject=null,originalSpriteMeta=null,dirty=false;
  var spriteMeta={},spriteMetaOriginal={},spriteMetaDirty={},bitmapCache=new Map(),previewToken=0,dragging=false,dragStart=null;
- var cameraIndex=0,compare=false,previousAnimationIndex=-1,onionEnabled=true,onionOpacity=.25,viewZoom=1,viewPanX=0,viewPanY=0;
+ var cameraIndex=0,compare=false,previousAnimationIndex=-1,previousAnimationTransform=null,onionEnabled=true,onionOpacity=.25,viewZoom=1,viewPanX=0,viewPanY=0;
  function clone(v){return JSON.parse(JSON.stringify(v))}
  function say(message,kind){var e=$('sigma-align-status');e.textContent=message;e.className='status '+(kind||'')}
  function progress(value,label){$('sigma-align-progress').value=value;$('sigma-align-progress-label').textContent=label+' · '+Math.round(value)+'%'}
@@ -9293,7 +9293,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
     var originalT=originalObject.transform&&originalObject.transform[transformIndex];
     if(originalT){try{await drawObject(o,selected,originalT,.26)}catch(e){}}
    }
-   if(onionEnabled&&previousAnimationIndex>=0&&previousAnimationIndex!==animationIndex){try{var prev=await getFrame(o.spr,previousAnimationIndex);if(token!==previewToken)return;await drawObject(o,selected,getTransform(o,transformIndex,false),onionOpacity,prev)}catch(e){}}
+   if(onionEnabled&&previousAnimationIndex>=0&&previousAnimationIndex!==animationIndex){try{var prev=await getFrame(o.spr,previousAnimationIndex);if(token!==previewToken)return;await drawObject(o,selected,previousAnimationTransform||getTransform(o,transformIndex,false),onionOpacity,prev)}catch(e){}}
   try{var fr=await getFrame(o.spr,animationIndex);if(token!==previewToken)return;await drawObject(o,selected,getTransform(o,transformIndex,false),1,fr)}catch(e){}
   }
   ctx.save();ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(10,10,260,28);ctx.fillStyle='#eef0ff';ctx.font='bold 12px system-ui';ctx.fillText('SIGMA ALIGNER · CÁMARA '+cameraIndex,18,29);ctx.restore();
@@ -9312,7 +9312,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  }
  async function loadSelected(){
   var o=selectedObject();if(!o)return;
-  originalObject=clone(sceneOriginalObjects[selected]||o);transformIndex=0;animationIndex=0;previousAnimationIndex=-1;
+  originalObject=clone(sceneOriginalObjects[selected]||o);transformIndex=0;animationIndex=0;previousAnimationIndex=-1;previousAnimationTransform=null;
   var m=await loadMeta(o.spr);originalSpriteMeta=clone(spriteMetaOriginal[o.spr]||m);
   var tr=$('sigma-align-transform');tr.innerHTML='';
   var transforms=Array.isArray(o.transform)?o.transform:[];
@@ -9340,7 +9340,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   updateFields();render();
  }
  function selectAnimation(){
-  var next=Number($('sigma-align-animation').value)||0;previousAnimationIndex=animationIndex;animationIndex=next;
+  var next=Number($('sigma-align-animation').value)||0;previousAnimationIndex=animationIndex;previousAnimationTransform=clone(getTransform(selectedObject(),transformIndex,true));animationIndex=next;
   updateFields();render();
  }
  function updateCameraList(){
