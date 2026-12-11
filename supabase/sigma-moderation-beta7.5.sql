@@ -41,6 +41,7 @@ declare
   chosen_name text;
 begin
   chosen_name := coalesce(nullif(btrim(new.raw_user_meta_data->>'display_name'), ''), split_part(new.email, '@', 1));
+  if char_length(btrim(chosen_name)) < 2 then chosen_name := 'Usuario'; end if;
   insert into public.sigma_profiles(id, display_name)
   values (new.id, left(chosen_name, 24))
   on conflict (id) do nothing;
@@ -104,6 +105,22 @@ begin
 end;
 $$;
 
+
+create or replace function public.sigma_admin_list_sanctions()
+returns table(sanction_id bigint, user_id uuid, display_name text, reason text, expires_at timestamptz, created_at timestamptz)
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if not public.sigma_is_admin() then raise exception 'admin_required'; end if;
+  return query
+  select s.id, s.user_id, p.display_name, s.reason, s.expires_at, s.created_at
+  from public.sigma_sanctions s
+  join public.sigma_profiles p on p.id=s.user_id
+  where s.revoked_at is null and (s.expires_at is null or s.expires_at>now())
+  order by s.created_at desc;
+end;
+$$;
+
 create or replace function public.sigma_admin_revoke_sanction(target_sanction bigint)
 returns boolean language plpgsql security definer set search_path = ''
 as $$
@@ -143,7 +160,13 @@ grant execute on function public.sigma_is_admin() to authenticated;
 grant execute on function public.sigma_can_publish() to authenticated;
 grant execute on function public.sigma_admin_list_users(text) to authenticated;
 grant execute on function public.sigma_admin_sanction(uuid,integer,text) to authenticated;
+grant execute on function public.sigma_admin_list_sanctions() to authenticated;
 grant execute on function public.sigma_admin_revoke_sanction(bigint) to authenticated;
+
+grant select on public.sigma_feedback to anon, authenticated;
+grant insert, delete on public.sigma_feedback to authenticated;
+grant select, update on public.sigma_profiles to authenticated;
+grant select on public.sigma_sanctions to authenticated;
 
 commit;
 
