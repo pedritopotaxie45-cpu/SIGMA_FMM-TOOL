@@ -10079,7 +10079,14 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
     });
    }
    // No se modifica sprite.json hasta que todas las hojas hayan sido analizadas correctamente.
-   newOffsets.forEach(function(offset,index){m.data[index].offset={x:Number(offset.x.toFixed(3)),y:Number(offset.y.toFixed(3))}});
+   newOffsets.forEach(function(offset,index){
+    if(!m.data[index]||typeof m.data[index]!=='object'||Array.isArray(m.data[index]))m.data[index]={};
+    var previousOffset=m.data[index].offset&&typeof m.data[index].offset==='object'?m.data[index].offset:{};
+    m.data[index].offset=Object.assign({},previousOffset,{
+     x:index===referenceIndex?refOffset.x:Number(offset.x.toFixed(3)),
+     y:index===referenceIndex?refOffset.y:Number(offset.y.toFixed(3))
+    });
+   });
    spriteMetaDirty[o.spr]=true;referenceAnimationIndex=referenceIndex;$('sigma-align-reference').value=String(referenceIndex);
    $('sigma-align-reference-status').textContent='Listo: '+m.data.length+' animaciones alineadas usando todos sus frames. La referencia no se desplazó.';
    clearCache();updateFields();syncAlignerMeta();markDirty();render();
