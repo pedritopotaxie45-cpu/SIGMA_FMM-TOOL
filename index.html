@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL · BETA 6.1</title>
+<title>SIGMA FMM TOOL · BETA 6.2</title>
 <style>
 .sigma-visit-counter{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:10px 14px;width:max-content;max-width:100%;border:1px solid #394365;border-radius:12px;background:linear-gradient(145deg,#171b30,#202744);color:#dfe4ff;font-size:12px;box-shadow:0 8px 24px #05071333}
 .sigma-visit-label{font-weight:800;letter-spacing:.06em;color:#bfc7ff}
@@ -4065,7 +4065,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 6.1"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 6.1 · CHART GENERATOR 2.0 · SIGMA THEME STUDIO</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 6.2"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 6.2 · CHARACTER ALIGNER · THEME STUDIO 2.0</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4074,13 +4074,12 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Historial de cambios · BETA 5.9–6.2</strong><small>Versiones publicadas y próxima herramienta en preparación</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 6.2</strong><small>Actualización del alineador FMM y herramientas SIGMA</small></div></div>
    <ul>
-    <li><strong>BETA 5.9 · Editor de frames:</strong> edición individual de cuadros, borrador, deshacer y restauración. Se eliminó el espaciado artificial para conservar las dimensiones originales del spritesheet.</li>
-    <li><strong>BETA 6.0 · Mejoras del editor:</strong> borrador de hasta 64 px, guía circular activable, previsualización del tamaño al tocar, zoom de acercamiento/reducción y ajuste de vista.</li>
-    <li><strong>BETA 6.1 · SIGMA THEME STUDIO:</strong> editor visual de temas con vista previa, capas, ajustes de color/opacidad, recursos propios, borradores e importación/exportación .sigma-theme; aplicación global o selectiva. STARVED permanece protegido y excluido.</li>
-    <li><strong>BETA 6.1 · Chart Generator 2.0:</strong> generación de charts desde audio con detección de ataques vocales y continuidad, frases musicales, carriles variables, holds opcionales y cambios de BPM por sección.</li>
-    <li><strong>BETA 6.2 · En preparación:</strong> alineador de personajes para FMM con carga de .fmp, selección BF/GF/Dad, vista previa del escenario, ajustes de posición X/Y y escala, sugerencias de Auto Align y exportación modificando el nivel. Todavía no está publicado ni debe considerarse funcional.</li>
+    <li><strong>SIGMA CHARACTER ALIGNER:</strong> nueva herramienta principal para abrir niveles .fmp, seleccionar Player/Enemy y otros personajes, elegir transformaciones y animaciones, ajustar posición, escala y offsets con vista previa estática y arrastre.</li>
+    <li><strong>Auto Align y diagnóstico:</strong> centrado según cámara, ajuste de base usando el objeto floor, comparación antes/después y análisis de archivos de animación, cantidad de frames y márgenes transparentes.</li>
+    <li><strong>Exportación FMP:</strong> guarda los cambios de alineación conservando canciones, eventos, sprites y el resto de los recursos del nivel.</li>
+    <li><strong>Chart Generator 2.0 y SIGMA THEME STUDIO:</strong> se mantienen las herramientas de generación desde audio y personalización visual incorporadas en 6.1.</li>
    </ul>
   </div>
   <button class="btn" id="beta-notice-accept" type="button" onclick="window.sigmaContinueBeta()">Entendido, continuar</button>
@@ -4100,7 +4099,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 6.1 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 6.1 · THEME STUDIO</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 6.2 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 6.2 · CHARACTER ALIGNER</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4166,6 +4165,7 @@ window.sigmaContinueBeta=function(){
   <article class="card"><div class="icon">🎞️</div><h3>GIF / WEBP</h3><p>Convertí videos MP4 en GIF animados o cuadros WEBP numerados.</p><button class="btn" onclick="openTool('gif',this)">Convertir video</button></article>
   <article class="card"><div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px"><div class="icon" style="flex:0 0 96px;width:96px;height:96px;margin:0;border-radius:24px;font-size:42px">🧰</div><img src="IMG-20261209-WA0000.jpg" alt="Imagen de la tarjeta Optimizar nivel" loading="lazy" decoding="async" style="display:block;flex:1;min-width:0;width:0;height:116px;object-fit:cover;object-position:center;border-radius:0 14px 14px 0"></div><h3>Optimizar nivel</h3><p>Reempaquetá y comprimí el archivo .fmp sin eliminar recursos.</p><button class="btn" onclick="openTool('opt',this)">Optimizar .fmp</button></article>
 <article class="card" id="optijuegos-optimal-card"><div class="icon">⚡</div><h3>Optimización Óptima</h3><p>Compresión inteligente, limpieza prudente de recursos y sello OptiJuegos dentro del nivel.</p><button class="btn" onclick="openTool('optimal',this)">Optimizar al máximo</button></article>
+  <article class="card sigma-character-aligner-card"><div class="icon" style="background:linear-gradient(135deg,#155e75,#8e7bff)">🎯</div><h3>SIGMA CHARACTER ALIGNER</h3><p>Alineá Player, Enemy y otros personajes de tu nivel FMM con vista previa, controles visuales, Auto Align y exportación directa del .fmp.</p><button class="btn" type="button" onclick="openTool('character-aligner',this)">Abrir alineador</button></article>
   <article class="card"><div class="icon">🎮</div><h3>Editor de niveles FMM</h3><p>Explorá la escena, seleccioná objetos, editá sus propiedades y cámaras, y administrá las acciones existentes antes de exportar.</p><button class="btn" onclick="openTool('fmp',this)">Abrir editor</button></article>
   <article class="card"><div class="icon">🎼</div><h3>Fusionar charts de FNF</h3><p>Uní dos charts compatibles en uno. Conservá las notas y eventos y ajustá el desfase del segundo chart.</p><button class="btn" onclick="openTool('chart',this)">Fusionar charts</button></article>
   <article class="card"><div class="icon">🎤</div><h3>Generador de charts desde Voices</h3><p>Detectá ataques vocales, cuantizá las notas y generá un chart Psych Engine con control de densidad.</p><button class="btn" onclick="openTool('generate-chart',this)">Generar chart</button></article>
@@ -4474,6 +4474,79 @@ window.sigmaContinueBeta=function(){
  <div class="sigma-settings-footer"><span><strong>SIGMA CONTROL CENTER</strong> · INTERFAZ INDEPENDIENTE</span><span>LOCAL SETTINGS · BUILD 5.1</span></div>
 </section>
 
+<section id="tool-character-aligner" class="tool">
+ <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 6.2 · FMP DIRECT</span></div>
+ <div class="panel">
+  <h3>01 · Abrir nivel FMM</h3>
+  <p class="hint">Cargá un .fmp para detectar los personajes y sus animaciones. Todo se procesa localmente en tu navegador.</p>
+  <div class="field"><label for="sigma-align-file">Archivo .fmp</label><input id="sigma-align-file" type="file" accept=".fmp,.zip,application/zip"></div>
+  <div class="toolbar"><span class="pill" id="sigma-align-file-state">Esperando archivo</span><span class="small" id="sigma-align-file-size"></span></div>
+  <div class="status" id="sigma-align-status" role="status" aria-live="polite">Elegí un nivel para comenzar.</div>
+ </div>
+ <div id="sigma-align-workspace" class="hidden">
+  <div class="sigma-align-grid">
+   <div class="panel sigma-align-preview-panel">
+    <div class="sigma-align-preview-head"><div><h3>02 · Vista previa del escenario</h3><p class="hint">Vista estática del primer frame. Arrastrá el personaje seleccionado para moverlo.</p></div><label class="check"><input type="checkbox" id="sigma-align-compare"> Comparar antes / después</label></div>
+    <canvas id="sigma-align-canvas" width="960" height="720" aria-label="Vista previa del escenario FMM"></canvas>
+    <div class="toolbar"><label class="field sigma-align-camera-field"><span>Cámara de vista</span><select id="sigma-align-camera"></select></label><span class="small" id="sigma-align-preview-info">Vista previa aproximada · no reproduce animaciones.</span></div>
+   </div>
+   <div class="panel sigma-align-controls">
+    <h3>03 · Personaje y animación</h3>
+    <div class="field"><label for="sigma-align-character">Personaje / objeto</label><select id="sigma-align-character"></select></div>
+    <div class="field"><label for="sigma-align-transform">Transformación FMM</label><select id="sigma-align-transform"></select></div>
+    <div class="field"><label for="sigma-align-animation">Animación</label><select id="sigma-align-animation"></select></div>
+    <div class="sigma-align-fields">
+     <div class="field"><label for="sigma-align-x">Posición X</label><input id="sigma-align-x" type="number" step="any"></div>
+     <div class="field"><label for="sigma-align-y">Posición Y</label><input id="sigma-align-y" type="number" step="any"></div>
+     <div class="field"><label for="sigma-align-sx">Escala X</label><input id="sigma-align-sx" type="number" min="0.01" step="any"></div>
+     <div class="field"><label for="sigma-align-sy">Escala Y</label><input id="sigma-align-sy" type="number" min="0.01" step="any"></div>
+     <div class="field"><label for="sigma-align-ox">Offset animación X</label><input id="sigma-align-ox" type="number" step="any"></div>
+     <div class="field"><label for="sigma-align-oy">Offset animación Y</label><input id="sigma-align-oy" type="number" step="any"></div>
+    </div>
+    <div class="sigma-align-range-row"><label for="sigma-align-scale">Escala uniforme <strong id="sigma-align-scale-label">100%</strong></label><input id="sigma-align-scale" type="range" min="10" max="300" value="100"></div>
+    <div class="toolbar sigma-align-actions">
+     <button class="btn secondary" type="button" id="sigma-align-auto">✨ Auto Align</button>
+     <button class="btn secondary" type="button" id="sigma-align-reset">↺ Restaurar personaje</button>
+    </div>
+    <div class="note">Auto Align centra el personaje en la cámara elegida y busca la superficie llamada “floor” para ajustar su base. Revisá el resultado visual antes de exportar.</div>
+   </div>
+  </div>
+  <div class="panel">
+   <div class="sigma-align-check-head"><div><h3>04 · Diagnóstico de animaciones</h3><p class="hint">Comprueba archivos, cantidad de frames y márgenes transparentes de cada animación.</p></div><button class="btn secondary" type="button" id="sigma-align-check">Analizar animaciones</button></div>
+   <div id="sigma-align-diagnostics" class="sigma-align-diagnostics">Cargá un nivel y seleccioná un personaje para analizarlo.</div>
+  </div>
+  <div class="panel">
+   <h3>05 · Exportar nivel modificado</h3>
+   <p class="hint">SIGMA conserva los demás archivos del paquete. La exportación solo actualiza scene.json y el sprite.json del personaje cuando modificás sus offsets.</p>
+   <div class="toolbar"><button class="btn" type="button" id="sigma-align-export">⬇ Exportar FMP compatible</button><span class="pill" id="sigma-align-change-state">Sin cambios</span></div>
+   <div class="progress-wrap"><progress id="sigma-align-progress" max="100" value="0"></progress><div class="small" id="sigma-align-progress-label">Esperando exportación · 0%</div></div>
+   <div class="small">Consejo: guardá el archivo original y probá el FMP exportado en Funky Maker Mobile. La vista previa de SIGMA es estática y no reemplaza una prueba dentro del juego.</div>
+  </div>
+ </div>
+</section>
+<style id="sigma-character-aligner-styles">
+#tool-character-aligner .sigma-align-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.8fr);gap:14px;align-items:start}
+#tool-character-aligner .sigma-align-preview-panel,#tool-character-aligner .sigma-align-controls{min-width:0}
+#tool-character-aligner .sigma-align-preview-head,#tool-character-aligner .sigma-align-check-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#tool-character-aligner .sigma-align-preview-head h3,#tool-character-aligner .sigma-align-check-head h3{margin-bottom:5px}
+#sigma-align-canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#090e1c;border:1px solid var(--line);border-radius:12px;touch-action:none;cursor:grab}
+#sigma-align-canvas.is-dragging{cursor:grabbing}
+#tool-character-aligner .sigma-align-camera-field{max-width:220px;min-width:150px}
+#tool-character-aligner .sigma-align-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+#tool-character-aligner .sigma-align-fields .field{min-width:0}
+#tool-character-aligner .sigma-align-fields input,#tool-character-aligner select{width:100%;min-width:0}
+#tool-character-aligner .sigma-align-range-row{display:grid;gap:7px;margin-top:13px;font-size:12px}
+#tool-character-aligner .sigma-align-range-row label{display:flex;justify-content:space-between;gap:10px}
+#tool-character-aligner .sigma-align-range-row input{width:100%;accent-color:var(--accent)}
+#tool-character-aligner .sigma-align-actions button{flex:1}
+#tool-character-aligner .sigma-align-diagnostics{display:grid;gap:7px}
+#tool-character-aligner .sigma-align-diagnostic{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:12px;line-height:1.45}
+#tool-character-aligner .sigma-align-diagnostic.warn{border-color:#a57d3c88;color:#f2d49a}
+#tool-character-aligner .sigma-align-diagnostic.good{border-color:#3b9b7188;color:#a8f0c9}
+#tool-character-aligner .sigma-align-diagnostic.error{border-color:#c15b5b88;color:#ffb1b1}
+@media(max-width:780px){#tool-character-aligner .sigma-align-grid{grid-template-columns:1fr}}
+@media(max-width:430px){#tool-character-aligner .sigma-align-fields{grid-template-columns:1fr 1fr}#tool-character-aligner .sigma-align-actions{display:grid;grid-template-columns:1fr}#tool-character-aligner .sigma-align-preview-head{display:grid}}
+</style>
 <section id="tool-fmp" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>Editor de niveles FMM</h2></div>
  <div class="panel"><h3>1. Abrir nivel</h3><div class="field"><label>Archivo .fmp</label><input id="fmp-file" type="file" accept=".fmp,.zip"></div><p class="hint">El nivel se abre localmente. Se necesitan scene.json, events.json y data.json.</p><div class="progress-wrap"><progress id="fmp-progress" max="100" value="0"></progress><div id="fmp-progress-label" class="small">Esperando archivo · 0%</div></div><div id="fmp-status" class="status"></div></div>
@@ -4671,7 +4744,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 6.1</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 6.2</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -4741,7 +4814,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · Beta 6.1 · SIGMA THEME STUDIO · Créditos: Sigma_boy y ChatGPT · Procesamiento local
+ SIGMA FMM TOOL · Beta 6.2 · SIGMA CHARACTER ALIGNER · Créditos: Sigma_boy y ChatGPT · Procesamiento local
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -9125,4 +9198,239 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
 })();
 </script>
 <script src="sigma-theme-studio.js?v=6.1" defer></script>
+<script id="sigma-character-aligner-script">
+(function(){
+ if(window.__sigmaCharacterAlignerInstalled)return;
+ window.__sigmaCharacterAlignerInstalled=true;
+ var $=function(id){return document.getElementById(id)};
+ var fileInput=$('sigma-align-file'),workspace=$('sigma-align-workspace'),canvas=$('sigma-align-canvas'),ctx=canvas&&canvas.getContext('2d');
+ if(!fileInput||!workspace||!canvas||!ctx)return;
+ var zip=null,scene=null,selected=-1,transformIndex=0,animationIndex=0,originalObject=null,originalSpriteMeta=null,dirty=false;
+ var spriteMeta={},bitmapCache=new Map(),previewToken=0,dragging=false,dragStart=null;
+ var cameraIndex=0,compare=false;
+ function clone(v){return JSON.parse(JSON.stringify(v))}
+ function say(message,kind){var e=$('sigma-align-status');e.textContent=message;e.className='status '+(kind||'')}
+ function progress(value,label){$('sigma-align-progress').value=value;$('sigma-align-progress-label').textContent=label+' · '+Math.round(value)+'%'}
+ function markDirty(){dirty=true;$('sigma-align-change-state').textContent='Cambios sin exportar';}
+ function getTransform(obj,index,create){
+  if(!Array.isArray(obj.transform))obj.transform=[];
+  var t=obj.transform[index];
+  if(!t&&create){t={position:{x:1080,y:960},scrollFactor:{x:1,y:1},scale:{x:1,y:1}};obj.transform[index]=t}
+  if(!t)return null;
+  if(create){if(!t.position)t.position={x:1080,y:960};if(!t.scale)t.scale={x:1,y:1};if(!t.scrollFactor)t.scrollFactor={x:1,y:1}}
+  return t;
+ }
+ function selectedObject(){return scene&&scene.objects?scene.objects[selected]:null}
+ function currentMeta(){var o=selectedObject();return o?spriteMeta[o.spr]:null}
+ function currentAnim(){var m=currentMeta();return m&&Array.isArray(m.data)?m.data[animationIndex]||{}:{}}
+ function updateScaleLabel(){var t=getTransform(selectedObject()||{},transformIndex,false),sc=t&&t.scale||{};$('sigma-align-scale').value=Math.round((((Number(sc.x)||1)+(Number(sc.y)||1))/2)*100);$('sigma-align-scale-label').textContent=$('sigma-align-scale').value+'%'}
+ function updateFields(){
+  var o=selectedObject();if(!o)return;
+  var t=getTransform(o,transformIndex,true),p=t.position||{},sc=t.scale||{},a=currentAnim(),off=a.offset||{x:0,y:0};
+  $('sigma-align-x').value=Number(p.x)||0;$('sigma-align-y').value=Number(p.y)||0;
+  $('sigma-align-sx').value=Number(sc.x)||1;$('sigma-align-sy').value=Number(sc.y)||1;
+  $('sigma-align-ox').value=Number(off.x)||0;$('sigma-align-oy').value=Number(off.y)||0;
+  updateScaleLabel();
+ }
+ function roleName(o){var line=Number(o.strumLine);if(line===0)return 'Player';if(line===1)return 'Enemy';if(line===2)return 'GF / Strumline 2';return 'Personaje'}
+ async function loadMeta(spr){
+  if(spriteMeta[spr])return spriteMeta[spr];
+  var f=zip.file('sprites/'+spr+'/sprite.json');if(!f)throw Error('Falta sprites/'+spr+'/sprite.json');
+  var m=JSON.parse(await f.async('string'));if(!Array.isArray(m.data))m.data=[];
+  spriteMeta[spr]=m;return m;
+ }
+ async function getFrame(spr,anim){
+  var key=spr+':'+anim;if(bitmapCache.has(key))return bitmapCache.get(key);
+  var meta=await loadMeta(spr),a=meta.data[anim]||meta.data[0]||{},entry=zip.file('sprites/'+spr+'/'+anim+'.png');
+  if(!entry&&anim!==0)entry=zip.file('sprites/'+spr+'/0.png');
+  if(!entry)throw Error('No existe el PNG de la animación '+anim+' de '+spr);
+  var blob=await entry.async('blob'),full=await createImageBitmap(blob);
+  if(full.width>18000||full.height>6000){full.close();throw Error('Spritesheet demasiado grande para previsualizarlo con seguridad.')}
+  var count=Math.max(1,Math.floor(Number(a.num)||1)),fw=Math.max(1,Math.floor(full.width/count));
+  var frame=await createImageBitmap(full,0,0,Math.min(fw,full.width),full.height);full.close();
+  var result={bitmap:frame,width:frame.width,height:frame.height,offset:a.offset||{x:frame.width/2,y:frame.height/2},scale:Number(a.scale)||1};
+  bitmapCache.set(key,result);return result;
+ }
+ function clearCache(){bitmapCache.forEach(function(v){try{v.bitmap.close()}catch(e){}});bitmapCache.clear()}
+ function camera(){var list=Array.isArray(scene.cameras)?scene.cameras:[];return list[cameraIndex]||{position:{x:1080,y:960},scale:.4}}
+ function worldMap(){var c=camera(),p=c.position||{},unit=Math.min(canvas.width/2160,canvas.height/1920),scale=Math.max(.01,Number(c.scale)||1);return {x:Number(p.x)||1080,y:Number(p.y)||960,k:unit*scale}}
+ function drawObject(obj,index,override,alpha,selectedFrame){
+  return (async function(){
+   if(!obj||!obj.spr)return;
+   var t=override||getTransform(obj,0,false)||{},p=t.position||{x:1080,y:960},sc=t.scale||{x:1,y:1},sf=t.scrollFactor||{x:1,y:1},map=worldMap();
+   var frame=selectedFrame||await getFrame(obj.spr,0),k=(obj.fixed?Math.min(canvas.width/2160,canvas.height/1920):map.k);
+   var px=obj.fixed?(Number(p.x)||0)*canvas.width:canvas.width/2+((Number(p.x)||0)-map.x*(Number(sf.x)||1))*k;
+   var py=obj.fixed?(Number(p.y)||0)*canvas.height:canvas.height/2+((Number(p.y)||0)-map.y*(Number(sf.y)||1))*k;
+   var sx=Math.abs(Number(sc.x)||1)*(Number(frame.scale)||1),sy=Math.abs(Number(sc.y)||1)*(Number(frame.scale)||1);
+   var ox=Number(frame.offset.x)||frame.width/2,oy=Number(frame.offset.y)||frame.height/2;
+   var w=frame.width*sx*k,h=frame.height*sy*k,dx=px-ox*sx*k,dy=py-oy*sy*k;
+   ctx.save();ctx.globalAlpha=alpha===undefined?(obj.visible===false?.18:Math.max(0,Math.min(1,Number(obj.opacity===undefined?1:obj.opacity)||0))):alpha;
+   ctx.drawImage(frame.bitmap,dx,dy,w,h);
+   if(index===selected){ctx.strokeStyle='#ffe28a';ctx.lineWidth=2;ctx.setLineDash([7,4]);ctx.strokeRect(dx-2,dy-2,w+4,h+4)}
+   ctx.restore();
+   return {x:dx,y:dy,w:w,h:h};
+  })();
+ }
+ async function render(){
+  if(!scene||!zip)return;var token=++previewToken;
+  ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#090e1c';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.strokeStyle='rgba(160,175,220,.07)';ctx.lineWidth=1;
+  for(var gx=0;gx<canvas.width;gx+=48){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,canvas.height);ctx.stroke()}
+  for(var gy=0;gy<canvas.height;gy+=48){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(canvas.width,gy);ctx.stroke()}
+  var objects=scene.objects||[];
+  for(var i=0;i<objects.length;i++){
+   if(token!==previewToken)return;
+   var obj=objects[i];if(i===selected||obj.visible===false)continue;
+   try{await drawObject(obj,i)}catch(e){}
+  }
+  var o=selectedObject();if(o){
+   if(compare&&originalObject){
+    var originalT=originalObject.transform&&originalObject.transform[transformIndex];
+    if(originalT){try{await drawObject(o,selected,originalT,.26)}catch(e){}}
+   }
+   try{var fr=await getFrame(o.spr,animationIndex);if(token!==previewToken)return;await drawObject(o,selected,getTransform(o,transformIndex,false),1,fr)}catch(e){}
+  }
+  ctx.save();ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(10,10,260,28);ctx.fillStyle='#eef0ff';ctx.font='bold 12px system-ui';ctx.fillText('SIGMA ALIGNER · CÁMARA '+cameraIndex,18,29);ctx.restore();
+ }
+ function populateCharacters(){
+  var sel=$('sigma-align-character');sel.innerHTML='';
+  (scene.objects||[]).forEach(function(o,i){
+   if(!o||!o.spr||Number(o.strumLine)<0)return;
+   var op=document.createElement('option');op.value=String(i);op.textContent='#'+i+' · '+o.spr+' · '+roleName(o)+(o.visible===false?' · OCULTO':'');sel.appendChild(op);
+  });
+  if(!sel.options.length){
+   (scene.objects||[]).forEach(function(o,i){if(!o||!o.spr)return;var op=document.createElement('option');op.value=String(i);op.textContent='#'+i+' · '+o.spr;sel.appendChild(op)});
+  }
+  if(!sel.options.length)throw Error('No se detectaron objetos con sprites en scene.json.');
+  selected=Number(sel.value);loadSelected();
+ }
+ async function loadSelected(){
+  var o=selectedObject();if(!o)return;
+  originalObject=clone(o);transformIndex=0;animationIndex=0;
+  var m=await loadMeta(o.spr);originalSpriteMeta=clone(m);
+  var tr=$('sigma-align-transform');tr.innerHTML='';
+  var transforms=Array.isArray(o.transform)?o.transform:[];
+  transforms.forEach(function(_,i){var op=document.createElement('option');op.value=String(i);op.textContent='Transformación '+(i+1);tr.appendChild(op)});
+  if(!tr.options.length){var op=document.createElement('option');op.value='0';op.textContent='Transformación 1 (nueva)';tr.appendChild(op)}
+  var an=$('sigma-align-animation');an.innerHTML='';
+  m.data.forEach(function(a,i){var op=document.createElement('option');op.value=String(i);op.textContent='Animación '+(i+1)+' · '+(a.name||a.anim||('Frame set '+(i+1)))+' · '+(Number(a.num)||1)+' frames';an.appendChild(op)});
+  if(!an.options.length){var op=document.createElement('option');op.value='0';op.textContent='Animación 1';an.appendChild(op)}
+  updateFields();render();
+ }
+ function syncSceneFields(){
+  var o=selectedObject();if(!o)return;var t=getTransform(o,transformIndex,true);
+  t.position.x=Number($('sigma-align-x').value)||0;t.position.y=Number($('sigma-align-y').value)||0;
+  t.scale.x=Math.max(.01,Number($('sigma-align-sx').value)||1);t.scale.y=Math.max(.01,Number($('sigma-align-sy').value)||1);
+  markDirty();updateScaleLabel();render();
+ }
+ function syncOffsetFields(){
+  var a=currentAnim();if(!a.offset)a.offset={x:0,y:0};
+  a.offset.x=Number($('sigma-align-ox').value)||0;a.offset.y=Number($('sigma-align-oy').value)||0;
+  markDirty();clearCache();render();
+ }
+ function selectTransform(){
+  transformIndex=Number($('sigma-align-transform').value)||0;
+  updateFields();render();
+ }
+ function selectAnimation(){
+  animationIndex=Number($('sigma-align-animation').value)||0;
+  updateFields();render();
+ }
+ function updateCameraList(){
+  var sel=$('sigma-align-camera');sel.innerHTML='';
+  (scene.cameras||[]).forEach(function(c,i){var op=document.createElement('option');op.value=String(i);op.textContent='Cámara '+(i+1)+' · índice '+i;sel.appendChild(op)});
+  if(!sel.options.length){var op=document.createElement('option');op.value='0';op.textContent='Cámara principal';sel.appendChild(op)}
+  sel.value=String(cameraIndex);
+ }
+ function loadLevel(file){
+  return (async function(){
+   try{
+    say('Leyendo paquete FMP…');$('sigma-align-file-state').textContent='Cargando…';$('sigma-align-file-size').textContent=(file.size/1048576).toFixed(2)+' MB';
+    clearCache();spriteMeta={};zip=await JSZip.loadAsync(file);
+    for(var n of ['scene.json','events.json','data.json'])if(!zip.file(n))throw Error('El paquete no contiene '+n+'. No parece un FMP compatible.');
+    scene=JSON.parse(await zip.file('scene.json').async('string'));
+    if(!Array.isArray(scene.objects))throw Error('scene.json no contiene una lista de objetos válida.');
+    cameraIndex=0;dirty=false;$('sigma-align-change-state').textContent='Sin cambios';
+    updateCameraList();populateCharacters();workspace.classList.remove('hidden');$('sigma-align-file-state').textContent='FMP cargado';say('Nivel cargado. Se detectaron '+scene.objects.length+' objetos y '+(scene.cameras||[]).length+' cámaras.','good');
+   }catch(e){workspace.classList.add('hidden');say('No se pudo abrir el nivel: '+e.message,'warn');$('sigma-align-file-state').textContent='Error al cargar';}
+  })();
+ }
+ fileInput.addEventListener('change',function(){var f=fileInput.files&&fileInput.files[0];if(f)loadLevel(f)});
+ $('sigma-align-character').addEventListener('change',function(){selected=Number(this.value);loadSelected().catch(function(e){say(e.message,'warn')})});
+ $('sigma-align-transform').addEventListener('change',selectTransform);
+ $('sigma-align-animation').addEventListener('change',selectAnimation);
+ ['sigma-align-x','sigma-align-y','sigma-align-sx','sigma-align-sy'].forEach(function(id){$(id).addEventListener('change',syncSceneFields)});
+ ['sigma-align-ox','sigma-align-oy'].forEach(function(id){$(id).addEventListener('change',syncOffsetFields)});
+ $('sigma-align-scale').addEventListener('input',function(){var v=Math.max(10,Number(this.value)||100)/100;$('sigma-align-scale-label').textContent=Math.round(v*100)+'%';$('sigma-align-sx').value=v;$('sigma-align-sy').value=v;syncSceneFields()});
+ $('sigma-align-camera').addEventListener('change',function(){cameraIndex=Number(this.value)||0;render()});
+ $('sigma-align-compare').addEventListener('change',function(){compare=this.checked;render()});
+ $('sigma-align-reset').addEventListener('click',function(){
+  var o=selectedObject();if(!o||!originalObject)return;
+  o.transform=clone(originalObject.transform||[]);
+  var m=currentMeta();if(m&&originalSpriteMeta){m.data=clone(originalSpriteMeta.data||[])}
+  updateFields();clearCache();markDirty();render();say('Se restauraron las transformaciones y offsets originales de este personaje.','good');
+ });
+ $('sigma-align-auto').addEventListener('click',async function(){
+  var o=selectedObject();if(!o)return;
+  try{
+   var cam=camera(),cp=cam.position||{x:1080,y:960},floor=(scene.objects||[]).find(function(x){return x&&String(x.spr||'').toLowerCase()==='floor'});
+   var floorBottom=Number(cp.y)+320;
+   if(floor){
+    var ft=getTransform(floor,0,false)||{},fp=ft.position||{},fs=ft.scale||{x:1,y:1},fr=await getFrame(floor.spr,0);
+    floorBottom=(Number(fp.y)||0)+(fr.height-(Number(fr.offset.y)||fr.height/2))*Math.abs(Number(fs.y)||1)*(Number(fr.scale)||1);
+   }
+   var a=currentAnim(),fr=await getFrame(o.spr,animationIndex),t=getTransform(o,transformIndex,true),sc=t.scale||{x:1,y:1};
+   var charBottom=(fr.height-(Number((a.offset||fr.offset).y)||fr.height/2))*Math.abs(Number(sc.y)||1)*(Number(fr.scale)||1);
+   t.position.x=Number(cp.x)||1080;t.position.y=floorBottom-charBottom;
+   updateFields();markDirty();render();say('Auto Align aplicado: centro horizontal de cámara y base ajustada a '+(floor?'floor':'una referencia de cámara')+'. Revisá la vista previa.','good');
+  }catch(e){say('Auto Align no pudo completarse: '+e.message,'warn')}
+ });
+ $('sigma-align-check').addEventListener('click',async function(){
+  var o=selectedObject();if(!o)return;var box=$('sigma-align-diagnostics');box.textContent='Analizando archivos de animación…';
+  try{
+   var m=await loadMeta(o.spr),rows=[],missing=0,transparent=0,total=0;
+   for(var i=0;i<m.data.length;i++){
+    var a=m.data[i]||{},entry=zip.file('sprites/'+o.spr+'/'+i+'.png'),num=Math.max(1,Math.floor(Number(a.num)||1));
+    if(!entry){rows.push({kind:'error',text:'Animación '+(i+1)+': falta sprites/'+o.spr+'/'+i+'.png'});missing++;continue}
+    var full=await createImageBitmap(await entry.async('blob')),fw=Math.max(1,Math.floor(full.width/num));
+    var frame=await createImageBitmap(full,0,0,Math.min(fw,full.width),full.height);full.close();
+    var margin='sin medir';
+    if(frame.width*frame.height<=1800000){
+     var c=document.createElement('canvas');c.width=frame.width;c.height=frame.height;var cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(frame,0,0);
+     var d=cx.getImageData(0,0,c.width,c.height).data,minX=c.width,minY=c.height,maxX=-1,maxY=-1;
+     for(var py=0;py<c.height;py+=1)for(var px=0;px<c.width;px+=1){if(d[(py*c.width+px)*4+3]>8){if(px<minX)minX=px;if(px>maxX)maxX=px;if(py<minY)minY=py;if(py>maxY)maxY=py}}
+     if(maxX>=0){var emptyX=minX+(c.width-1-maxX),emptyY=minY+(c.height-1-maxY);margin='margen transparente: X '+emptyX+' px · Y '+emptyY+' px';if(emptyX>c.width*.55||emptyY>c.height*.55)transparent++}
+     else margin='frame completamente transparente';
+    }
+    frame.close();total+=num;rows.push({kind:'good',text:'Animación '+(i+1)+': '+num+' frames · '+margin});
+   }
+   box.innerHTML='';
+   rows.forEach(function(r){var div=document.createElement('div');div.className='sigma-align-diagnostic '+r.kind;div.textContent=r.text;box.appendChild(div)});
+   var summary=document.createElement('div');summary.className='sigma-align-diagnostic';summary.textContent=m.data.length+' animaciones · '+total+' frames declarados · '+missing+' archivos faltantes · '+transparent+' con márgenes transparentes amplios en el primer frame.';box.prepend(summary);
+  }catch(e){box.textContent='No se pudo analizar: '+e.message}
+ });
+ canvas.addEventListener('pointerdown',function(e){if(selected<0)return;dragging=true;canvas.classList.add('is-dragging');canvas.setPointerCapture(e.pointerId);dragStart={x:e.clientX,y:e.clientY};});
+ canvas.addEventListener('pointermove',function(e){
+  if(!dragging)return;var rect=canvas.getBoundingClientRect(),px=(e.clientX-rect.left)*canvas.width/rect.width,py=(e.clientY-rect.top)*canvas.height/rect.height,map=worldMap(),t=getTransform(selectedObject(),transformIndex,true);
+  t.position.x=map.x+(px-canvas.width/2)/map.k;t.position.y=map.y+(py-canvas.height/2)/map.k;
+  $('sigma-align-x').value=t.position.x.toFixed(1);$('sigma-align-y').value=t.position.y.toFixed(1);markDirty();render();
+ });
+ function stopDrag(){dragging=false;canvas.classList.remove('is-dragging')}
+ canvas.addEventListener('pointerup',stopDrag);canvas.addEventListener('pointercancel',stopDrag);
+ $('sigma-align-export').addEventListener('click',async function(){
+  var btn=this;if(!zip||!scene)return;btn.disabled=true;progress(0,'Preparando');
+  try{
+   zip.file('scene.json',JSON.stringify(scene));
+   var o=selectedObject(),m=o&&spriteMeta[o.spr];if(o&&m)zip.file('sprites/'+o.spr+'/sprite.json',JSON.stringify(m));
+   progress(10,'Actualizando datos de alineación');
+   var out=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:3}},function(meta){progress(10+meta.percent*.9,'Empaquetando FMP')});
+   if(!out||!out.size)throw Error('El archivo de salida quedó vacío.');
+   var base=(fileInput.files[0].name||'nivel.fmp').replace(/\.fmp$/i,'');
+   var url=URL.createObjectURL(out),a=document.createElement('a');a.href=url;a.download=base+'_ALINEADO.fmp';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},2000);
+   dirty=false;$('sigma-align-change-state').textContent='Exportado';progress(100,'FMP exportado');say('Exportación terminada. Se conservaron los demás recursos, eventos, canciones y datos del nivel.','good');
+  }catch(e){progress(0,'Error');say('No se pudo exportar: '+e.message,'warn')}
+  finally{btn.disabled=false}
+ });
+})();
+</script>
 </body></html>
