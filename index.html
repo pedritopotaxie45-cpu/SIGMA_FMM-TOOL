@@ -4862,6 +4862,7 @@ window.sigmaContinueBeta=function(){
   <p class="hint">Buscá cuentas por apodo o correo y aplicá sanciones temporales o permanentes. La autorización real se valida en Supabase.</p>
   <div class="row"><label class="field"><span>Buscar cuenta</span><input id="sigma-admin-search" type="search" placeholder="Apodo o correo"></label><div class="field"><span>Acción</span><button class="btn secondary" id="sigma-admin-search-btn" type="button">Buscar cuentas</button></div></div>
   <div id="sigma-admin-users" class="list"><p class="hint">Cargando cuentas…</p></div>
+  <h3>🚫 Sanciones activas</h3><div id="sigma-admin-sanctions" class="list"><p class="hint">Cargando sanciones…</p></div>
   <p id="sigma-admin-status" class="status" role="status" aria-live="polite"></p>
  </div>
   <div class="panel"><div class="sigma-feedback-list-head"><div><h3>📢 Publicaciones recientes</h3><p class="hint">Lo que comparte la comunidad SIGMA.</p></div><button class="btn secondary" id="sigma-feedback-refresh" type="button">↻ Actualizar</button></div>
@@ -9831,6 +9832,24 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
    }
    target.appendChild(card);
   });
+  await loadActiveSanctions();
+ }
+ async function loadActiveSanctions(){
+  if(!profile||profile.role!=='admin')return;
+  const rows=await api(REST+'/rpc/sigma_admin_list_sanctions',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  const target=$('sigma-admin-sanctions');if(!target)return;target.replaceChildren();
+  if(!rows||!rows.length){target.textContent='No hay sanciones activas.';return}
+  rows.forEach(s=>{
+   const card=document.createElement('div');card.className='sigma-feedback-post';
+   const heading=document.createElement('strong');heading.textContent=(s.display_name||'Usuario')+' · '+(s.expires_at?'Hasta '+safeDate(s.expires_at):'Permanente');
+   const reason=document.createElement('p');reason.className='small';reason.textContent='Motivo: '+s.reason+' · Aplicada: '+safeDate(s.created_at);
+   const revoke=document.createElement('button');revoke.className='btn secondary';revoke.type='button';revoke.textContent='Levantar sanción';revoke.addEventListener('click',()=>revokeSanction(s.sanction_id));
+   card.append(heading,reason,revoke);target.appendChild(card);
+  });
+ }
+ async function revokeSanction(id){
+  try{await api(REST+'/rpc/sigma_admin_revoke_sanction',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target_sanction:id})});adminStatus('Sanción revocada.','good');await loadAdminUsers()}
+  catch(e){adminStatus('No se pudo levantar la sanción: '+e.message,'warn')}
  }
  async function sanction(id,hours,reason){
   if(reason.trim().length<3){adminStatus('Escribí un motivo de al menos 3 caracteres.','warn');return}
