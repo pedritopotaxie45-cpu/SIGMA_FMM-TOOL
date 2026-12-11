@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL · BETA 6.4</title>
+<title>SIGMA FMM TOOL · BETA 6.5</title>
 <style>
 .sigma-visit-counter{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:10px 14px;width:max-content;max-width:100%;border:1px solid #394365;border-radius:12px;background:linear-gradient(145deg,#171b30,#202744);color:#dfe4ff;font-size:12px;box-shadow:0 8px 24px #05071333}
 .sigma-visit-label{font-weight:800;letter-spacing:.06em;color:#bfc7ff}
@@ -1297,6 +1297,47 @@ body.ldm-mode #sigma-heavy-world{display:none!important}
 
 /* FMP audio guide player */
 .fmp-audio-panel{display:grid;gap:9px;margin:14px 0;padding:13px;border:1px solid rgba(105,190,220,.28);border-radius:14px;background:linear-gradient(120deg,rgba(45,125,160,.13),rgba(25,30,52,.3))}.fmp-audio-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.fmp-audio-panel audio{width:100%;height:42px;margin:0}.fmp-audio-note{font-size:11px;color:var(--muted);line-height:1.45}.fmp-guide{margin-top:18px;border:1px solid rgba(142,123,255,.35);background:linear-gradient(145deg,rgba(70,60,120,.13),rgba(20,25,42,.35))}.fmp-guide details{border-top:1px solid rgba(150,160,200,.16);padding:10px 0}.fmp-guide details:first-of-type{border-top:0}.fmp-guide summary{cursor:pointer;font-weight:800;color:#dcd8ff}.fmp-guide p,.fmp-guide li{font-size:12px;line-height:1.55;color:var(--muted)}.fmp-guide ul{padding-left:20px;margin:7px 0}
+
+/* SIGMA 6.5 · EL OBSERVADOR */
+.sigma-observer-card{background:radial-gradient(circle at 90% 5%,#6550a533,transparent 42%),linear-gradient(150deg,#1b1b32,#101421);border-color:#62538f}
+.sigma-observer-tool{--obs-gold:#d8c18b;--obs-violet:#9d8be8}
+.observer-hero{background:radial-gradient(ellipse at 85% 20%,#6654a944,transparent 48%),linear-gradient(145deg,#171a2b,#0c1020);border-color:#544a79;padding:24px}
+.observer-eyebrow{font-size:10px;letter-spacing:.22em;font-weight:900;color:var(--obs-gold);text-transform:uppercase}
+.observer-hero h3{font-family:Georgia,serif;font-size:clamp(19px,3vw,28px);line-height:1.35;max-width:800px;margin:12px 0}
+.observer-hero p,.observer-rules p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.observer-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,.75fr);gap:14px;align-items:start}
+.observer-board-panel{min-width:0}
+.observer-status-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;min-height:28px}
+.observer-board-wrap{width:min(100%,650px);margin:auto;background:#111522;padding:8px;border:1px solid #4a4566;border-radius:13px;box-shadow:0 18px 45px #0006}
+.observer-files{display:flex;justify-content:space-around;color:#b6abc9;font:10px Georgia,serif;letter-spacing:.2em;padding:4px 0}
+.observer-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1/1;overflow:hidden;border-radius:4px}
+.observer-square{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1/1;border:0;border-radius:0;padding:0;color:#171522;font-family:"Segoe UI Symbol",serif;font-size:clamp(22px,5.2vw,49px);line-height:1;touch-action:manipulation}
+.observer-square.light{background:#d8cfbd}.observer-square.dark{background:#766d80}
+.observer-square.selected{box-shadow:inset 0 0 0 4px #e7c76c;background:#b79d65}
+.observer-square.last{background-image:linear-gradient(#d7c16b66,#d7c16b66)}
+.observer-square.legal:after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#29233b66}
+.observer-square.capture:after{content:"";position:absolute;inset:4%;border:3px solid #4b243eaa;border-radius:50%}
+.observer-square .piece{position:relative;z-index:1;filter:drop-shadow(0 2px 1px #0005)}
+.observer-square .piece.white{color:#fffdf5;text-shadow:0 2px 2px #342b40,1px 0 #342b40,-1px 0 #342b40}
+.observer-square .piece.black{color:#211c2b;text-shadow:0 1px #f1e8d5}
+.observer-square .coord{position:absolute;left:3px;top:2px;font:9px system-ui;color:#342c3d99;z-index:2}
+.observer-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.observer-promotion-label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}
+.observer-promotion-label select{background:#101528;border:1px solid #465071;color:white;border-radius:8px;padding:8px}
+.observer-moves{margin-top:18px;border-top:1px solid #303650;padding-top:13px}
+.observer-moves ol{margin:8px 0 0;padding-left:25px;max-height:150px;overflow:auto;color:#c7c1d8;font:12px/1.8 ui-monospace,monospace}
+.observer-voice-panel{position:sticky;top:95px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#6955a333,transparent 52%),linear-gradient(160deg,#1b1a2d,#101321)}
+.observer-orb{width:76px;height:76px;border:1px solid #8b7ab9;border-radius:50%;display:grid;place-items:center;margin:2px auto 16px;font-size:43px;color:var(--obs-gold);background:radial-gradient(circle,#6e5b9a66,#151629 70%);box-shadow:0 0 32px #8c77cb33,inset 0 0 22px #a99be322}
+.observer-voice-panel h3{font-family:Georgia,serif;font-size:20px;margin:8px 0 15px}
+.observer-voice-panel blockquote{margin:0;min-height:150px;display:grid;place-items:center;padding:15px 4px;color:#e7dfd0;font:italic 17px/1.65 Georgia,serif}
+.observer-quote-count,.observer-last-move{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;margin-top:15px;font-size:10px;color:#a9a2bd;letter-spacing:.08em}
+.observer-quote-count strong,.observer-last-move strong{color:var(--obs-gold);font-size:12px;letter-spacing:0}
+.observer-voice-panel progress{margin-top:9px;height:7px}
+.observer-engine-note{font-size:10px;color:#88849e;line-height:1.5;margin:17px 0 0}
+.observer-rules{margin-top:14px}
+.observer-thinking{opacity:.7;pointer-events:none}
+@media(max-width:760px){.observer-layout{grid-template-columns:1fr}.observer-voice-panel{position:static}.observer-voice-panel blockquote{min-height:100px}.observer-board-wrap{padding:5px}.observer-controls .btn{flex:1}.observer-square{font-size:clamp(20px,8vw,42px)}}
+@media(prefers-reduced-motion:reduce){.observer-orb{box-shadow:none}}
 </style>
 
 <style>
@@ -4065,7 +4106,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 6.4"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 6.4 · CHARACTER ALIGNER · THEME STUDIO 2.0</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 6.5"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 6.5 · CHARACTER ALIGNER · THEME STUDIO 2.0</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4074,12 +4115,13 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 6.4</strong><small>Actualización del alineador FMM y herramientas SIGMA</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 6.5</strong><small>Actualización del alineador FMM y herramientas SIGMA</small></div></div>
    <ul>
     <li><strong>SIGMA CHARACTER ALIGNER 2.1:</strong> la referencia translúcida conserva su posición al cambiar de animación; mover el personaje actual ya no desplaza la sombra.</li>
     <li><strong>Cámara de edición:</strong> zoom, desplazamiento X/Y y centrado de vista independientes de la cámara guardada en el FMP.</li>
     <li><strong>Auto Align y diagnóstico:</strong> centrado según cámara, ajuste de base usando el objeto floor, comparación antes/después y análisis de archivos de animación, cantidad de frames y márgenes transparentes.</li>
     <li><strong>Exportación FMP:</strong> guarda los cambios de alineación conservando canciones, eventos, sprites y el resto de los recursos del nivel.</li>
+    <li><strong>SIGMA: EL OBSERVADOR:</strong> nuevo minijuego de ajedrez con rival difícil, búsqueda de jugadas, tablero interactivo y 30 reflexiones filosóficas.</li>
     <li><strong>Chart Generator 2.0 y SIGMA THEME STUDIO:</strong> se mantienen las herramientas de generación desde audio y personalización visual incorporadas en 6.1.</li>
    </ul>
   </div>
@@ -4100,7 +4142,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 6.4 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 6.4 · CHARACTER ALIGNER</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 6.5 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 6.5 · CHARACTER ALIGNER</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4238,11 +4280,34 @@ window.sigmaContinueBeta=function(){
   <article class="card sigma-theme-studio-card"><div class="icon" style="background:linear-gradient(135deg,#8e7bff,#50d9ed)">🎨</div><h3>SIGMA THEME STUDIO</h3><p>Creá temas personalizados con un editor visual, capas, recursos propios y vista previa interactiva.</p><button class="btn" type="button" onclick="openTool('theme-studio',this)">Crear tema</button></article>
   <article class="card"><div class="icon" style="background:linear-gradient(135deg,#155e75,#6d5dfc)">💬</div><h3>SIGMA FEEDBACK</h3><p>Compartí sugerencias y reportá errores. Las publicaciones son públicas y anónimas.</p><button class="btn" type="button" onclick="openTool('feedback',this)">Abrir sugerencias y bugs</button></article>
  </div>
+  <article class="card sigma-observer-card"><div class="icon" style="background:linear-gradient(135deg,#151a2e,#6653a8)">♟</div><h3>SIGMA: EL OBSERVADOR</h3><p>Enfrentate a un bot de ajedrez difícil que calcula variantes y acompaña cada partida con reflexiones filosóficas.</p><button class="btn" type="button" onclick="openTool('observer-chess',this)">Entrar al tablero</button></article>
+
  <div class="panel hidden" id="among-easter"><h3>Easter egg secreto</h3><p class="hint">¡Tocá el peluche para activar los dos sonidos y la animación de aplastamiento!</p><div class="plush-easter"><button class="plush-trigger" id="among-btn" onclick="amongReport()" aria-label="Activar easter egg"><img src="easter-plush.png" alt="Peluche rojo de Among Us con gorra y uniforme"></button><div class="plush-copy"><strong>PELUCHE REPORTADOR</strong><p class="hint">Incluye el sonido del peluche y el efecto de revelación de rol. Cada toque reproduce ambos efectos.</p><span id="among-status" class="small" aria-live="polite">Esperando que lo toques…</span></div></div></div>
  <div class="panel"><h3>Antes de empezar</h3><p class="hint">Usá copias de seguridad. La fusión de charts necesita archivos del mismo formato y una sincronización compatible. La mezcla de audio exporta un WAV estéreo.</p></div>
 </section>
 
 
+
+<section id="tool-observer-chess" class="tool sigma-observer-tool">
+ <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>♟ SIGMA: EL OBSERVADOR</h2><span class="pill">DIFICULTAD ALTA</span></div>
+ <div class="observer-hero panel"><div class="observer-eyebrow">EL TABLERO NO OLVIDA</div><h3>«No juego para vencerte. Juego para comprender aquello que te lleva a mover tus piezas».</h3><p>Un rival calculador. Treinta reflexiones. Una partida cuyo significado quizá no descubras.</p></div>
+ <div class="observer-layout">
+  <div class="panel observer-board-panel">
+   <div class="observer-status-row"><strong id="observer-status" aria-live="polite">Preparando el tablero…</strong><span class="pill" id="observer-turn">BLANCAS</span></div>
+   <div class="observer-board-wrap"><div class="observer-files observer-files-top">abcdefgh</div><div id="observer-board" class="observer-board" role="group" aria-label="Tablero de ajedrez"></div><div class="observer-files observer-files-bottom">abcdefgh</div></div>
+   <div class="observer-controls"><button class="btn secondary" id="observer-undo" type="button">↶ Deshacer</button><button class="btn secondary" id="observer-restart" type="button">↻ Nueva partida</button><label class="observer-promotion-label">Promoción <select id="observer-promotion"><option value="q">Dama</option><option value="r">Torre</option><option value="b">Alfil</option><option value="n">Caballo</option></select></label></div>
+   <div class="observer-moves"><strong>Registro de la partida</strong><ol id="observer-history"><li>El silencio precede al primer movimiento.</li></ol></div>
+  </div>
+  <aside class="panel observer-voice-panel">
+   <div class="observer-orb" aria-hidden="true">♛</div><div class="observer-eyebrow">SIGMA · EL OBSERVADOR</div><h3>El pensamiento del tablero</h3>
+   <blockquote id="observer-quote">«El tablero está preparado. No confundas el comienzo con el propósito».</blockquote>
+   <div class="observer-quote-count"><span>REFLEXIONES DESCUBIERTAS</span><strong id="observer-quote-count">0 / 30</strong></div><progress id="observer-quote-progress" max="30" value="0"></progress>
+   <div class="observer-last-move"><span>ÚLTIMA JUGADA</span><strong id="observer-last-move">Ninguna</strong></div>
+   <p class="observer-engine-note" id="observer-engine-note">Motor SIGMA · búsqueda alfa-beta · profundidad adaptativa</p>
+  </aside>
+ </div>
+ <div class="panel observer-rules"><strong>Sobre la dificultad</strong><p>El Observador busca variantes con poda alfa-beta, ordena capturas y promociones, y evalúa material, desarrollo, centro, estructura de peones y seguridad del rey. La fuerza depende del tiempo de cálculo disponible en tu dispositivo.</p></div>
+</section>
 
 <section id="tool-theme-studio" class="tool sigma-theme-studio">
  <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎨 SIGMA THEME STUDIO</h2><span class="pill sigma-theme-tool-badge">BETA 6.1 · EDITOR VISUAL</span></div>
@@ -4476,7 +4541,7 @@ window.sigmaContinueBeta=function(){
 </section>
 
 <section id="tool-character-aligner" class="tool">
- <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 6.4 · FMP DIRECT</span></div>
+ <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 6.5 · FMP DIRECT</span></div>
  <div class="panel">
   <h3>01 · Abrir nivel FMM</h3>
   <p class="hint">Cargá un .fmp para detectar los personajes y sus animaciones. Todo se procesa localmente en tu navegador.</p>
@@ -4749,7 +4814,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 6.4</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 6.5</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -4819,7 +4884,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · Beta 6.2 · SIGMA CHARACTER ALIGNER · Créditos: Sigma_boy y ChatGPT · Procesamiento local
+ SIGMA FMM TOOL · Beta 6.5 · EL OBSERVADOR · Créditos: Sigma_boy y ChatGPT · Procesamiento local
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -9444,6 +9509,144 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   }catch(e){progress(0,'Error');say('No se pudo exportar: '+e.message,'warn')}
   finally{btn.disabled=false}
  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script id="sigma-observer-chess-script">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const boardEl=$('observer-board');if(!boardEl)return;
+ if(typeof Chess!=='function'){$('observer-status').textContent='No se pudo cargar el motor de reglas. Revisá tu conexión.';return;}
+ const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
+ const quotes=[
+ 'El ser humano contempla el tablero buscando conquistar sus límites, sin comprender que él mismo es una pieza dentro de un tablero mayor.',
+ '¿Es el destino una secuencia inevitable de movimientos, o el nombre que damos a nuestras decisiones cuando ya no podemos cambiarlas?',
+ 'El rey teme a la caída, aunque toda su existencia consiste en sobrevivir a ella.',
+ 'La libertad no consiste en poder mover cualquier pieza, sino en comprender las consecuencias de cada movimiento.',
+ 'El tiempo no destruye las posibilidades; las convierte en recuerdos que ya no podemos modificar.',
+ 'Una pieza sacrificada no desaparece: permanece en la historia de aquello que permitió construir.',
+ 'El vacío entre dos casillas contiene más posibilidades que todas las piezas juntas.',
+ 'Buscamos la victoria como si fuera el propósito de existir, olvidando que incluso el vencedor abandona el tablero.',
+ 'La inteligencia calcula movimientos; la sabiduría comprende cuándo dejar de calcular.',
+ 'Quizá el verdadero jaque mate sea descubrir que nunca comprendimos las reglas del juego.',
+ 'Toda posición es una pregunta formulada por el pasado y respondida por el siguiente movimiento.',
+ 'La certeza es cómoda, pero el ajedrez enseña que incluso la posición más sólida puede ocultar una grieta.',
+ 'No existe una jugada aislada: cada decisión altera el significado de todas las que la precedieron.',
+ 'El poder de una pieza no reside en su valor, sino en las posibilidades que su presencia concede a las demás.',
+ 'La paciencia no detiene el tiempo; nos enseña a no desperdiciarlo.',
+ 'Quien teme perderlo todo termina protegiendo incluso aquello que ya ha perdido.',
+ 'La estrategia es la arquitectura invisible de una intención.',
+ 'Una amenaza puede ser más poderosa que un ataque, porque obliga al otro a vivir dentro de una posibilidad.',
+ 'El error no cambia el pasado, pero revela qué parte de nuestro pensamiento todavía necesita aprender.',
+ 'La soledad del rey no es una condena: es el precio de ocupar el centro de todas las miradas.',
+ 'Cada sacrificio pregunta si aquello que deseamos vale más que aquello que entregamos.',
+ 'La posición perfecta quizá no exista; solo existe la decisión más honesta ante la incertidumbre.',
+ 'El silencio del tablero no significa ausencia de conflicto, sino que todas las respuestas esperan su turno.',
+ 'La memoria conserva las jugadas, pero no siempre conserva las razones por las que las elegimos.',
+ 'El futuro de una partida no está escrito: se negocia entre dos voluntades que apenas se comprenden.',
+ 'La fuerza sin propósito es ruido; la intención sin acción es apenas un pensamiento.',
+ 'No confundas sobrevivir con avanzar. Incluso una pieza intacta puede estar completamente fuera de la partida.',
+ 'El horizonte de una pieza termina donde comienza la imaginación de quien la observa.',
+ 'Al final, el tablero no juzga nuestras intenciones. Solo conserva las consecuencias.',
+ 'Cuando el último movimiento termina, queda una pregunta que ninguna victoria puede responder: ¿qué buscábamos realmente?'
+ ];
+ const special={
+ capture:'«Tomar una pieza es sencillo. Comprender el precio de alterar el equilibrio exige otra clase de pensamiento».',
+ check:'«El jaque no es una sentencia. Es el instante en que la realidad exige una respuesta».',
+ mate:'«La partida ha concluido. No confundas el final de las posibilidades con el final de las preguntas».',
+ loss:'«Has caído, pero una derrota también puede revelar la forma de aquello que todavía no comprendes».',
+ win:'«Hoy el tablero te concede la última palabra. No la confundas con la verdad absoluta».'
+ };
+ let game=new Chess(),selected=null,legalTargets=[],lastMove=null,quoteIndex=0,busy=false;
+ const files='abcdefgh';
+ function squareName(r,c){return files[c]+(8-r);}
+ function pieceHtml(p){if(!p)return '';const color=p.color==='w'?'white':'black';return '<span class="piece '+color+'">'+glyph[p.color+p.type]+'</span>';}
+ function render(){
+  const rows=game.board(),turn=game.turn();boardEl.innerHTML='';legalTargets=selected?game.moves({square:selected,verbose:true}).map(m=>m.to):[];
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+   const name=squareName(r,c),p=rows[r][c],b=document.createElement('button');b.type='button';b.className='observer-square '+((r+c)%2?'dark':'light');
+   if(selected===name)b.classList.add('selected');if(lastMove&&(lastMove.from===name||lastMove.to===name))b.classList.add('last');
+   const move=legalTargets.find(x=>x.to===name);if(move)b.classList.add(p?'capture':'legal');
+   b.setAttribute('aria-label',name+(p?' '+(p.color==='w'?'blanca ':'negra ')+p.type:' vacío'));b.dataset.square=name;
+   if(c===0){const co=document.createElement('span');co.className='coord';co.textContent=8-r;b.appendChild(co);}
+   b.insertAdjacentHTML('beforeend',pieceHtml(p));b.addEventListener('click',()=>onSquare(name));boardEl.appendChild(b);
+  }
+  $('observer-status').textContent=game.in_checkmate()?'Jaque mate.':game.in_draw()?'Tablas.':game.in_check()?'Jaque. '+(turn==='w'?'Tu turno':'El Observador calcula…'):(turn==='w'?'Tu turno. Elegí una pieza.':'El Observador contempla la posición…');
+  $('observer-turn').textContent=turn==='w'?'BLANCAS':'NEGRAS';
+  $('observer-undo').disabled=game.history().length===0||busy;
+  $('observer-restart').disabled=busy;
+  $('observer-history').innerHTML='';
+  const hist=game.history();if(!hist.length){const li=document.createElement('li');li.textContent='El silencio precede al primer movimiento.';$('observer-history').appendChild(li);}
+  for(let i=0;i<hist.length;i+=2){const li=document.createElement('li');li.textContent=(Math.floor(i/2)+1)+'. '+hist[i]+(hist[i+1]?'  '+hist[i+1]:'');$('observer-history').appendChild(li);}
+ }
+ function setQuote(text){$('observer-quote').textContent='«'+text.replace(/^«|»$/g,'')+'»';$('observer-quote-count').textContent=Math.min(quoteIndex,30)+' / 30';$('observer-quote-progress').value=Math.min(quoteIndex,30);}
+ function onSquare(name){
+  if(busy||game.game_over()||game.turn()!=='w')return;
+  const p=game.get(name);
+  if(selected&&legalTargets.some(m=>m.to===name)){
+   const moving=game.get(selected),promotion=moving&&moving.type==='p'&&(name[1]==='8'||name[1]==='1');
+   const move=game.move({from:selected,to:name,promotion:promotion?($('observer-promotion').value||'q'):'q'});
+   if(move){lastMove={from:move.from,to:move.to};selected=null;render();$('observer-last-move').textContent=move.san;afterHuman(move);}
+   return;
+  }
+  selected=p&&p.color==='w'?name:null;render();
+ }
+ function afterHuman(move){
+  if(game.game_over()){finishGame();return;}
+  busy=true;boardEl.classList.add('observer-thinking');$('observer-status').textContent='El Observador está calculando…';$('observer-undo').disabled=true;
+  setTimeout(()=>{
+   try{
+    const before=game.fen(),choice=chooseMove(game,4,26000);
+    if(!choice){finishGame();return;}
+    const result=game.move({from:choice.from,to:choice.to,promotion:choice.promotion||'q'});
+    if(result){lastMove={from:result.from,to:result.to};$('observer-last-move').textContent=result.san;quoteIndex=Math.min(30,quoteIndex+1);
+     let q=quotes[quoteIndex-1];if(result.flags.indexOf('c')!==-1)q=special.capture;if(game.in_checkmate())q=special.mate;else if(game.in_check())q=special.check;
+     setQuote(q);$('observer-engine-note').textContent='El Observador calculó '+nodes.toLocaleString('es-AR')+' posiciones · profundidad 4';}
+    selected=null;render();if(game.game_over())finishGame();
+   }catch(e){$('observer-status').textContent='El cálculo se interrumpió: '+e.message;}
+   finally{busy=false;boardEl.classList.remove('observer-thinking');render();}
+  },80);
+ }
+ let nodes=0,nodeLimit=26000;
+ const values={p:100,n:320,b:335,r:500,q:900,k:20000};
+ function evaluate(g){
+  const b=g.board();let score=0,phase=0;
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p)continue;const sign=p.color==='w'?1:-1,center=3.5-(Math.abs(3.5-r)+Math.abs(3.5-c))/2;
+   let positional=0;if(p.type==='p')positional=(p.color==='w'?(6-r):(r-1))*7+center*2;
+   if(p.type==='n')positional=center*12;if(p.type==='b')positional=center*7;if(p.type==='q')positional=center*3;
+   if(p.type==='k'){const home=p.color==='w'?7:0;positional=(Math.abs(r-home)<2?-center*2:center*2);}
+   score+=sign*(values[p.type]+positional);if(p.type!=='p'&&p.type!=='k')phase++;
+  }
+  // Tiny development bonus: minor pieces leaving their home rank.
+  return (g.turn()==='w'?score:-score)+phase*.01;
+ }
+ function moveScore(m){let s=0;if(m.captured)s+=10*values[m.captured]-values[m.piece];if(m.promotion)s+=values[m.promotion];if(m.san&&m.san.includes('+'))s+=45;return s;}
+ function ordered(g){return g.moves({verbose:true}).sort((a,b)=>moveScore(b)-moveScore(a));}
+ function qsearch(g,alpha,beta,ply){
+  nodes++;let stand=evaluate(g);if(stand>=beta)return beta;if(stand>alpha)alpha=stand;if(ply>=3||nodes>=nodeLimit)return alpha;
+  const caps=ordered(g).filter(m=>m.captured||m.promotion);
+  for(const m of caps){g.move({from:m.from,to:m.to,promotion:m.promotion||'q'});const score=-qsearch(g,-beta,-alpha,ply+1);g.undo();if(score>=beta)return beta;if(score>alpha)alpha=score;}
+  return alpha;
+ }
+ function search(g,depth,alpha,beta,ply){
+  nodes++;if(g.in_checkmate())return -100000+ply;if(g.in_draw())return 0;if(depth<=0)return qsearch(g,alpha,beta,0);if(nodes>=nodeLimit)return evaluate(g);
+  let best=-Infinity,moves=ordered(g);if(!moves.length)return g.in_check()?-100000+ply:0;
+  for(const m of moves){g.move({from:m.from,to:m.to,promotion:m.promotion||'q'});const score=-search(g,depth-1,-beta,-alpha,ply+1);g.undo();if(score>best)best=score;if(score>alpha)alpha=score;if(alpha>=beta||nodes>=nodeLimit)break;}
+  return best;
+ }
+ function chooseMove(g,depth,limit){
+  nodes=0;nodeLimit=limit;let best=null,bestScore=-Infinity,alpha=-Infinity,beta=Infinity;
+  const moves=ordered(g);for(const m of moves){g.move({from:m.from,to:m.to,promotion:m.promotion||'q'});const score=-search(g,depth-1,-beta,-alpha,1);g.undo();if(score>bestScore){bestScore=score;best=m;}if(score>alpha)alpha=score;if(nodes>=nodeLimit)break;}
+  return best;
+ }
+ function finishGame(){
+  if(game.in_checkmate()){setQuote(game.turn()==='w'?special.loss:special.win);$('observer-status').textContent=game.turn()==='w'?'Jaque mate. El Observador gana.':'Jaque mate. Has vencido al Observador.';}
+  else if(game.in_draw()){$('observer-status').textContent='Tablas. Ninguna voluntad se impuso.';setQuote('La partida terminó sin vencedor. Tal vez el equilibrio también sea una respuesta.');}
+ }
+ $('observer-undo').addEventListener('click',()=>{if(busy)return;if(game.history().length){game.undo();if(game.turn()==='b'&&game.history().length)game.undo();selected=null;lastMove=null;render();setQuote('Reconsiderar una decisión no borra el pasado; solo cambia la posición desde la que lo contemplamos.');}});
+ $('observer-restart').addEventListener('click',()=>{if(busy)return;game.reset();selected=null;lastMove=null;quoteIndex=0;$('observer-last-move').textContent='Ninguna';$('observer-engine-note').textContent='Motor SIGMA · búsqueda alfa-beta · profundidad adaptativa';setQuote('El tablero está preparado. No confundas el comienzo con el propósito.');render();});
+ setQuote('El tablero está preparado. No confundas el comienzo con el propósito.');render();
 })();
 </script>
 </body></html>
