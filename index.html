@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL · BETA 6.6</title>
+<title>SIGMA FMM TOOL · BETA 6.7</title>
 <style>
 .sigma-visit-counter{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:10px 14px;width:max-content;max-width:100%;border:1px solid #394365;border-radius:12px;background:linear-gradient(145deg,#171b30,#202744);color:#dfe4ff;font-size:12px;box-shadow:0 8px 24px #05071333}
 .sigma-visit-label{font-weight:800;letter-spacing:.06em;color:#bfc7ff}
@@ -1339,7 +1339,7 @@ body.ldm-mode #sigma-heavy-world{display:none!important}
 @media(max-width:760px){.observer-layout{grid-template-columns:1fr}.observer-voice-panel{position:static}.observer-voice-panel blockquote{min-height:100px}.observer-board-wrap{padding:5px}.observer-controls .btn{flex:1}.observer-square{font-size:clamp(20px,8vw,42px)}}
 @media(prefers-reduced-motion:reduce){.observer-orb{box-shadow:none}}
 
-/* BETA 6.6 · avatar del Observador y burbuja contextual */
+/* BETA 6.7 · avatar del Observador y burbuja contextual */
 .observer-voice-panel{text-align:center}
 .observer-avatar-wrap{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:4px auto 16px}
 .observer-avatar{width:clamp(76px,11vw,112px);height:clamp(76px,11vw,112px);object-fit:cover;border-radius:50%;border:3px solid #a795df;box-shadow:0 0 0 5px #a795df22,0 0 30px #8c77cb55;background:#111522}
@@ -3986,6 +3986,44 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 .sigma-feedback-empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13px;text-align:center}
 @media(max-width:430px){.sigma-feedback-list-head{align-items:flex-start}.sigma-feedback-list-head button{width:100%}}
 </style>
+
+<style id="sigma-observer-layout-fix">
+/* BETA 6.7 · avatar compacto y burbuja encima del tablero */
+.observer-layout.observer-layout-single{display:block;max-width:740px;margin:0 auto}
+.observer-board-panel{max-width:740px;margin:0 auto;padding:clamp(12px,2vw,20px)}
+.observer-voice-row{display:flex;align-items:center;gap:11px;width:min(100%,540px);margin:0 auto 10px}
+.observer-avatar-wrap{flex:0 0 54px;width:54px;height:54px;margin:0;display:grid;place-items:center}
+.observer-avatar{display:block;width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #b5a2f5;box-shadow:0 0 0 4px #a795df22,0 0 20px #8c77cb55}
+.observer-speech{flex:1;min-width:0;margin:0;padding:10px 13px;border-radius:15px}
+.observer-speech:before{left:-7px;top:19px;transform:rotate(-45deg)}
+.observer-speech blockquote{min-height:0;padding:0;font-size:13px;line-height:1.45}
+.observer-speech.is-speaking{animation:observerBubblePop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes observerBubblePop{0%{opacity:.65;transform:translateY(4px) scale(.97)}70%{opacity:1;transform:translateY(-1px) scale(1.015)}100%{transform:translateY(0) scale(1)}}
+.observer-tap-hint{text-align:center;color:#aaa8c5;font-size:11px;line-height:1.4;margin:0 auto 12px}
+.observer-status-row{width:min(100%,520px);margin:0 auto 10px}
+.observer-board-wrap{width:min(100%,510px);padding:6px}
+.observer-files{max-width:510px;margin:0 auto}
+.observer-controls{justify-content:center}
+.observer-meta{width:min(100%,510px);margin:12px auto 0;display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:center}
+.observer-meta .observer-quote-count{margin:0;grid-column:1/-1}
+.observer-meta progress{width:100%;margin:0;height:6px}
+.observer-meta .observer-last-move{margin:0;justify-content:flex-end}
+.observer-engine-note{text-align:center;margin:10px 0 0}
+.observer-square{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+@media(max-width:600px){
+ .observer-board-panel{padding:10px}
+ .observer-voice-row{gap:8px}
+ .observer-avatar-wrap{flex-basis:46px;width:46px;height:46px}
+ .observer-avatar{width:44px;height:44px}
+ .observer-speech{padding:9px 11px}
+ .observer-speech blockquote{font-size:12px}
+ .observer-board-wrap{padding:4px}
+ .observer-square{font-size:clamp(19px,7.5vw,38px)}
+ .observer-meta{grid-template-columns:1fr;gap:7px}
+ .observer-meta .observer-last-move{justify-content:space-between}
+}
+</style>
+
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -4117,7 +4155,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
 </style>
 <div id="sigma-toast" role="status" aria-live="polite" data-kind="good"><div class="sigma-toast-icon">✓</div><div><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 6.6"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 6.6 · CHARACTER ALIGNER · THEME STUDIO 2.0</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 6.7"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 6.7 · CHARACTER ALIGNER · THEME STUDIO 2.0</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4126,7 +4164,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 6.6</strong><small>Actualización del alineador FMM y herramientas SIGMA</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 6.7</strong><small>Interacción del tablero y diálogo del Observador</small></div></div>
    <ul>
     <li><strong>SIGMA CHARACTER ALIGNER 2.1:</strong> la referencia translúcida conserva su posición al cambiar de animación; mover el personaje actual ya no desplaza la sombra.</li>
     <li><strong>Cámara de edición:</strong> zoom, desplazamiento X/Y y centrado de vista independientes de la cámara guardada en el FMP.</li>
@@ -4134,6 +4172,7 @@ body[data-theme="sigma"] :is(button,a,input,select,textarea,[tabindex]):focus-vi
     <li><strong>Exportación FMP:</strong> guarda los cambios de alineación conservando canciones, eventos, sprites y el resto de los recursos del nivel.</li>
     <li><strong>SIGMA: EL OBSERVADOR:</strong> minijuego de ajedrez con comentarios contextuales, avatar de El Observador y 30 reflexiones filosóficas.</li>
     <li><strong>Chart Generator 2.0 y SIGMA THEME STUDIO:</strong> se mantienen las herramientas de generación desde audio y personalización visual incorporadas en 6.1.</li>
+       <li><strong>SIGMA: EL OBSERVADOR:</strong> motor de ajedrez incluido localmente para que el tablero funcione sin depender de CDNs externos; avatar pequeño sobre el tablero, burbujas animadas y comentarios según capturas, jaques y promociones.</li>
    </ul>
   </div>
   <button class="btn" id="beta-notice-accept" type="button" onclick="window.sigmaContinueBeta()">Entendido, continuar</button>
@@ -4153,7 +4192,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 6.6 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 6.6 · CHARACTER ALIGNER</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 6.7 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 6.7 · CHARACTER ALIGNER</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4304,20 +4343,24 @@ window.sigmaContinueBeta=function(){
 <section id="tool-observer-chess" class="tool sigma-observer-tool">
  <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>♟ SIGMA: EL OBSERVADOR</h2></div>
  <div class="observer-hero panel"><div class="observer-eyebrow">EL TABLERO NO OLVIDA</div><h3>«No juego para vencerte. Juego para comprender aquello que te lleva a mover tus piezas».</h3><p>Un rival calculador. Treinta reflexiones. Una partida cuyo significado quizá no descubras.</p></div>
- <div class="observer-layout">
+ <div class="observer-layout observer-layout-single">
   <div class="panel observer-board-panel">
+   <div class="observer-voice-row">
+    <div class="observer-avatar-wrap"><img class="observer-avatar" src="sigma_boy_logo.jpg" alt="Avatar de SIGMA, El Observador"></div>
+    <div class="observer-speech" id="observer-speech" aria-live="polite"><span class="observer-speech-label">EL OBSERVADOR DICE</span><blockquote id="observer-quote">«El tablero está preparado. No confundas el comienzo con el propósito».</blockquote></div>
+   </div>
+   <p class="observer-tap-hint">Tocá una pieza blanca y después una casilla marcada para moverla.</p>
    <div class="observer-status-row"><strong id="observer-status" aria-live="polite">Preparando el tablero…</strong><span class="pill" id="observer-turn">BLANCAS</span></div>
    <div class="observer-board-wrap"><div class="observer-files observer-files-top">abcdefgh</div><div id="observer-board" class="observer-board" role="group" aria-label="Tablero de ajedrez"></div><div class="observer-files observer-files-bottom">abcdefgh</div></div>
    <div class="observer-controls"><button class="btn secondary" id="observer-undo" type="button">↶ Deshacer</button><button class="btn secondary" id="observer-restart" type="button">↻ Nueva partida</button><label class="observer-promotion-label">Promoción <select id="observer-promotion"><option value="q">Dama</option><option value="r">Torre</option><option value="b">Alfil</option><option value="n">Caballo</option></select></label></div>
+   <div class="observer-meta">
+    <div class="observer-quote-count"><span>REFLEXIONES DESCUBIERTAS</span><strong id="observer-quote-count">0 / 30</strong></div>
+    <progress id="observer-quote-progress" max="30" value="0"></progress>
+    <div class="observer-last-move"><span>ÚLTIMA JUGADA</span><strong id="observer-last-move">Ninguna</strong></div>
+   </div>
+   <p class="observer-engine-note" id="observer-engine-note">Motor SIGMA · búsqueda alfa-beta · profundidad adaptativa</p>
    <div class="observer-moves"><strong>Registro de la partida</strong><ol id="observer-history"><li>El silencio precede al primer movimiento.</li></ol></div>
   </div>
-  <aside class="panel observer-voice-panel">
-   <div class="observer-avatar-wrap"><img class="observer-avatar" src="sigma_boy_logo.jpg" alt="Imagen de SIGMA, El Observador"><div class="observer-eyebrow">SIGMA · EL OBSERVADOR</div></div>
-   <div class="observer-speech" aria-live="polite"><span class="observer-speech-label">EL OBSERVADOR DICE</span><blockquote id="observer-quote">«El tablero está preparado. No confundas el comienzo con el propósito».</blockquote></div>
-   <div class="observer-quote-count"><span>REFLEXIONES DESCUBIERTAS</span><strong id="observer-quote-count">0 / 30</strong></div><progress id="observer-quote-progress" max="30" value="0"></progress>
-   <div class="observer-last-move"><span>ÚLTIMA JUGADA</span><strong id="observer-last-move">Ninguna</strong></div>
-   <p class="observer-engine-note" id="observer-engine-note">Motor SIGMA · búsqueda alfa-beta · profundidad adaptativa</p>
-  </aside>
  </div>
  <div class="panel observer-rules"><strong>Sobre el Observador</strong><p>El Observador busca variantes con poda alfa-beta, ordena capturas y promociones, y evalúa material, desarrollo, centro, estructura de peones y seguridad del rey. La fuerza depende del tiempo de cálculo disponible en tu dispositivo.</p></div>
 </section>
@@ -4554,7 +4597,7 @@ window.sigmaContinueBeta=function(){
 </section>
 
 <section id="tool-character-aligner" class="tool">
- <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 6.6 · FMP DIRECT</span></div>
+ <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 6.7 · FMP DIRECT</span></div>
  <div class="panel">
   <h3>01 · Abrir nivel FMM</h3>
   <p class="hint">Cargá un .fmp para detectar los personajes y sus animaciones. Todo se procesa localmente en tu navegador.</p>
@@ -4827,7 +4870,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 6.6</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 6.7</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -9524,6 +9567,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  });
 })();
 </script>
+<script src="sigma-chess.js?v=6.7"></script>
 <script id="sigma-observer-chess-script">
 
 (function(){
@@ -9583,7 +9627,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
    const move=legalTargets.find(x=>x.to===name);if(move)b.classList.add(p?'capture':'legal');
    b.setAttribute('aria-label',name+(p?' '+(p.color==='w'?'blanca ':'negra ')+p.type:' vacío'));b.dataset.square=name;
    if(c===0){const co=document.createElement('span');co.className='coord';co.textContent=8-r;b.appendChild(co);}
-   b.insertAdjacentHTML('beforeend',pieceHtml(p));b.addEventListener('click',()=>onSquare(name));boardEl.appendChild(b);
+   b.insertAdjacentHTML('beforeend',pieceHtml(p));boardEl.appendChild(b);
   }
   $('observer-status').textContent=game.in_checkmate()?'Jaque mate.':game.in_draw()?'Tablas.':game.in_check()?'Jaque. '+(turn==='w'?'Tu turno':'El Observador calcula…'):(turn==='w'?'Tu turno. Elegí una pieza.':'El Observador contempla la posición…');
   $('observer-turn').textContent=turn==='w'?'BLANCAS':'NEGRAS';
@@ -9593,7 +9637,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   const hist=game.history();if(!hist.length){const li=document.createElement('li');li.textContent='El silencio precede al primer movimiento.';$('observer-history').appendChild(li);}
   for(let i=0;i<hist.length;i+=2){const li=document.createElement('li');li.textContent=(Math.floor(i/2)+1)+'. '+hist[i]+(hist[i+1]?'  '+hist[i+1]:'');$('observer-history').appendChild(li);}
  }
- function setQuote(text){$('observer-quote').textContent='«'+text.replace(/^«|»$/g,'')+'»';$('observer-quote-count').textContent=Math.min(quoteIndex,30)+' / 30';$('observer-quote-progress').value=Math.min(quoteIndex,30);}
+ function setQuote(text){$('observer-quote').textContent='«'+text.replace(/^«|»$/g,'')+'»';$('observer-quote-count').textContent=Math.min(quoteIndex,30)+' / 30';$('observer-quote-progress').value=Math.min(quoteIndex,30);const bubble=$('observer-speech');if(bubble){bubble.classList.remove('is-speaking');void bubble.offsetWidth;bubble.classList.add('is-speaking');}}
  function contextualLine(move,who){
   if(!move)return 'El tablero espera tu siguiente decisión.';
   if(move.flags&&move.flags.indexOf('e')!==-1)return '«Incluso lo que parece estar fuera de alcance puede cambiar el curso de la partida».';
@@ -9615,9 +9659,14 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   }
   selected=p&&p.color==='w'?name:null;render();
  }
+ boardEl.addEventListener('click',function(event){
+  const square=event.target&&event.target.closest?event.target.closest('button.observer-square[data-square]'):null;
+  if(square&&boardEl.contains(square))onSquare(square.dataset.square);
+ });
  function afterHuman(move){
   if(game.game_over()){finishGame();return;}
-  setQuote('«Estoy observando. La respuesta a tu movimiento ya está tomando forma».');
+  const moveFlags=(move&&move.flags)||'';
+  if(!/[cep]/.test(moveFlags)&&!/[+#]/.test((move&&move.san)||''))setQuote('«Estoy observando. La respuesta a tu movimiento ya está tomando forma».');
   busy=true;boardEl.classList.add('observer-thinking');$('observer-status').textContent='El Observador está calculando…';$('observer-undo').disabled=true;
   setTimeout(()=>{
    try{
@@ -9673,15 +9722,14 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
  $('observer-restart').addEventListener('click',()=>{if(busy)return;game.reset();selected=null;lastMove=null;quoteIndex=0;$('observer-last-move').textContent='Ninguna';$('observer-engine-note').textContent='Motor SIGMA · búsqueda alfa-beta · profundidad adaptativa';setQuote('El tablero está preparado. No confundas el comienzo con el propósito.');render();});
  setQuote('El tablero está preparado. No confundas el comienzo con el propósito.');render();
  } // boot
- function loadEngine(urls,index){
-  if(typeof window.Chess==='function'){boot();return;}
-  if(index>=urls.length){var status=document.getElementById('observer-status');if(status)status.textContent='No se pudo cargar el motor de ajedrez. Comprobá tu conexión y recargá la página.';return;}
-  var s=document.createElement('script');s.src=urls[index];s.async=true;
-  s.onload=function(){if(typeof window.Chess==='function')boot();else loadEngine(urls,index+1);};
-  s.onerror=function(){loadEngine(urls,index+1);};
-  document.head.appendChild(s);
+
+ if(typeof window.Chess==='function'){
+  boot();
+ }else{
+  const status=document.getElementById('observer-status');
+  if(status)status.textContent='No se pudo iniciar el motor local. Recargá la página e intentá de nuevo.';
  }
- loadEngine(['https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js','https://cdn.jsdelivr.net/npm/chess.js@0.10.3/chess.js'],0);
+
 })();
 
 </script>
