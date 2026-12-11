@@ -9286,16 +9286,26 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
    say('Personaje #'+objectIndex+' cargado · '+meta.data.length+' animaciones · offsets editables.','good');
   }catch(e){say('No se pudo abrir el personaje: '+e.message,'warn');renderPreviewError(e.message)}
  }
+ async function createSafeSpriteBitmap(entry,label){
+  var size=entry&&entry._data&&Number(entry._data.uncompressedSize)||0;
+  if(size>50000000)throw new Error((label||'La hoja')+' supera 50 MB descomprimidos; se omitió para proteger la memoria.');
+  var blob=await entry.async('blob'),head=await blob.slice(0,24).arrayBuffer();
+  if(head.byteLength<24)throw new Error((label||'PNG')+' no parece ser un PNG válido.');
+  var view=new DataView(head),signature=[137,80,78,71,13,10,26,10];
+  for(var i=0;i<8;i++)if(view.getUint8(i)!==signature[i])throw new Error((label||'Archivo')+' no es un PNG válido.');
+  var width=view.getUint32(16),height=view.getUint32(20);
+  if(!width||!height||width>24000||height>12000||width*height>32000000)throw new Error((label||'La hoja')+' supera el límite de resolución de la vista previa (32 megapíxeles).');
+  return await createImageBitmap(blob);
+ }
  async function loadAtlas(){
   var token=++renderToken;if(atlas){atlas.close();atlas=null}
   var a=currentAnim();if(!a)throw new Error('No hay una animación seleccionada.');
   var entry=fmpZip.file(selectedSpritePath()+animationIndex+'.png');
   if(!entry)throw new Error('No se encontró '+selectedSpritePath()+animationIndex+'.png para esta animación.');
-  var size=entry._data&&Number(entry._data.uncompressedSize)||0;if(size>50000000)throw new Error('La hoja supera 50 MB descomprimidos; se omitió para proteger la memoria.');
-  var bitmap=await createImageBitmap(await entry.async('blob'));
+  var bitmap=await createSafeSpriteBitmap(entry,'La animación #'+animationIndex);
   if(token!==renderToken){bitmap.close();return}
   frameCount=Math.max(1,Math.floor(Number(a.num)||1));frameWidth=bitmap.width/frameCount;
-  if(!Number.isFinite(frameWidth)||frameWidth<1){bitmap.close();throw new Error('No se pudo calcular el ancho de cuadro.')}
+  if(!Number.isFinite(frameWidth)||frameWidth<1||Math.abs(frameWidth-Math.round(frameWidth))>.001){bitmap.close();throw new Error('El ancho de la hoja no se divide exactamente entre sus '+frameCount+' cuadros.')}
   atlas=bitmap;frameIndex=0;
   var slider=$('sigma-align-frame');slider.min='0';slider.max=String(frameCount-1);slider.value='0';
   renderOffsetFields();drawPreview();
@@ -9352,9 +9362,9 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   try{
    for(var i=0;i<meta.data.length;i++){
     var entry=fmpZip.file(selectedSpritePath()+i+'.png');if(!entry){skipped++;continue}
-    var bitmap=await createImageBitmap(await entry.async('blob'));
+    var bitmap=await createSafeSpriteBitmap(entry,'La animación #'+i);
     var n=Math.max(1,Math.floor(Number(meta.data[i]&&meta.data[i].num)||1));
-    var fw=bitmap.width/n;if(!Number.isFinite(fw)||fw<1){bitmap.close();skipped++;continue}
+    var fw=bitmap.width/n;if(!Number.isFinite(fw)||fw<1||Math.abs(fw-Math.round(fw))>.001){bitmap.close();skipped++;continue}
     if(!meta.data[i].offset||typeof meta.data[i].offset!=='object')meta.data[i].offset={x:0,y:0};
     meta.data[i].offset.x=fw/2;meta.data[i].offset.y=bitmap.height;bitmap.close();aligned++;
     say('Auto Align analizando '+(i+1)+'/'+meta.data.length+' animaciones…');
@@ -9385,7 +9395,7 @@ body[data-theme="sonic"] #sonic-world .sonic-waterfall:after{
   history=[];historyIndex=-1;pushHistory();updateHistoryButtons();
  }
  function updateFrame(n){frameIndex=Math.max(0,Math.min(frameCount-1,Number(n)||0));$('sigma-align-frame').value=String(frameIndex);drawPreview()}
- $('sigma-align-object').addEventListener('change',function(){loadCharacter(Number(this.value)).then(function(){pushHistory()})});
+ $('sigma-align-object').addEventListener('change',function(){loadCharacter(Number(this.value)).then(function(){pushHistory();if(typeof renderFmp==='function')renderFmp()})});
  $('sigma-align-transform').addEventListener('change',function(){transformIndex=Math.max(0,Number(this.value)||0);renderTransformFields();window.sigmaFmpAlignerTransformIndex=transformIndex;if(typeof renderFmp==='function')renderFmp()});
  $('sigma-align-animation').addEventListener('change',function(){stopPlayback();selectAnimation(Math.max(0,Number(this.value)||0))});
  $('sigma-align-frame').addEventListener('input',function(){updateFrame(this.value)});
