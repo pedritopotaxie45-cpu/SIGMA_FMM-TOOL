@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL · BETA 8.32</title>
+<title>SIGMA FMM TOOL · BETA 8.33</title>
 
 <style id="sigma-quick-assistant-style">
 #sigma-quick-assistant{display:grid;gap:12px;margin:10px 0 16px;padding:16px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#1d2340ee,#12182cee);box-shadow:0 12px 28px #05071335}
@@ -4658,7 +4658,7 @@ body[data-theme="sonic"].sigma-sega-menu-reveal #home-menu-grid>.card:nth-child(
 <div id="sigma-toast" role="status" aria-live="polite" aria-atomic="true" data-kind="good"><div class="sigma-toast-icon" aria-hidden="true">✓</div><div class="sigma-toast-copy"><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div><button id="sigma-toast-dismiss" class="sigma-toast-dismiss" type="button" aria-label="Cerrar notificación">×</button><span class="sigma-toast-timer" aria-hidden="true"></span></div>
 <div id="sigma-global-loader" class="sigma-global-loader" aria-hidden="true" aria-live="polite"><div class="sigma-loader-card"><span class="sigma-loader-spinner" aria-hidden="true"></span><div class="sigma-loader-copy"><strong id="sigma-loader-title">Preparando SIGMA…</strong><span id="sigma-loader-detail" class="sigma-loader-detail">Procesando archivo localmente</span></div><div class="sigma-loader-meter"><span id="sigma-loader-fill"></span></div><span id="sigma-loader-percent" class="sigma-loader-percent">…</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 8.32"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 8.32 · FEEDBACK CON NOMBRE · MODERACIÓN</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 8.32"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 8.33 · FEEDBACK CON NOMBRE · MODERACIÓN</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4667,9 +4667,9 @@ body[data-theme="sonic"].sigma-sega-menu-reveal #home-menu-grid>.card:nth-child(
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 8.32</strong><small>CHANGELOG LIMPIO: resumen de las mejoras recientes de Sonic, audio, interfaz y rendimiento</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 8.33</strong><small>SEGA JINGLE FIX: ritmo fijo, sincronizado y sin notas aleatorias</small></div></div>
    <ul>
-    <li><strong>SONIC / SEGA:</strong> audio de inicio corregido con fanfarria chiptune original; los clics de la intro ya no activan el sonido del menú.</li>
+    <li><strong>SEGA JINGLE FIX 8.33:</strong> fanfarria original con ritmo fijo y cuatro notas sincronizadas; se elimina la sensación de melodía aleatoria. El botón de audio sigue respetando el desbloqueo del navegador.</li>
     <li><strong>MENÚ SONIC:</strong> restaurada la pantalla principal estilo SEGA, con accesos a Herramientas, Ajustes y Créditos, y navegación al catálogo.</li>
     <li><strong>VISUAL Y ANIMACIONES:</strong> iconos vectoriales nítidos, tarjetas mejoradas, anillos, nubes, destellos y efectos ambientales suaves.</li>
     <li><strong>COMPATIBILIDAD:</strong> corregidos la pantalla en blanco, los recortes de tarjetas y las capas que ocultaban textos; ajustes para móvil y pantalla apaisada.</li>
@@ -13743,10 +13743,10 @@ body[data-theme="sonic"][data-sonic-view="tools"]:not(.sigma-tool-open) #home-me
 })();
 </script>
 
-<script id="sigma-sega-boot-controller-v831">
+<script id="sigma-sega-boot-controller-v833">
 (function(){
  'use strict';
- if(window.__sigmaSegaBoot831)return;
+ if(window.__sigmaSegaBoot833)return;
  window.__sigmaSegaBoot831=true;
  var LOGO_URL='https://upload.wikimedia.org/wikipedia/commons/1/13/SEGA_logo.svg';
  var LOGO_FALLBACK='https://commons.wikimedia.org/wiki/Special:FilePath/SEGA_logo.svg';
@@ -13799,34 +13799,30 @@ body[data-theme="sonic"][data-sonic-view="tools"]:not(.sigma-tool-open) #home-me
     var now=ctx.currentTime;
     var master=ctx.createGain();
     master.gain.setValueAtTime(.0001,now);
-    master.gain.linearRampToValueAtTime(.52,now+.035);
-    master.gain.setValueAtTime(.42,now+1.48);
-    master.gain.exponentialRampToValueAtTime(.0001,now+1.78);
+    master.gain.linearRampToValueAtTime(.34,now+.025);
+    master.gain.setValueAtTime(.34,now+1.12);
+    master.gain.exponentialRampToValueAtTime(.0001,now+1.48);
     master.connect(ctx.destination);
-    function tone(freq,start,duration,type,volume){
-     var osc=ctx.createOscillator(),gain=ctx.createGain();
+    function tone(freq,offset,duration,type,volume){
+     var start=now+offset,osc=ctx.createOscillator(),gain=ctx.createGain();
      osc.type=type;osc.frequency.setValueAtTime(freq,start);
      gain.gain.setValueAtTime(.0001,start);
-     gain.gain.exponentialRampToValueAtTime(volume,start+.018);
-     gain.gain.setValueAtTime(volume,start+Math.max(.025,duration-.055));
+     gain.gain.linearRampToValueAtTime(volume,start+.012);
+     gain.gain.setValueAtTime(volume,start+Math.max(.02,duration-.035));
      gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
      osc.connect(gain);gain.connect(master);
      osc.start(start);osc.stop(start+duration+.01);
      jingleNodes.push(osc);
     }
-    /* Melodía ascendente y acorde final, estilo consola de 16 bits. */
-    var melody=[
-     [659.25,0,.14],[783.99,.145,.14],[987.77,.29,.14],
-     [1318.51,.435,.22],[1174.66,.68,.14],[1567.98,.825,.28],
-     [1318.51,1.12,.16],[1760,1.29,.40]
+    /* Firma sonora ORIGINAL y fija: tres golpes cortos ascendentes y una nota final sostenida. */
+    var notes=[
+     [523.25,0,.13],[659.25,.17,.13],[783.99,.34,.13],[1046.50,.56,.56]
     ];
-    melody.forEach(function(n){tone(n[0],now+n[1],n[2],'square',.22)});
-    [[130.81,0,.42],[196, .43,.42],[261.63,.86,.84]].forEach(function(n){
-     tone(n[0],now+n[1],n[2],'triangle',.19);
-    });
-    [523.25,659.25,783.99].forEach(function(freq){
-     tone(freq,now+1.30,.42,'triangle',.11);
-    });
+    notes.forEach(function(n){tone(n[0],n[1],n[2],'square',.19)});
+    /* Acompañamiento grave sincronizado para dar cuerpo sin aleatoriedad. */
+    tone(130.81,0,.42,'triangle',.10);
+    tone(196.00,.42,.42,'triangle',.10);
+    tone(261.63,.84,.48,'triangle',.10);
     return true;
    }).catch(function(){return false});
   }catch(e){return Promise.resolve(false)}
