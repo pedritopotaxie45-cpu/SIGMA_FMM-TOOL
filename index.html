@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL · BETA 8.34</title>
+<title>SIGMA FMM TOOL · BETA 9.0</title>
 
 <style id="sigma-quick-assistant-style">
 #sigma-quick-assistant{display:grid;gap:12px;margin:10px 0 16px;padding:16px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#1d2340ee,#12182cee);box-shadow:0 12px 28px #05071335}
@@ -4526,6 +4526,17 @@ body[data-theme="sonic"].sigma-sega-menu-reveal #home-menu-grid>.card:nth-child(
  body[data-theme="sonic"].sigma-sega-menu-reveal header,body[data-theme="sonic"].sigma-sega-menu-reveal .wrap,body[data-theme="sonic"].sigma-sega-menu-reveal footer,body[data-theme="sonic"].sigma-sega-menu-reveal #home-menu-grid>.card{animation:none!important}
 }
 </style>
+<style id="sigma-asset-finder-style">
+.sigma-asset-finder-tool .panel{overflow:hidden}
+.saf-intro{margin-bottom:17px}.saf-kicker{display:inline-block;color:#72d9f4;font-size:10px;font-weight:900;letter-spacing:2px}.saf-intro h3{margin:7px 0;font-size:clamp(19px,4vw,26px)}.saf-intro p{color:var(--muted);line-height:1.55;margin:0}
+.saf-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0}
+.saf-category{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:12px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card,rgba(255,255,255,.04));color:var(--text);text-align:left;cursor:pointer;transition:.18s ease}
+.saf-category>span{font-size:23px}.saf-category b{font-size:13px}.saf-category small{font-size:10px;color:var(--muted)}.saf-category.active{border-color:#55b9f4;background:linear-gradient(145deg,rgba(38,128,185,.24),rgba(101,80,200,.16));box-shadow:0 0 0 1px rgba(85,185,244,.18)}
+.saf-search-label{display:block;font-size:12px;font-weight:800;margin:12px 0 7px}.saf-search-row{display:flex;gap:9px}.saf-search-row input{flex:1;min-width:0}.saf-search-row .btn{white-space:nowrap}.saf-examples{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:11px}.saf-examples button{border:1px solid var(--line);border-radius:999px;padding:5px 9px;background:transparent;color:var(--text);font-size:11px;cursor:pointer}
+.saf-status{margin:16px 0 10px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:rgba(120,140,170,.08);font-size:12px;line-height:1.5;color:var(--muted)}.saf-status.loading{color:var(--text);border-color:rgba(65,160,230,.55)}.saf-status.error{border-color:rgba(220,90,90,.55);color:#ffaaaa}
+.saf-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}.saf-result{min-width:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(100,120,150,.055)}.saf-result-preview{display:grid;place-items:center;min-height:116px;max-height:190px;overflow:hidden;background:rgba(0,0,0,.13)}.saf-result-preview img{display:block;width:100%;height:175px;object-fit:contain}.saf-file-icon{font-size:38px;padding:25px}.saf-result-body{padding:11px}.saf-result-title{font-size:12px;font-weight:850;line-height:1.35;overflow-wrap:anywhere}.saf-result-meta{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.saf-chip{display:inline-block;padding:3px 7px;border-radius:999px;background:rgba(80,145,200,.16);font-size:9px;color:var(--muted)}.saf-result-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.saf-result-actions a,.saf-external a{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;padding:7px 9px;color:var(--text);text-decoration:none;font-size:10px;font-weight:800}.saf-result-actions a.primary{background:rgba(66,145,210,.2);border-color:rgba(66,145,210,.55)}.saf-external{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.saf-external strong{display:block;margin-bottom:9px}.saf-external-links{display:flex;gap:8px;flex-wrap:wrap}.saf-footnote{margin-top:16px;color:var(--muted);font-size:10px;line-height:1.55}
+@media(max-width:560px){.saf-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.saf-search-row{flex-direction:column}.saf-search-row .btn{width:100%}.saf-results{grid-template-columns:1fr}.saf-result{display:grid;grid-template-columns:112px minmax(0,1fr)}.saf-result-preview{min-height:112px;height:100%}.saf-result-preview img{height:125px}.saf-result-body{padding:9px}}
+</style>
 </head>
 <body class="beta-locked">
 <canvas id="sigma-particle-canvas" aria-hidden="true"></canvas>
@@ -4658,7 +4669,7 @@ body[data-theme="sonic"].sigma-sega-menu-reveal #home-menu-grid>.card:nth-child(
 <div id="sigma-toast" role="status" aria-live="polite" aria-atomic="true" data-kind="good"><div class="sigma-toast-icon" aria-hidden="true">✓</div><div class="sigma-toast-copy"><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div><button id="sigma-toast-dismiss" class="sigma-toast-dismiss" type="button" aria-label="Cerrar notificación">×</button><span class="sigma-toast-timer" aria-hidden="true"></span></div>
 <div id="sigma-global-loader" class="sigma-global-loader" aria-hidden="true" aria-live="polite"><div class="sigma-loader-card"><span class="sigma-loader-spinner" aria-hidden="true"></span><div class="sigma-loader-copy"><strong id="sigma-loader-title">Preparando SIGMA…</strong><span id="sigma-loader-detail" class="sigma-loader-detail">Procesando archivo localmente</span></div><div class="sigma-loader-meter"><span id="sigma-loader-fill"></span></div><span id="sigma-loader-percent" class="sigma-loader-percent">…</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 8.32"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 8.34 · FEEDBACK CON NOMBRE · MODERACIÓN</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 8.32"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 9.0 · FEEDBACK CON NOMBRE · MODERACIÓN</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4667,9 +4678,9 @@ body[data-theme="sonic"].sigma-sega-menu-reveal #home-menu-grid>.card:nth-child(
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 8.34</strong><small>SEGA INTRO SILENCIOSA: se elimina el jingle y se conserva la animación del logo</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 9.0</strong><small>NUEVA HERRAMIENTA: buscador online de personajes, escenarios, canciones y charts</small></div></div>
    <ul>
-    <li><strong>SEGA AUDIO REMOVAL 8.34:</strong> eliminado el jingle y el botón de audio; se conserva la aparición del logo SEGA, la animación y el acceso para saltar la intro.</li>
+    <li><strong>SIGMA ASSET FINDER 9.0:</strong> nuevo buscador online por categorías para personajes (imágenes + XML), escenarios (fondos + XML cuando exista), canciones (Inst/Voices) y charts (JSON/FNFC), con vista previa y enlaces a las fuentes.</li>
     <li><strong>MENÚ SONIC:</strong> restaurada la pantalla principal estilo SEGA, con accesos a Herramientas, Ajustes y Créditos, y navegación al catálogo.</li>
     <li><strong>VISUAL Y ANIMACIONES:</strong> iconos vectoriales nítidos, tarjetas mejoradas, anillos, nubes, destellos y efectos ambientales suaves.</li>
     <li><strong>COMPATIBILIDAD:</strong> corregidos la pantalla en blanco, los recortes de tarjetas y las capas que ocultaban textos; ajustes para móvil y pantalla apaisada.</li>
@@ -4791,6 +4802,7 @@ window.sigmaContinueBeta=function(){
   <article class="card" data-sigma-category="music"><div class="icon">🎼</div><h3>Fusionar charts de FNF</h3><p>Uní dos charts compatibles en uno. Conservá las notas y eventos y ajustá el desfase del segundo chart.</p><button class="btn" onclick="openTool('chart',this)">Fusionar charts</button></article>
   <article class="card" data-sigma-category="music"><div class="icon">🎤</div><h3>Generador de charts desde Voices</h3><p>Detectá ataques vocales, cuantizá las notas y generá un chart Psych Engine con control de densidad.</p><button class="btn" onclick="openTool('generate-chart',this)">Generar chart</button></article>
   <article class="card audio-join-card" data-sigma-category="music"><img class="audio-join-card-image" src="Screenshot_20261209-0147042.jpg" alt="Imagen de la herramienta Juntar canciones" loading="lazy" decoding="async"><div class="icon">🎧</div><h3>Juntar canciones</h3><p>Mezclá Inst, Voice Player y Voice Enemy para que suenen al mismo tiempo. Ajustá volumen e inicio de cada pista.</p><button class="btn" onclick="openTool('audio',this)">Mezclar audio</button></article>
+  <article class="card sigma-asset-finder-card" data-sigma-category="resources"><div class="icon" style="background:linear-gradient(135deg,#155e75,#7c5cff)">🔎</div><h3>SIGMA ASSET FINDER</h3><p>Buscá personajes, escenarios, canciones y charts en Internet. Encuentra imágenes, XML y archivos asociados cuando estén publicados.</p><button class="btn" type="button" onclick="openTool('asset-finder',this)">Buscar assets</button></article>
   <article class="card sigma-resource-card" data-sigma-category="resources"><div class="icon" style="background:linear-gradient(135deg,#155e75,#5b5bd6)">🧩</div><h3>SIGMA Resource Extractor</h3><p>Subí un ZIP de un mod y organizá charts, personajes, XML, escenarios, música, imágenes y sonidos automáticamente.</p><button class="btn" onclick="openTool('resource-extractor',this)">Extraer recursos</button></article>
   <article class="card starved-poster-card" id="starved-lab-poster" aria-label="Cartel del laboratorio Starved" data-sigma-category="extras">
    <div class="starved-poster-stamp">ARCHIVO CLASIFICADO · SIGMA LAB</div>
@@ -4867,6 +4879,26 @@ window.sigmaContinueBeta=function(){
 </section>
 
 
+
+<section id="tool-asset-finder" class="tool sigma-asset-finder-tool">
+ <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🔎 SIGMA ASSET FINDER</h2></div>
+ <div class="panel">
+  <div class="saf-intro"><span class="saf-kicker">ONLINE RESOURCE SEARCH</span><h3>Encontrá recursos para tus proyectos FNF / FMM</h3><p>Buscá un nombre y SIGMA consultará archivos públicos de la wiki de mods. Cada archivo mantiene el enlace a su fuente original.</p></div>
+  <div class="saf-categories" role="group" aria-label="Tipo de recurso">
+   <button type="button" class="saf-category active" data-saf-category="character" aria-pressed="true"><span>🧍</span><b>Personajes</b><small>Imagen + XML</small></button>
+   <button type="button" class="saf-category" data-saf-category="stage" aria-pressed="false"><span>🌄</span><b>Escenarios</b><small>Fondo + XML</small></button>
+   <button type="button" class="saf-category" data-saf-category="song" aria-pressed="false"><span>🎵</span><b>Canciones</b><small>Inst + Voices</small></button>
+   <button type="button" class="saf-category" data-saf-category="chart" aria-pressed="false"><span>🎼</span><b>Charts</b><small>JSON + FNFC</small></button>
+  </div>
+  <label class="saf-search-label" for="saf-query">Nombre del recurso</label>
+  <div class="saf-search-row"><input id="saf-query" type="search" maxlength="100" placeholder="Ej: Starved Eggman" autocomplete="off"><button id="saf-search-button" class="btn" type="button">🔎 Buscar</button></div>
+  <div class="saf-examples"><span>Prueba:</span><button type="button" data-saf-example="Starved Eggman">Starved Eggman</button><button type="button" data-saf-example="Whitty">Whitty</button><button type="button" data-saf-example="Green Hill">Green Hill</button></div>
+  <div id="saf-status" class="saf-status" role="status" aria-live="polite">Elegí una categoría, escribí un nombre y tocá Buscar.</div>
+  <div id="saf-results" class="saf-results" aria-live="polite"></div>
+  <div id="saf-external" class="saf-external" hidden></div>
+  <div class="saf-footnote">Las búsquedas dependen de lo que cada comunidad haya publicado y permita consultar. Un archivo que no aparezca no significa que no exista. SIGMA no elimina créditos ni verifica licencias por la comunidad: revisá siempre la página de origen antes de reutilizar un recurso.</div>
+ </div>
+</section>
 
 <section id="tool-observer-chess" class="tool sigma-observer-tool">
  <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>♟ SIGMA: EL OBSERVADOR</h2></div>
@@ -13838,6 +13870,163 @@ body[data-theme="sonic"][data-sonic-view="tools"]:not(.sigma-tool-open) #home-me
  new MutationObserver(watchThemeAndPage).observe(document.body,{
   attributes:true,attributeFilter:['data-theme','class']
  });
+})();
+</script>
+<script id="sigma-asset-finder-v90">
+(function(){
+ 'use strict';
+ var root=document.getElementById('tool-asset-finder');
+ if(!root||root.dataset.safReady==='1')return;
+ root.dataset.safReady='1';
+ var queryInput=document.getElementById('saf-query');
+ var searchButton=document.getElementById('saf-search-button');
+ var statusBox=document.getElementById('saf-status');
+ var resultsBox=document.getElementById('saf-results');
+ var externalBox=document.getElementById('saf-external');
+ var category='character';
+ var labels={character:'Personajes',stage:'Escenarios',song:'Canciones',chart:'Charts'};
+ var cache=new Map();
+ function escapeHtml(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function setStatus(message,state){statusBox.textContent=message;statusBox.className='saf-status'+(state?' '+state:'')}
+ function makeApiUrl(search,namespace){
+  var params=new URLSearchParams({action:'query',generator:'search',gsrsearch:search,gsrnamespace:String(namespace),gsrlimit:'30',gsrwhat:'text',prop:'imageinfo',iiprop:'url|size|mime',iiurlwidth:'420',format:'json',formatversion:'2',origin:'*'});
+  return 'https://fridaynightfunking.fandom.com/api.php?'+params.toString();
+ }
+ async function wikiFileSearch(search){
+  var key=search.toLowerCase();
+  if(cache.has(key))return cache.get(key);
+  var controller=new AbortController();
+  var timeout=setTimeout(function(){controller.abort()},14000);
+  try{
+   var response=await fetch(makeApiUrl(search,6),{signal:controller.signal,headers:{'Accept':'application/json'}});
+   if(!response.ok)throw new Error('Wiki respondió HTTP '+response.status);
+   var data=await response.json();
+   if(data.error)throw new Error(data.error.info||'La API de la wiki devolvió un error.');
+   var pages=data.query&&data.query.pages?data.query.pages:[];
+   if(!Array.isArray(pages))pages=Object.values(pages);
+   cache.set(key,pages);
+   return pages;
+  }finally{clearTimeout(timeout)}
+ }
+ function fileKind(page){
+  var title=page.title||'';
+  var ext=(title.match(/\.([a-z0-9]{2,6})$/i)||[])[1];
+  var mime=page.imageinfo&&page.imageinfo[0]?page.imageinfo[0].mime||'':'';
+  if(/xml/i.test(ext||'')||/xml/i.test(mime))return 'XML';
+  if(/^(png|jpe?g|gif|webp|svg|apng)$/i.test(ext||'')||/^image\//i.test(mime))return 'Imagen';
+  if(/^(ogg|mp3|wav| flac|m4a)$/i.test(ext||'')||/^audio\//i.test(mime))return 'Audio';
+  if(/^(json|fnfc|txt)$/i.test(ext||''))return 'Chart / datos';
+  if(/^(zip|7z|rar)$/i.test(ext||''))return 'Paquete';
+  return ext?ext.toUpperCase():'Archivo';
+ }
+ function fileUrl(page){
+  var info=page.imageinfo&&page.imageinfo[0];
+  return info&&(info.url||info.descriptionurl)||page.fullurl||'';
+ }
+ function pageUrl(page){
+  return page.fullurl||('https://fridaynightfunking.fandom.com/wiki/'+encodeURIComponent((page.title||'').replace(/ /g,'_')));
+ }
+ function dedupePages(list){
+  var map=new Map();
+  list.forEach(function(p){if(p&&p.title&&!map.has(p.title.toLowerCase()))map.set(p.title.toLowerCase(),p)});
+  return Array.from(map.values());
+ }
+ function searchTerms(term){
+  if(category==='character')return [term,term+' XML'];
+  if(category==='stage')return [term,term+' background'];
+  if(category==='song')return [term+' instrumental',term+' voices'];
+  return [term+' chart',term+' json'];
+ }
+ function externalSearches(term){
+  var q=encodeURIComponent(term+' Friday Night Funkin');
+  var wiki='https://fridaynightfunking.fandom.com/wiki/Special:Search?query='+encodeURIComponent(term);
+  var googleGB='https://www.google.com/search?q='+encodeURIComponent('site:gamebanana.com '+term+' Friday Night Funkin');
+  var github='https://github.com/search?q='+q+'&type=repositories';
+  var itch='https://itch.io/search?q='+encodeURIComponent(term+' Friday Night Funkin');
+  externalBox.hidden=false;
+  externalBox.innerHTML='<strong>Otras fuentes para ampliar la búsqueda</strong><div class="saf-external-links">'+
+   '<a href="'+wiki+'" target="_blank" rel="noopener noreferrer">Funkipedia / Wiki</a>'+
+   '<a href="'+googleGB+'" target="_blank" rel="noopener noreferrer">GameBanana</a>'+
+   '<a href="'+github+'" target="_blank" rel="noopener noreferrer">GitHub</a>'+
+   '<a href="'+itch+'" target="_blank" rel="noopener noreferrer">itch.io</a>'+
+   '</div>';
+ }
+ function createResultCard(page){
+  var info=page.imageinfo&&page.imageinfo[0]||{};
+  var url=fileUrl(page);
+  var kind=fileKind(page);
+  var preview=info.thumburl||(/^(png|jpe?g|gif|webp|svg)$/i.test((page.title.match(/\.([a-z0-9]+)$/i)||[])[1]||'')?url:'');
+  var size=info.size?Math.max(1,Math.round(info.size/1024))+' KB':'';
+  var title=(page.title||'Archivo').replace(/^File:/i,'');
+  var card=document.createElement('article');card.className='saf-result';
+  var visual=document.createElement('div');visual.className='saf-result-preview';
+  if(preview){var img=document.createElement('img');img.loading='lazy';img.alt=title;img.src=preview;img.onerror=function(){visual.textContent='🗂️'};visual.appendChild(img)}
+  else{var icon=document.createElement('div');icon.className='saf-file-icon';icon.textContent=kind==='XML'?'📄':kind==='Audio'?'🎵':kind==='Chart / datos'?'🎼':'🗂️';visual.appendChild(icon)}
+  var body=document.createElement('div');body.className='saf-result-body';
+  var heading=document.createElement('div');heading.className='saf-result-title';heading.textContent=title;
+  var meta=document.createElement('div');meta.className='saf-result-meta';
+  [kind,size].filter(Boolean).forEach(function(t){var chip=document.createElement('span');chip.className='saf-chip';chip.textContent=t;meta.appendChild(chip)});
+  var actions=document.createElement('div');actions.className='saf-result-actions';
+  if(url){var download=document.createElement('a');download.href=url;download.target='_blank';download.rel='noopener noreferrer';download.className='primary';download.textContent='Abrir archivo';actions.appendChild(download)}
+  var source=document.createElement('a');source.href=pageUrl(page);source.target='_blank';source.rel='noopener noreferrer';source.textContent='Ver fuente';actions.appendChild(source);
+  body.appendChild(heading);body.appendChild(meta);body.appendChild(actions);card.appendChild(visual);card.appendChild(body);
+  return card;
+ }
+ async function runSearch(){
+  var term=(queryInput.value||'').trim();
+  if(term.length<2){setStatus('Escribí al menos 2 caracteres para buscar.', 'error');queryInput.focus();return}
+  searchButton.disabled=true;searchButton.textContent='Buscando…';
+  resultsBox.replaceChildren();externalBox.hidden=true;
+  setStatus('Buscando '+labels[category].toLowerCase()+' y archivos asociados en la wiki de mods…','loading');
+  var terms=searchTerms(term);
+  try{
+   var groups=await Promise.all(terms.map(function(t){return wikiFileSearch(t).catch(function(){return []})}));
+   var pages=dedupePages([].concat.apply([],groups));
+   var filtered=pages.filter(function(p){
+    var kind=fileKind(p);
+    if(category==='character')return kind==='Imagen'||kind==='XML'||/spritesheet|sprite|character|icon/i.test(p.title||'');
+    if(category==='stage')return kind==='Imagen'||kind==='XML'||/stage|background|bg|backdrop/i.test(p.title||'');
+    if(category==='song')return kind==='Audio'||/inst|voice|music|song/i.test(p.title||'');
+    return kind==='Chart / datos'||/chart|json|fnfc/i.test(p.title||'');
+   });
+   // Mantener archivos de extensiones útiles incluso cuando la wiki no informa MIME.
+   if(!filtered.length)filtered=pages;
+   filtered.sort(function(a,b){
+    var score=function(p){var k=fileKind(p);return (k==='Imagen'||k==='Audio'||k==='Chart / datos'?2:0)+(k==='XML'?1:0)};
+    return score(b)-score(a);
+   });
+   if(filtered.length){
+    filtered.slice(0,36).forEach(function(p){resultsBox.appendChild(createResultCard(p))});
+    var xmlCount=filtered.filter(function(p){return fileKind(p)==='XML'}).length;
+    var imgCount=filtered.filter(function(p){return fileKind(p)==='Imagen'}).length;
+    var audioCount=filtered.filter(function(p){return fileKind(p)==='Audio'}).length;
+    var chartCount=filtered.filter(function(p){return fileKind(p)==='Chart / datos'}).length;
+    var summary=[];
+    if(category==='character')summary.push(imgCount+' imagen(es)',xmlCount+' XML');
+    if(category==='stage')summary.push(imgCount+' fondo(s)/imagen(es)',xmlCount+' XML');
+    if(category==='song')summary.push(audioCount+' archivo(s) de audio');
+    if(category==='chart')summary.push(chartCount+' archivo(s) de chart/datos');
+    setStatus('Se encontraron '+filtered.length+' archivo(s) relacionados. '+summary.join(' · ')+'. Revisá la fuente antes de descargar.', '');
+   }else{
+    setStatus('La consulta a la wiki respondió, pero no aparecieron archivos coincidentes. Probá con otro nombre o revisá las fuentes externas.','');
+   }
+  }catch(error){
+   setStatus('No se pudo consultar la wiki en este momento. Puede bloquear consultas externas o estar temporalmente fuera de servicio. Usá las fuentes alternativas de abajo.','error');
+  }
+  externalSearches(term);
+  searchButton.disabled=false;searchButton.textContent='🔎 Buscar';
+ }
+ root.querySelectorAll('[data-saf-category]').forEach(function(button){
+  button.addEventListener('click',function(){
+   category=button.dataset.safCategory;
+   root.querySelectorAll('[data-saf-category]').forEach(function(b){var active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false')});
+   queryInput.placeholder=category==='character'?'Ej: Starved Eggman':category==='stage'?'Ej: Green Hill':category==='song'?'Ej: Prey':'Ej: Fight or Flight';
+   setStatus('Categoría seleccionada: '+labels[category]+'. Escribí el nombre del recurso y buscá.');
+  });
+ });
+ searchButton.addEventListener('click',runSearch);
+ queryInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();runSearch()}});
+ root.querySelectorAll('[data-saf-example]').forEach(function(button){button.addEventListener('click',function(){queryInput.value=button.dataset.safExample;runSearch()})});
 })();
 </script>
 </body></html>
