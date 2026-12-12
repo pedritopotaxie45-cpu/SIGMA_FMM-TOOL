@@ -11510,6 +11510,15 @@ body[data-theme="sonic"].sigma-tool-open .wrap{position:relative;z-index:2}
  updateOrientation();
 })();
 </script>
+<style id="sigma-sonic-preserve-hidden-v811">
+/* Conserva el estado oculto del menú y los filtros existentes */
+body[data-theme="sonic"] #home-menu-grid>.card.hidden,
+body[data-theme="sonic"] #home-menu-grid>.card.sigma-menu-filtered-out{
+ display:none!important;
+}
+</style>
+
+
 
 
 
