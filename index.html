@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL · BETA 9.0</title>
+<title>SIGMA FMM TOOL · BETA 9.1</title>
 
 <style id="sigma-quick-assistant-style">
 #sigma-quick-assistant{display:grid;gap:12px;margin:10px 0 16px;padding:16px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#1d2340ee,#12182cee);box-shadow:0 12px 28px #05071335}
@@ -4439,7 +4439,7 @@ footer{position:relative;z-index:2;display:block;width:100%;box-sizing:border-bo
 </style>
 
 <style id="sigma-sega-boot-v829">
-/* BETA 8.32 · SVG original de Wikimedia + entrada/salida estilo consola */
+/* BETA 9.1 · SVG original de Wikimedia + entrada/salida estilo consola */
 #sigma-sega-boot{
  position:fixed!important;inset:0!important;z-index:2147483647!important;
  display:grid!important;place-items:center!important;overflow:hidden!important;
@@ -4536,6 +4536,14 @@ body[data-theme="sonic"].sigma-sega-menu-reveal #home-menu-grid>.card:nth-child(
 .saf-status{margin:16px 0 10px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:rgba(120,140,170,.08);font-size:12px;line-height:1.5;color:var(--muted)}.saf-status.loading{color:var(--text);border-color:rgba(65,160,230,.55)}.saf-status.error{border-color:rgba(220,90,90,.55);color:#ffaaaa}
 .saf-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}.saf-result{min-width:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(100,120,150,.055)}.saf-result-preview{display:grid;place-items:center;min-height:116px;max-height:190px;overflow:hidden;background:rgba(0,0,0,.13)}.saf-result-preview img{display:block;width:100%;height:175px;object-fit:contain}.saf-file-icon{font-size:38px;padding:25px}.saf-result-body{padding:11px}.saf-result-title{font-size:12px;font-weight:850;line-height:1.35;overflow-wrap:anywhere}.saf-result-meta{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.saf-chip{display:inline-block;padding:3px 7px;border-radius:999px;background:rgba(80,145,200,.16);font-size:9px;color:var(--muted)}.saf-result-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.saf-result-actions a,.saf-external a{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;padding:7px 9px;color:var(--text);text-decoration:none;font-size:10px;font-weight:800}.saf-result-actions a.primary{background:rgba(66,145,210,.2);border-color:rgba(66,145,210,.55)}.saf-external{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.saf-external strong{display:block;margin-bottom:9px}.saf-external-links{display:flex;gap:8px;flex-wrap:wrap}.saf-footnote{margin-top:16px;color:var(--muted);font-size:10px;line-height:1.55}
 @media(max-width:560px){.saf-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.saf-search-row{flex-direction:column}.saf-search-row .btn{width:100%}.saf-results{grid-template-columns:1fr}.saf-result{display:grid;grid-template-columns:112px minmax(0,1fr)}.saf-result-preview{min-height:112px;height:100%}.saf-result-preview img{height:125px}.saf-result-body{padding:9px}}
+</style>
+<style id="sigma-sonic-theme-isolation-fix-v91">
+body:not([data-theme="sonic"]) #sigma-sonic-menu-top,
+body:not([data-theme="sonic"]) #sigma-sonic-start-screen,
+body:not([data-theme="sonic"]) #sigma-sonic-menu-hint,
+body:not([data-theme="sonic"]) #sigma-sonic-orientation{
+ display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
 </style>
 </head>
 <body class="beta-locked">
@@ -4669,7 +4677,7 @@ body[data-theme="sonic"].sigma-sega-menu-reveal #home-menu-grid>.card:nth-child(
 <div id="sigma-toast" role="status" aria-live="polite" aria-atomic="true" data-kind="good"><div class="sigma-toast-icon" aria-hidden="true">✓</div><div class="sigma-toast-copy"><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div><button id="sigma-toast-dismiss" class="sigma-toast-dismiss" type="button" aria-label="Cerrar notificación">×</button><span class="sigma-toast-timer" aria-hidden="true"></span></div>
 <div id="sigma-global-loader" class="sigma-global-loader" aria-hidden="true" aria-live="polite"><div class="sigma-loader-card"><span class="sigma-loader-spinner" aria-hidden="true"></span><div class="sigma-loader-copy"><strong id="sigma-loader-title">Preparando SIGMA…</strong><span id="sigma-loader-detail" class="sigma-loader-detail">Procesando archivo localmente</span></div><div class="sigma-loader-meter"><span id="sigma-loader-fill"></span></div><span id="sigma-loader-percent" class="sigma-loader-percent">…</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 8.32"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 9.0 · FEEDBACK CON NOMBRE · MODERACIÓN</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 9.1"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 9.1 · FEEDBACK CON NOMBRE · MODERACIÓN</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4678,8 +4686,9 @@ body[data-theme="sonic"].sigma-sega-menu-reveal #home-menu-grid>.card:nth-child(
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 9.0</strong><small>NUEVA HERRAMIENTA: buscador online de personajes, escenarios, canciones y charts</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 9.1</strong><small>CORRECCIONES DEL TEMA SIGMA, MENÚ SONIC Y TARJETAS</small></div></div>
    <ul>
+    <li><strong>REPARACIÓN TEMA SIGMA 9.1:</strong> Sonic ya no altera el menú, iconos ni botones cuando está desactivado; se restauran las tarjetas al cambiar de tema.</li>
     <li><strong>SIGMA ASSET FINDER 9.0:</strong> nuevo buscador online por categorías para personajes (imágenes + XML), escenarios (fondos + XML cuando exista), canciones (Inst/Voices) y charts (JSON/FNFC), con vista previa y enlaces a las fuentes.</li>
     <li><strong>MENÚ SONIC:</strong> restaurada la pantalla principal estilo SEGA, con accesos a Herramientas, Ajustes y Créditos, y navegación al catálogo.</li>
     <li><strong>VISUAL Y ANIMACIONES:</strong> iconos vectoriales nítidos, tarjetas mejoradas, anillos, nubes, destellos y efectos ambientales suaves.</li>
@@ -4704,7 +4713,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 8.32 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 8.32 · QUICK TOOL ASSISTANT</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 9.1 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 9.1 · QUICK TOOL ASSISTANT</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -4793,9 +4802,9 @@ window.sigmaContinueBeta=function(){
 
 <div class="grid" id="home-menu-grid">
 
-  <article class="card" data-sigma-category="extras"><div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px"><div class="icon" style="flex:0 0 96px;width:96px;height:96px;margin:0;border-radius:24px;font-size:42px">📘</div><img src="guia-sigma.jpg" alt="Imagen de la guía de SIGMA" loading="lazy" decoding="async" style="display:block;flex:1;min-width:0;width:0;height:116px;object-fit:cover;object-position:center;border-radius:0 14px 14px 0"></div><h3>Guía para principiantes</h3><p>Aprendé a usar SIGMA desde cero: herramientas, ajustes, exportaciones y consejos.</p><button class="btn" onclick="openTool('guide',this)">Abrir guía</button></article>
+  <article class="card" data-sigma-category="extras"><div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px"><div class="icon" style="flex:0 0 96px;width:96px;height:96px;margin:0;border-radius:24px;font-size:42px">📘</div></div><h3>Guía para principiantes</h3><p>Aprendé a usar SIGMA desde cero: herramientas, ajustes, exportaciones y consejos.</p><button class="btn" onclick="openTool('guide',this)">Abrir guía</button></article>
   <article class="card" data-sigma-category="resources"><div class="icon">🎞️</div><h3>GIF / WEBP</h3><p>Convertí videos MP4 en GIF animados o cuadros WEBP numerados.</p><button class="btn" onclick="openTool('gif',this)">Convertir video</button></article>
-  <article class="card" data-sigma-category="levels"><div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px"><div class="icon" style="flex:0 0 96px;width:96px;height:96px;margin:0;border-radius:24px;font-size:42px">🧰</div><img src="IMG-20261209-WA0000.jpg" alt="Imagen de la tarjeta Optimizar nivel" loading="lazy" decoding="async" style="display:block;flex:1;min-width:0;width:0;height:116px;object-fit:cover;object-position:center;border-radius:0 14px 14px 0"></div><h3>Optimizar nivel</h3><p>Reempaquetá y comprimí el archivo .fmp sin eliminar recursos.</p><button class="btn" onclick="openTool('opt',this)">Optimizar .fmp</button></article>
+  <article class="card" data-sigma-category="levels"><div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px"><div class="icon" style="flex:0 0 96px;width:96px;height:96px;margin:0;border-radius:24px;font-size:42px">🧰</div></div><h3>Optimizar nivel</h3><p>Reempaquetá y comprimí el archivo .fmp sin eliminar recursos.</p><button class="btn" onclick="openTool('opt',this)">Optimizar .fmp</button></article>
 <article class="card" id="optijuegos-optimal-card" data-sigma-category="levels"><div class="icon">⚡</div><h3>Optimización avanzada</h3><p>Perfil avanzado para ajustar el tamaño de niveles cuando la compresión básica no alcanza.</p><button class="btn" onclick="openTool('optimal',this)">Optimizar al máximo</button></article>
   <article class="card sigma-character-aligner-card" data-sigma-category="levels"><div class="icon" style="background:linear-gradient(135deg,#155e75,#8e7bff)">🎯</div><h3>SIGMA CHARACTER ALIGNER</h3><p>Alineá Player, Enemy y otros personajes de tu nivel FMM con vista previa, controles visuales, Auto Align y exportación directa del .fmp.</p><button class="btn" type="button" onclick="openTool('character-aligner',this)">Abrir alineador</button></article>
   <article class="card" data-sigma-category="levels"><div class="icon">🎮</div><h3>Editor de niveles FMM</h3><p>Explorá la escena, seleccioná objetos, editá sus propiedades y cámaras, y administrá las acciones existentes antes de exportar.</p><button class="btn" onclick="openTool('fmp',this)">Abrir editor</button></article>
@@ -5181,7 +5190,7 @@ window.sigmaContinueBeta=function(){
 </section>
 
 <section id="tool-character-aligner" class="tool sigma-aligner-fmm-mode">
- <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 8.32 · FMM STYLE</span></div>
+ <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 9.1 · FMM STYLE</span></div>
  <div class="panel sigma-align-console">
   <div class="sigma-align-topbar">
    <button class="sigma-align-icon-button sigma-align-export-button" type="button" id="sigma-align-export" title="Exportar FMP" aria-label="Exportar nivel FMP"><span aria-hidden="true">▣</span><small>Exportar FMP</small></button>
@@ -5563,7 +5572,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 8.32</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 9.1</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -5633,7 +5642,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · BETA 8.32 · EL OBSERVADOR · CRÉDITOS: SIGMA_BOY Y CHATGPT · PROCESAMIENTO LOCAL
+ SIGMA FMM TOOL · BETA 9.1 · EL OBSERVADOR · CRÉDITOS: SIGMA_BOY Y CHATGPT · PROCESAMIENTO LOCAL
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -10930,7 +10939,7 @@ body.sigma-motion-ready #home-menu-grid>.sigma-motion-card:not(.sigma-is-visible
 
 
 <style id="sigma-universal-card-motion-v87">
-/* BETA 8.32 · movimiento compartido para las tarjetas, sin depender del tema */
+/* BETA 9.1 · movimiento compartido para las tarjetas, sin depender del tema */
 @keyframes sigmaUniversalCardEnter{
  from{opacity:0;transform:translate3d(0,13px,0) scale(.988)}
  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
@@ -10967,7 +10976,7 @@ body[data-theme] .card:not(.starved-poster-card):focus-within{
 </style>
 
 <style id="sigma-sonic-visual-optimization-v88">
-/* BETA 8.32 · acabado Green Hill más profundo y renderizado más ligero */
+/* BETA 9.1 · acabado Green Hill más profundo y renderizado más ligero */
 body[data-theme="sonic"]{
  --panel:#075b9e;--panel2:#0b70ae;--line:#ffe58a;--accent:#ffd343;--cyan:#a5f1ff;
  background:radial-gradient(ellipse at 78% 8%,#fff5b844 0%,transparent 24%),linear-gradient(180deg,#087ac7 0%,#2aaee7 43%,#a7e9f7 100%)!important;
@@ -11043,7 +11052,7 @@ body.ldm-mode[data-theme="sonic"] .sonic-character{filter:none!important}
 
 
 <style id="sigma-universal-card-details-v810">
-/* BETA 8.32 · componente informativo compartido, con colores del tema activo */
+/* BETA 9.1 · componente informativo compartido, con colores del tema activo */
 #home-menu-grid>.card:not(.starved-poster-card) .sigma-card-details{
  position:relative;z-index:2;
  display:grid;gap:8px;
@@ -11165,7 +11174,7 @@ body.ldm-mode[data-theme="sonic"] .sonic-character{filter:none!important}
 </script>
 
 <style id="sigma-sonic-landscape-arcade-v811">
-/* BETA 8.32 · modo arcade horizontal basado en las referencias Sonic Mobile */
+/* BETA 9.1 · modo arcade horizontal basado en las referencias Sonic Mobile */
 body[data-theme="sonic"]{
  --sigma-sonic-ink:#182337;
  --sigma-sonic-blue:#1648a0;
@@ -11544,12 +11553,23 @@ body[data-theme="sonic"].sigma-tool-open .wrap{position:relative;z-index:2}
    if(home)home.appendChild(hint);
   }
  }
+ function restoreCartridges(){
+  grid.querySelectorAll(':scope > .card[data-sigma-sonic-cartridge="true"]').forEach(function(card){
+   const original=card.dataset.sigmaOriginalMarkup;
+   if(typeof original==='string')card.innerHTML=original;
+   delete card.dataset.sigmaOriginalMarkup;
+   delete card.dataset.sigmaSonicCartridge;
+  });
+ }
  function prepareCartridges(){
+  /* El modo arcade solo transforma las tarjetas cuando Sonic está realmente activo. */
+  if(body.dataset.theme!=='sonic'){restoreCartridges();return;}
   grid.querySelectorAll(':scope > .card:not(.starved-poster-card)').forEach(function(card){
    if(card.dataset.sigmaSonicCartridge==='true')return;
    const heading=card.querySelector(':scope > h3')||card.querySelector('h3');
    const button=card.querySelector(':scope > button,:scope > a.btn');
    if(!heading||!button)return;
+   card.dataset.sigmaOriginalMarkup=card.innerHTML;
    const art=document.createElement('div');
    art.className='sigma-sonic-cartridge-art';
    const sourceImage=card.querySelector(':scope > img')||card.querySelector(':scope > div img');
@@ -11631,7 +11651,7 @@ body[data-theme="sonic"] #home-menu-grid>.card.sigma-menu-filtered-out{
 </style>
 
 <style id="sigma-sonic-main-hub-v813">
-/* BETA 8.32 · pantalla principal de Sonic Arcade */
+/* BETA 9.1 · pantalla principal de Sonic Arcade */
 body[data-theme="sonic"]:not(.sigma-tool-open) #home-menu-grid{
  display:none!important;
 }
@@ -11799,8 +11819,12 @@ body[data-theme="sonic"] #home-menu-grid>.card:not(.starved-poster-card){
 
  const brandTitle=document.querySelector('#sigma-sonic-menu-brand strong');
  const brandSub=document.querySelector('#sigma-sonic-menu-brand span');
- if(brandTitle)brandTitle.textContent='SONIC THE HEDGEHOG';
- if(brandSub)brandSub.textContent='SIGMA ARCADE · MOBILE EDITION';
+ function syncSonicBrand(){
+  const sonic=body.dataset.theme==='sonic';
+  if(brandTitle)brandTitle.textContent=sonic?'SONIC THE HEDGEHOG':'SIGMA FMM TOOL';
+  if(brandSub)brandSub.textContent=sonic?'SIGMA ARCADE · MOBILE EDITION':'FUNKY MAKER · FNF UTILITIES';
+ }
+ syncSonicBrand();
 
  let back=document.getElementById('sigma-sonic-main-back');
  if(!back){
@@ -11882,9 +11906,9 @@ body[data-theme="sonic"] #home-menu-grid>.card:not(.starved-poster-card){
  function showView(view){
   const next=view==='tools'?'tools':'home';
   body.dataset.sonicView=next;
-  screen.hidden=next!=='home';
-  grid.setAttribute('aria-hidden',String(next!=='tools'));
-  if(back)back.hidden=next!=='tools';
+  screen.hidden=body.dataset.theme!=='sonic'||next!=='home';
+  grid.setAttribute('aria-hidden',String(body.dataset.theme==='sonic'&&next!=='tools'));
+  if(back)back.hidden=body.dataset.theme!=='sonic'||next!=='tools';
   if(hint)hint.textContent=next==='tools'
    ?'DESLIZÁ PARA EXPLORAR TODAS LAS HERRAMIENTAS'
    :'TOUCH TO START  ·  SELECT AN OPTION';
@@ -11920,8 +11944,13 @@ body[data-theme="sonic"] #home-menu-grid>.card:not(.starved-poster-card){
  }
  const observer=new MutationObserver(function(records){
   if(records.some(function(record){return record.attributeName==='data-theme'})){
+   syncSonicBrand();
    if(body.dataset.theme==='sonic'&&!body.classList.contains('sigma-tool-open')){
     showView(body.dataset.sonicView||'home');
+   }else{
+    screen.hidden=true;
+    if(back)back.hidden=true;
+    grid.removeAttribute('aria-hidden');
    }
   }
  });
@@ -11931,7 +11960,7 @@ body[data-theme="sonic"] #home-menu-grid>.card:not(.starved-poster-card){
 <style id="sigma-sonic-hide-filter-empty-v813">body[data-theme="sonic"] #sigma-menu-empty{display:none!important}</style>
 
 <style id="sigma-sonic-atlas-redesign-v814">
-/* BETA 8.32 · sprites originales del atlas Sonic Mobile (640x480, optimizado a 240x180) */
+/* BETA 9.1 · sprites originales del atlas Sonic Mobile (640x480, optimizado a 240x180) */
 body[data-theme="sonic"]{
  --sonic-atlas:url("sonic-the-hedgehog-classic-2013-mobile-main-menu-sprites-v0-p4cpwada6gug1.png");
  --sonic-ink:#121a29;
@@ -12307,7 +12336,7 @@ body[data-theme="sonic"] #home-menu-grid>.card.sigma-menu-filtered-out{display:n
 
 
 <style id="sigma-sonic-arcade-repair-v815">
-/* BETA 8.32 · reparación del atlas y del menú Sonic en móviles y PC */
+/* BETA 9.1 · reparación del atlas y del menú Sonic en móviles y PC */
 body[data-theme="sonic"]{
  --sigma-sonic-ink:#17243a;
  --sigma-sonic-blue:#17499d;
@@ -12611,7 +12640,7 @@ body[data-theme="sonic"] #sigma-sonic-main-back:after{
 
 
 <style id="sigma-sonic-vector-quality-v816">
-/* BETA 8.32 · elimina recortes de atlas y usa iconos vectoriales nítidos */
+/* BETA 9.1 · elimina recortes de atlas y usa iconos vectoriales nítidos */
 body[data-theme="sonic"] #sonic-world:after{display:none!important}
 body[data-theme="sonic"] #sonic-world .sonic-character.sonic-main{
  opacity:0!important;filter:none!important;
@@ -12773,7 +12802,7 @@ body[data-theme="sonic"] #sigma-sonic-main-back{
 
 
 <style id="sigma-sonic-overlay-removal-v817">
-/* BETA 8.32 · el encabezado/menú flotante de Sonic no debe tapar la página normal */
+/* BETA 9.1 · el encabezado/menú flotante de Sonic no debe tapar la página normal */
 body[data-theme="sonic"] #sigma-sonic-menu-top,
 body[data-theme="sonic"] #sigma-sonic-start-screen,
 body[data-theme="sonic"] #sigma-sonic-menu-hint,
@@ -12789,7 +12818,7 @@ body[data-theme="sonic"] #home{
 </style>
 
 <style id="sigma-sonic-home-layout-fix-v818">
-/* BETA 8.32 · Sonic conserva el tema visual, pero utiliza el layout normal de SIGMA */
+/* BETA 9.1 · Sonic conserva el tema visual, pero utiliza el layout normal de SIGMA */
 body[data-theme="sonic"]{
  overflow-x:hidden!important;
  overflow-y:auto!important;
@@ -12877,7 +12906,7 @@ body[data-theme="sonic"] #sigma-sonic-tools-heading{
 
 
 <style id="sigma-sonic-arcade-home-restored-v819">
-/* BETA 8.32 · restaura el menú arcade original de SIGMA, sin la portada normal */
+/* BETA 9.1 · restaura el menú arcade original de SIGMA, sin la portada normal */
 body[data-theme="sonic"]:not(.sigma-tool-open){
  overflow:hidden!important;
  min-height:100dvh!important;
@@ -13337,7 +13366,7 @@ body[data-theme="sonic"][data-sonic-view="tools"] #sigma-sonic-tools-heading{
 
 
 <style id="sigma-sonic-carousel-crop-fix-v820">
-/* BETA 8.32 · tarjetas completas en el carrusel Sonic, especialmente en móvil apaisado */
+/* BETA 9.1 · tarjetas completas en el carrusel Sonic, especialmente en móvil apaisado */
 body[data-theme="sonic"][data-sonic-view="tools"]:not(.sigma-tool-open) #home-menu-grid{
  top:clamp(82px,14vh,145px)!important;
  bottom:clamp(44px,8vh,72px)!important;
@@ -13455,7 +13484,7 @@ body[data-theme="sonic"][data-sonic-view="tools"] .sigma-sonic-cartridge-art img
 
 
 <style id="sigma-sonic-arcade-effects-v821">
-/* BETA 8.32 · energía arcade clásica con animaciones discretas y ligeras */
+/* BETA 9.1 · energía arcade clásica con animaciones discretas y ligeras */
 @keyframes sigmaSonicDiscFloat821{
  0%,100%{transform:translate3d(0,0,0) rotate(-.35deg)}
  50%{transform:translate3d(0,-7px,0) rotate(.35deg)}
@@ -13611,7 +13640,7 @@ body[data-theme="sonic"][data-sonic-view="home"]:not(.sigma-tool-open) .sigma-so
 
 
 <style id="sigma-sonic-ambient-effects-v822">
-/* BETA 8.32 · ambientación inspirada en los menús clásicos de Sonic Mobile */
+/* BETA 9.1 · ambientación inspirada en los menús clásicos de Sonic Mobile */
 @keyframes sigmaSonicOrbit822{to{transform:rotate(360deg)}}
 @keyframes sigmaSonicOrbitReverse822{to{transform:rotate(-360deg)}}
 @keyframes sigmaSonicCloudDrift822{
