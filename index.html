@@ -4580,6 +4580,7 @@ footer{position:relative;z-index:2;display:block;width:100%;box-sizing:border-bo
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
    <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 8.20</strong><small>STARVED POSTER FIX 8.6: texto visible por encima del retrato</small></div></div>
    <ul>
+    <li><strong>SONIC ARCADE EFFECTS 8.21:</strong> efectos suaves inspirados en el menú original: discos con flotación alternada, brillo ambiental lento, detalles rojos discontinuos, relieve al pasar/tocar, aro del cronómetro giratorio y destellos decorativos discretos. Animaciones CSS ligeras, sin flashes ni sacudidas.</li>
     <li><strong>SONIC CAROUSEL CROP FIX 8.20:</strong> se corrige el recorte superior de las tarjetas al abrir Herramientas en pantallas apaisadas. El carrusel gana alto útil, reduce el tamaño del arte solo en móviles con poca altura y centra cada tarjeta con su imagen, título y botón completos.</li>
     <li><strong>SONIC ARCADE MENU RESTORE 8.19:</strong> vuelve la pantalla principal estilo SEGA con SONIC ARCADE, tres accesos grandes (Herramientas, Ajustes y Créditos), fondo claro, personaje de Sonic tenue y botones adaptados a móvil. Herramientas abre el catálogo horizontal; Salir vuelve al tema SIGMA.</li>
     <li><strong>SONIC HOME SCREEN FIX 8.18:</strong> corregida la pantalla en blanco: se restaura el encabezado, el desplazamiento y la cuadrícula principal de herramientas al usar el tema Sonic. Se mantiene oculto el menú flotante de Sonic que cubría la página.</li>
@@ -13353,6 +13354,162 @@ body[data-theme="sonic"][data-sonic-view="tools"] .sigma-sonic-cartridge-art img
  body[data-theme="sonic"][data-sonic-view="tools"] .sigma-sonic-cartridge-art:before{
   width:clamp(104px,33vw,132px)!important;
   height:clamp(104px,33vw,132px)!important;
+ }
+}
+</style>
+
+
+<style id="sigma-sonic-arcade-effects-v821">
+/* BETA 8.21 · energía arcade clásica con animaciones discretas y ligeras */
+@keyframes sigmaSonicDiscFloat821{
+ 0%,100%{transform:translate3d(0,0,0) rotate(-.35deg)}
+ 50%{transform:translate3d(0,-7px,0) rotate(.35deg)}
+}
+@keyframes sigmaSonicRingTurn821{
+ from{transform:rotate(0deg)}
+ to{transform:rotate(360deg)}
+}
+@keyframes sigmaSonicSoftGlow821{
+ 0%,100%{opacity:.22;transform:translateX(-8%)}
+ 50%{opacity:.48;transform:translateX(8%)}
+}
+@keyframes sigmaSonicShine821{
+ 0%,72%,100%{transform:translateX(-140%);opacity:0}
+ 12%,42%{opacity:.28}
+}
+@keyframes sigmaSonicSpark821{
+ 0%,100%{opacity:.18;transform:scale(.82) rotate(0deg)}
+ 50%{opacity:.62;transform:scale(1.08) rotate(12deg)}
+}
+
+/* Fondo de Herramientas: halo suave y pequeñas marcas arcade, sin tapar controles. */
+body[data-theme="sonic"][data-sonic-view="tools"]:not(.sigma-tool-open) #home-menu-grid{
+ isolation:isolate!important;
+}
+body[data-theme="sonic"][data-sonic-view="tools"]:not(.sigma-tool-open) #home-menu-grid:before{
+ content:""!important;
+ position:absolute!important;
+ z-index:0!important;
+ pointer-events:none!important;
+ inset:3% 2%!important;
+ background:
+  radial-gradient(ellipse at 18% 48%,#ffdf1640 0,transparent 28%),
+  radial-gradient(ellipse at 82% 34%,#4d9fff20 0,transparent 30%),
+  repeating-linear-gradient(135deg,transparent 0 46px,#d8c9a31c 47px 49px,transparent 50px 96px)!important;
+ opacity:.85!important;
+ animation:sigmaSonicSoftGlow821 8s ease-in-out infinite!important;
+}
+body[data-theme="sonic"][data-sonic-view="tools"]:not(.sigma-tool-open) #home-menu-grid:after{
+ content:"✦"!important;
+ position:absolute!important;
+ z-index:0!important;
+ right:clamp(20px,5vw,72px)!important;
+ top:9%!important;
+ pointer-events:none!important;
+ color:#e0b500!important;
+ font-size:clamp(16px,2vw,25px)!important;
+ text-shadow:0 0 14px #ffdf1670!important;
+ animation:sigmaSonicSpark821 4.8s ease-in-out infinite!important;
+}
+
+/* Los discos y sus iconos flotan de forma alternada, sin mover el área de scroll. */
+body[data-theme="sonic"] .sigma-sonic-cartridge-art{
+ animation:sigmaSonicDiscFloat821 4.8s ease-in-out infinite!important;
+}
+body[data-theme="sonic"] #home-menu-grid>.card:nth-child(2n) .sigma-sonic-cartridge-art{
+ animation-delay:-2.4s!important;
+}
+body[data-theme="sonic"] #home-menu-grid>.card:nth-child(3n) .sigma-sonic-cartridge-art{
+ animation-delay:-1.2s!important;
+}
+
+/* Línea roja discontinua, como el detalle gráfico del menú clásico. */
+body[data-theme="sonic"][data-sonic-view="tools"] #home-menu-grid>.card:not(.starved-poster-card)>h3{
+ position:relative!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:10px!important;
+}
+body[data-theme="sonic"][data-sonic-view="tools"] #home-menu-grid>.card:not(.starved-poster-card)>h3:before{
+ content:""!important;
+ display:inline-block!important;
+ flex:0 0 5px!important;
+ width:5px!important;
+ height:1.9em!important;
+ min-height:20px!important;
+ border-radius:1px!important;
+ background:repeating-linear-gradient(to bottom,#df1729 0 9px,transparent 9px 14px)!important;
+ box-shadow:1px 0 0 #df172922!important;
+}
+
+/* Relieve arcade al interactuar: elevación corta y brillo suave en el botón. */
+body[data-theme="sonic"][data-sonic-view="tools"] #home-menu-grid>.card:not(.starved-poster-card)>button,
+body[data-theme="sonic"][data-sonic-view="tools"] #home-menu-grid>.card:not(.starved-poster-card)>a.btn{
+ position:relative!important;
+ overflow:hidden!important;
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+body[data-theme="sonic"][data-sonic-view="tools"] #home-menu-grid>.card:not(.starved-poster-card)>button:after,
+body[data-theme="sonic"][data-sonic-view="tools"] #home-menu-grid>.card:not(.starved-poster-card)>a.btn:after{
+ content:""!important;
+ position:absolute!important;
+ top:-20%!important;
+ bottom:-20%!important;
+ left:0!important;
+ width:32%!important;
+ pointer-events:none!important;
+ background:linear-gradient(90deg,transparent,#ffffff8a,transparent)!important;
+ transform:translateX(-140%)!important;
+}
+body[data-theme="sonic"][data-sonic-view="tools"] #home-menu-grid>.card:not(.starved-poster-card)>button:active,
+body[data-theme="sonic"][data-sonic-view="tools"] #home-menu-grid>.card:not(.starved-poster-card)>a.btn:active{
+ transform:translateY(3px) scale(.985)!important;
+ filter:brightness(.97)!important;
+}
+@media(hover:hover) and (pointer:fine){
+ body[data-theme="sonic"][data-sonic-view="tools"] #home-menu-grid>.card:not(.starved-poster-card):hover .sigma-sonic-cartridge-art{
+  animation-play-state:paused!important;
+  transform:translateY(-5px) scale(1.025)!important;
+ }
+ body[data-theme="sonic"][data-sonic-view="tools"] #home-menu-grid>.card:not(.starved-poster-card)>button:hover:after,
+ body[data-theme="sonic"][data-sonic-view="tools"] #home-menu-grid>.card:not(.starved-poster-card)>a.btn:hover:after{
+  animation:sigmaSonicShine821 .85s ease-out 1!important;
+ }
+}
+
+/* El cronómetro del encabezado gira lentamente, evocando el aro original. */
+body[data-theme="sonic"]:not(.sigma-tool-open) #sigma-sonic-watch:before{
+ animation:sigmaSonicRingTurn821 9s linear infinite!important;
+}
+
+/* En la portada, los tres medallones tienen una flotación escalonada. */
+body[data-theme="sonic"][data-sonic-view="home"]:not(.sigma-tool-open) .sigma-sonic-main-option .sigma-sonic-option-disc{
+ animation:sigmaSonicDiscFloat821 5.2s ease-in-out infinite!important;
+}
+body[data-theme="sonic"][data-sonic-view="home"]:not(.sigma-tool-open) .sigma-sonic-main-option:nth-child(2) .sigma-sonic-option-disc{
+ animation-delay:-1.7s!important;
+}
+body[data-theme="sonic"][data-sonic-view="home"]:not(.sigma-tool-open) .sigma-sonic-main-option:nth-child(3) .sigma-sonic-option-disc{
+ animation-delay:-3.4s!important;
+}
+body[data-theme="sonic"][data-sonic-view="home"]:not(.sigma-tool-open) .sigma-sonic-main-option:hover .sigma-sonic-option-disc,
+body[data-theme="sonic"][data-sonic-view="home"]:not(.sigma-tool-open) .sigma-sonic-main-option:focus-visible .sigma-sonic-option-disc{
+ animation-play-state:paused!important;
+}
+
+/* No animar durante una herramienta abierta ni en preferencias de movimiento reducido. */
+@media(prefers-reduced-motion:reduce){
+ body[data-theme="sonic"] .sigma-sonic-cartridge-art,
+ body[data-theme="sonic"] #sigma-sonic-watch:before,
+ body[data-theme="sonic"] .sigma-sonic-main-option .sigma-sonic-option-disc,
+ body[data-theme="sonic"] #home-menu-grid:before,
+ body[data-theme="sonic"] #home-menu-grid:after{
+  animation:none!important;
+ }
+ body[data-theme="sonic"] #home-menu-grid>.card:not(.starved-poster-card)>button,
+ body[data-theme="sonic"] #home-menu-grid>.card:not(.starved-poster-card)>a.btn{
+  transition:none!important;
  }
 }
 </style>
