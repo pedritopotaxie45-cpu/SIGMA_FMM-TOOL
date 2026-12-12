@@ -11502,7 +11502,7 @@ body[data-theme="sonic"].sigma-tool-open .wrap{position:relative;z-index:2}
  document.addEventListener('click',function(event){
   const sonicChoice=event.target&&event.target.closest?event.target.closest('[data-theme-value="sonic"]'):null;
   const accept=event.target&&event.target.closest?event.target.closest('#beta-notice-accept'):null;
-  if(sonicChoice&&body.dataset.theme==='sonic')requestLandscape();
+  if(sonicChoice)requestLandscape();
   else if(accept&&body.dataset.theme==='sonic')requestLandscape();
  },true);
  const observer=new MutationObserver(function(records){
@@ -11768,6 +11768,15 @@ body[data-theme="sonic"] #home-menu-grid>.card:not(.starved-poster-card){
  }
 
  const hint=document.getElementById('sigma-sonic-menu-hint');
+ function resetToolFilters(){
+  const search=document.getElementById('sigma-menu-search');
+  if(search&&search.value){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}))}
+  const all=document.querySelector('[data-sigma-filter="all"]');
+  if(all&&all.getAttribute('aria-pressed')!=='true')all.click();
+  else if(all)all.click();
+  const empty=document.getElementById('sigma-menu-empty');
+  if(empty)empty.hidden=true;
+ }
  function showView(view){
   const next=view==='tools'?'tools':'home';
   body.dataset.sonicView=next;
@@ -11777,7 +11786,7 @@ body[data-theme="sonic"] #home-menu-grid>.card:not(.starved-poster-card){
   if(hint)hint.textContent=next==='tools'
    ?'DESLIZÁ PARA EXPLORAR TODAS LAS HERRAMIENTAS'
    :'TOUCH TO START  ·  SELECT AN OPTION';
-  if(next==='tools')grid.scrollLeft=0;
+  if(next==='tools'){resetToolFilters();grid.scrollLeft=0}
   else if(home)home.scrollTop=0;
  }
  window.sigmaSonicShowView=showView;
@@ -11817,6 +11826,8 @@ body[data-theme="sonic"] #home-menu-grid>.card:not(.starved-poster-card){
  observer.observe(body,{attributes:true,attributeFilter:['data-theme']});
 })();
 </script>
+<style id="sigma-sonic-hide-filter-empty-v813">body[data-theme="sonic"] #sigma-menu-empty{display:none!important}</style>
+
 
 
 
