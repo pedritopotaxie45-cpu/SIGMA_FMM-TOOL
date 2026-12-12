@@ -11629,8 +11629,8 @@ body[data-theme="sonic"].sigma-tool-open .wrap{position:relative;z-index:2}
  },true);
  const observer=new MutationObserver(function(records){
   if(records.some(r=>r.attributeName==='data-theme')){
-   if(body.dataset.theme==='sonic')prepareCartridges();
-   else releaseLandscape();
+   prepareCartridges();
+   if(body.dataset.theme!=='sonic')releaseLandscape();
    updateOrientation();
   }
  });
