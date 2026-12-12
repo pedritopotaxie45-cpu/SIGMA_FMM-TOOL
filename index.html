@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111321">
-<title>SIGMA FMM TOOL · BETA 8.31</title>
+<title>SIGMA FMM TOOL · BETA 8.32</title>
 
 <style id="sigma-quick-assistant-style">
 #sigma-quick-assistant{display:grid;gap:12px;margin:10px 0 16px;padding:16px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#1d2340ee,#12182cee);box-shadow:0 12px 28px #05071335}
@@ -4439,7 +4439,7 @@ footer{position:relative;z-index:2;display:block;width:100%;box-sizing:border-bo
 </style>
 
 <style id="sigma-sega-boot-v829">
-/* BETA 8.31 · SVG original de Wikimedia + entrada/salida estilo consola */
+/* BETA 8.32 · SVG original de Wikimedia + entrada/salida estilo consola */
 #sigma-sega-boot{
  position:fixed!important;inset:0!important;z-index:2147483647!important;
  display:grid!important;place-items:center!important;overflow:hidden!important;
@@ -4658,7 +4658,7 @@ body[data-theme="sonic"].sigma-sega-menu-reveal #home-menu-grid>.card:nth-child(
 <div id="sigma-toast" role="status" aria-live="polite" aria-atomic="true" data-kind="good"><div class="sigma-toast-icon" aria-hidden="true">✓</div><div class="sigma-toast-copy"><strong id="sigma-toast-title">SIGMA</strong><span id="sigma-toast-message">Operación completada.</span></div><button id="sigma-toast-dismiss" class="sigma-toast-dismiss" type="button" aria-label="Cerrar notificación">×</button><span class="sigma-toast-timer" aria-hidden="true"></span></div>
 <div id="sigma-global-loader" class="sigma-global-loader" aria-hidden="true" aria-live="polite"><div class="sigma-loader-card"><span class="sigma-loader-spinner" aria-hidden="true"></span><div class="sigma-loader-copy"><strong id="sigma-loader-title">Preparando SIGMA…</strong><span id="sigma-loader-detail" class="sigma-loader-detail">Procesando archivo localmente</span></div><div class="sigma-loader-meter"><span id="sigma-loader-fill"></span></div><span id="sigma-loader-percent" class="sigma-loader-percent">…</span></div></div>
 
-<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 8.31"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 8.31 · FEEDBACK CON NOMBRE · MODERACIÓN</span></div></div>
+<div id="sigma-version-splash" aria-label="SIGMA FMM TOOL, versión BETA 8.32"><div class="version-frame"><span class="version-kicker">FUNKY MAKER · FNF UTILITIES</span><strong>SIGMA FMM TOOL</strong><span class="version-sub">BETA 8.32 · FEEDBACK CON NOMBRE · MODERACIÓN</span></div></div>
 
 <div id="beta-notice" role="dialog" aria-modal="true" aria-labelledby="beta-notice-title">
  <div class="beta-card">
@@ -4667,48 +4667,13 @@ body[data-theme="sonic"].sigma-sega-menu-reveal #home-menu-grid>.card:nth-child(
   <h2 id="beta-notice-title">Aviso importante</h2>
   <p>Esta página está en versión beta y puede incluir errores. Algunas funciones todavía no fueron testeadas y podrían no funcionar correctamente.</p>
   <div class="beta-changelog" aria-labelledby="beta-changelog-title">
-   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 8.31</strong><small>STARVED POSTER FIX 8.6: texto visible por encima del retrato</small></div></div>
+   <div class="beta-changelog-head"><span>🚀</span><div><strong id="beta-changelog-title">Novedades · BETA 8.32</strong><small>CHANGELOG LIMPIO: resumen de las mejoras recientes de Sonic, audio, interfaz y rendimiento</small></div></div>
    <ul>
-    <li><strong>SEGA AUDIO FIX 8.31:</strong> se elimina el jingle externo que no cargaba y se crea una fanfarria chiptune original con Web Audio, sin descargas. El botón activa el audio si el navegador bloquea el inicio automático; los clics de la intro ya no disparan el sonido normal del menú.</li>
-    <li><strong>SONIC AMBIENT EFFECTS 8.22:</strong> se amplía la ambientación del menú con anillos segmentados giratorios, anillos pequeños flotantes, nubes suaves en movimiento, destellos lentos, líneas de velocidad laterales y un fondo Sonic con deriva/parallax muy leve. Efectos detrás de la interfaz, sin flashes, sin shakes y con soporte para movimiento reducido.</li>
-    <li><strong>SONIC ARCADE EFFECTS 8.21:</strong> efectos suaves inspirados en el menú original: discos con flotación alternada, brillo ambiental lento, detalles rojos discontinuos, relieve al pasar/tocar, aro del cronómetro giratorio y destellos decorativos discretos. Animaciones CSS ligeras, sin flashes ni sacudidas.</li>
-    <li><strong>SONIC CAROUSEL CROP FIX 8.20:</strong> se corrige el recorte superior de las tarjetas al abrir Herramientas en pantallas apaisadas. El carrusel gana alto útil, reduce el tamaño del arte solo en móviles con poca altura y centra cada tarjeta con su imagen, título y botón completos.</li>
-    <li><strong>SONIC ARCADE MENU RESTORE 8.19:</strong> vuelve la pantalla principal estilo SEGA con SONIC ARCADE, tres accesos grandes (Herramientas, Ajustes y Créditos), fondo claro, personaje de Sonic tenue y botones adaptados a móvil. Herramientas abre el catálogo horizontal; Salir vuelve al tema SIGMA.</li>
-    <li><strong>SONIC HOME SCREEN FIX 8.18:</strong> corregida la pantalla en blanco: se restaura el encabezado, el desplazamiento y la cuadrícula principal de herramientas al usar el tema Sonic. Se mantiene oculto el menú flotante de Sonic que cubría la página.</li>
-    <li><strong>SONIC OVERLAY REMOVAL 8.17:</strong> se ocultan el encabezado flotante de Sonic, el botón amarillo, SALIR y la pantalla de selección superpuesta en la página principal. El contenido normal de SIGMA queda visible sin esa capa.</li>
-    <li><strong>SONIC VECTOR REBUILD 8.16:</strong> se elimina el atlas pequeño como fuente de iconos ampliados. El menú y el catálogo usan iconos SVG vectoriales nítidos, con encuadre estable, sin sprites cortados ni ampliación borrosa. Las miniaturas propias de las herramientas se conservan completas.</li>
-    <li><strong>SONIC ARCADE FIX 8.15:</strong> se corrigen los recortes del atlas real de 240 × 180 px, se separan los sprites para evitar iconos cortados y cuadros amarillos vacíos, y se ajusta el menú para móviles en vertical y horizontal sin mezclar la cabecera normal de SIGMA.</li>
-    <li><strong>SONIC ARCADE MAIN HUB 8.13:</strong> nueva pantalla inicial estilo Sonic Mobile con tres opciones principales: Herramientas, Ajustes y Créditos. Herramientas abre el catálogo completo en carrusel; los botones de regreso conservan la vista desde la que se abrió cada herramienta.</li>
-    <li><strong>SONIC ONLY ORIENTATION 8.12:</strong> el bloqueo horizontal y pantalla completa solo se solicitan al activar Sonic; al cambiar a cualquier otro tema se libera la orientación y se cierra la pantalla completa. La confirmación inicial ya no activa el bloqueo en otros temas.</li>
-    <li><strong>SONIC LANDSCAPE ARCADE 8.11:</strong> experiencia inmersiva apaisada con bloqueo de orientación cuando el navegador lo permite, aviso obligatorio en vertical, menú horizontal de cartuchos inspirado en las capturas de Sonic Mobile, HUD general oculto y acceso para salir del modo.</li>
-    <li><strong>UNIVERSAL CARD DETAILS 8.10:</strong> las etiquetas informativas y la franja de categoría ahora se aplican a las tarjetas del menú en todos los temas. Los colores se adaptan a las variables de cada tema; se eliminan las clases y los selectores exclusivos de Sonic. STARVED conserva su cartel especial y queda excluido.</li>
-    <li><strong>SONIC CARD DEPTH 8.9:</strong> las tarjetas Sonic ahora muestran una banda de categoría y etiquetas visuales por tipo de herramienta para aprovechar mejor el espacio, mejorar la lectura y darles más identidad. Se genera desde las categorías existentes y no modifica botones ni herramientas.</li>
-    <li><strong>SONIC WORLD REFRESH + OPTIMIZATION 8.8:</strong> cielo con más profundidad, iluminación más suave y suelo Green Hill mejor integrado; tarjetas renovadas con acabado azul y dorado. Optimización de filtros, sombras y capas animadas, especialmente en móviles, sin librerías ni imágenes adicionales.</li>
-    <li><strong>SIGMA UNIVERSAL CARD MOTION 8.7:</strong> unifica la animación de entrada y la elevación interactiva de las tarjetas en todos los temas. Mantiene el estilo visual de cada tema, adapta el efecto a pantallas táctiles y respeta la preferencia de reducir movimiento.</li>
-    <li><strong>STARVED POSTER FIX 8.6:</strong> corregido el orden de capas del cartel. El título y la descripción quedan por encima del retrato para que la cabeza no tape el texto, tanto en PC como en móviles.</li>
-    <li><strong>SIGMA MOTION 8.5:</strong> tarjetas con entrada escalonada al aparecer, elevación y brillo interactivo en PC, respuesta animada de iconos, botones con microtransiciones y una entrada más fluida para el encabezado. Sin librerías externas; respeta la preferencia del sistema para reducir movimiento.</li>
-    <li><strong>SIGMA CHARACTER ALIGNER 3.0:</strong> galería visual de sprites detectados en el FMP, selección individual tipo Gestor de Sprites de Funky Maker y vista previa aislada que ya no dibuja el resto de la escena. Los demás objetos y recursos permanecen intactos.</li>
-    <li><strong>SIGMA CHARACTER ALIGNER 3.1:</strong> alineación por referencia entre animaciones. Analiza el contorno visible de todos los frames de cada spritesheet y calcula offsets compatibles con sus escalas para mantener fijo el punto de apoyo elegido sin mover la animación de referencia.</li>
-    <li><strong>SIGMA CHARACTER ALIGNER 3.2:</strong> sombra fantasma bloqueada como referencia independiente. Arrastrar y usar las flechas modifica solo el offset de la animación actual; la sombra conserva su posición y escala al cambiar de animación.</li>
-    <li><strong>SIGMA CHARACTER ALIGNER 3.3:</strong> etiqueta visible «Exportar FMP» en el botón de la barra superior para identificar claramente su función, también en móviles.</li>
-    <li><strong>SIGMA LOADING 8.4:</strong> indicador compacto reutilizable para lectura y procesamiento de archivos, con spinner, detalle de tarea y progreso cuando está disponible.</li>
-    <li><strong>SIGMA NOTIFICATIONS 8.4:</strong> avisos rediseñados con estados de éxito, información, advertencia y error; cierre manual y temporizador visual.</li>
-    <li><strong>THEME SELECTOR 8.4:</strong> buscador de temas, identificación del tema activo, tarjetas más claras y selección resaltada.</li>
-    <li><strong>ROBLOX THEME 8.4:</strong> fondo pastel reconstruido con CSS, paneles tipo bloques, botones con relieve y controles adaptados; sin imagen externa de fondo.</li>
-    <li><strong>SIGMA MODERATION 7.5:</strong> registro e inicio de sesión con correo y contraseña, publicación vinculada a una cuenta confirmada y panel administrativo para buscar cuentas y aplicar sanciones temporales o permanentes. Requiere aplicar la migración SQL de Supabase y asignar manualmente el rol de administrador.</li>
-    <li><strong>SIGMA CHARACTER ALIGNER 2.4:</strong> botón «Importar FMP» vinculado al selector nativo de archivos y barra superior reorganizada para evitar que el texto invada el título o se corte en móviles.</li>
-    <li><strong>SIGMA IA 7.3:</strong> la barra flotante se oculta mientras navegás hacia abajo y reaparece brevemente al desplazarte hacia arriba o al volver al inicio. Así deja de tapar tarjetas, botones y descripciones en móviles. Se añadió espacio inferior de seguridad y compatibilidad con accesibilidad de movimiento reducido.</li>
-    <li><strong>STARVED LAB 7.2:</strong> escenario forzado a formato apaisado 16:9 en móviles y PC, con altura limitada para evitar habitaciones excesivamente largas y desbordes visuales.</li>
-    <li><strong>STARVED LAB 7.1:</strong> la abertura de la pared ahora muestra una ciudad nocturna con skyline ámbar y edificios iluminados. Se agregaron manchas rojizas estilizadas, escurridos, grietas, pintura desprendida, óxido, tornillos, señalética y detalles eléctricos en las paredes.</li>
-    <li><strong>Corrección visual:</strong> eliminados dos fragmentos de texto suelto entre etiquetas HTML. Se conservaron los saltos escapados que necesita JavaScript.</li>
-    <li><strong>ASISTENTE RÁPIDO:</strong> reconoce FMP, ZIP, charts, audio, video e imágenes; prepara el archivo en la herramienta adecuada y permite lanzar análisis o extracción con un toque.</li>
-    <li><strong>Menú simplificado:</strong> buscador y filtros por categorías para encontrar las funciones sin recorrer todas las tarjetas.</li>
-    <li><strong>SIGMA CHARACTER ALIGNER 2.4:</strong> la referencia translúcida conserva su posición al cambiar de animación; mover el personaje actual ya no desplaza la sombra.</li>
-    <li><strong>Cámara de edición:</strong> zoom, desplazamiento X/Y y centrado de vista independientes de la cámara guardada en el FMP.</li>
-    <li><strong>Auto Align y diagnóstico:</strong> centrado según cámara, ajuste de base usando el objeto floor, comparación antes/después y análisis de archivos de animación, cantidad de frames y márgenes transparentes.</li>
-    <li><strong>Exportación FMP:</strong> guarda los cambios de alineación conservando canciones, eventos, sprites y el resto de los recursos del nivel.</li>
-    <li><strong>SIGMA: EL OBSERVADOR:</strong> motor optimizado con búsqueda iterativa y caché, sonidos con control de volumen, 50 reflexiones y diálogos contextuales durante la partida.</li>
-    <li><strong>Chart Generator 2.0 y SIGMA THEME STUDIO:</strong> se mantienen las herramientas de generación desde audio y personalización visual incorporadas en 6.1.</li>
+    <li><strong>SONIC / SEGA:</strong> audio de inicio corregido con fanfarria chiptune original; los clics de la intro ya no activan el sonido del menú.</li>
+    <li><strong>MENÚ SONIC:</strong> restaurada la pantalla principal estilo SEGA, con accesos a Herramientas, Ajustes y Créditos, y navegación al catálogo.</li>
+    <li><strong>VISUAL Y ANIMACIONES:</strong> iconos vectoriales nítidos, tarjetas mejoradas, anillos, nubes, destellos y efectos ambientales suaves.</li>
+    <li><strong>COMPATIBILIDAD:</strong> corregidos la pantalla en blanco, los recortes de tarjetas y las capas que ocultaban textos; ajustes para móvil y pantalla apaisada.</li>
+    <li><strong>RENDIMIENTO Y ACCESIBILIDAD:</strong> efectos ligeros, capas optimizadas y respeto por la opción de movimiento reducido.</li>
    </ul>
   </div>
   <button class="btn" id="beta-notice-accept" type="button" onclick="window.sigmaContinueBeta()">Entendido, continuar</button>
@@ -4728,7 +4693,7 @@ window.sigmaContinueBeta=function(){
 
 <button id="among-float-btn" type="button" onclick="amongReport()" aria-label="Activar explosión Among Us" title="¡Tocá para explotar el menú!"><img src="easter-plush.png" alt=""></button><div id="among-float-status" role="status" aria-live="polite">¡Among Us listo para explotar!</div>
 
-<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 8.31 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 8.31 · QUICK TOOL ASSISTANT</div></div></div></header>
+<header><div class="head"><div class="brand"><img class="logo" src="sigma_boy_logo.jpg" alt="Logo de SIGMA FMM TOOL"><div><h1>SIGMA FMM TOOL</h1><small>VERSIÓN BETA 8.32 · FUNKY MAKER · FNF UTILITIES</small></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn secondary" type="button" onclick="openTool('guide',this)" aria-label="Abrir guía" title="Guía">📘 Guía</button><button class="btn secondary" id="settings-top-toggle" type="button" onclick="openTool('settings',this)" aria-label="Abrir configuración" title="Configuración">⚙️ Configuración</button><div class="headTag">BETA 8.32 · QUICK TOOL ASSISTANT</div></div></div></header>
 
 <div id="theme-bar-picker" role="dialog" aria-modal="true" aria-labelledby="theme-bar-title">
  <div class="picker-card theme-bar-card">
@@ -5184,7 +5149,7 @@ window.sigmaContinueBeta=function(){
 </section>
 
 <section id="tool-character-aligner" class="tool sigma-aligner-fmm-mode">
- <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 8.31 · FMM STYLE</span></div>
+ <div class="toolTop"><button class="back" type="button" onclick="goHome()">← Menú</button><h2>🎯 SIGMA CHARACTER ALIGNER</h2><span class="pill">BETA 8.32 · FMM STYLE</span></div>
  <div class="panel sigma-align-console">
   <div class="sigma-align-topbar">
    <button class="sigma-align-icon-button sigma-align-export-button" type="button" id="sigma-align-export" title="Exportar FMP" aria-label="Exportar nivel FMP"><span aria-hidden="true">▣</span><small>Exportar FMP</small></button>
@@ -5566,7 +5531,7 @@ window.sigmaContinueBeta=function(){
 <section id="tool-sigma-ai" class="tool">
  <div class="toolTop"><button class="back" onclick="goHome()">← Menú</button><h2>🤖 SIGMA IA</h2><span class="pill">ANALIZADOR 2.0</span></div>
  <div class="panel sigma-ai-upload-panel">
-  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 8.31</div>
+  <div class="eyebrow">DIAGNÓSTICO MULTIFORMATO · BETA 8.32</div>
   <h3>Analizá tu nivel o chart</h3>
   <p class="hint">SIGMA detecta automáticamente paquetes de Funky Maker y charts JSON de Psych Engine. Revisa estructura, integridad básica, notas, eventos y recursos pesados sin modificar tus archivos.</p>
   <div class="field"><label for="sigma-ai-file">Archivo de nivel o chart</label><input id="sigma-ai-file" type="file" accept=".fmp,.zip,.fnfc,.json,application/zip,application/json"></div>
@@ -5636,7 +5601,7 @@ window.sigmaContinueBeta=function(){
 </main>
 <button id="sigma-ai-dock" type="button" aria-label="Abrir SIGMA IA"><span class="ai-orb">✦</span><span class="ai-copy"><strong>SIGMA IA</strong><span class="ai-prompt">Subí tu archivo que lo analizaremos...</span></span></button>
 <footer>
- SIGMA FMM TOOL · BETA 8.31 · EL OBSERVADOR · CRÉDITOS: SIGMA_BOY Y CHATGPT · PROCESAMIENTO LOCAL
+ SIGMA FMM TOOL · BETA 8.32 · EL OBSERVADOR · CRÉDITOS: SIGMA_BOY Y CHATGPT · PROCESAMIENTO LOCAL
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js">
 
@@ -10933,7 +10898,7 @@ body.sigma-motion-ready #home-menu-grid>.sigma-motion-card:not(.sigma-is-visible
 
 
 <style id="sigma-universal-card-motion-v87">
-/* BETA 8.31 · movimiento compartido para las tarjetas, sin depender del tema */
+/* BETA 8.32 · movimiento compartido para las tarjetas, sin depender del tema */
 @keyframes sigmaUniversalCardEnter{
  from{opacity:0;transform:translate3d(0,13px,0) scale(.988)}
  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
@@ -10970,7 +10935,7 @@ body[data-theme] .card:not(.starved-poster-card):focus-within{
 </style>
 
 <style id="sigma-sonic-visual-optimization-v88">
-/* BETA 8.31 · acabado Green Hill más profundo y renderizado más ligero */
+/* BETA 8.32 · acabado Green Hill más profundo y renderizado más ligero */
 body[data-theme="sonic"]{
  --panel:#075b9e;--panel2:#0b70ae;--line:#ffe58a;--accent:#ffd343;--cyan:#a5f1ff;
  background:radial-gradient(ellipse at 78% 8%,#fff5b844 0%,transparent 24%),linear-gradient(180deg,#087ac7 0%,#2aaee7 43%,#a7e9f7 100%)!important;
@@ -11046,7 +11011,7 @@ body.ldm-mode[data-theme="sonic"] .sonic-character{filter:none!important}
 
 
 <style id="sigma-universal-card-details-v810">
-/* BETA 8.31 · componente informativo compartido, con colores del tema activo */
+/* BETA 8.32 · componente informativo compartido, con colores del tema activo */
 #home-menu-grid>.card:not(.starved-poster-card) .sigma-card-details{
  position:relative;z-index:2;
  display:grid;gap:8px;
@@ -11168,7 +11133,7 @@ body.ldm-mode[data-theme="sonic"] .sonic-character{filter:none!important}
 </script>
 
 <style id="sigma-sonic-landscape-arcade-v811">
-/* BETA 8.31 · modo arcade horizontal basado en las referencias Sonic Mobile */
+/* BETA 8.32 · modo arcade horizontal basado en las referencias Sonic Mobile */
 body[data-theme="sonic"]{
  --sigma-sonic-ink:#182337;
  --sigma-sonic-blue:#1648a0;
@@ -11634,7 +11599,7 @@ body[data-theme="sonic"] #home-menu-grid>.card.sigma-menu-filtered-out{
 </style>
 
 <style id="sigma-sonic-main-hub-v813">
-/* BETA 8.31 · pantalla principal de Sonic Arcade */
+/* BETA 8.32 · pantalla principal de Sonic Arcade */
 body[data-theme="sonic"]:not(.sigma-tool-open) #home-menu-grid{
  display:none!important;
 }
@@ -11934,7 +11899,7 @@ body[data-theme="sonic"] #home-menu-grid>.card:not(.starved-poster-card){
 <style id="sigma-sonic-hide-filter-empty-v813">body[data-theme="sonic"] #sigma-menu-empty{display:none!important}</style>
 
 <style id="sigma-sonic-atlas-redesign-v814">
-/* BETA 8.31 · sprites originales del atlas Sonic Mobile (640x480, optimizado a 240x180) */
+/* BETA 8.32 · sprites originales del atlas Sonic Mobile (640x480, optimizado a 240x180) */
 body[data-theme="sonic"]{
  --sonic-atlas:url("sonic-the-hedgehog-classic-2013-mobile-main-menu-sprites-v0-p4cpwada6gug1.png");
  --sonic-ink:#121a29;
@@ -12310,7 +12275,7 @@ body[data-theme="sonic"] #home-menu-grid>.card.sigma-menu-filtered-out{display:n
 
 
 <style id="sigma-sonic-arcade-repair-v815">
-/* BETA 8.31 · reparación del atlas y del menú Sonic en móviles y PC */
+/* BETA 8.32 · reparación del atlas y del menú Sonic en móviles y PC */
 body[data-theme="sonic"]{
  --sigma-sonic-ink:#17243a;
  --sigma-sonic-blue:#17499d;
@@ -12614,7 +12579,7 @@ body[data-theme="sonic"] #sigma-sonic-main-back:after{
 
 
 <style id="sigma-sonic-vector-quality-v816">
-/* BETA 8.31 · elimina recortes de atlas y usa iconos vectoriales nítidos */
+/* BETA 8.32 · elimina recortes de atlas y usa iconos vectoriales nítidos */
 body[data-theme="sonic"] #sonic-world:after{display:none!important}
 body[data-theme="sonic"] #sonic-world .sonic-character.sonic-main{
  opacity:0!important;filter:none!important;
@@ -12776,7 +12741,7 @@ body[data-theme="sonic"] #sigma-sonic-main-back{
 
 
 <style id="sigma-sonic-overlay-removal-v817">
-/* BETA 8.31 · el encabezado/menú flotante de Sonic no debe tapar la página normal */
+/* BETA 8.32 · el encabezado/menú flotante de Sonic no debe tapar la página normal */
 body[data-theme="sonic"] #sigma-sonic-menu-top,
 body[data-theme="sonic"] #sigma-sonic-start-screen,
 body[data-theme="sonic"] #sigma-sonic-menu-hint,
@@ -12792,7 +12757,7 @@ body[data-theme="sonic"] #home{
 </style>
 
 <style id="sigma-sonic-home-layout-fix-v818">
-/* BETA 8.31 · Sonic conserva el tema visual, pero utiliza el layout normal de SIGMA */
+/* BETA 8.32 · Sonic conserva el tema visual, pero utiliza el layout normal de SIGMA */
 body[data-theme="sonic"]{
  overflow-x:hidden!important;
  overflow-y:auto!important;
@@ -12880,7 +12845,7 @@ body[data-theme="sonic"] #sigma-sonic-tools-heading{
 
 
 <style id="sigma-sonic-arcade-home-restored-v819">
-/* BETA 8.31 · restaura el menú arcade original de SIGMA, sin la portada normal */
+/* BETA 8.32 · restaura el menú arcade original de SIGMA, sin la portada normal */
 body[data-theme="sonic"]:not(.sigma-tool-open){
  overflow:hidden!important;
  min-height:100dvh!important;
@@ -13340,7 +13305,7 @@ body[data-theme="sonic"][data-sonic-view="tools"] #sigma-sonic-tools-heading{
 
 
 <style id="sigma-sonic-carousel-crop-fix-v820">
-/* BETA 8.31 · tarjetas completas en el carrusel Sonic, especialmente en móvil apaisado */
+/* BETA 8.32 · tarjetas completas en el carrusel Sonic, especialmente en móvil apaisado */
 body[data-theme="sonic"][data-sonic-view="tools"]:not(.sigma-tool-open) #home-menu-grid{
  top:clamp(82px,14vh,145px)!important;
  bottom:clamp(44px,8vh,72px)!important;
@@ -13458,7 +13423,7 @@ body[data-theme="sonic"][data-sonic-view="tools"] .sigma-sonic-cartridge-art img
 
 
 <style id="sigma-sonic-arcade-effects-v821">
-/* BETA 8.31 · energía arcade clásica con animaciones discretas y ligeras */
+/* BETA 8.32 · energía arcade clásica con animaciones discretas y ligeras */
 @keyframes sigmaSonicDiscFloat821{
  0%,100%{transform:translate3d(0,0,0) rotate(-.35deg)}
  50%{transform:translate3d(0,-7px,0) rotate(.35deg)}
@@ -13614,7 +13579,7 @@ body[data-theme="sonic"][data-sonic-view="home"]:not(.sigma-tool-open) .sigma-so
 
 
 <style id="sigma-sonic-ambient-effects-v822">
-/* BETA 8.31 · ambientación inspirada en los menús clásicos de Sonic Mobile */
+/* BETA 8.32 · ambientación inspirada en los menús clásicos de Sonic Mobile */
 @keyframes sigmaSonicOrbit822{to{transform:rotate(360deg)}}
 @keyframes sigmaSonicOrbitReverse822{to{transform:rotate(-360deg)}}
 @keyframes sigmaSonicCloudDrift822{
